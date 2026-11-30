@@ -6,9 +6,11 @@ import 'l10n/app_localizations.dart';
 import 'l10n/app_text.dart';
 import 'screens/app_shell.dart';
 import 'services/app_appearance_settings_service.dart';
+import 'services/relay_e2ee_session.dart';
 import 'theme/app_system_ui.dart';
 import 'theme/app_theme_factory.dart';
 import 'theme/app_theme_tokens.dart';
+import 'widgets/relay_e2ee_trust_dialog.dart';
 
 class RemoteVibeCodingApp extends StatefulWidget {
   const RemoteVibeCodingApp({super.key});
@@ -18,6 +20,7 @@ class RemoteVibeCodingApp extends StatefulWidget {
 }
 
 class _RemoteVibeCodingAppState extends State<RemoteVibeCodingApp> {
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final AppAppearanceSettingsService _appearanceSettingsService =
       AppAppearanceSettingsService.instance;
 
@@ -26,6 +29,29 @@ class _RemoteVibeCodingAppState extends State<RemoteVibeCodingApp> {
     super.initState();
     _appearanceSettingsService.addListener(_handleAppearanceChanged);
     _appearanceSettingsService.initialize();
+    RelayE2eeSessionManager.instance.configureTrustCallbacks(
+      onVerifySafetyNumber: ({
+        required gatewayId,
+        required safetyNumber,
+        required publicKey,
+      }) => showRelayE2eeVerifyDialog(
+        navigatorKey: _navigatorKey,
+        gatewayId: gatewayId,
+        safetyNumber: safetyNumber,
+      ),
+      onKeyMismatch: ({
+        required gatewayId,
+        required expectedSafetyNumber,
+        required receivedSafetyNumber,
+        required expectedPublicKey,
+        required receivedPublicKey,
+      }) => showRelayE2eeKeyMismatchDialog(
+        navigatorKey: _navigatorKey,
+        gatewayId: gatewayId,
+        expectedSafetyNumber: expectedSafetyNumber,
+        receivedSafetyNumber: receivedSafetyNumber,
+      ),
+    );
   }
 
   @override
@@ -50,6 +76,7 @@ class _RemoteVibeCodingAppState extends State<RemoteVibeCodingApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: _navigatorKey,
       title: BuildConfig.appTitle,
       debugShowCheckedModeBanner: false,
       builder: (context, child) {

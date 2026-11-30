@@ -52,6 +52,15 @@ export class AppWebSocketEndpoint {
     request: http.IncomingMessage,
     socket: WebSocket,
   ): void {
+    if (this.config.requireE2ee && !isE2eeWebSocketPath(upstreamPath)) {
+      closeAppSocket(
+        socket,
+        4426,
+        "relay_e2ee_required",
+        "拒绝未启用端到端加密的明文 WebSocket",
+      );
+      return;
+    }
     let streamId: string;
     try {
       streamId = this.router.openStream(
@@ -108,7 +117,11 @@ export class AppWebSocketEndpoint {
 }
 
 function isGatewayWebSocketPath(path: string): boolean {
-  return /^(?:\/ws|\/console-ws)(?:\?|$)/.test(path);
+  return /^(?:\/e2ee\/ws|\/ws|\/console-ws)(?:\?|$)/.test(path);
+}
+
+function isE2eeWebSocketPath(path: string): boolean {
+  return /^\/e2ee\/ws(?:\?|$)/.test(path);
 }
 
 function rawDataToBuffer(data: import("ws").RawData): Buffer {

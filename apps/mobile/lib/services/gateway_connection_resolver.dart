@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
 import '../l10n/app_text.dart';
 import '../models/auth_config.dart';
 import 'gateway_endpoint.dart';
+import 'relay_e2ee_key_store.dart';
 
 typedef GatewayProbe =
     Future<GatewayProbeResult> Function(String baseUrl, Duration timeout);
@@ -244,11 +246,21 @@ Future<GatewayProbeResult> _defaultProbe(
   final normalizedBaseUrl = GatewayEndpoint.normalizeBaseUrl(baseUrl);
   final stopwatch = Stopwatch()..start();
   try {
-    final response = await http
-        .get(GatewayEndpoint.healthUri(normalizedBaseUrl))
-        .timeout(timeout);
+    final healthUri = GatewayEndpoint.healthUri(normalizedBaseUrl);
+    final response = await http.get(healthUri).timeout(timeout);
     stopwatch.stop();
     final reachable = response.statusCode >= 200 && response.statusCode < 400;
+    if (response.statusCode == 200) {
+      try {
+        final decoded = jsonDecode(response.body);
+        if (decoded is Map<String, dynamic>) {
+          await RelayE2eeKeyStore.instance.tryAutoPinFromHealthPayload(
+            healthUri,
+            decoded,
+          );
+        }
+      } catch (_) {}
+    }
     return GatewayProbeResult(
       baseUrl: normalizedBaseUrl,
       reachable: reachable,

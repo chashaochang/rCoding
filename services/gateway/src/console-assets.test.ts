@@ -1407,7 +1407,8 @@ test("Console 信息架构资源使用单一缓存版本加载链", () => {
             + (moduleName === "console-session-stages" ? "-turn-speed-v2-20261127" : "")
             + (processPlanModules.has(`${moduleName}.js`) ? "-process-plan-20261127" : "")
             + (devecoCodeModules.has(`${moduleName}.js`) ? "-deveco-code-20261126" : "")
-            + (moduleName === "console-utils" ? "-acp-context-snapshot-20261130" : ""),
+            + (moduleName === "console-utils" ? "-acp-context-snapshot-20261130" : "")
+            + (moduleName === "console-relay-access" ? "-relay-e2ee-20261130" : ""),
           `${fileName} 必须使用统一缓存键加载 ${moduleName}.js`,
         );
       }

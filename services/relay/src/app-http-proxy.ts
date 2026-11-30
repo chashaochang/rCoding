@@ -42,6 +42,19 @@ export function sanitizeRelayHeaders(
   return result;
 }
 
+export function isRelayE2eeAllowedHttpPath(upstreamPath: string): boolean {
+  const queryIndex = upstreamPath.indexOf("?");
+  const pathname = queryIndex >= 0 ? upstreamPath.slice(0, queryIndex) : upstreamPath;
+  return (
+    pathname === "/healthz"
+    || pathname === "/e2ee/handshake"
+    || pathname === "/e2ee/rpc"
+    || pathname === "/"
+    || pathname === "/console"
+    || pathname.startsWith("/console/")
+  );
+}
+
 export function createAppHttpProxy(
   config: RelayConfig,
   router: RelayRouter,
@@ -53,6 +66,17 @@ export function createAppHttpProxy(
     }
     const requestId = resolveRequestId(request.headers["x-request-id"]);
     response.setHeader("x-request-id", requestId);
+    if (config.requireE2ee && !isRelayE2eeAllowedHttpPath(route.upstreamPath)) {
+      const body = Buffer.from(JSON.stringify({
+        error: "relay_e2ee_required",
+        message: "当前 Relay 已启用端到端加密，请升级客户端后重试。",
+      }));
+      response.statusCode = 426;
+      response.setHeader("content-type", "application/json; charset=utf-8");
+      response.setHeader("content-length", String(body.length));
+      response.end(body);
+      return true;
+    }
     try {
       const body = await readBoundedBody(request, config.maxRequestBodyBytes);
       const upstream = await router.forwardHttp(route.gatewayId, {

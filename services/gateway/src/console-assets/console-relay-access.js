@@ -89,6 +89,9 @@ export function createRelayAccessController({
       : t("服务未配置");
     elements.relayAccessGatewayId.textContent = status?.gatewayId || "--";
     elements.relayAccessPublicUrl.textContent = status?.publicBaseUrl || "--";
+    if (elements.relayAccessSafetyNumber) {
+      elements.relayAccessSafetyNumber.textContent = status?.e2eeSafetyNumber || "--";
+    }
     const displayedEnabled = pendingEnabled ?? Boolean(status?.enabled);
     elements.relayAccessToggleLabel.textContent = state.relayAccessLoading
       ? t("处理中")

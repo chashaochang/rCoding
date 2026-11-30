@@ -1,8 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:http/io_client.dart';
 
 import '../l10n/app_text.dart';
 import '../models/approval_request.dart';
@@ -56,6 +54,7 @@ import 'gateway_connection_path_tracker.dart';
 import 'gateway_connection_quality.dart';
 import 'gateway_connection_resolver.dart';
 import 'gateway_endpoint.dart';
+import 'relay_e2ee_http_client.dart';
 import 'session_file_download_service.dart';
 
 part 'gateway_api_schedule_configuration.dart';
@@ -88,9 +87,7 @@ class SessionEventPage {
 /// 顶层 `http.get` 等便捷函数每次都会新建并关闭一个 Client，无法复用 TCP/TLS 连接；
 /// 共享客户端让同一 Gateway 的连续请求走 keep-alive。空闲连接 10 秒后关闭，
 /// 降低手机切换网络后复用到失效连接的概率。
-final http.Client _gatewayHttpClient = IOClient(
-  HttpClient()..idleTimeout = const Duration(seconds: 10),
-);
+final http.Client _gatewayHttpClient = sharedRelayE2eeHttpClient;
 
 class GatewayApi {
   const GatewayApi({

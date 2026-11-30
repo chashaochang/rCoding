@@ -174,7 +174,10 @@ import { GatewayRelayClient } from "./relay-client.js";
 import { GatewayRelayController } from "./relay-controller.js";
 import { handleGatewayRelayConsoleRoute } from "./relay-console-route.js";
 import { GatewayRelayEnrollmentClient } from "./relay-enrollment-client.js";
-import { GatewayRelayIdentityStore } from "./relay-identity-store.js";
+import {
+  GatewayRelayIdentityStore,
+  getRelayIdentityE2eeKeyPair,
+} from "./relay-identity-store.js";
 import { GatewayRelayPreferenceStore } from "./relay-preference-store.js";
 import { AppUsageRegistry } from "./app-usage-registry.js";
 import { describeGatewayDevice } from "./gateway-device-info.js";
@@ -437,6 +440,8 @@ const relayController = new GatewayRelayController({
     gatewayToken: identity.gatewayToken,
     gatewayVersion: config.gatewayVersion,
     gatewayPort: config.port,
+    e2eeIdentity: getRelayIdentityE2eeKeyPair(identity),
+    requireE2ee: true,
   }),
 });
 try {
@@ -2380,6 +2385,7 @@ const server = http.createServer({ requestTimeout: 0, headersTimeout: 60_000 }, 
     writeJson(res, 200, buildGatewayHealthResponse({
       gatewayName: config.gatewayName,
       gatewayVersion: config.gatewayVersion,
+      relayE2ee: relayController.getE2eePublicInfo(),
     }));
     return;
   }
@@ -3877,6 +3883,7 @@ const server = http.createServer({ requestTimeout: 0, headersTimeout: 60_000 }, 
       await buildConsoleConnectionSnapshot({
         config,
         relayPublicBaseUrl: relayController.getPublicBaseUrlForConnection(),
+        relayE2ee: relayController.getE2eePublicInfo(),
         currentOrigin: buildRequestOrigin(req),
         appReleaseDirectoryPath,
         versionDirectoryPath,

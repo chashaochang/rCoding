@@ -7,6 +7,13 @@ const LOCALE_STORAGE_PREFIX = "rcodexConsoleLocale";
 // Console 只翻译产品自身文案；用户消息、模型输出和服务端原始数据不会进入此词典。
 const ENGLISH_MESSAGES = Object.freeze({
   "服务配置": "Service settings",
+  "端到端安全码": "E2EE safety number",
+  "确认远程 Gateway 安全码": "Verify remote Gateway safety number",
+  "首次通过中继连接此 Gateway（{gatewayId}）。请核对本机控制台显示的端到端安全码一致后再继续：\n\n{safetyNumber}": "Connecting to this Gateway ({gatewayId}) via Relay for the first time. Verify the E2EE safety number matches your local Gateway console before continuing:\n\n{safetyNumber}",
+  "确认并信任": "Verify and trust",
+  "检测到 Gateway 身份密钥变更": "Gateway identity key changed",
+  "警告：此 Gateway（{gatewayId}）的端到端加密公钥与此前记录不一致，可能存在中间人攻击或 Gateway 已被重新安装。\n\n原安全码：{expected}\n当前安全码：{received}\n\n如非您本人重装 Gateway，请立即取消。": "Warning: The E2EE identity key for Gateway ({gatewayId}) no longer matches the pinned key. This may indicate a MITM attack or a reinstalled Gateway.\n\nPrevious safety number: {expected}\nCurrent safety number: {received}\n\nCancel immediately unless you reinstalled the Gateway.",
+  "仍要更新信任": "Update trust anyway",
   "编辑配置": "Edit settings",
   "管理模型": "Manage models",
   "模型预览": "Model preview",

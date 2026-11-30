@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:remote_vibecoding_mobile/models/auth_config.dart';
 import 'package:remote_vibecoding_mobile/services/gateway_api.dart';
 
+import 'support/fake_relay_e2ee_http_server.dart';
+
 void main() {
   test('旧Gateway缺少历史接口时提示升级，不伪造提交或回退其他接口', () async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -29,23 +31,28 @@ void main() {
     expect(count, 1);
   });
   test('提交历史复用认证和网关前缀，游标不丢失，每页最多20条', () async {
-    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    addTearDown(() => server.close(force: true));
     Uri? uri;
     String? auth;
     var count = 0;
-    server.listen((request) async {
-      uri = request.uri;
-      auth = request.headers.value(HttpHeaders.authorizationHeader);
-      count++;
-      request.response.headers.contentType = ContentType.json;
-      request.response.write(
-        jsonEncode({'state': 'repository', 'entries': [], 'hasMore': false}),
-      );
-      await request.response.close();
-    });
+    final server = await FakeRelayE2eeHttpServer.start(
+      gatewayId: 'gw-1234567890abcdef',
+      onInnerRequest: (request) async {
+        uri = request.uri;
+        auth = request.headers['authorization'];
+        count++;
+        return DecryptedRelayResponse(
+          statusCode: 200,
+          body: jsonEncode({
+            'state': 'repository',
+            'entries': [],
+            'hasMore': false,
+          }),
+        );
+      },
+    );
+    addTearDown(server.close);
     final config = AuthConfig(
-      baseUrl: 'http://127.0.0.1:${server.port}/gw-1234567890abcdef',
+      baseUrl: server.baseUrl,
       username: 'test',
       token: 'token',
       connectionMode: GatewayConnectionMode.primaryOnly,
@@ -56,7 +63,7 @@ void main() {
       limit: 9999,
       cursor: 'opaque-cursor.signature',
     );
-    expect(uri?.path, '/gw-1234567890abcdef/filesystem/workspace/git-history');
+    expect(uri?.path, '/filesystem/workspace/git-history');
     expect(uri?.queryParameters, {
       'workspacePath': '/workspace/带 空格',
       'limit': '20',
@@ -66,27 +73,28 @@ void main() {
     expect(count, 1);
   });
   test('Git HTTP 复用认证、保留路径前缀和有界分页，每次只发送一次请求', () async {
-    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    addTearDown(() => server.close(force: true));
     Uri? requestUri;
     String? auth;
     var count = 0;
-    server.listen((request) async {
-      requestUri = request.uri;
-      auth = request.headers.value(HttpHeaders.authorizationHeader);
-      count++;
-      request.response.headers.contentType = ContentType.json;
-      request.response.write(
-        jsonEncode({
-          'state': 'not-repository',
-          'offset': 2000,
-          'entries': <Map<String, dynamic>>[],
-        }),
-      );
-      await request.response.close();
-    });
+    final server = await FakeRelayE2eeHttpServer.start(
+      gatewayId: 'gw-1234567890abcdef',
+      onInnerRequest: (request) async {
+        requestUri = request.uri;
+        auth = request.headers['authorization'];
+        count++;
+        return DecryptedRelayResponse(
+          statusCode: 200,
+          body: jsonEncode({
+            'state': 'not-repository',
+            'offset': 2000,
+            'entries': <Map<String, dynamic>>[],
+          }),
+        );
+      },
+    );
+    addTearDown(server.close);
     final config = AuthConfig(
-      baseUrl: 'http://127.0.0.1:${server.port}/gw-1234567890abcdef',
+      baseUrl: server.baseUrl,
       username: 'test',
       token: 'token',
       connectionMode: GatewayConnectionMode.primaryOnly,
@@ -98,10 +106,7 @@ void main() {
       limit: 9999,
     );
     expect(page.isRepository, isFalse);
-    expect(
-      requestUri?.path,
-      '/gw-1234567890abcdef/filesystem/workspace/git-status',
-    );
+    expect(requestUri?.path, '/filesystem/workspace/git-status');
     expect(requestUri?.queryParameters, {
       'workspacePath': '/workspace/带 空格',
       'offset': '2000',

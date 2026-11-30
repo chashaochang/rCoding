@@ -3,6 +3,7 @@ import http from "node:http";
 import test from "node:test";
 import {
   createAppHttpProxy,
+  isRelayE2eeAllowedHttpPath,
   rewriteGatewayLocation,
   sanitizeRelayHeaders,
 } from "./app-http-proxy.js";
@@ -130,4 +131,74 @@ test("Relay 只信任本机反向代理写入的客户端地址", async () => {
   assert.notEqual(resolveRequestId("abc"), "abc");
   assert.equal(resolveRequestId("req-12345678"), "req-12345678");
   assert.equal(resolveRequestId("bad id with space").length, 36);
+});
+
+test("Relay 默认严格模式拦截明文业务 HTTP 请求并放行 E2EE 通道与静态壳", async () => {
+  assert.equal(isRelayE2eeAllowedHttpPath("/healthz"), true);
+  assert.equal(isRelayE2eeAllowedHttpPath("/e2ee/handshake"), true);
+  assert.equal(isRelayE2eeAllowedHttpPath("/e2ee/rpc"), true);
+  assert.equal(isRelayE2eeAllowedHttpPath("/console/index.html"), true);
+  assert.equal(isRelayE2eeAllowedHttpPath("/sessions"), false);
+  assert.equal(isRelayE2eeAllowedHttpPath("/console-api/overview"), false);
+
+  const config = loadRelayConfig({
+    RELAY_ADMIN_TOKEN: "admin-secret",
+    RELAY_PUBLIC_BASE_DOMAIN: "relay.example.com",
+    RELAY_DATABASE_URL: "postgresql://relay:secret@127.0.0.1/relay",
+  });
+  let forwardCalls = 0;
+  const proxy = createAppHttpProxy(config, {
+    forwardHttp: async () => {
+      forwardCalls += 1;
+      return {
+        statusCode: 200,
+        headers: { "content-type": "application/json" },
+        body: Buffer.from('{"ok":true}'),
+      };
+    },
+  } as never);
+  const server = http.createServer(async (request, response) => {
+    if (!await proxy(request, response)) {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+
+  const sendReq = (reqPath: string, method = "GET") => new Promise<{ statusCode: number; body: string }>((resolve, reject) => {
+    const req = http.request({
+      host: "127.0.0.1",
+      port: address.port,
+      path: reqPath,
+      method,
+    }, (res) => {
+      const chunks: Buffer[] = [];
+      res.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
+      res.on("end", () => resolve({
+        statusCode: res.statusCode ?? 0,
+        body: Buffer.concat(chunks).toString("utf8"),
+      }));
+    });
+    req.on("error", reject);
+    req.end();
+  });
+
+  try {
+    const blockedApi = await sendReq("/gw-1234567890abcdef/sessions?limit=10");
+    assert.equal(blockedApi.statusCode, 426);
+    assert.equal(JSON.parse(blockedApi.body).error, "relay_e2ee_required");
+
+    const blockedConsoleApi = await sendReq("/gw-1234567890abcdef/console-api/overview");
+    assert.equal(blockedConsoleApi.statusCode, 426);
+    assert.equal(forwardCalls, 0);
+
+    const allowedRpc = await sendReq("/gw-1234567890abcdef/e2ee/rpc", "POST");
+    assert.equal(allowedRpc.statusCode, 200);
+    const allowedHandshake = await sendReq("/gw-1234567890abcdef/e2ee/handshake", "POST");
+    assert.equal(allowedHandshake.statusCode, 200);
+    assert.equal(forwardCalls, 2);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
 });

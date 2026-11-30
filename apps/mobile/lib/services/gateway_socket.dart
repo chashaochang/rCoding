@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../models/auth_config.dart';
@@ -12,6 +11,7 @@ import 'gateway_connection_quality.dart';
 import 'gateway_connection_resolver.dart';
 import 'gateway_endpoint.dart';
 import 'local_storage_service.dart';
+import 'relay_e2ee_websocket.dart';
 
 typedef GatewaySocketConnector =
     WebSocketChannel Function(
@@ -402,7 +402,7 @@ WebSocketChannel _defaultConnector(
   Duration? pingInterval,
   Duration? connectTimeout,
 }) {
-  return IOWebSocketChannel.connect(
+  return connectRelayE2eeWebSocket(
     uri,
     headers: headers,
     pingInterval: pingInterval,

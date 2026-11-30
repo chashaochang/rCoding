@@ -6,6 +6,8 @@ import 'package:remote_vibecoding_mobile/models/auth_config.dart';
 import 'package:remote_vibecoding_mobile/models/extension_center.dart';
 import 'package:remote_vibecoding_mobile/services/gateway_api.dart';
 
+import 'support/fake_relay_e2ee_http_server.dart';
+
 void main() {
   test('扩展来源与分类忽略未知字段并保留运行时能力', () {
     final source = ExtensionSourceModel.fromJson({
@@ -132,21 +134,32 @@ void main() {
 
   test('运行时分类请求携带来源、分类、工作区与刷新参数', () async {
     Uri? requestUri;
-    final server = await _startServer((request) async {
-      requestUri = request.uri;
-      await _writeJson(request, HttpStatus.ok, {
-        'sourceId': 'deepseek-harness:dsh-1',
-        'category': 'skills',
-        'mode': 'read',
-        'items': const [],
-        'truncated': false,
-        'errors': const [],
-      });
-    });
-    addTearDown(() => server.close(force: true));
+    final server = await FakeRelayE2eeHttpServer.start(
+      gatewayId: 'gw-1234567890abcdef',
+      onInnerRequest: (request) async {
+        requestUri = request.uri;
+        return DecryptedRelayResponse(
+          statusCode: HttpStatus.ok,
+          body: jsonEncode({
+            'sourceId': 'deepseek-harness:dsh-1',
+            'category': 'skills',
+            'mode': 'read',
+            'items': const [],
+            'truncated': false,
+            'errors': const [],
+          }),
+        );
+      },
+    );
+    addTearDown(server.close);
 
     final result = await _api.fetchRuntimeExtensions(
-      _config(server, path: '/gw-1234567890abcdef'),
+      AuthConfig(
+        baseUrl: server.baseUrl,
+        username: 'tester',
+        token: 'token',
+        connectionMode: GatewayConnectionMode.primaryOnly,
+      ),
       sourceId: 'deepseek-harness:dsh-1',
       category: 'skills',
       workspacePath: '/data/project',
@@ -155,7 +168,7 @@ void main() {
 
     expect(
       requestUri?.path,
-      '/gw-1234567890abcdef/extensions/sources/deepseek-harness:dsh-1/skills',
+      '/extensions/sources/deepseek-harness:dsh-1/skills',
     );
     expect(requestUri?.queryParameters, {
       'cwd': '/data/project',

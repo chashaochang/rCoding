@@ -872,6 +872,30 @@ class AppText {
   };
 
   static const Map<String, String> _english = <String, String>{
+    '端到端加密握手失败，请确认 Gateway 已升级。':
+        'End-to-end encryption handshake failed. Verify the Gateway is up to date.',
+    'Gateway 返回了无效的端到端加密握手数据。':
+        'Gateway returned invalid end-to-end encryption handshake data.',
+    '端到端加密安全码校验不一致。': 'E2EE safety number verification mismatch.',
+    'Gateway 身份签名校验失败，连接已拒绝。':
+        'Gateway identity signature verification failed. Connection rejected.',
+    '检测到 Gateway 身份密钥变更，已拦截当前远程连接。':
+        'Gateway identity key changed. Remote connection was blocked.',
+    '已取消安全码确认，远程加密连接未建立。':
+        'Safety number verification was cancelled. Encrypted connection not established.',
+    '收到无效或重放的加密响应信封。':
+        'Received an invalid or replayed encrypted response envelope.',
+    '确认远程 Gateway 安全码': 'Verify remote Gateway safety number',
+    '首次通过中继连接此 Gateway，请核对本机控制台显示的端到端安全码一致后再继续。':
+        'Connecting to this Gateway via Relay for the first time. Verify the E2EE safety number matches your local Gateway console before continuing.',
+    '确认并信任': 'Verify and trust',
+    '检测到 Gateway 身份密钥变更': 'Gateway identity key changed',
+    '此 Gateway 的端到端加密公钥与此前记录不一致，可能存在中间人攻击或 Gateway 已被重新安装。如非您本人重装 Gateway，请立即取消。':
+        'The E2EE identity key for this Gateway no longer matches the pinned key. This may indicate a MITM attack or a reinstalled Gateway. Cancel immediately unless you reinstalled the Gateway.',
+    '原安全码': 'Previous safety number',
+    '当前安全码': 'Current safety number',
+    'Gateway ID': 'Gateway ID',
+    '仍要更新信任': 'Update trust anyway',
     '插话已提交': 'Steering message submitted',
     '连接可用，模型已响应。': 'Connection available. The model responded.',
     '填写模型 API 地址，留空使用提供方默认地址。':

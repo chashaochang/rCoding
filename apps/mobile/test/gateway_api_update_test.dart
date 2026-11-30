@@ -6,28 +6,31 @@ import 'package:remote_vibecoding_mobile/services/gateway_api.dart';
 import 'package:remote_vibecoding_mobile/services/gateway_api_exception.dart';
 import 'package:remote_vibecoding_mobile/services/gateway_connection_resolver.dart';
 
+import 'support/fake_relay_e2ee_http_server.dart';
+
 void main() {
   test('状态、下载和重启共用所选空间认证与 Relay 前缀', () async {
-    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    addTearDown(() => server.close(force: true));
     final requests = <String>[];
-    server.listen((request) async {
-      requests.add('${request.method} ${request.uri.path}');
-      expect(request.headers.value('Authorization'), 'Bearer selected-token');
-      expect(request.headers.value('Cache-Control'), 'no-cache');
-      if (request.method == 'POST') {
-        expect(await utf8.decoder.bind(request).join(), '{}');
-      }
-      request.response.statusCode = request.method == 'GET' ? 200 : 202;
-      request.response.write(
-        jsonEncode({
-          'status': {'phase': 'idle', 'currentVersion': '1.5.1'},
-        }),
-      );
-      await request.response.close();
-    });
+    final server = await FakeRelayE2eeHttpServer.start(
+      gatewayId: 'gw-1234567890abcdef',
+      onInnerRequest: (request) async {
+        requests.add('${request.method} ${request.uri.path}');
+        expect(request.headers['authorization'], 'Bearer selected-token');
+        expect(request.headers['cache-control'], 'no-cache');
+        if (request.method == 'POST') {
+          expect(request.body, '{}');
+        }
+        return DecryptedRelayResponse(
+          statusCode: request.method == 'GET' ? 200 : 202,
+          body: jsonEncode({
+            'status': {'phase': 'idle', 'currentVersion': '1.5.1'},
+          }),
+        );
+      },
+    );
+    addTearDown(server.close);
     final config = AuthConfig(
-      baseUrl: 'http://127.0.0.1:${server.port}/gw-1234567890abcdef',
+      baseUrl: server.baseUrl,
       username: 'user',
       token: 'selected-token',
       connectionMode: GatewayConnectionMode.primaryOnly,
@@ -37,9 +40,9 @@ void main() {
     await api.downloadGatewayUpdate(config);
     await api.restartGatewayUpdate(config);
     expect(requests, [
-      'GET /gw-1234567890abcdef/console-api/gateway-update',
-      'POST /gw-1234567890abcdef/console-api/gateway-update/download',
-      'POST /gw-1234567890abcdef/console-api/gateway-update/restart',
+      'GET /console-api/gateway-update',
+      'POST /console-api/gateway-update/download',
+      'POST /console-api/gateway-update/restart',
     ]);
   });
 

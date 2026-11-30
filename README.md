@@ -130,7 +130,7 @@ Gateway 负责认证、会话状态、历史记录、审批和实时消息。客
 - Gateway 在本机保存会话记录与 Provider 配置。模型请求会发往配置的服务；自托管 Gateway 并不意味着模型推理完全离线。
 - 可访问目录与任务权限由 Gateway 和对应运行时控制。配置 `GATEWAY_ALLOWED_PATHS` 可限定工作区根目录，审批行为由所选权限模式决定。
 - 跨公网连接应使用 HTTPS 或受控私有网络，并妥善保管登录凭据。
-- 可选 Relay 远程访问默认关闭，目前仅供内测，尚未提供端到端加密。启用前请阅读[Relay 说明](docs/deploy/relay-internal-beta.md)。
+- 可选 Relay 远程访问默认关闭；启用后所有经 Relay 转发的业务 HTTP 与 WebSocket 流量均默认启用 **`rcodex-e2ee-v1` 端到端加密**（ECDH P-256 + ECDSA P-256 身份签名 + AES-256-GCM，支持安全码核对与公钥变更拦截，Relay 无法读取业务内容）。启用前请阅读[Relay 说明](docs/deploy/relay-internal-beta.md)。
 - **匿名使用统计**：Gateway 与移动端默认每日最多上报一次脱敏的运行与版本元数据（包括随机生成的匿名安装 ID、Gateway/App 版本、系统平台/设备型号、是否启用 Relay 及近 24 小时是否活跃），用于统计版本分布；**绝不上报代码、提示词、对话内容、文件路径、Token 用量或登录凭据**。可通过设置环境变量 `GATEWAY_USAGE_REPORT=off`，或在 Console 与 App 的设置开关中随时关闭。
 
 ## 升级与日常管理

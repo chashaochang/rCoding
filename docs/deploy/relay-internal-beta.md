@@ -1,6 +1,17 @@
 # Relay 内测运行说明
 
-本文只适用于项目方控制的内测环境。当前 Relay 尚未提供端到端加密和设备级绑定，不能作为公开生产服务开放。
+本文适用于通过自建或内测 Relay 提供远程访问的环境。当前 Relay 已启用 **`rcodex-e2ee-v1` 端到端加密（E2EE）** 与严格防降级策略，Relay 节点仅负责按 `gatewayId` 路由密文信封，无法读取业务请求路径、`Authorization` 凭据、提示词、代码 Diff、文件内容或 WebSocket 实时流消息。
+
+## 端到端加密架构（`rcodex-e2ee-v1`）
+
+- **长期身份密钥（Anti-MITM）**：Gateway 在首次启用 Relay 时于 `relay-identity.json`（权限 `0600`）中生成并持久化 ECDSA P-256 长期身份密钥对，私钥绝不离开宿主机；每次握手对双方临时公钥与随机 Nonce 的 Transcript 签名。
+- **信任锚定（Key Pinning）**：
+  - 移动端扫描 Gateway 二维码配对时通过带外 `e2eePk` 参数直接绑定公钥；
+  - 局域网直连 `/healthz` 探活时自动绑定公钥；
+  - 首次手工输入 Relay 地址访问（Web Console / Desktop / Mobile）时需核对 6 组安全码（Safety Number）确认后绑定；后续公钥突变将触发硬拦截告警。
+- **前向保密与对称加密**：ECDH P-256 临时密钥协商 + HKDF-SHA256 双向密钥派生 + AES-256-GCM 认证加密；HTTP RPC 统一走 `POST /e2ee/rpc`（64 位滑动防重放窗口支持并发请求），WebSocket 统一走 `WSS /e2ee/ws`（每条流独立 `streamNonce` 派生专属子密钥 + 严格递增序号）。
+- **严格防降级（默认开启）**：Relay（`RELAY_REQUIRE_E2EE`，默认 `true`）与 Gateway 双侧默认拒绝经由 Relay 传入的明文业务路由（HTTP 返回 `426 Upgrade Required` / `relay_e2ee_required`，WebSocket 返回关闭码 `4426`），仅放行 `/healthz`、`/e2ee/*` 以及 Web Console 静态壳资源（`/`、`/console/*`）。局域网直连自动跳过 E2EE，保持零开销。
+- **剩余边界**：通过公网 Relay 打开 Web Console 时，静态 HTML/JS 壳资源本身经 Relay 下发（移动端 App 与本机桌面端不受此边界影响）；对极高安全要求场景，仍建议优先使用移动 App 或自建可信 Relay。
 
 ## 架构边界
 
@@ -46,6 +57,7 @@ RELAY_PUBLIC_GATEWAY_URL=wss://relay.rcodex.org/relay/gateway
 RELAY_ADMIN_TOKEN=replace-with-a-long-random-token
 RELAY_DATABASE_URL=postgresql://rcodex_relay:password@127.0.0.1:5432/rcodex_relay
 RELAY_DATABASE_POOL_MAX=10
+RELAY_REQUIRE_E2EE=true
 ```
 
 远程 PostgreSQL 默认启用 TLS，显式设置 `RELAY_DATABASE_SSL=false` 会被拒绝。只有 `127.0.0.1`、`localhost` 和 `::1` 开发数据库允许关闭 TLS。
@@ -165,7 +177,6 @@ node scripts/relay_internal_beta_smoke.mjs
 
 正式开放前至少还需要完成：
 
-- App 与 Gateway 之间的端到端加密，Relay 只转发不可读业务帧。
 - App、Gateway 和用户关系的设备级绑定、撤销与轮换流程。
 - TLS 证书、密钥轮换、备份恢复、告警、容量压测和故障演练。
 - 管理面访问控制、审计和独立网络边界。

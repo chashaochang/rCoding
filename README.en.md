@@ -130,7 +130,7 @@ The Gateway manages authentication, session state, history, approvals, and real-
 - Your Gateway host stores session history and provider configuration. Model requests go to your configured services; hosting the Gateway yourself does not make inference fully offline.
 - The Gateway and the selected runtime control directory access and task permissions. `GATEWAY_ALLOWED_PATHS` defines workspace roots, and the selected permission mode determines approval behavior.
 - Use HTTPS or a controlled private network for remote connections, and protect your login credentials.
-- Optional Relay access is disabled by default. It is currently in internal beta and does not provide end-to-end encryption. Read the [Relay guide](docs/deploy/relay-internal-beta.md) before enabling it.
+- Optional Relay access is disabled by default. When enabled, all business HTTP and WebSocket traffic traversing Relay uses **`rcodex-e2ee-v1` end-to-end encryption** by default (ECDH P-256 + ECDSA P-256 identity signatures + AES-256-GCM with Safety Number pinning and key-change blocking; Relay cannot read business payloads). Read the [Relay guide](docs/deploy/relay-internal-beta.md) before enabling it.
 - **Anonymous usage statistics**: Gateway and mobile clients report minimal version and platform metadata up to once per day by default (random anonymous installation ID, Gateway/app version, OS/platform/device model, Relay toggle state, and whether sessions were active in the past 24 hours). **No source code, prompts, conversations, file paths, token payloads, or credentials are ever sent.** Disable it anytime via `GATEWAY_USAGE_REPORT=off` or the toggle in Console and mobile settings.
 
 ## Updates and management

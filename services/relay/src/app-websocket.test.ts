@@ -11,6 +11,7 @@ test("Relay WebSocket 路径剥离 Gateway ID 后打开 App 与 Console 流", as
     RELAY_ADMIN_TOKEN: "admin-secret",
     RELAY_PUBLIC_BASE_DOMAIN: "relay.example.com",
     RELAY_DATABASE_URL: "postgresql://relay:secret@127.0.0.1/relay",
+    RELAY_REQUIRE_E2EE: "false",
   });
   const opened: Array<Record<string, unknown>> = [];
   const sent: Array<Record<string, unknown>> = [];
@@ -99,6 +100,7 @@ test("Relay 将 Gateway 的不可发送关闭码安全降级后关闭 App", asyn
     RELAY_ADMIN_TOKEN: "admin-secret",
     RELAY_PUBLIC_BASE_DOMAIN: "relay.example.com",
     RELAY_DATABASE_URL: "postgresql://relay:secret@127.0.0.1/relay",
+    RELAY_REQUIRE_E2EE: "false",
   });
   let callbacks: RelayStreamCallbacks | undefined;
   const endpoint = new AppWebSocketEndpoint(config, {
@@ -142,6 +144,53 @@ test("Relay 将 Gateway 的不可发送关闭码安全降级后关闭 App", asyn
   assert.equal(closeError, undefined);
   assert.equal(closed.code, 1011);
   assert.ok(Buffer.byteLength(closed.reason, "utf8") <= 123);
+});
+
+test("Relay 默认严格模式仅允许 /e2ee/ws 并以 4426 关闭明文 WebSocket", async () => {
+  const config = loadRelayConfig({
+    RELAY_ADMIN_TOKEN: "admin-secret",
+    RELAY_PUBLIC_BASE_DOMAIN: "relay.example.com",
+    RELAY_DATABASE_URL: "postgresql://relay:secret@127.0.0.1/relay",
+  });
+  const opened: Array<{ gatewayId: string; path: string }> = [];
+  const endpoint = new AppWebSocketEndpoint(config, {
+    openStream: (gatewayId: string, path: string) => {
+      opened.push({ gatewayId, path });
+      return `stream-${opened.length}`;
+    },
+    sendStreamData: () => {},
+    closeStream: () => {},
+  } as never);
+  const server = http.createServer();
+  server.on("upgrade", (request, socket, head) => {
+    if (!endpoint.handleUpgrade(request, socket, head)) {
+      socket.destroy();
+    }
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+
+  try {
+    const plainWs = await openSocket(
+      `ws://127.0.0.1:${address.port}/gw-1234567890abcdef/ws?token=plain`,
+    );
+    const plainClosed = await waitForClose(plainWs);
+    assert.equal(plainClosed.code, 4426);
+    assert.equal(plainClosed.reason, "relay_e2ee_required");
+    assert.equal(opened.length, 0);
+
+    const e2eeWs = await openSocket(
+      `ws://127.0.0.1:${address.port}/gw-1234567890abcdef/e2ee/ws?sessionId=0123456789abcdef0123456789abcdef&streamNonce=AAAAAAAAAAAAAAAAAAAAAA`,
+    );
+    await waitFor(() => opened.length === 1);
+    assert.equal(opened[0]?.gatewayId, "gw-1234567890abcdef");
+    assert.match(opened[0]?.path ?? "", /^\/e2ee\/ws\?/);
+    e2eeWs.close(1000, "done");
+  } finally {
+    endpoint.close();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
 });
 
 function openSocket(url: string): Promise<WebSocket> {

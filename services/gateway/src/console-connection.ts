@@ -11,6 +11,13 @@ import type { UpdateManifestService } from "./update-manifest.js";
 
 export type ConsoleConnectionStatus = "ok" | "missing" | "unavailable";
 
+export interface ConsoleConnectionRelayE2eeInfo {
+  enabled: boolean;
+  gatewayId: string;
+  publicKey: string;
+  safetyNumber: string;
+}
+
 export interface ConsoleConnectionSnapshot {
   gateway: {
     name: string;
@@ -49,6 +56,7 @@ export interface ConsoleConnectionSnapshot {
     androidApkSizeBytes: number;
     iosIpaSizeBytes: number;
   };
+  relayE2ee?: ConsoleConnectionRelayE2eeInfo;
   sampledAt: string;
 }
 
@@ -59,6 +67,7 @@ export interface BuildConsoleConnectionSnapshotInput {
   versionDirectoryPath: string;
   updateManifestService: Pick<UpdateManifestService, "readLocalManifest">;
   relayPublicBaseUrl?: string;
+  relayE2ee?: ConsoleConnectionRelayE2eeInfo;
   now?: Date;
   networkInterfaces?: () => NodeJS.Dict<NetworkInterfaceInfo[]>;
   statFile?: (
@@ -126,6 +135,7 @@ export async function buildConsoleConnectionSnapshot(
   const gatewayConnectUri = buildGatewayLoginUri({
     baseUrl: input.relayPublicBaseUrl ?? urls.primary,
     pairingToken: qrLoginTicket.token,
+    e2eePk: input.relayE2ee?.publicKey,
   });
 
   return {
@@ -161,6 +171,7 @@ export async function buildConsoleConnectionSnapshot(
       androidApkSizeBytes: androidFile.sizeBytes,
       iosIpaSizeBytes: iosFile.sizeBytes,
     },
+    ...(input.relayE2ee ? { relayE2ee: input.relayE2ee } : {}),
     sampledAt: now.toISOString(),
   };
 }
@@ -296,10 +307,14 @@ function isLanOrigin(origin: string): boolean {
 function buildGatewayLoginUri(input: {
   baseUrl: string;
   pairingToken: string;
+  e2eePk?: string;
 }): string {
   const params = new URLSearchParams();
   params.set("baseUrl", input.baseUrl);
   params.set("pairingToken", input.pairingToken);
+  if (input.e2eePk) {
+    params.set("e2eePk", input.e2eePk);
+  }
   return `rcodex-gateway://login?${params.toString()}`;
 }
 

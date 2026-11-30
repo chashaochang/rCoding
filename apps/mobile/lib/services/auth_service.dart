@@ -6,6 +6,8 @@ import '../l10n/app_text.dart';
 import '../models/auth_config.dart';
 import '../models/gateway_connection_qr.dart';
 import 'gateway_endpoint.dart';
+import 'relay_e2ee_http_client.dart';
+import 'relay_e2ee_key_store.dart';
 
 class AuthCaptchaChallenge {
   const AuthCaptchaChallenge({
@@ -42,11 +44,21 @@ class AuthService {
   Future<String> checkGateway(String baseUrl) async {
     try {
       final sanitizedBaseUrl = GatewayEndpoint.normalizeBaseUrl(baseUrl);
-      final response = await http
-          .get(GatewayEndpoint.healthUri(sanitizedBaseUrl))
+      final healthUri = GatewayEndpoint.healthUri(sanitizedBaseUrl);
+      final response = await sharedRelayE2eeHttpClient
+          .get(healthUri)
           .timeout(const Duration(seconds: 6));
 
       if (response.statusCode == 200) {
+        try {
+          final decoded = jsonDecode(response.body);
+          if (decoded is Map<String, dynamic>) {
+            await RelayE2eeKeyStore.instance.tryAutoPinFromHealthPayload(
+              healthUri,
+              decoded,
+            );
+          }
+        } catch (_) {}
         return AppText.current('网关在线，可以继续登录。');
       }
 
@@ -74,7 +86,7 @@ class AuthService {
   Future<AuthCaptchaChallenge> fetchCaptcha(String baseUrl) async {
     try {
       final sanitizedBaseUrl = GatewayEndpoint.normalizeBaseUrl(baseUrl);
-      final response = await http
+      final response = await sharedRelayE2eeHttpClient
           .get(GatewayEndpoint.buildCaptchaUri(sanitizedBaseUrl))
           .timeout(const Duration(seconds: 6));
 
@@ -116,7 +128,7 @@ class AuthService {
         'captchaAnswer': captchaAnswer.trim(),
       };
 
-      final response = await http
+      final response = await sharedRelayE2eeHttpClient
           .post(
             GatewayEndpoint.buildLoginUri(sanitizedBaseUrl),
             headers: const {'Content-Type': 'application/json'},
@@ -153,6 +165,10 @@ class AuthService {
       final sanitizedBaseUrl = GatewayEndpoint.normalizeBaseUrl(
         payload.baseUrl,
       );
+      await RelayE2eeKeyStore.instance.pinFromQrPayload(
+        baseUrl: sanitizedBaseUrl,
+        e2eePublicKey: payload.e2eePk,
+      );
       final lanBaseUrl = _normalizeOptionalBaseUrl(payload.lanBaseUrl);
       final body = <String, String>{
         'pairingToken': payload.pairingToken,
@@ -162,7 +178,7 @@ class AuthService {
         body['lanBaseUrl'] = lanBaseUrl;
       }
 
-      final response = await http
+      final response = await sharedRelayE2eeHttpClient
           .post(
             GatewayEndpoint.buildQrLoginUri(sanitizedBaseUrl),
             headers: const {'Content-Type': 'application/json'},

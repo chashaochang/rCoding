@@ -71,7 +71,7 @@
 
 - **持久化要求**：PostgreSQL 为唯一持久化后端（远程数据库连接必须启用 TLS），不引入 JSON/SQLite/内存降级模式。
 - **零明文留存**：Relay 进程不保存、不打印请求/响应正文、Authorization 或工作区内容。
-- **安全边界提示**：当前版本尚未提供 App 与 Gateway 间的端到端加密（E2EE），相关文档与界面不得将其描述为已具备 E2EE 的公开生产服务。
+- **端到端加密与防降级**：Relay 与 Gateway 双侧默认强制执行 `rcodex-e2ee-v1` 端到端加密（`RELAY_REQUIRE_E2EE=true`），除 `/healthz`、`/e2ee/*` 与 Console 静态壳外拒绝一切明文业务请求（`426` / `4426`）；修改协议时需同步维护 Gateway、Relay、Web Console 与 Mobile 四端互通与跨语言测试向量。
 
 ### 4.5 Feishu Plugin (`plugins/feishu`)
 

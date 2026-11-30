@@ -6,7 +6,11 @@ import type {
   GatewayRelayEnrollmentResult,
   GatewayRelayIdentity,
 } from "./relay-identity-store.js";
-import { isEnrolledRelayIdentity } from "./relay-identity-store.js";
+import {
+  isEnrolledRelayIdentity,
+  getRelayIdentityE2eeKeyPair,
+} from "./relay-identity-store.js";
+import { computeE2eeSafetyNumber } from "./relay-e2ee.js";
 import type { GatewayRelayPreference } from "./relay-preference-store.js";
 
 export interface GatewayRelayPreferencePersistence {
@@ -44,6 +48,13 @@ export type GatewayRelayClientFactory = (
   >>,
 ) => GatewayRelayClientControl;
 
+export interface GatewayRelayE2eePublicInfo {
+  enabled: true;
+  gatewayId: string;
+  publicKey: string;
+  safetyNumber: string;
+}
+
 export interface GatewayRelayControlStatus {
   configured: boolean;
   enabled: boolean;
@@ -54,6 +65,9 @@ export interface GatewayRelayControlStatus {
     | "enrollment_failed";
   gatewayId?: string;
   publicBaseUrl?: string;
+  e2eeEnabled?: boolean;
+  e2eePublicKey?: string;
+  e2eeSafetyNumber?: string;
   lastErrorCode?: string;
 }
 
@@ -167,10 +181,30 @@ export class GatewayRelayController {
     if (publicBaseUrl) {
       status.publicBaseUrl = publicBaseUrl;
     }
+    const e2eeInfo = this.getE2eePublicInfo();
+    if (e2eeInfo) {
+      status.e2eeEnabled = true;
+      status.e2eePublicKey = e2eeInfo.publicKey;
+      status.e2eeSafetyNumber = e2eeInfo.safetyNumber;
+    }
     if (this.lastErrorCode) {
       status.lastErrorCode = this.lastErrorCode;
     }
     return status;
+  }
+
+  getE2eePublicInfo(): GatewayRelayE2eePublicInfo | undefined {
+    const gatewayId = this.identity?.gatewayId ?? this.options.legacyConfig?.gatewayId;
+    const keyPair = getRelayIdentityE2eeKeyPair(this.identity);
+    if (!gatewayId || !keyPair) {
+      return undefined;
+    }
+    return {
+      enabled: true,
+      gatewayId,
+      publicKey: keyPair.publicKeyRawBase64Url,
+      safetyNumber: computeE2eeSafetyNumber(gatewayId, keyPair.publicKeyRawBase64Url),
+    };
   }
 
   getPublicBaseUrlForConnection(): string | undefined {

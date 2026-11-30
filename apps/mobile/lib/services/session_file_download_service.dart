@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
 
 import '../l10n/app_text.dart';
+import 'relay_e2ee_http_client.dart';
 
 class SessionFileDownloadCancelled implements Exception {}
 
@@ -74,7 +75,7 @@ class SessionFileDownloadService {
       File(path.join(directory.path, safeName)),
       temporaryDirectory: directory,
     );
-    final client = http.Client();
+    final client = createRelayE2eeClient();
     void abort() => client.close();
     token._listeners.add(abort);
     RandomAccessFile? output;

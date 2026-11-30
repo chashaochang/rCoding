@@ -50,6 +50,7 @@ function sender(status: string, text: string) {
       isAssistantSession: () => false,
       renderSessionShell: noop,
       uploadConsoleSessionAttachments: async () => [],
+      consoleE2eeTransport: { fetch: async () => ({}) },
       withConsoleBasePath: (path: string) => path,
       CONSOLE_BASE_PATH: "",
       requestJson: async (path: string, options: { body: string }) => {

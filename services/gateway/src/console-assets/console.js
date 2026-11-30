@@ -42,7 +42,8 @@ import { createSessionWorkspaceSuggestionsController } from "./console-session-w
 import { createImportPanelController } from "./console-import-panel.js?v=console-session-toolbar-20260923-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-agent-metrics-20261102-import-tone-20261120-antigravity-20261121";
 import { createConnectionPageController } from "./console-connection-page.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-console-settings-20261029-agent-metrics-20261102-antigravity-20261121";
 import { createUsageReportToggle } from "./console-usage-report.js?v=usage-report-20261106";
-import { createRelayAccessController } from "./console-relay-access.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-console-settings-20261029-agent-metrics-20261102-antigravity-20261121";
+import { createRelayAccessController } from "./console-relay-access.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-console-settings-20261029-agent-metrics-20261102-antigravity-20261121-relay-e2ee-20261130";
+import { createConsoleE2eeTransport } from "./console-e2ee.js?v=relay-e2ee-20261130";
 import { createQuickPromptsController } from "./console-quick-prompts.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-agent-metrics-20261102-tool-tone-20261120-inline-antigravity-20261121";
 import { adoptUnchangedMarkdownBlocks, createMarkdownController } from "./console-markdown.js?v=console-rich-links-20260929-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-console-image-preview-20261014-console-feed-stream-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-file-preview-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126";
 import { applyFileChangeSummaries } from "./console-file-change-summary.js?v=console-file-change-labels-20260929-schedule-recovery-20261020";
@@ -460,6 +461,7 @@ const elements = {
   relayAccessConfigured: document.getElementById("relayAccessConfigured"),
   relayAccessGatewayId: document.getElementById("relayAccessGatewayId"),
   relayAccessPublicUrl: document.getElementById("relayAccessPublicUrl"),
+  relayAccessSafetyNumber: document.getElementById("relayAccessSafetyNumber"),
   relayAccessToggleSwitch: document.getElementById("relayAccessToggleSwitch"),
   relayAccessToggleLabel: document.getElementById("relayAccessToggleLabel"),
   relayAccessDetails: document.getElementById("relayAccessDetails"),
@@ -781,7 +783,34 @@ const consoleLoading = createConsoleLoadingController({
     void refreshDashboard({ refreshSessions: false });
   },
 });
+const consoleE2eeTransport = createConsoleE2eeTransport({
+  basePath: CONSOLE_BASE_PATH,
+  onVerifySafetyNumber: ({ gatewayId, safetyNumber }) => confirmDialogController.confirmAction({
+    title: t("确认远程 Gateway 安全码"),
+    message: tf(
+      "首次通过中继连接此 Gateway（{gatewayId}）。请核对本机控制台显示的端到端安全码一致后再继续：\n\n{safetyNumber}",
+      { gatewayId, safetyNumber },
+    ),
+    confirmLabel: t("确认并信任"),
+    cancelLabel: t("取消"),
+  }),
+  onKeyMismatch: ({ gatewayId, expectedSafetyNumber, receivedSafetyNumber }) => confirmDialogController.confirmAction({
+    title: t("检测到 Gateway 身份密钥变更"),
+    message: tf(
+      "警告：此 Gateway（{gatewayId}）的端到端加密公钥与此前记录不一致，可能存在中间人攻击或 Gateway 已被重新安装。\n\n原安全码：{expected}\n当前安全码：{received}\n\n如非您本人重装 Gateway，请立即取消。",
+      {
+        gatewayId,
+        expected: expectedSafetyNumber,
+        received: receivedSafetyNumber,
+      },
+    ),
+    confirmLabel: t("仍要更新信任"),
+    cancelLabel: t("取消"),
+    tone: "danger",
+  }),
+});
 const consoleApi = createConsoleApi({
+  fetchImpl: consoleE2eeTransport.fetch,
   getToken: () => state.token,
   onUnauthorized: () => showLogin(t("登录已失效，请重新登录。")),
   resolvePath: (path) => withConsoleBasePath(path, CONSOLE_BASE_PATH),
@@ -1741,7 +1770,7 @@ async function requestBlob(path, options = {}) {
   if (state.token) {
     headers.Authorization = `Bearer ${state.token}`;
   }
-  const response = await fetch(withConsoleBasePath(path, CONSOLE_BASE_PATH), {
+  const response = await consoleE2eeTransport.fetch(withConsoleBasePath(path, CONSOLE_BASE_PATH), {
     ...options,
     headers,
   });
@@ -1759,7 +1788,7 @@ async function requestBlob(path, options = {}) {
 async function requestFileResponse(path, options = {}) {
   const headers = { Accept: "application/octet-stream", ...options.headers };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
-  const response = await fetch(withConsoleBasePath(path, CONSOLE_BASE_PATH), { ...options, headers });
+  const response = await consoleE2eeTransport.fetch(withConsoleBasePath(path, CONSOLE_BASE_PATH), { ...options, headers });
   if (response.status === 401) {
     await response.body?.cancel();
     showLogin(t("登录已失效，请重新登录。"));
@@ -8015,7 +8044,7 @@ function openSessionSocket(sessionId) {
     clientInstanceId: state.consoleClientInstanceId,
     viewId: state.consoleViewId,
   });
-  const socket = new WebSocket(buildConsoleWebSocketUrl(
+  const socket = consoleE2eeTransport.createWebSocket(buildConsoleWebSocketUrl(
     `/ws?${params.toString()}`,
     window.location,
     CONSOLE_BASE_PATH,
@@ -8155,6 +8184,7 @@ async function submitSessionInput(event) {
       token: state.token,
       sessionId: submittedSessionId,
       files: pendingAttachments,
+      fetchImpl: consoleE2eeTransport.fetch,
       onUnauthorized: () => showLogin(t("登录已失效，请重新登录。")),
       resolvePath: (path) => withConsoleBasePath(path, CONSOLE_BASE_PATH),
     });
@@ -8550,7 +8580,7 @@ function openConsoleSocket() {
     return;
   }
   const generation = beginConnectionGeneration(state.consoleReconnect);
-  const socket = new WebSocket(consoleWebSocketUrl());
+  const socket = consoleE2eeTransport.createWebSocket(consoleWebSocketUrl());
   state.consoleSocket = socket;
 
   socket.addEventListener("open", () => {

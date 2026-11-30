@@ -62,3 +62,8 @@ rCodex is licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0
 ## 4. External & Optional Agent Runtimes
 
 External AI CLI/SDK runtimes (such as Codex CLI, Claude Code, PI Agent, and third-party model APIs) and package registry dependencies installed via `npm`, `pub`, or `idf_component.yml` remain governed by their respective upstream licenses and terms of service.
+
+Key cryptographic dependencies added for Mobile Relay E2EE (`apps/mobile/pubspec.yaml`):
+- `cryptography` — Apache License, Version 2.0 (compatible with `AGPL-3.0-only`)
+- `pointycastle` — MIT License (compatible with `AGPL-3.0-only`)
+- `stream_channel` — BSD-3-Clause License (compatible with `AGPL-3.0-only`)

@@ -22,6 +22,7 @@ export interface RelayConfig {
   enrollmentBodyBytes: number;
   enrollmentAttemptsPerHour: number;
   enrollmentMaxSources: number;
+  requireE2ee: boolean;
   publicSummary: RelayPublicConfigSummary;
 }
 
@@ -39,6 +40,7 @@ export interface RelayPublicConfigSummary {
   maxRequestBodyBytes: number;
   requestTimeoutMs: number;
   enrollmentAttemptsPerHour: number;
+  requireE2ee: boolean;
 }
 
 function requiredSecret(env: NodeJS.ProcessEnv, key: string): string {
@@ -204,6 +206,11 @@ export function loadRelayConfig(
     "RELAY_ENROLLMENT_ATTEMPTS_PER_HOUR",
     5,
   );
+  const requireE2eeSetting = env.RELAY_REQUIRE_E2EE?.trim().toLowerCase();
+  if (requireE2eeSetting && !["true", "false"].includes(requireE2eeSetting)) {
+    throw new Error("RELAY_REQUIRE_E2EE must be true or false");
+  }
+  const requireE2ee = requireE2eeSetting ? requireE2eeSetting === "true" : true;
   const database = parseDatabaseConfig(env);
 
   const publicSummary: RelayPublicConfigSummary = {
@@ -220,6 +227,7 @@ export function loadRelayConfig(
     maxRequestBodyBytes,
     requestTimeoutMs,
     enrollmentAttemptsPerHour,
+    requireE2ee,
   };
 
   return {
@@ -268,6 +276,7 @@ export function loadRelayConfig(
       "RELAY_ENROLLMENT_MAX_SOURCES",
       2_000,
     ),
+    requireE2ee,
     publicSummary,
   };
 }

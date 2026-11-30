@@ -30,6 +30,29 @@ test("Relay 配置加载内测默认容量", () => {
   assert.equal(config.databaseUrl, DATABASE_URL);
   assert.equal(config.databasePoolMax, 10);
   assert.equal(config.databaseSsl, false);
+  assert.equal(config.requireE2ee, true);
+  assert.equal(config.publicSummary.requireE2ee, true);
+});
+
+test("Relay 配置支持显式关闭或校验 RELAY_REQUIRE_E2EE", () => {
+  const disabled = loadRelayConfig({
+    RELAY_ADMIN_TOKEN: "admin-secret",
+    RELAY_PUBLIC_BASE_DOMAIN: "relay.example.com",
+    RELAY_DATABASE_URL: DATABASE_URL,
+    RELAY_REQUIRE_E2EE: "false",
+  });
+  assert.equal(disabled.requireE2ee, false);
+  assert.equal(disabled.publicSummary.requireE2ee, false);
+
+  assert.throws(
+    () => loadRelayConfig({
+      RELAY_ADMIN_TOKEN: "admin-secret",
+      RELAY_PUBLIC_BASE_DOMAIN: "relay.example.com",
+      RELAY_DATABASE_URL: DATABASE_URL,
+      RELAY_REQUIRE_E2EE: "invalid",
+    }),
+    /RELAY_REQUIRE_E2EE/,
+  );
 });
 
 test("Relay 配置规范化根域名并拒绝协议和路径", () => {

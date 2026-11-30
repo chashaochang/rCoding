@@ -8,6 +8,7 @@ import '../models/chat_image.dart';
 import 'chat_image_save_service.dart';
 import 'chat_image_disk_index.dart';
 import 'generated_image_cache_service.dart';
+import 'relay_e2ee_http_client.dart';
 
 // 正文、悬浮缩略图和全屏预览共享进行中请求及短期结果，避免重复下载。
 const _maxRetainedImages = 16;
@@ -204,7 +205,7 @@ Future<ResolvedChatImage?> _loadChatImage(
   if (uri == null) {
     return null;
   }
-  final client = http.Client();
+  final client = createRelayE2eeClient();
   // 总时限包含响应头和正文；超时主动关闭连接，而非仅放弃等待。
   final deadline = Timer(const Duration(seconds: 30), client.close);
   try {

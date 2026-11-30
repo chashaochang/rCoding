@@ -6,6 +6,11 @@ import {
   normalizeGatewayRelayUrl,
   type GatewayRelayConfig,
 } from "./config.js";
+import {
+  generateE2eeIdentityKeyPair,
+  validateE2eeIdentityKeyPair,
+  type RelayE2eeIdentityKeyPair,
+} from "./relay-e2ee.js";
 
 export interface GatewayRelayIdentity {
   version: 1;
@@ -15,6 +20,8 @@ export interface GatewayRelayIdentity {
   gatewayId?: string;
   gatewayUrl?: string;
   publicBaseUrl?: string;
+  e2eePrivateKeyPkcs8Base64?: string;
+  e2eePublicKeyRawBase64Url?: string;
 }
 
 export interface GatewayRelayEnrollmentResult {
@@ -64,14 +71,31 @@ export class GatewayRelayIdentityStore {
   ): Promise<GatewayRelayIdentity> {
     const existing = await this.load();
     if (existing) {
+      // 老版本 relay-identity.json 尚未生成长期 E2EE 身份密钥时自动补齐并落盘，保持现有 gatewayId 不变。
+      if (
+        !existing.e2eePrivateKeyPkcs8Base64
+        || !existing.e2eePublicKeyRawBase64Url
+      ) {
+        const keyPair = generateE2eeIdentityKeyPair();
+        const upgraded: GatewayRelayIdentity = {
+          ...existing,
+          e2eePrivateKeyPkcs8Base64: keyPair.privateKeyPkcs8Base64,
+          e2eePublicKeyRawBase64Url: keyPair.publicKeyRawBase64Url,
+        };
+        await this.write(upgraded);
+        return upgraded;
+      }
       return existing;
     }
+    const keyPair = generateE2eeIdentityKeyPair();
     const identity: GatewayRelayIdentity = {
       version: 1,
       installationId: `ri-${randomBytes(16).toString("hex")}`,
       installationSecret: randomBytes(32).toString("base64url"),
       gatewayToken: legacyConfig?.gatewayToken
         ?? randomBytes(32).toString("base64url"),
+      e2eePrivateKeyPkcs8Base64: keyPair.privateKeyPkcs8Base64,
+      e2eePublicKeyRawBase64Url: keyPair.publicKeyRawBase64Url,
       ...(legacyConfig
         ? {
             gatewayId: legacyConfig.gatewayId,
@@ -126,6 +150,21 @@ export function isEnrolledRelayIdentity(
   return Boolean(identity.gatewayId && identity.gatewayUrl && identity.publicBaseUrl);
 }
 
+export function getRelayIdentityE2eeKeyPair(
+  identity: GatewayRelayIdentity | undefined,
+): RelayE2eeIdentityKeyPair | undefined {
+  if (
+    !identity?.e2eePrivateKeyPkcs8Base64
+    || !identity.e2eePublicKeyRawBase64Url
+  ) {
+    return undefined;
+  }
+  return {
+    privateKeyPkcs8Base64: identity.e2eePrivateKeyPkcs8Base64,
+    publicKeyRawBase64Url: identity.e2eePublicKeyRawBase64Url,
+  };
+}
+
 function normalizeIdentity(value: unknown): GatewayRelayIdentity {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("gateway_relay_identity_invalid");
@@ -139,6 +178,8 @@ function normalizeIdentity(value: unknown): GatewayRelayIdentity {
     "gatewayId",
     "gatewayUrl",
     "publicBaseUrl",
+    "e2eePrivateKeyPkcs8Base64",
+    "e2eePublicKeyRawBase64Url",
   ]);
   if (
     Object.keys(record).some((key) => !allowedFields.has(key))
@@ -161,12 +202,34 @@ function normalizeIdentity(value: unknown): GatewayRelayIdentity {
     && enrollmentValues.some((item) => typeof item !== "string" || !item)) {
     throw new Error("gateway_relay_identity_invalid");
   }
+  const e2eeValues = [
+    record.e2eePrivateKeyPkcs8Base64,
+    record.e2eePublicKeyRawBase64Url,
+  ];
+  if (e2eeValues.some((item) => item !== undefined)
+    && e2eeValues.some((item) => typeof item !== "string" || !item)) {
+    throw new Error("gateway_relay_identity_invalid");
+  }
   const identity: GatewayRelayIdentity = {
     version: 1,
     installationId: record.installationId,
     installationSecret: record.installationSecret,
     gatewayToken: record.gatewayToken,
   };
+  if (
+    typeof record.e2eePrivateKeyPkcs8Base64 === "string"
+    && typeof record.e2eePublicKeyRawBase64Url === "string"
+  ) {
+    const pair: RelayE2eeIdentityKeyPair = {
+      privateKeyPkcs8Base64: record.e2eePrivateKeyPkcs8Base64,
+      publicKeyRawBase64Url: record.e2eePublicKeyRawBase64Url,
+    };
+    if (!validateE2eeIdentityKeyPair(pair)) {
+      throw new Error("gateway_relay_identity_invalid");
+    }
+    identity.e2eePrivateKeyPkcs8Base64 = pair.privateKeyPkcs8Base64;
+    identity.e2eePublicKeyRawBase64Url = pair.publicKeyRawBase64Url;
+  }
   if (typeof record.gatewayId === "string") {
     if (!/^gw-[a-f0-9]{16}$/.test(record.gatewayId)) {
       throw new Error("gateway_relay_identity_invalid");
