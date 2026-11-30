@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="console/console-claw-conversation.css?v=claw-reference-20261120-shadow-spacing-20261127-turn-speed-20261127-session-list-no-glyph-20261130">
     <link rel="stylesheet" href="console/console-session-tool-dock.css?v=dock-20261120">
     <link rel="stylesheet" href="console/console-workbench-unified.css?v=unified-workbench-20261125-v3-shadow-spacing-20261127">
+    <link rel="stylesheet" href="console/console-design-system.css?v=design-system-20261130">
   </head>
   <body class="auth-pending login-active">
     <div class="app-shell">
@@ -50,7 +51,7 @@
             <img class="brand-icon brand-icon-dark" src="console/app-icon-dark.png?v=console-icon-20260630-schedule-recovery-20261020" alt="">
           </div>
           <div class="brand-copy">
-            <p class="eyebrow">rCodex</p>
+            <span class="brand-name">rCodex</span>
             <h1>Console</h1>
           </div>
         </div>
@@ -71,7 +72,7 @@
                 <path d="M8 6v12"></path>
                 <path d="M16 6v12"></path>
               </svg>
-              <span data-i18n="模型与扩展">模型与扩展</span>
+              <span data-i18n="模型">模型</span>
             </button>
             <button class="tab-button" type="button" role="tab" data-view="automation" title="自动化" data-i18n-title="自动化" aria-label="自动化" data-i18n-aria-label="自动化" aria-controls="view-automation">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -162,6 +163,13 @@
               <path d="M12 3a6 6 0 0 0 9 7.4A9 9 0 1 1 12 3Z"></path>
             </svg>
           </button>
+          <button id="topbarLogoutButton" class="icon-button topbar-logout-button hidden" type="button" title="退出" data-i18n-title="退出" aria-label="退出" data-i18n-aria-label="退出">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <path d="M16 17l5-5-5-5"></path>
+              <path d="M21 12H9"></path>
+            </svg>
+          </button>
         </div>
       </header>
 
@@ -217,7 +225,6 @@
                 <img class="login-brand-icon login-brand-icon-dark" src="console/app-icon-dark.png?v=console-icon-20260630-schedule-recovery-20261020" alt="">
               </div>
               <div>
-                <p class="eyebrow">rCodex Console</p>
                 <h2 data-i18n="登录到工作台">登录到工作台</h2>
               </div>
             </div>
@@ -267,7 +274,6 @@
                 <section class="session-workspace-picker-card">
                   <header class="session-workspace-picker-header">
                     <div>
-                      <p class="eyebrow" data-i18n="工作区">工作区</p>
                       <h3 id="sessionWorkspacePickerTitle" data-i18n="选择工作区">选择工作区</h3>
                     </div>
                     <button id="sessionWorkspacePickerClose" class="icon-button" type="button" aria-label="关闭目录选择" data-i18n-aria-label="关闭目录选择">
@@ -975,7 +981,6 @@
                 <div class="session-diff-card">
                   <header class="session-diff-header">
                     <div>
-                      <p class="eyebrow" data-i18n="差异">差异</p>
                       <h3 id="sessionDiffTitle" data-i18n="文件改动">文件改动</h3>
                     </div>
                     <button id="sessionDiffClose" class="icon-button" type="button" aria-label="关闭 diff" data-i18n-aria-label="关闭 diff">
@@ -1440,7 +1445,6 @@
                         <section class="panel usage-calendar-panel" data-animate="card">
                           <div class="panel-heading">
                             <div>
-                              <p class="eyebrow" data-i18n="年度活跃">年度活跃</p>
                               <h2 data-i18n="过去一年">过去一年</h2>
                             </div>
                             <span id="usageCalendarSummary" class="subtle" data-i18n="暂无数据">暂无数据</span>
@@ -1536,13 +1540,13 @@
                       <div class="console-workbench-main-actions">
                         <button id="modelReasoningImportToggle" class="ghost-button" type="button" data-i18n="从 models.dev 导入">从 models.dev 导入</button>
                         <button id="modelReasoningAdd" class="primary-button" type="button" data-i18n="添加型号">添加型号</button>
-                        <details class="model-reasoning-more-menu">
-                          <summary class="ghost-button" data-i18n="更多">更多</summary>
-                          <div class="model-reasoning-more-popover">
-                            <button id="modelReasoningReload" class="ghost-button" type="button" data-i18n="重新加载">重新加载</button>
-                            <button id="modelReasoningJsonToggle" class="ghost-button" type="button" aria-pressed="false" data-i18n="JSON">JSON</button>
+                        <div class="model-reasoning-more-menu">
+                          <button id="modelReasoningMoreButton" class="ghost-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="modelReasoningMoreMenu" data-i18n="更多">更多</button>
+                          <div id="modelReasoningMoreMenu" class="model-reasoning-more-popover" role="menu" hidden>
+                            <button id="modelReasoningReload" class="ghost-button" type="button" role="menuitem" data-i18n="重新加载">重新加载</button>
+                            <button id="modelReasoningJsonToggle" class="ghost-button" type="button" role="menuitem" aria-pressed="false" data-i18n="JSON">JSON</button>
                           </div>
-                        </details>
+                        </div>
                       </div>
                     </header>
                     <div class="console-workbench-body">
@@ -2089,7 +2093,6 @@
       <form id="scheduleFeishuForm" class="schedule-editor-drawer schedule-feishu-drawer">
         <header class="schedule-editor-header">
           <div>
-            <p class="eyebrow">Feishu</p>
             <h2 id="scheduleFeishuTitle" data-i18n="接入飞书">接入飞书</h2>
           </div>
           <button id="scheduleFeishuClose" class="icon-button" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭飞书管理" data-i18n-aria-label="关闭飞书管理">
@@ -2240,7 +2243,6 @@
       <article class="extension-dialog-card">
         <header>
           <div>
-            <p class="eyebrow" data-i18n="插件">插件</p>
             <h2 id="extensionDialogTitle" data-i18n="插件详情">插件详情</h2>
           </div>
           <button id="extensionDialogClose" class="icon-button" type="button" aria-label="关闭插件详情" data-i18n-aria-label="关闭插件详情">

@@ -1,0 +1,1039 @@
+/* 统一设计 Token 与组件规范：收口色彩、圆角、间距、边框阴影、控件高度与层级秩序。 */
+
+:root {
+  /* 4px 基准间距栅格 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* 严格 4 档圆角，并同步覆盖局部兼容变量 */
+  --ds-radius-control: 6px;
+  --ds-radius-card: 10px;
+  --ds-radius-dialog: 14px;
+  --ds-radius-pill: 999px;
+  --radius: var(--ds-radius-control);
+  --radius-lg: var(--ds-radius-card);
+  --radius-xl: var(--ds-radius-dialog);
+  --claw-inset-radius: var(--ds-radius-control);
+  --claw-menu-radius: var(--ds-radius-card);
+  --claw-dialog-radius: var(--ds-radius-dialog);
+
+  /* 严格 3 档控件高度 */
+  --ds-control-sm: 28px;
+  --ds-control-md: 34px;
+  --ds-control-touch: 44px;
+
+  /* 严格 7 档 z-index 分层秩序 */
+  --z-base: 1;
+  --z-sticky: 10;
+  --z-sidebar: 20;
+  --z-inspector: 30;
+  --z-popover: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* 克制动效参数 */
+  --ds-fast: 140ms;
+  --ds-normal: 200ms;
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --claw-fast: var(--ds-fast);
+  --claw-normal: var(--ds-normal);
+  --claw-ease: var(--ds-ease);
+
+  /* 中性浅色表面与细边框体系（常驻卡片零阴影，仅浮层保留阴影） */
+  --ds-canvas: #f8f8f7;
+  --ds-sidebar: #f2f2f0;
+  --ds-rail: #ececea;
+  --ds-surface: #ffffff;
+  --ds-subtle: #f4f4f2;
+  --ds-hover: #eaeae7;
+  --ds-active: #e2e2de;
+  --ds-border: rgb(20 20 18 / 10%);
+  --ds-border-strong: rgb(20 20 18 / 18%);
+  --ds-accent: var(--primary);
+  --ds-accent-soft: color-mix(in srgb, var(--primary) 11%, transparent);
+  --ds-shadow-popover: 0 8px 24px -4px rgb(20 20 18 / 12%), 0 2px 6px -1px rgb(20 20 18 / 6%);
+  --ds-shadow-modal: 0 20px 48px -8px rgb(20 20 18 / 18%), 0 4px 12px -2px rgb(20 20 18 / 8%);
+  --ds-scrim: rgb(18 18 16 / 34%);
+}
+
+:root[data-theme="openclaw"] {
+  --bg: var(--ds-canvas);
+  --canvas: var(--ds-canvas);
+  --card: var(--ds-surface);
+  --panel: var(--ds-sidebar);
+  --soft: var(--ds-subtle);
+  --soft-2: var(--ds-subtle);
+  --surface-section: var(--ds-surface);
+  --surface-subtle: var(--ds-subtle);
+  --surface-active: var(--ds-active);
+  --border: var(--ds-border);
+  --border-strong: var(--ds-border-strong);
+  --input: var(--ds-surface);
+  --console-chrome: var(--ds-sidebar);
+  --console-rail: var(--ds-rail);
+  --console-content: var(--ds-canvas);
+  --chat-canvas: var(--ds-canvas);
+  --chat-list: var(--ds-sidebar);
+  --chat-rail: var(--ds-rail);
+  --chat-paper: var(--ds-surface);
+  --chat-hover: var(--ds-hover);
+  --chat-selected: var(--ds-active);
+  --chat-edge: var(--ds-border);
+  --chat-rule: var(--ds-border);
+  --claw-edge: var(--ds-border);
+  --claw-scrim: var(--ds-scrim);
+  --surface-shadow-sm: none;
+  --surface-shadow-input: none;
+  --surface-shadow-input-hover: none;
+  --rail-side-shadow: none;
+  --chat-side-shadow: none;
+  --chat-hover-shadow: none;
+  --chat-selection-shadow: none;
+  --chat-input-shadow: none;
+  --claw-menu-shadow: var(--ds-shadow-popover);
+  --claw-dialog-shadow: var(--ds-shadow-modal);
+  --chat-popup-shadow: var(--ds-shadow-popover);
+}
+
+:root[data-resolved-theme="dark"] {
+  --ds-canvas: #181818;
+  --ds-sidebar: #1f1f1f;
+  --ds-rail: #242424;
+  --ds-surface: #262626;
+  --ds-subtle: #202020;
+  --ds-hover: #2d2d2d;
+  --ds-active: #353535;
+  --ds-border: rgb(255 255 255 / 11%);
+  --ds-border-strong: rgb(255 255 255 / 20%);
+  --ds-accent-soft: color-mix(in srgb, var(--primary) 16%, transparent);
+  --ds-shadow-popover: 0 10px 28px -4px rgb(0 0 0 / 48%), 0 2px 8px rgb(0 0 0 / 28%);
+  --ds-shadow-modal: 0 24px 56px -8px rgb(0 0 0 / 60%), 0 4px 14px rgb(0 0 0 / 34%);
+  --ds-scrim: rgb(8 8 8 / 62%);
+}
+
+/* 覆盖管理页将 --radius 缩成 4px 的局部覆写，保持全站统一圆角 */
+.console-admin-page,
+.console-admin-page.console-workbench-page,
+#providerAddDialog,
+#scheduleEditorDialog,
+#scheduleFeishuDialog,
+#modelReasoningDialog {
+  --radius: var(--ds-radius-control);
+  --radius-lg: var(--ds-radius-card);
+  --radius-xl: var(--ds-radius-dialog);
+  --admin-surface: var(--ds-surface);
+  --admin-shadow: none;
+  --admin-field-shadow: none;
+  --admin-selected: var(--ds-active);
+  --admin-control-height: var(--ds-control-md);
+}
+
+/* ===== 1. 左侧全局 Rail：固定不跳动、图标+短标签、修复左下角浮窗层级 ===== */
+
+@media (min-width: 761px) {
+  body:not(.login-active):not(.auth-pending) .app-shell,
+  body.session-rail-vertical:not(.login-active):not(.auth-pending) .app-shell {
+    --nav-rail-width: 68px;
+    grid-template: minmax(0, 1fr) / var(--nav-rail-width) minmax(0, 1fr);
+  }
+
+  .app-shell > .topbar .console-rail .tab-button,
+  body.session-rail-vertical .topbar .console-rail .tab-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 56px;
+    min-width: 56px;
+    height: auto;
+    min-height: 48px;
+    padding: 6px 2px;
+    border: 0;
+    border-radius: var(--ds-radius-control);
+    color: var(--text-secondary);
+    transition: background-color var(--ds-fast) var(--ds-ease), color var(--ds-fast) var(--ds-ease);
+  }
+
+  .app-shell > .topbar .console-rail .tab-button > span,
+  body.session-rail-vertical .topbar .console-rail .tab-button > span {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-size-meta);
+    line-height: 1.2;
+    font-weight: var(--weight-label);
+    text-align: center;
+  }
+}
+
+@media (max-width: 760px) {
+  body:not(.login-active):not(.auth-pending) .app-shell {
+    --nav-rail-width: 48px;
+    grid-template: minmax(0, 1fr) / var(--nav-rail-width) minmax(0, 1fr);
+  }
+
+  .app-shell > .topbar .console-rail .tab-button > span {
+    display: none;
+  }
+}
+
+body:not(.login-active):not(.auth-pending) .app-shell > .topbar,
+body.session-rail-vertical:not(.login-active):not(.auth-pending) .app-shell > .topbar {
+  position: relative;
+  z-index: var(--z-sidebar);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-1);
+  border-right: 1px solid var(--ds-border);
+  background: var(--ds-rail);
+  box-shadow: none;
+}
+
+/* 浮窗展开时抬高外层 Rail 的层叠上下文，彻底解决被主工作区或吸底条遮挡的问题 */
+body:not(.login-active):not(.auth-pending) .app-shell > .topbar:has(.topbar-runtime-strip.is-open, .topbar-quota-strip.is-open) {
+  z-index: var(--z-popover);
+}
+
+.session-rail-create-slot {
+  display: none !important;
+}
+
+.app-shell > .topbar .console-rail .tab-button:hover:not(:disabled) {
+  background: var(--ds-hover);
+  color: var(--text);
+}
+
+.app-shell > .topbar .console-rail .tab-button[aria-selected="true"],
+body.session-rail-vertical .topbar .console-rail .tab-button[aria-selected="true"] {
+  background: var(--ds-active);
+  color: var(--text);
+}
+
+.app-shell > .topbar .console-rail .tab-button[aria-selected="true"] > span {
+  font-weight: var(--weight-title);
+}
+
+.app-shell > .topbar .console-rail .tab-button[aria-selected="true"] svg {
+  color: var(--primary);
+}
+
+.app-shell > .topbar .topbar-actions .icon-button {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+  border-radius: var(--ds-radius-control);
+  color: var(--text-secondary);
+}
+
+.app-shell > .topbar .topbar-actions .icon-button:hover:not(:disabled) {
+  background: var(--ds-hover);
+  color: var(--text);
+}
+
+.app-shell > .topbar .topbar-actions .topbar-logout-button:hover:not(:disabled) {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+
+.topbar .brand-copy .brand-name {
+  font-size: var(--font-size-meta);
+  line-height: 1.2;
+  font-weight: var(--weight-label);
+  color: var(--text-muted);
+}
+
+/* 左下角「系统状态」与「模型额度」浮窗统一规格 */
+.app-shell > .topbar .topbar-runtime-strip:not(.is-open),
+.app-shell > .topbar .topbar-quota-strip:not(.is-open),
+body.session-rail-vertical .topbar .topbar-runtime-strip:not(.is-open),
+body.session-rail-vertical .topbar .topbar-quota-strip:not(.is-open) {
+  display: none;
+}
+
+.app-shell > .topbar .topbar-runtime-strip,
+.app-shell > .topbar .topbar-quota-strip,
+body.session-rail-vertical .topbar .topbar-runtime-strip,
+body.session-rail-vertical .topbar .topbar-quota-strip {
+  position: fixed;
+  inset: auto auto var(--space-3) calc(var(--nav-rail-width) + var(--space-3));
+  z-index: var(--z-popover);
+  width: min(400px, calc(100vw - var(--nav-rail-width) - var(--space-6)));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-popover);
+}
+
+/* ===== 2. 全站基础控件（按钮、输入框、分段器、折叠） ===== */
+
+.primary-button,
+.ghost-button,
+.danger-button,
+.connection-download-actions a,
+.period-tabs button,
+.themed-select-trigger,
+.console-tool-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced)),
+.console-admin-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), .themed-select-trigger) {
+  min-height: var(--ds-control-md);
+  height: var(--ds-control-md);
+  border-radius: var(--ds-radius-control);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+.primary-button,
+.ghost-button,
+.danger-button,
+.icon-button,
+.tab-button {
+  transition: background-color var(--ds-fast) var(--ds-ease), border-color var(--ds-fast) var(--ds-ease), color var(--ds-fast) var(--ds-ease);
+}
+
+.console-workbench-page .primary-button,
+.primary-button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid transparent;
+  box-shadow: none;
+  padding-inline: var(--space-3);
+}
+
+.console-workbench-page .primary-button:hover:not(:disabled),
+.primary-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, #000000);
+}
+
+.console-workbench-page .ghost-button,
+.ghost-button {
+  background: var(--ds-surface);
+  color: var(--text);
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: none;
+  padding-inline: var(--space-3);
+}
+
+.console-workbench-page .ghost-button:hover:not(:disabled),
+.ghost-button:hover:not(:disabled) {
+  background: var(--ds-hover);
+  border-color: var(--ds-border-strong);
+}
+
+.ghost-button.danger-text,
+.ghost-button.danger-button,
+.danger-button {
+  border-color: color-mix(in srgb, var(--red) 35%, transparent);
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+
+.console-workbench-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), textarea, .themed-select-trigger),
+.console-admin-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), textarea, .themed-select-trigger),
+#scheduleEditorDialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select:not(.native-select-enhanced), textarea, .themed-select-trigger),
+#scheduleFeishuDialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select:not(.native-select-enhanced), textarea, .themed-select-trigger) {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: none;
+  border-radius: var(--ds-radius-control);
+}
+
+.console-workbench-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), textarea, .themed-select-trigger):hover:not(:disabled):not(:focus),
+.console-admin-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), textarea, .themed-select-trigger):hover:not(:disabled):not(:focus) {
+  border-color: color-mix(in srgb, var(--text) 32%, transparent);
+  box-shadow: none;
+}
+
+.console-workbench-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), textarea, .themed-select-trigger):focus-visible,
+.console-admin-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), textarea, .themed-select-trigger):focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--ds-accent-soft);
+}
+
+/* 嵌套在复合搜索框内的无框输入（内层透明，外层盒子承担边框） */
+#view-extensions .extension-search-field,
+.session-list-search-field,
+.session-message-search-field,
+.session-changes-search {
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-surface);
+  box-shadow: none;
+}
+
+#view-extensions .extension-search-field input,
+.session-list-search-field input,
+.session-message-search-field input,
+.session-changes-search input {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  height: auto;
+  min-height: 0;
+}
+
+/* 全站统一分段器（Segmented Control） */
+.console-admin-page :is(.extension-tabs, .schedule-tabs, .period-tabs),
+.session-create-context .session-create-type-control,
+.session-git-tabs,
+.session-diff-mode,
+.models-dev-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-subtle);
+}
+
+.console-admin-page :is(.extension-tabs, .schedule-tabs, .period-tabs) button,
+.session-create-context .session-create-type-button,
+.session-git-tabs button,
+.session-diff-mode button,
+.models-dev-mode-btn {
+  min-height: var(--ds-control-sm);
+  height: var(--ds-control-sm);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: calc(var(--ds-radius-control) - 2px);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-control);
+  font-weight: var(--weight-label);
+  box-shadow: none;
+}
+
+.console-admin-page :is(.extension-tabs, .schedule-tabs, .period-tabs) button:is(.active, [aria-selected="true"]),
+.session-create-context .session-create-type-button[aria-checked="true"],
+.session-git-tabs button[aria-selected="true"],
+.session-diff-mode button[aria-pressed="true"],
+.models-dev-mode-btn.is-active {
+  background: var(--ds-surface);
+  color: var(--text);
+  font-weight: var(--weight-title);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+/* 统一 <details> 折叠指示器：替代原生浏览器小黑三角与乱七八糟符号 */
+:is(.form-options, .memory-disclosure, .memory-provenance, .schedule-run-diagnostics, .model-reasoning-advanced, .gateway-update-notes) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  list-style: none;
+  cursor: pointer;
+}
+
+:is(.form-options, .memory-disclosure, .memory-provenance, .schedule-run-diagnostics, .model-reasoning-advanced, .gateway-update-notes) > summary::-webkit-details-marker {
+  display: none;
+}
+
+:is(.form-options, .memory-disclosure, .memory-provenance, .schedule-run-diagnostics, .model-reasoning-advanced, .gateway-update-notes) > summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 2px;
+  border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted);
+  transform: rotate(-45deg);
+  transition: transform var(--ds-fast) var(--ds-ease);
+}
+
+:is(.form-options, .memory-disclosure, .memory-provenance, .schedule-run-diagnostics, .model-reasoning-advanced, .gateway-update-notes)[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+/* ===== 3. 统一所有弹窗（Modal）、抽屉（Drawer）、弹出菜单（Popover） ===== */
+
+.console-confirm-dialog,
+.session-action-dialog,
+.session-import-dialog,
+.session-workspace-picker-dialog,
+.session-diff-dialog,
+.extension-dialog,
+.model-reasoning-dialog,
+.schedule-editor-dialog,
+.memory-dialog-overlay {
+  z-index: var(--z-modal);
+  background: var(--ds-scrim);
+}
+
+.console-confirm-dialog-card,
+.session-action-dialog-card,
+.session-import-card,
+.session-workspace-picker-card,
+.session-diff-card,
+.extension-dialog-card,
+.memory-dialog,
+.codex-import-dialog,
+.schedule-run-details,
+.reply-web-dialog,
+.image-feedback-dialog,
+.handoff-dialog .session-action-dialog-card {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-dialog);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-modal);
+}
+
+:is(.codex-import-dialog, .schedule-run-details, .reply-web-dialog, .image-feedback-dialog, .handoff-dialog)::backdrop {
+  background: var(--ds-scrim);
+}
+
+.schedule-editor-drawer {
+  width: min(560px, 100%);
+  border-inline-start: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-modal);
+}
+
+.schedule-editor-header,
+.schedule-editor-actions,
+.session-import-actions,
+.session-workspace-picker-header,
+.session-workspace-picker-actions,
+.schedule-run-details-header,
+.schedule-run-details-actions,
+.memory-dialog-heading,
+.memory-dialog-footer,
+.console-confirm-dialog-card > header,
+.console-confirm-dialog-actions,
+.session-action-dialog-card > header,
+.session-action-dialog-actions {
+  padding: var(--space-4) var(--space-5);
+  border-color: var(--ds-border);
+}
+
+.themed-select-menu,
+.session-action-menu,
+.session-context-menu,
+.session-message-filter-menu,
+.session-message-search-panel,
+.session-runtime-config-popover,
+.session-permission-popover,
+.console-model-picker,
+.workspace-git-branches,
+.model-reasoning-more-popover {
+  z-index: var(--z-popover);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-popover);
+}
+
+.topbar-runtime-strip[hidden],
+.topbar-quota-strip[hidden],
+.model-reasoning-more-popover[hidden] {
+  display: none !important;
+}
+
+.model-reasoning-more-popover {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 144px;
+  padding: var(--space-1);
+}
+
+.model-reasoning-more-popover > button {
+  width: 100%;
+  justify-content: flex-start;
+  border-color: transparent;
+  background: transparent;
+}
+
+.model-reasoning-more-popover > button:hover:not(:disabled),
+.model-reasoning-more-popover > button:focus-visible {
+  background: var(--ds-hover);
+}
+
+.console-toast-stack {
+  z-index: var(--z-toast);
+}
+
+/* 登录页去噪：隐藏不断脉冲的装饰轨道，保持居中简洁卡片 */
+.login-signal-field {
+  display: none;
+}
+
+.login-card {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-dialog);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-modal);
+  padding: var(--space-6);
+}
+
+/* 左侧同构二级侧栏与工作台画布收敛 */
+.console-workbench-sidebar,
+.session-list-pane {
+  background: var(--ds-sidebar);
+  border-right: 1px solid var(--ds-border);
+  box-shadow: none;
+}
+
+.console-workbench-main,
+.session-detail-pane {
+  background: var(--ds-canvas);
+}
+
+.console-workbench-main-header {
+  min-height: 48px;
+  padding: var(--space-2) var(--space-6);
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--ds-canvas);
+}
+
+.console-workbench-body {
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+.console-workbench-body-inner {
+  gap: var(--space-4);
+}
+
+/* 常驻业务卡片统一：1px 细边线、10px 圆角、无阴影 */
+#view-providers.console-workbench-page .provider-settings .api-config-card-head,
+#view-providers.console-workbench-page .provider-settings .provider-config-panel,
+#view-providers.console-workbench-page .provider-runtime-banner,
+#view-providers.console-workbench-page .provider-statistics .usage-metric-card,
+#view-providers.console-workbench-page .provider-statistics .panel,
+#view-providers.console-workbench-page .provider-add-inline .provider-add-dialog-card,
+#view-providers.console-workbench-page .extension-oauth-config,
+#view-system.console-workbench-page .system-connection-grid > .panel,
+#view-system.console-workbench-page :is(.system-monitor-group, .connection-status-panel, .approval-section),
+#view-automation.console-workbench-page .notification-ilink-binding,
+.models-dev-import-panel {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface);
+  box-shadow: none;
+}
+
+/* ===== 4. 会话工作台：右侧停靠检查器分栏、文档流计划条与统一输入区 ===== */
+
+.session-detail-pane:has(> .session-detail:not(.hidden)) {
+  grid-template-rows: minmax(44px, max-content) auto 0 0 minmax(0, 1fr) auto;
+}
+
+.session-detail-pane:has(> .session-detail:not(.hidden)) > .session-tabs {
+  min-height: 44px;
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--ds-canvas);
+}
+
+@media (min-width: 1101px) {
+  .session-detail-pane:has(> .session-detail:not(.hidden)) > .session-detail > .session-tool-dock {
+    height: 44px;
+    align-self: stretch;
+    margin-inline: 0;
+    padding-inline: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--ds-border);
+    background: var(--ds-canvas);
+    justify-content: flex-end;
+  }
+
+  .session-detail-pane > .session-detail > .session-tool-dock .session-detail-actions {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    gap: 2px;
+  }
+
+  /* 工具面板打开时切为三列网格，右侧 360px 窄栏或 46% 宽阅读/Diff 栏贴边停靠，不遮挡消息流 */
+  .session-detail-pane:has(> .session-detail:not(.hidden)).has-inspector,
+  .session-detail-pane:has(> .session-detail:not(.hidden)):has(> .session-tool-layer > :is(
+    .session-drawer[aria-hidden="false"],
+    .session-file-drawer:not(.hidden),
+    .session-file-reader:not([hidden]),
+    .session-agent-detail-drawer:not(.hidden),
+    .workspace-git-diff:not([hidden])
+  )) {
+    grid-template-columns: minmax(0, 1fr) auto 360px;
+
+    & > .session-tabs {
+      grid-column: 1 / 2;
+    }
+
+    & > .session-detail > .session-tool-dock {
+      grid-column: 2 / 4;
+    }
+
+    & > .session-detail > :not(.session-tool-dock),
+    & > :not(.session-tabs):not(.session-detail):not(.session-tool-layer) {
+      grid-column: 1 / 3;
+    }
+
+    & > .session-tool-layer {
+      grid-area: 2 / 3 / 7 / 4;
+      position: relative;
+      inset: auto;
+      z-index: var(--z-inspector);
+      pointer-events: auto;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: stretch;
+      min-width: 0;
+      min-height: 0;
+      border-left: 1px solid var(--ds-border);
+      background: var(--ds-surface);
+      overflow: hidden;
+    }
+
+    & > .session-tool-layer > :is(
+      .session-drawer,
+      .session-file-drawer,
+      .session-file-reader,
+      .session-agent-detail-drawer,
+      .workspace-git-diff
+    ) {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--ds-surface);
+    }
+  }
+
+  .session-detail-pane:has(> .session-detail:not(.hidden)).has-inspector-wide,
+  .session-detail-pane:has(> .session-detail:not(.hidden)):has(> .session-tool-layer > :is(.session-file-reader:not([hidden]), .workspace-git-diff:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr) auto clamp(440px, 46%, 720px);
+  }
+
+  .session-workbench .session-detail-pane.has-inspector > .session-tool-layer > .session-file-drawer,
+  .session-workbench .session-detail-pane:has(> .session-tool-layer > .session-file-drawer:not(.hidden)) > .session-tool-layer > .session-file-drawer {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .session-detail-pane:has(> .session-detail:not(.hidden)).has-inspector,
+  .session-detail-pane:has(> .session-detail:not(.hidden)):has(> .session-tool-layer > :is(
+    .session-drawer[aria-hidden="false"],
+    .session-file-drawer:not(.hidden),
+    .session-file-reader:not([hidden]),
+    .session-agent-detail-drawer:not(.hidden),
+    .workspace-git-diff:not([hidden])
+  )) {
+    & > .session-tool-layer {
+      position: absolute;
+      inset: 44px 0 0 auto;
+      grid-area: auto;
+      width: min(400px, 100%);
+      height: auto;
+      z-index: var(--z-drawer);
+      pointer-events: auto;
+      background: var(--ds-surface);
+      border-left: 1px solid var(--ds-border);
+      box-shadow: var(--ds-shadow-modal);
+    }
+  }
+
+  .session-detail-pane > .session-tool-layer > :is(
+    .session-drawer,
+    .session-file-drawer,
+    .session-file-reader,
+    .session-agent-detail-drawer,
+    .workspace-git-diff
+  ) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 600px) {
+  #sessionToolDockToggle {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: var(--ds-radius-control);
+  }
+
+  .session-detail-pane:has(> .session-detail:not(.hidden)).has-inspector > .session-tool-layer,
+  .session-detail-pane:has(> .session-detail:not(.hidden)):has(> .session-tool-layer > :is(
+    .session-drawer[aria-hidden="false"],
+    .session-file-drawer:not(.hidden),
+    .session-file-reader:not([hidden]),
+    .session-agent-detail-drawer:not(.hidden),
+    .workspace-git-diff:not([hidden])
+  )) > .session-tool-layer {
+    inset-block-start: 52px;
+    width: 100%;
+    border-left: 0;
+  }
+}
+
+.session-file-drawer .session-file-search input {
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  border-radius: var(--ds-radius-control);
+}
+
+.session-file-drawer .session-file-search input:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--ds-accent-soft);
+}
+
+/* 计划面板回归第 2 行文档流，避免绝对定位盖住首条消息内容 */
+.session-detail-pane .session-plan-panel {
+  position: relative;
+  grid-row: 2 / 3;
+  top: auto;
+  inset-inline: auto;
+  justify-self: center;
+  align-self: start;
+  width: min(780px, calc(100% - var(--space-6)));
+  max-width: none;
+  max-height: none;
+  margin: var(--space-2) auto 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface);
+  box-shadow: none;
+}
+
+.session-detail-pane .session-plan-panel.is-expanded {
+  width: min(780px, calc(100% - var(--space-6)));
+}
+
+/* 改动审阅工作台：与全站画布及控件高度统一 */
+.session-changes-workbench {
+  background: var(--ds-canvas);
+  border-left: 1px solid var(--ds-border);
+}
+
+.session-changes-header,
+.session-changes-pagination,
+.session-diff-toolbar {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+}
+
+.session-changes-browser {
+  background: var(--ds-sidebar);
+  border-right: 1px solid var(--ds-border);
+}
+
+.session-changes-filters button,
+.session-diff-toolbar-actions .ghost-button {
+  min-height: var(--ds-control-sm);
+  height: var(--ds-control-sm);
+  border-radius: var(--ds-radius-control);
+}
+
+/* 统一新建会话草稿与进行中会话消息输入区样式 */
+:root[data-theme="openclaw"] .session-input-box,
+.session-input-box,
+.session-create-compose {
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-dialog);
+  background: var(--ds-surface);
+  box-shadow: none;
+  transition: border-color var(--ds-fast) var(--ds-ease), box-shadow var(--ds-fast) var(--ds-ease);
+}
+
+:root[data-theme="openclaw"] .session-input-box:focus-within,
+.session-input-box:focus-within,
+.session-create-compose:has(textarea:focus-visible) {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--ds-accent-soft);
+}
+
+/* ===== 5. 管理与工具页（模型与扩展 / 记忆系统 / 自动化 / 系统） ===== */
+
+/* 模型与扩展：切换到模型能力、用量或扩展子页时，隐藏只属于配置页的 Provider 列表与添加按钮 */
+#view-providers.console-workbench-page[data-provider-tab]:not([data-provider-tab="config"]) :is(.provider-list-panel, #addProviderButton) {
+  display: none;
+}
+
+.provider-config-tabs[hidden] {
+  display: none !important;
+}
+
+.provider-config-panels {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.provider-type-subtitle,
+.provider-usage-subtitle {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  color: var(--text-muted);
+}
+
+/* 记忆系统：顶部持久化切换头与静态星空，关闭高耗散持续动画 */
+.memory-workbench-header {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-6);
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--ds-canvas);
+}
+
+.memory-workbench-header[hidden] {
+  display: none !important;
+}
+
+.memory-workbench-error:empty {
+  display: none;
+}
+
+.memory-floating-nav {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-subtle);
+  box-shadow: none;
+}
+
+.memory-floating-tab {
+  min-height: var(--ds-control-sm);
+  height: var(--ds-control-sm);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: calc(var(--ds-radius-control) - 2px);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.memory-floating-tab:hover {
+  color: var(--text);
+  background: var(--ds-hover);
+  box-shadow: none;
+}
+
+.memory-floating-tab[aria-selected="true"] {
+  background: var(--ds-surface);
+  color: var(--text);
+  font-weight: var(--weight-title);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.memory-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.memory-advanced-section {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--ds-border);
+}
+
+.memory-advanced-title {
+  margin: 0;
+  font-size: var(--font-size-content);
+  line-height: var(--line-height-content);
+  font-weight: var(--weight-title);
+  color: var(--text);
+}
+
+.galaxy-nebula,
+.galaxy-dust,
+.galaxy-center {
+  animation: none !important;
+}
+
+.galaxy-nebula {
+  opacity: 0.36;
+}
+
+.galaxy-center {
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .memory-workbench-header {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+/* 自动化页：切换到通知渠道页时隐藏新建定时任务按钮 */
+#view-automation.console-workbench-page[data-automation-tab="notifications"] #scheduleCreateButton {
+  display: none;
+}
+
+/* 系统页：隐藏冗余收起按钮、打平卡片嵌套边框 */
+#view-system .gateway-disclosure-button {
+  display: none;
+}
+
+#view-system.console-workbench-page .system-connection-grid > .panel > :is(.system-monitor-group, .connection-status-panel, .approval-section),
+#view-system.console-workbench-page .connection-status-panel .connection-status-grid > * {
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-subtle);
+  box-shadow: none;
+  padding: var(--space-3);
+}
+
+/* 粗指针触摸设备兜底 44px 命中区 */
+@media (any-pointer: coarse) {
+  .primary-button,
+  .ghost-button,
+  .danger-button,
+  .themed-select-trigger,
+  .console-workbench-nav-item,
+  .console-tool-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced)),
+  .console-admin-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), .themed-select-trigger) {
+    min-height: var(--ds-control-touch);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

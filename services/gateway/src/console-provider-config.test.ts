@@ -512,12 +512,13 @@ test("Provider 分栏保留同一份草稿且切换不请求，刷新后保持�
   const key = grid.querySelector('[name="apiKey"]')!;
   name.value = "草稿名称"; key.value = "draft-secret";
   const panels = grid.querySelectorAll('[role="tabpanel"]');
-  assert.deepEqual(panels.map((panel) => panel.hidden), [false, true, true]);
+  assert.deepEqual(panels.map((panel) => panel.hidden), [false, false, false]);
   for (const tab of ["models", "advanced", "connection", "models"]) {
     grid.querySelector(`[data-provider-tab="${tab}"]`)!.dispatchEvent(new Event("click"));
     assert.equal(grid.querySelector('[name="displayName"]'), name);
     assert.equal(grid.querySelector('[name="apiKey"]'), key);
-    assert.deepEqual(panels.filter((panel) => !panel.hidden).map((panel) => panel.dataset.providerPanel), [tab]);
+    assert.equal(grid.querySelector(`[data-provider-tab="${tab}"]`)!.getAttribute("aria-selected"), "true");
+    assert.deepEqual(panels.map((panel) => panel.hidden), [false, false, false]);
   }
   assert.equal(view.requests.length, 0);
   grid.querySelector('[data-role="refreshModels"]')!.dispatchEvent(new Event("click"));

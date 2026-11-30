@@ -399,8 +399,8 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
     workbench.append(main);
     root.append(workbench);
 
-    refs.error = node("div", "form-error memory-workbench-error"); refs.error.setAttribute("role", "alert"); main.append(refs.error);
-    refs.unavailable = paragraph(main, "", "memory-unavailable"); refs.unavailable.hidden = true; refs.unavailable.setAttribute("role", "status");
+    const workbenchHeader = node("header", "memory-workbench-header");
+    refs.header = workbenchHeader;
 
     const topNav = node("div", "memory-floating-nav");
     topNav.setAttribute("role", "tablist");
@@ -420,6 +420,7 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
       topNav.append(b);
     }
 
+    const headerActions = node("div", "memory-header-actions");
     refs.distill = button("每日萃取", () => {
       void action("distill", refs.distill, async () => {
         const result = await requestJson("/memory/distill", { method: "POST", body: JSON.stringify({}) });
@@ -431,11 +432,17 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
         await galaxy.load();
         if (view === "entries") await loadPage();
       });
-    }, "memory-floating-tab memory-distill-btn");
+    }, "ghost-button memory-distill-btn");
     refs.refresh = iconButton("刷新", "M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 17.9 17", () => void load());
-    topNav.append(refs.distill, refs.refresh);
+    headerActions.append(refs.distill, refs.refresh);
+    workbenchHeader.append(topNav, headerActions);
+    main.append(workbenchHeader);
 
-    galaxy = createMemoryGalaxy({ parent: main, topActionsSlot: topNav, requestJson, onSelect: (id, trigger) => void viewEntry(id, trigger), documentRef, windowRef });
+    refs.error = node("div", "form-error memory-workbench-error"); refs.error.setAttribute("role", "alert"); main.append(refs.error);
+    refs.unavailable = paragraph(main, "", "memory-unavailable"); refs.unavailable.hidden = true; refs.unavailable.setAttribute("role", "status");
+
+    // 导航固定放在视图顶部，不再塞进星系画布里，避免切去列表/设置后无法直接回跳。
+    galaxy = createMemoryGalaxy({ parent: main, topActionsSlot: null, requestJson, onSelect: (id, trigger) => void viewEntry(id, trigger), documentRef, windowRef });
 
     for (const [key, label] of [["entries", "查看记忆"], ["settings", "模型配置"]]) {
       const panel = node("section", "console-workbench-panel memory-panel memory-overlay-panel");
@@ -449,8 +456,7 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
       const headingWrap = node("div", "console-workbench-main-heading");
       const title = node("h3", "", t(label)); title.id = `memoryTitle-${key}`;
       headingWrap.append(title);
-      const backBtn = button("返回星系", () => selectPanel("galaxy"), "ghost-button");
-      panelHeading.append(headingWrap, backBtn);
+      panelHeading.append(headingWrap);
       panel.append(panelHeading);
 
       const body = node("div", "console-workbench-body");
@@ -483,7 +489,11 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
     const form = node("form", "memory-settings memory-form"); settingsBody.append(form);
     const providerRow = node("div", "memory-form-grid"); form.append(providerRow); refs.provider = field(providerRow, "整理服务", "select"); refs.model = field(providerRow, "整理模型", "select"); refs.provider.addEventListener("change", () => syncModels());
     paragraph(form, "用于后台自动整理记忆。");
-    const advanced = node("details", "memory-advanced"); advanced.open = true; advanced.append(node("summary", "", t("高级设置"))); form.append(advanced);
+    const advanced = node("section", "memory-advanced-section");
+    const advancedTitle = node("h4", "memory-advanced-title", t("高级设置"));
+    advancedTitle.setAttribute("data-i18n", "高级设置");
+    advanced.append(advancedTitle);
+    form.append(advanced);
     const advancedBody = node("div", "memory-form"); advanced.append(advancedBody);
     refs.mode = field(advancedBody, "自动记忆", "checkbox");
     const budgets = node("div", "memory-form-grid"); advancedBody.append(budgets);
@@ -527,7 +537,9 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
       if (!settingsDirty) config = payload.config;
       refs.unavailable.hidden = payload.available !== false;
       refs.unavailable.textContent = payload.available === false ? payload.error || t("记忆服务暂不可用") : "";
+      if (refs.header) refs.header.hidden = payload.available === false;
       if (refs.galaxyTrigger) refs.galaxyTrigger.hidden = payload.available === false;
+      if (refs.distill) refs.distill.hidden = payload.available === false;
       if (refs.galaxyFilterGroup) refs.galaxyFilterGroup.hidden = payload.available === false || view !== "galaxy";
       galaxy?.setVisible?.(payload.available !== false && view === "galaxy");
       for (const trigger of Object.values(refs.triggers)) trigger.hidden = payload.available === false;

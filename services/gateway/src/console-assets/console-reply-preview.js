@@ -1,4 +1,5 @@
 import { staticReplyHtml } from "./console-reply-preview-shell.js";
+import { bindNativeDialogBackdrop, restoreOverlayFocus } from "./console-overlay.js?v=overlay-20261130";
 
 const maxBytes = 256 * 1024;
 export const startsHtmlDocument = source => /^\s*(?:<!doctype\s+html\b[^>]{0,256}>\s*)?<html(?=[\s>])/i.test(source);
@@ -61,6 +62,7 @@ export function openReplyPreview(source, trigger, t) {
     dialog.append(message);
   }
   dialog.addEventListener("cancel", e => { e.preventDefault(); closeReplyPreview(); });
+  bindNativeDialogBackdrop(dialog, closeReplyPreview);
   document.body.append(dialog);
   active = {dialog, trigger};
   dialog.showModal();

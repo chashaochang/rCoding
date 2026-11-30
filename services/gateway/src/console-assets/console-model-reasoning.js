@@ -9,6 +9,7 @@ import {
 } from "./console-model-reasoning-data.js?v=model-capabilities-20261125-deveco-code-20261126-preserve-efforts-20261126";
 import { createModelsDevImportPanel } from "./console-model-capabilities-import.js?v=model-capabilities-20261125-deveco-code-20261126-preserve-efforts-20261126";
 import { providerIconElement, resolveModelBrandKey } from "./console-provider-icon.js";
+import { bindMenuPopover } from "./console-overlay.js?v=overlay-20261130";
 
 function createActionSvg(documentRef, pathD) {
   const ns = "http://www.w3.org/2000/svg";
@@ -201,6 +202,11 @@ export function createModelReasoningController({
     if (!inline) {
       e.jsonToggle.hidden = editing;
       e.reload.hidden = editing;
+    }
+    if (e.moreButton) e.moreButton.hidden = editing;
+    if (editing && e.moreMenu && !e.moreMenu.hidden) {
+      e.moreMenu.hidden = true;
+      e.moreButton?.setAttribute("aria-expanded", "false");
     }
     const searchLabel = e.search.closest?.("label");
     const filterLabel = e.protocolFilter.closest?.("label");
@@ -517,9 +523,20 @@ export function createModelReasoningController({
   e.protocolFilter.addEventListener("change", () => { page = 0; render(); if (e.importPanel && !e.importPanel.hidden) importPanel.syncTarget(); });
   e.prev.addEventListener("click", () => { page--; render(); });
   e.next.addEventListener("click", () => { page++; render(); });
-  e.reload.addEventListener("click", async () => { if (!saving && await discard()) await load(true); });
+  const moreMenuController = bindMenuPopover({
+    trigger: e.moreButton,
+    menu: e.moreMenu,
+    documentRef,
+  });
+  e.reload.addEventListener("click", async () => {
+    moreMenuController.close();
+    if (!saving && await discard()) await load(true);
+  });
   e.addButton.addEventListener("click", () => { void editRule(); });
-  e.jsonToggle.addEventListener("click", () => { void setMode(mode === "json" ? "table" : "json"); });
+  e.jsonToggle.addEventListener("click", () => {
+    moreMenuController.close();
+    void setMode(mode === "json" ? "table" : "json");
+  });
   e.model.addEventListener("input", () => { editorDirty = true; });
   e.protocol.addEventListener("change", () => {
     editorDirty = true;

@@ -2,6 +2,7 @@ export function createTopbarStatusController({
   document = globalThis.document,
   trigger,
   panel,
+  onOpen,
 } = {}) {
   let open = false;
 
@@ -22,6 +23,9 @@ export function createTopbarStatusController({
 
   function setOpen(value, { restoreFocus = false } = {}) {
     open = Boolean(value);
+    if (open) {
+      onOpen?.();
+    }
     sync();
     if (restoreFocus) {
       trigger.focus();

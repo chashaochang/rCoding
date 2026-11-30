@@ -1,4 +1,5 @@
 import { t, tf } from "./console-i18n.js?v=console-model-capabilities-20261006-provider-insights-20261007-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-agent-metrics-20261102-antigravity-20261121";
+import { bindNativeDialogBackdrop, restoreOverlayFocus } from "./console-overlay.js?v=overlay-20261130";
 
 const LABELS = {
   queued: "排队中", waiting_session: "等待会话空闲", starting_session: "正在创建执行会话", session_missing: "执行会话不可用",
@@ -202,6 +203,7 @@ export function createConsoleScheduleRunDetails({ requestJson, openSession, rend
     }
   }
   dialog.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
+  bindNativeDialogBackdrop(dialog, close);
   documentRef.addEventListener("visibilitychange", () => { stopTimer(); if (!documentRef.hidden && runId) void load(undefined, true); });
   return {
     open(id, trigger) {

@@ -1,6 +1,9 @@
+import { bindNativeDialogBackdrop, restoreOverlayFocus } from "./console-overlay.js?v=overlay-20261130";
+
 /** 只在用户主动分支时构造模型选项，选择过程不请求模型、不发聊天。 */
 export function pickConsoleHandoffTarget(document, t, { native, targets, signal }) {
   if (signal.aborted) return Promise.resolve(null);
+  const returnFocus = document?.activeElement || null;
   const node = (tag, text = "", className = "") => {
     const el = document.createElement(tag);
     el.textContent = text; el.className = className;
@@ -37,7 +40,13 @@ export function pickConsoleHandoffTarget(document, t, { native, targets, signal 
   return new Promise(resolve => {
     let result = null;
     const close = () => dialog.close();
-    dialog.addEventListener("close", () => { signal.removeEventListener("abort", close); dialog.remove(); resolve(result); }, { once: true });
+    bindNativeDialogBackdrop(dialog, close);
+    dialog.addEventListener("close", () => {
+      signal.removeEventListener("abort", close);
+      dialog.remove();
+      restoreOverlayFocus(returnFocus);
+      resolve(result);
+    }, { once: true });
     cancel.addEventListener("click", close);
     form.addEventListener("submit", event => {
       event.preventDefault();

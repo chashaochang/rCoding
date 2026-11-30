@@ -1,11 +1,11 @@
 :root {
   color-scheme: light dark;
-  --bg: #f7f7f8;
-  --surface-active: #e9ebee;
+  --bg: #f8f8f7;
+  --surface-active: #e2e2de;
   --text: #1a1a1e;
   --text-muted: #6a6a6f;
-  --border: #e5e5ea;
-  font-family: "Inter Variable", "PingFang SC", "Microsoft YaHei UI", system-ui, "Segoe UI", sans-serif;
+  --border: rgba(20, 20, 18, 0.1);
+  font-family: "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   letter-spacing: 0;
 }
 
@@ -119,10 +119,10 @@ button {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1015;
-    --surface-active: #242936;
-    --text: #f4f4f5;
-    --text-muted: #8b8b94;
-    --border: #1e2028;
+    --bg: #181818;
+    --surface-active: #353535;
+    --text: #f4f4f2;
+    --text-muted: #989892;
+    --border: rgba(255, 255, 255, 0.11);
   }
 }

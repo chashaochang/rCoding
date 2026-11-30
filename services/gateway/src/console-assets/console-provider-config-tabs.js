@@ -5,11 +5,12 @@ const ICONS = {
 };
 
 /** 页签只切换同一份表单的可见性，切换不重建字段，也不触发请求。 */
-export function createProviderConfigTabs({ el, t, id, initialTab = "connection", showModels = true, onChange }) {
+export function createProviderConfigTabs({ el, t, id, initialTab = "connection", showModels = true, stacked = false, onChange }) {
   const element = el("div", "provider-config-layout");
   const navigation = el("div", "provider-config-tabs");
   navigation.setAttribute("role", "tablist");
   navigation.setAttribute("aria-label", t("Provider 配置"));
+  if (stacked) navigation.hidden = true;
   const content = el("div", "provider-config-panels");
   const panels = {};
   const entries = [
@@ -45,10 +46,10 @@ export function createProviderConfigTabs({ el, t, id, initialTab = "connection",
       const active = entry === selected;
       entry.button.setAttribute("aria-selected", String(active));
       entry.button.tabIndex = active ? 0 : -1;
-      entry.panel.hidden = !active;
+      entry.panel.hidden = stacked ? false : !active;
     }
     onChange?.(selected.name);
-    if (focus) selected.button.focus({ preventScroll: true });
+    if (focus && !stacked) selected.button.focus({ preventScroll: true });
   }
   entries.forEach((entry, index) => {
     entry.button.addEventListener("click", () => { if (!entry.button.disabled) select(entry.name); });

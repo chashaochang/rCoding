@@ -5,10 +5,10 @@ import { resolve } from 'node:path';
 // 角色和例外集中登记；新增值必须先明确用途，不能靠局部覆盖规避检查。
 export const typographyRoles = Object.freeze({
   meta: [12, 18], content: [13, 20], control: [13, 20], name: [13, 20],
-  section: [14, 20], dialog: [17, 24], reading: [15, 24],
-  'reading-h1': [21, 30], 'reading-h2': [19, 28], 'reading-h3': [17, 26], 'reading-h4': [15, 24],
-  code: [13, 20], 'code-meta': [11, 18], chart: [11, 16], stat: [23, 26],
-  brand: [15, 22], login: [19, 26], 'icon-locale': [7], 'icon-meta': [12],
+  section: [14, 20], dialog: [16, 24], reading: [15, 24],
+  'reading-h1': [20, 28], 'reading-h2': [18, 26], 'reading-h3': [16, 24], 'reading-h4': [15, 24],
+  code: [13, 20], 'code-meta': [12, 18], chart: [12, 16], stat: [22, 26],
+  brand: [15, 22], login: [18, 26], 'icon-locale': [10], 'icon-meta': [12],
   'icon-glyph': [20], 'icon-close': [24],
 });
 

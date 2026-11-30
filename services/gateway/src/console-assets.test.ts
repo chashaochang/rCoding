@@ -5028,7 +5028,7 @@ test("Console 使用本地阅读与代码字体、系统中文回退和分级字
   assert.match(typography, /--line-height-meta:\s*18px/);
   assert.match(typography, /--font-size-code:\s*13px/);
   assert.match(typography, /--line-height-code:\s*20px/);
-  assert.match(typography, /--font-size-code-meta:\s*11px/);
+  assert.match(typography, /--font-size-code-meta:\s*12px/);
   assert.match(typography, /--line-height-code-meta:\s*18px/);
   assert.match(css, /font-synthesis:\s*none/);
   assert.match(css, /font-optical-sizing:\s*auto/);
@@ -6437,7 +6437,7 @@ test("Console Shell 使用顶部响应式六菜单和单列画布", () => {
   assert.match(topbar, /id="topbarStatusButton"[^>]*aria-controls="topbarRuntimeStrip"[^>]*aria-expanded="false"/);
   assert.doesNotMatch(topbar, /id="logoutButton"/);
   assert.doesNotMatch(topbar, /class="topbar-navigation"/);
-  assert.match(html, /data-view="providers"[\s\S]*?<span data-i18n="模型与扩展">模型与扩展<\/span>/);
+  assert.match(html, /data-view="providers"[^>]*title="模型与扩展"[\s\S]*?<span data-i18n="模型">模型<\/span>/);
   assert.match(html, /id="view-providers"[\s\S]*?class="period-tabs"/);
   assert.match(html, /id="view-providers"[^]*?id="addProviderButton"/);
   assert.doesNotMatch(html, /<h2>战报<\/h2>/);
@@ -8694,7 +8694,7 @@ test("Console 高频信息区使用可读字号并仅保留明确的微型信息
   assertFontSize(css, "\\.extension-meta", 12);
   assertFontSize(css, "\\.extension-action-button", 13);
   assertFontSize(css, "\\.extension-tab-count", 12);
-  assertFontSize(css, "\\.trend-label", 11);
+  assertFontSize(css, "\\.trend-label", 12);
   assert.doesNotMatch(css, /\.console-tool-page\s+:is\(\.eyebrow,\s*\.extension-meta\)/);
 });
 

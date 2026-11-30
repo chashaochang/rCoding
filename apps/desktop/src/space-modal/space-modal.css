@@ -1,20 +1,20 @@
 :root {
   color-scheme: light dark;
-  --bg: #f7f7f8;
+  --bg: #f8f8f7;
   --surface-section: #ffffff;
-  --surface-subtle: #f1f2f4;
-  --surface-active: #e9ebee;
+  --surface-subtle: #f2f2f0;
+  --surface-active: #e2e2de;
   --text: #1a1a1e;
   --text-secondary: #3c3c43;
   --text-muted: #6a6a6f;
-  --border: #e5e5ea;
-  --border-strong: #d1d1d6;
-  --primary: #dc2626;
-  --primary-strong: #b91c1c;
-  --red-soft: rgba(220, 38, 38, 0.08);
-  --shadow-panel: 0 18px 48px rgba(15, 23, 42, 0.16);
-  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
-  font-family: "Inter Variable", "PingFang SC", "Microsoft YaHei UI", system-ui, "Segoe UI", sans-serif;
+  --border: rgba(20, 20, 18, 0.1);
+  --border-strong: rgba(20, 20, 18, 0.18);
+  --primary: #bc4331;
+  --primary-strong: #9e3526;
+  --red-soft: rgba(188, 67, 49, 0.11);
+  --shadow-panel: 0 18px 48px rgba(20, 20, 18, 0.16);
+  --shadow-card: 0 8px 24px rgba(20, 20, 18, 0.06);
+  font-family: "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   letter-spacing: 0;
   color: var(--text);
   background: transparent;
@@ -197,15 +197,15 @@ h1 {
 
 .gateway-item-name {
   color: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 620;
-  line-height: 17px;
+  line-height: 18px;
 }
 
 .gateway-item-origin {
   color: var(--text-muted);
-  font-size: 10px;
-  line-height: 15px;
+  font-size: 12px;
+  line-height: 17px;
 }
 
 .gateway-item-current .gateway-item-name::after {
@@ -254,12 +254,12 @@ h2 {
 
 .active-badge {
   flex: 0 0 auto;
-  border: 1px solid rgba(220, 38, 38, 0.16);
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
   border-radius: 999px;
-  padding: 4px 8px;
+  padding: 4px 10px;
   color: var(--primary-strong);
   background: var(--red-soft);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -421,7 +421,7 @@ button:disabled {
   padding: 9px 22px 12px;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 #gatewayCount,
@@ -482,23 +482,23 @@ button:disabled {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1015;
-    --surface-section: #161920;
-    --surface-subtle: #1b1f28;
-    --surface-active: #242936;
-    --text: #f4f4f5;
-    --text-secondary: #d4d4d8;
-    --text-muted: #8b8b94;
-    --border: #1e2028;
-    --border-strong: #2e3040;
-    --primary: #ff5c5c;
-    --primary-strong: #ff7676;
-    --red-soft: rgba(255, 92, 92, 0.1);
+    --bg: #181818;
+    --surface-section: #262626;
+    --surface-subtle: #1f1f1f;
+    --surface-active: #353535;
+    --text: #f4f4f2;
+    --text-secondary: #d4d4d0;
+    --text-muted: #989892;
+    --border: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --primary: #ee8a76;
+    --primary-strong: #f2a090;
+    --red-soft: rgba(238, 138, 118, 0.14);
     --shadow-panel: 0 18px 48px rgba(0, 0, 0, 0.42);
     --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.2);
   }
 
   body {
-    background: rgba(5, 6, 10, 0.62);
+    background: rgba(12, 12, 12, 0.64);
   }
 }

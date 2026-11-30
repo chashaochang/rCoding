@@ -1,5 +1,6 @@
 import { assertFeedbackImage, regionFromPoints, adjustImageRegion, comparisonSize,
   createImageFeedbackDraft, MAX_FEEDBACK_NOTE, MAX_FEEDBACK_IMAGE_BYTES } from "./console-image-feedback-model.js?v=console-image-feedback-20261020";
+import { bindNativeDialogBackdrop, restoreOverlayFocus } from "./console-overlay.js?v=overlay-20261130";
 
 export function createConsoleImageFeedback({ document, selectedSession, getCandidates, loadImage, addDraft, t = (text) => text }) {
   const view = document.defaultView;
@@ -72,6 +73,7 @@ export function createConsoleImageFeedback({ document, selectedSession, getCandi
     if (focus?.isConnected) focus.focus({ preventScroll: true });
   }
   dialog.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
+  bindNativeDialogBackdrop(dialog, close);
   // 捕获Esc，防止背后的文件阅读器或会话面板同时关闭。
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); close(); }

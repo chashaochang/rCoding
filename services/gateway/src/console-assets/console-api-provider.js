@@ -451,8 +451,8 @@ export function createApiProviderController({
     const head = el("div", "api-config-card-head");
     const headInfo = el("div", "");
     headInfo.append(
-      el("p", "eyebrow", providerTypeLabel(provider.type)),
       el("h3", "", provider.displayName || "Provider"),
+      el("span", "provider-type-subtitle", providerTypeLabel(provider.type)),
     );
     const headActions = el("div", "api-config-card-head-actions");
     const deleteBtn = el("button", "ghost-button danger-text provider-delete-btn");
@@ -493,7 +493,7 @@ export function createApiProviderController({
     form.className = "api-config-form";
     form.noValidate = true;
     providerTabs = createProviderConfigTabs({
-      el, t, id: provider.id, initialTab: selectedProviderTab, showModels: !usesCliDefaults,
+      el, t, id: provider.id, initialTab: selectedProviderTab, showModels: !usesCliDefaults, stacked: true,
       onChange: (value) => { selectedProviderTab = value; },
     });
     const tabs = providerTabs;

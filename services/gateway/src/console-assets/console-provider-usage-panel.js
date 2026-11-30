@@ -105,12 +105,12 @@ export function createProviderUsagePanelController({
     const header = documentRef.createElement("header");
     header.className = "provider-usage-panel-head";
     const heading = documentRef.createElement("div");
-    const eyebrow = documentRef.createElement("p");
-    eyebrow.className = "eyebrow";
-    eyebrow.textContent = t("额度与周期");
     const title = documentRef.createElement("strong");
     title.textContent = provider.displayName || "Provider";
-    heading.append(eyebrow, title);
+    const subtitle = documentRef.createElement("span");
+    subtitle.className = "provider-usage-subtitle";
+    subtitle.textContent = t("额度与周期");
+    heading.append(title, subtitle);
 
     const actions = documentRef.createElement("div");
     actions.className = "provider-usage-panel-actions";

@@ -385,6 +385,7 @@ const elements = {
   themeToggleButton: document.getElementById("themeToggleButton"),
   loginLocaleToggleButton: document.getElementById("loginLocaleToggleButton"),
   logoutButton: document.getElementById("logoutButton"),
+  topbarLogoutButton: document.getElementById("topbarLogoutButton"),
   tabButtons: Array.from(document.querySelectorAll(".tab-button")),
   viewSections: Array.from(document.querySelectorAll(".view-section")),
   storyLinks: Array.from(document.querySelectorAll(".story-nav a")),
@@ -538,6 +539,8 @@ const elements = {
   sessionListSearchClose: document.getElementById("sessionListSearchClose"),
   sessionSearchInput: document.getElementById("sessionSearchInput"),
   sessionWorkbench: document.getElementById("sessionWorkbench"),
+  sessionDetailPane: document.querySelector(".session-detail-pane"),
+  sessionToolLayer: document.querySelector(".session-tool-layer"),
   sessionRestoreLoading: document.getElementById("sessionRestoreLoading"),
   sessionListPane: document.getElementById("sessionListPane"),
   sessionListCollapseButton: document.getElementById("sessionListCollapseButton"),
@@ -721,6 +724,7 @@ const topbarStatusController = createTopbarStatusController({
   document,
   trigger: elements.topbarStatusButton,
   panel: elements.topbarRuntimeStrip,
+  onOpen: () => topbarQuotaController.close(),
 });
 const topbarQuotaController = createTopbarQuotaController({
   document,
@@ -1377,6 +1381,7 @@ const modelReasoningController = createModelReasoningController({
   elements: Object.fromEntries(Object.entries({
     trigger: "Trigger", dialog: "Dialog", closeButton: "Close",
     search: "Search", protocolFilter: "Filter", reload: "Reload", addButton: "Add", jsonToggle: "JsonToggle",
+    moreButton: "MoreButton", moreMenu: "MoreMenu",
     importToggle: "ImportToggle", importPanel: "ImportPanel",
     tablePanel: "TablePanel", rows: "Rows", pagination: "Pagination", prev: "Prev", next: "Next", editor: "Editor",
     model: "Model", protocol: "Protocol", providerScope: "ProviderScope", displayName: "DisplayName",
@@ -1656,6 +1661,7 @@ function showDashboard() {
   renderSessionInitialRestoreState();
   elements.dashboardView.classList.remove("hidden");
   elements.logoutButton.classList.remove("hidden");
+  elements.topbarLogoutButton?.classList.remove("hidden");
   applyView(state.view);
 }
 
@@ -1735,6 +1741,7 @@ function showLogin(message = "") {
   removeStorageValue(globalThis.localStorage, tokenStorageKey);
   elements.dashboardView.classList.add("hidden");
   elements.logoutButton.classList.add("hidden");
+  elements.topbarLogoutButton?.classList.add("hidden");
   elements.loginView.classList.remove("hidden");
   elements.loginError.textContent = message;
   elements.loginSubmitButton.disabled = false;
@@ -1935,6 +1942,7 @@ async function loadConsoleFeatureView({
 
 function syncProviderTab(requestGeneration) {
   const name = state.view === "providers" ? providerPageTabs.current() : "";
+  document.getElementById("view-providers")?.setAttribute("data-provider-tab", name || "config");
   if (name === "usage") {
     if (state.summary) renderUsage(state.summary);
     void loadUsageAnalytics();
@@ -1958,6 +1966,7 @@ function syncProviderTab(requestGeneration) {
 
 function syncAutomationTab(requestGeneration) {
   const name = state.view === "automation" ? automationPageTabs.current() : "";
+  document.getElementById("view-automation")?.setAttribute("data-automation-tab", name || "tasks");
   if (name === "notifications") {
     scheduleFeatureLoader.peek()?.deactivate?.();
     void loadConsoleFeatureView({
@@ -2069,9 +2078,8 @@ function syncConsoleRailOrientation() {
   const vertical = state.view === "sessions" && state.themeFamily === "openclaw" && !isCompactSessionViewport();
   document.body.classList.toggle("session-rail-vertical", vertical);
   const trigger = elements.sessionCreateToggle;
-  const slot = vertical ? document.getElementById("sessionRailCreateSlot")
-    : elements.sessionListToolbar?.querySelector(".session-list-toolbar-actions");
-  // 移动原按钮，沿用焦点、事件和草稿状态；不会产生第二个新建入口。
+  const slot = elements.sessionListToolbar?.querySelector(".session-list-toolbar-actions");
+  // 新建会话按钮始终留在会话栏工具区内，避免切换主视图时挤动左侧 Rail 图标位置。
   if (slot && trigger && trigger.parentElement !== slot) slot.prepend(trigger);
 }
 
@@ -5034,6 +5042,7 @@ function renderSessionAgentDetail() {
     && state.sessionAgentDetailSessionId === state.selectedSessionId;
   elements.sessionAgentDetailDrawer.classList.toggle("hidden", !open);
   elements.sessionAgentDetailDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+  syncSessionInspectorState();
   if (!open) {
     clearNode(elements.sessionAgentDetailBody);
     elements.sessionAgentDetailHistory.classList.add("hidden");
@@ -7099,6 +7108,24 @@ function syncWorkspaceGitPanel() {
   workspaceGitView.render();
 }
 
+function syncSessionInspectorState() {
+  const pane = elements.sessionDetailPane;
+  if (!pane) return;
+  const layer = elements.sessionToolLayer;
+  const drawerOpen = elements.sessionDrawer?.getAttribute("aria-hidden") === "false";
+  const filePaneOpen = Boolean(elements.sessionFilePane && !elements.sessionFilePane.classList.contains("hidden"));
+  const fileReaderOpen = Boolean(elements.sessionFileReader && !elements.sessionFileReader.hidden);
+  const agentDetailOpen = Boolean(elements.sessionAgentDetailDrawer && !elements.sessionAgentDetailDrawer.classList.contains("hidden"));
+  const gitDiffOpen = Boolean(
+    layer?.querySelector(".workspace-git-diff:not([hidden])")
+    || elements.sessionWorkbench?.classList.contains("git-diff-visible"),
+  );
+  const wide = fileReaderOpen || gitDiffOpen;
+  const open = drawerOpen || filePaneOpen || fileReaderOpen || agentDetailOpen || gitDiffOpen;
+  pane.classList.toggle("has-inspector", open);
+  pane.classList.toggle("has-inspector-wide", wide);
+}
+
 // 工具切换不走完整工作台重绘，保留正在阅读的消息节点、滚动锚点和输入草稿。
 function renderSessionToolWindows() {
   const tab = activeSessionTab();
@@ -7111,6 +7138,7 @@ function renderSessionToolWindows() {
   syncWorkspaceGitPanel();
   renderSessionDrawer();
   renderSessionFilePane();
+  syncSessionInspectorState();
 }
 
 function renderSessionWorkbench(options = {}) {
@@ -8754,6 +8782,15 @@ elements.localeToggleButton.addEventListener("click", toggleLocale);
 elements.loginThemeToggleButton?.addEventListener("click", toggleTheme);
 elements.loginLocaleToggleButton.addEventListener("click", toggleLocale);
 elements.logoutButton.addEventListener("click", () => showLogin());
+elements.topbarLogoutButton?.addEventListener("click", async () => {
+  const confirmed = await confirmDialogController.confirmAction({
+    title: t("退出登录"),
+    message: t("退出后需要重新输入用户名和密码登录工作台。"),
+    confirmLabel: t("退出"),
+    returnFocus: elements.topbarLogoutButton,
+  });
+  if (confirmed) showLogin();
+});
 elements.sessionPlanToggle.addEventListener("click", () => {
   state.sessionPlanCollapsed = !state.sessionPlanCollapsed;
   renderSessionPlanPanel();
@@ -9196,6 +9233,11 @@ elements.sessionQuickPromptInput.addEventListener("keydown", handleQuickPromptIn
 elements.sessionQuickPromptSave.addEventListener("click", addCustomQuickPrompt);
 elements.sessionQuickPromptCancel.addEventListener("click", closeQuickPromptForm);
 elements.sessionDiffClose.addEventListener("click", closeSessionDiff);
+elements.sessionDiffDialog?.addEventListener("click", (event) => {
+  if (event.target === elements.sessionDiffDialog) {
+    closeSessionDiff();
+  }
+});
 elements.sessionDiffLoadMore.addEventListener("click", loadSessionDiffChunk);
 document.addEventListener("pointerdown", (event) => {
   // 工具浮窗由用户显式关闭，点击消息或输入区时保留当前项目和阅读位置。
@@ -9284,6 +9326,10 @@ document.addEventListener("keydown", (event) => {
   }
   if (state.sessionChangesWorkbench.open) {
     sessionChangesWorkbenchController.close();
+    return;
+  }
+  if (state.sessionDiffDialog.open) {
+    closeSessionDiff();
     return;
   }
   if (state.sessionActionDialog.open) {

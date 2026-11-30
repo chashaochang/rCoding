@@ -1,5 +1,8 @@
+import { bindNativeDialogBackdrop, restoreOverlayFocus } from "./console-overlay.js?v=overlay-20261130";
+
 export function pickCodexImport({ requestJson, el, t }) {
   return new Promise((resolve) => {
+    const returnFocus = el?.ownerDocument?.activeElement || globalThis.document?.activeElement || null;
     const dialog = el("dialog", "codex-import-dialog");
     dialog.setAttribute("aria-label", t("从 Codex 导入"));
     const form = el("div", "api-config-form");
@@ -45,11 +48,18 @@ export function pickCodexImport({ requestJson, el, t }) {
       } catch (error) { if (ticket === generation) detail.textContent = error.message; }
       finally { if (ticket === generation) scan.disabled = false; }
     }
-    function finish(result) { generation++; dialog.close(); dialog.remove(); resolve(result); }
+    function finish(result) {
+      generation++;
+      dialog.close();
+      dialog.remove();
+      restoreOverlayFocus(returnFocus);
+      resolve(result);
+    }
     source.onchange = () => { reset(); input.hidden = source.value !== "paste"; if (input.hidden) void preview(); };
     input.oninput = reset; scan.onclick = preview; list.onchange = show;
     cancel.onclick = () => finish(null);
     dialog.oncancel = event => { event.preventDefault(); if (!saving) finish(null); };
+    bindNativeDialogBackdrop(dialog, () => finish(null), { canDismiss: () => !saving });
     confirm.onclick = async () => {
       const row = choices[list.selectedIndex];
       if (!row || row.reason || saving) return;
