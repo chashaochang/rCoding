@@ -1,0 +1,318 @@
+/* 四个管理页使用浅底与静态轻阴影分区，列表不叠加逐行阴影或装饰分隔线。 */
+.console-admin-page {
+  --radius: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --admin-surface: var(--card);
+  --admin-shadow: 0 3px 14px -5px rgb(15 23 42 / 14%), 0 2px 5px -3px rgb(15 23 42 / 9%);
+  --admin-selected: color-mix(in srgb, var(--primary) 8%, var(--admin-surface));
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 8px 6px 28px;
+  min-width: 0;
+}
+:root[data-resolved-theme="dark"] .console-admin-page {
+  --admin-surface: var(--card);
+  --admin-shadow: 0 4px 16px -5px rgb(0 0 0 / 35%), 0 2px 5px -3px rgb(0 0 0 / 24%);
+}
+.console-admin-page[hidden], .console-admin-page [data-tool-panel][hidden] { display: none; }
+.console-admin-page :is(h2, h3, h4, p, dl, dd) { margin: 0; }
+.console-admin-page .admin-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.console-admin-page .admin-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.console-admin-page .admin-surface {
+  min-width: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow);
+}
+.console-admin-page :is(.primary-button, .ghost-button, .icon-button, .themed-select-trigger, input:not([type="checkbox"])) {
+  border-radius: 4px;
+}
+.console-admin-page .admin-tabs,
+.console-admin-page :is(.extension-tabs, .schedule-tabs) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+}
+.console-admin-page .admin-tabs button,
+.console-admin-page :is(.extension-tabs, .schedule-tabs) button {
+  min-height: 32px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+  box-shadow: none;
+}
+.console-admin-page .admin-tabs button.active,
+.console-admin-page :is(.extension-tabs, .schedule-tabs) button.active {
+  color: var(--text);
+  font-weight: var(--weight-title);
+  background: var(--admin-surface);
+  box-shadow: 0 2px 6px -2px rgb(0 0 0 / 16%);
+}
+.console-admin-page button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.console-admin-page :is(.tag, .status-pill, .extension-tab-count) { border: 0; border-radius: 4px; }
+
+/* Provider 左侧只选择服务，右侧直接设置。 */
+.console-admin-page .provider-config-workspace { display: grid; grid-template-columns: minmax(240px, 280px) minmax(0, 1fr); gap: 16px; }
+.console-admin-page .provider-list-panel { align-self: start; padding: 14px 10px; }
+.console-admin-page .provider-list-heading { display: flex; justify-content: space-between; gap: 12px; padding: 2px 4px 12px; }
+.console-admin-page .provider-search-field { display: block; padding-inline: 4px; margin-bottom: 12px; }
+.console-admin-page .provider-search-field input { width: 100%; min-width: 0; }
+.console-admin-page .provider-strip-shell { padding: 0; }
+.console-admin-page .provider-strip { gap: 4px; max-height: min(66vh, 720px); overflow-y: auto; scrollbar-gutter: stable; }
+.console-admin-page .provider-strip-item { flex-wrap: wrap; gap: 0; min-height: 0; border: 0; border-radius: 4px; background: transparent; }
+.console-admin-page .provider-strip-item.is-selected { border: 0; background: var(--admin-selected); }
+.console-admin-page .provider-strip-item:hover { background: var(--surface-subtle); }
+.console-admin-page .provider-strip-item[hidden] { display: none; }
+.console-admin-page .provider-strip-main { flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px 10px 3px; }
+.console-admin-page .provider-strip-main .provider-strip-name { white-space: normal; overflow-wrap: anywhere; }
+.console-admin-page .provider-strip-main .provider-strip-model { display: none; }
+.console-admin-page .provider-strip-main .provider-strip-count { display: none; }
+.console-admin-page .provider-strip-item > .provider-toggle { width: 100%; justify-content: space-between; padding: 3px 10px 9px; min-height: 30px; }
+.console-admin-page .provider-overview { align-self: start; padding: 22px; display: grid; gap: 20px; }
+.console-admin-page .provider-overview-heading,
+.console-admin-page .provider-overview-model-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.console-admin-page .provider-overview-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-width: 0; }
+.console-admin-page .provider-overview-title h3 { overflow-wrap: anywhere; font-size: var(--font-size-dialog); line-height: var(--line-height-dialog); }
+.console-admin-page .provider-overview-properties { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 14px; border-radius: 4px; background: var(--surface-subtle); }
+.console-admin-page .provider-overview-property { min-width: 0; display: grid; align-content: start; gap: 8px; }
+.console-admin-page .provider-overview-property dt { color: var(--text-muted); }
+.console-admin-page .provider-overview-property dd { overflow-wrap: anywhere; font-weight: var(--weight-label); }
+.console-admin-page .provider-overview-property:nth-child(3) dd { font-family: var(--font-mono); }
+.console-admin-page .provider-overview-models { display: grid; gap: 3px; }
+.console-admin-page .provider-overview-model { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 12px; border-radius: 3px; }
+.console-admin-page .provider-overview-model:nth-child(odd) { background: var(--surface-subtle); }
+.console-admin-page .provider-overview-model code { min-width: 0; overflow-wrap: anywhere; font-family: var(--font-mono); }
+.console-admin-page .provider-default-model { color: var(--blue-text); }
+.console-admin-page .provider-overview-footer { display: flex; justify-content: flex-start; }
+.console-admin-page .provider-models-link { padding-inline: 0; border: 0; color: var(--blue-text); background: transparent; }
+.console-admin-page :is(.provider-overview-empty, #providerEmptyMessage, #providerSearchEmpty) { padding: 14px 8px; }
+.console-admin-page .provider-statistics { margin: 0; padding: 0; display: grid; gap: 16px; border: 0; background: transparent; }
+.console-admin-page .provider-statistics :is(.panel, .usage-metric-card) { border: 0; border-radius: 6px; background: var(--admin-surface); box-shadow: var(--admin-shadow); }
+.console-admin-page .provider-statistics .panel { padding: 18px; }
+.console-admin-page .usage-dashboard-toolbar { padding: 0; }
+
+/* 编辑器沿用原表单，也使用小圆角与表面层级。 */
+.provider-edit-dialog, #providerAddDialog, #scheduleEditorDialog { --radius: 4px; --radius-lg: 6px; --radius-xl: 6px; }
+.provider-edit-dialog .provider-edit-dialog-card { border: 0; }
+.provider-edit-dialog :is(.provider-edit-dialog-header, .api-config-card-head, .provider-config-tabs, .provider-maintenance, .provider-config-footer) { border: 0; }
+.provider-edit-dialog .provider-edit-dialog-header { background: var(--surface-subtle); }
+.provider-edit-dialog .provider-config-tab[aria-selected="true"] { border: 0; box-shadow: 0 2px 6px -2px rgb(0 0 0 / 16%); }
+.provider-edit-dialog .provider-config-footer { box-shadow: 0 -3px 14px -8px rgb(15 23 42 / 20%); }
+
+/* 来源与工作区共处一个上下文，分类和搜索各自成行。 */
+.console-admin-page .extension-context { padding: 16px; }
+.console-admin-page .extension-source-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 14px; padding: 0; border: 0; background: transparent; }
+.console-admin-page :is(.extension-source-field, .extension-workspace-field) { min-width: 0; width: 100%; }
+.console-admin-page .extension-workspace-field.hidden { display: none; }
+.console-admin-page .extension-source-summary { padding-bottom: 8px; }
+.console-admin-page .extension-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px 0 0; border: 0; }
+.console-admin-page .extension-search-field { max-width: 480px; width: 100%; }
+.console-admin-page .extension-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px 12px; }
+.console-admin-page .extension-list:empty { display: none; }
+.console-admin-page .extension-row { min-height: 76px; contain-intrinsic-size: auto 76px; align-items: center; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 14px; padding: 14px 10px; border: 0; border-radius: 3px; background: transparent; box-shadow: none; }
+.console-admin-page .extension-row:nth-child(even) { background: color-mix(in srgb, var(--surface-subtle) 65%, transparent); }
+.console-admin-page .extension-row:hover { background: var(--surface-subtle); }
+.console-admin-page .extension-visual { width: 28px; height: 28px; border: 0; border-radius: 3px; }
+.console-admin-page .extension-row-actions { align-self: center; }
+.console-admin-page .extension-oauth-config { border: 0; border-radius: 6px; box-shadow: var(--admin-shadow); }
+
+/* 任务列表沿用分页，内部靠留白与交替浅底帮助扫读。 */
+.console-admin-page .schedule-navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.console-admin-page .schedule-summary { gap: 14px; }
+.console-admin-page .schedule-summary span { min-width: 0; padding: 0; background: transparent; }
+.console-admin-page .schedule-tab-panel { padding: 0; }
+.console-admin-page .schedule-toolbar { grid-template-columns: minmax(200px, 1fr) 180px 180px; gap: 12px; padding: 0 0 16px; }
+.console-admin-page #scheduleRunsPanel .schedule-toolbar { grid-template-columns: 180px minmax(200px, 1fr) auto; }
+.console-admin-page .schedule-table-shell { padding: 8px; border: 0; border-radius: 6px; box-shadow: var(--admin-shadow); background: var(--admin-surface); }
+.console-admin-page .schedule-table-header { border: 0; border-radius: 3px; background: var(--surface-subtle); }
+.console-admin-page :is(.schedule-task-row, .schedule-run-row) { padding-block: 12px; border: 0; border-radius: 3px; }
+.console-admin-page :is(.schedule-task-row, .schedule-run-row):nth-child(even) { background: color-mix(in srgb, var(--surface-subtle) 65%, transparent); }
+.console-admin-page .schedule-pager { padding-top: 14px; }
+
+/* 系统页复用管理页顶部 Tab，切换不重建内容和业务控件。 */
+#view-system.console-admin-page { gap: 18px; }
+.console-admin-page .system-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+.console-admin-page .system-navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.console-admin-page .system-tab-list button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.console-admin-page .system-content { min-width: 0; }
+#view-system.console-admin-page .gateway-section-block { padding: 16px; border: 0; border-radius: 6px; background: var(--admin-surface); box-shadow: var(--admin-shadow); }
+#view-system.console-admin-page .gateway-section-heading { grid-column: 1 / -1; padding: 0 0 18px; border: 0; background: transparent; }
+#view-system.console-admin-page .gateway-section-heading > div:first-child { gap: 5px; }
+#view-system.console-admin-page #gatewayConnectionSection { grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.8fr); gap: 18px; }
+#view-system.console-admin-page #gatewayConnectionSection > .panel { padding: 14px; border: 0; border-radius: 4px; background: var(--surface-subtle); }
+#view-system.console-admin-page .connection-pairing-layout { grid-template-columns: minmax(294px, 342px) minmax(0, 1fr); gap: 18px; }
+#view-system.console-admin-page #gatewayConnectionQr { border: 0; border-radius: 4px; }
+#view-system.console-admin-page .connection-primary-url { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+#view-system.console-admin-page .connection-pairing-details .connection-url-item { padding: 10px 8px; border-radius: 3px; background: var(--admin-surface); }
+#view-system.console-admin-page .connection-pairing-details .connection-url-list { gap: 8px; }
+#view-system.console-admin-page .system-grid { gap: 16px; }
+#view-system.console-admin-page :is(.system-monitor-group, .connection-status-panel) { padding: 12px; border-radius: 4px; background: var(--surface-subtle); }
+#view-system.console-admin-page .connection-status-panel { margin-bottom: 16px; }
+#view-system.console-admin-page :is(.server-health-card, .diagnostic-grid > .item-card, .connection-status-item) { background: var(--admin-surface); border: 0; border-radius: 4px; }
+#view-system.console-admin-page .notification-channel-row { padding: 14px 12px; border: 0; border-radius: 4px; background: var(--surface-subtle); }
+#view-system.console-admin-page .notification-channel-list { gap: 8px; }
+#view-system.console-admin-page .approval-section { padding: 14px; border-radius: 4px; background: var(--surface-subtle); }
+#view-system.console-admin-page .approval-group { border: 0; }
+#view-system.console-admin-page .gateway-security-section > .system-approval-section { display: grid; }
+#view-system.console-admin-page .gateway-security-summary::after { content: none; }
+#view-system.console-admin-page :is(#gatewayConnectionSection, #gatewayNotificationSection, #gatewayDiagnosticsSection, #gatewaySecuritySection)[hidden] { display: none; }
+#view-system.console-admin-page .system-session-actions { margin: 0 0 0 auto; padding: 0; border: 0; }
+
+@media (max-width: 1199px) {
+  .console-admin-page .provider-overview-properties { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-system.console-admin-page #gatewayConnectionSection { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .console-admin-page { gap: 14px; padding: 0 0 20px; }
+  .console-admin-page .admin-page-heading { align-items: flex-start; }
+  .console-admin-page .admin-page-actions { justify-content: flex-start; }
+  .console-admin-page .provider-management-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; gap: 6px 10px; }
+  .console-admin-page #modelReasoningTrigger { justify-self: start; }
+  .console-admin-page #apiConfigUpdated { grid-column: 1; }
+  .console-admin-page #addProviderButton { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .console-admin-page .provider-config-workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .console-admin-page .provider-strip { max-height: 260px; }
+  .console-admin-page .provider-strip-item { flex-wrap: nowrap; }
+  .console-admin-page .provider-strip-main { flex: 1 1 auto; padding: 10px; }
+  .console-admin-page .provider-strip-item > .provider-toggle { width: auto; padding: 6px 10px; gap: 8px; }
+  .console-admin-page .provider-overview { padding: 16px; gap: 16px; }
+  .console-admin-page .provider-overview-properties { gap: 14px; }
+  .console-admin-page .extension-source-bar { grid-template-columns: minmax(0, 1fr); }
+  .console-admin-page .extension-source-summary { padding: 0; }
+  .console-admin-page .extension-list { padding: 4px 8px; }
+  .console-admin-page .extension-row { grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 14px 8px; }
+  .console-admin-page .extension-visual { width: 24px; height: 24px; }
+  .console-admin-page .extension-row-actions { grid-column: 2; justify-content: flex-start; flex-wrap: wrap; }
+  .console-admin-page .schedule-toolbar,
+  .console-admin-page #scheduleRunsPanel .schedule-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .console-admin-page .schedule-toolbar .schedule-search-field { grid-column: 1 / -1; }
+  .console-admin-page .system-workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #view-system.console-admin-page .gateway-section-block { padding: 14px; }
+  #view-system.console-admin-page .connection-pairing-layout { grid-template-columns: minmax(0, 1fr); }
+  #view-system.console-admin-page .connection-qr-block { justify-items: start; }
+  #view-system.console-admin-page .system-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (any-pointer: coarse) {
+  .console-admin-page :is(.admin-tabs button, .extension-tabs button, .schedule-tabs button, .system-navigation button[role="tab"], .ghost-button, .primary-button, .icon-button) { min-height: 44px; }
+  .console-admin-page .provider-strip-item > .provider-toggle { min-height: 44px; }
+}
+
+/* Provider 设置直接嵌入右栏，只维护一份表单；用留白和轻阴影区分操作区。 */
+.console-admin-page .provider-settings-workspace { align-self: start; min-width: 0; }
+.console-admin-page .provider-strip-main { padding: 12px 10px; }
+.provider-settings[hidden], .provider-add-inline.hidden { display: none; }
+.provider-settings .api-config-detail { margin: 0; min-width: 0; }
+.provider-settings .api-config-card { padding: 0; margin: 0; border: 0; box-shadow: none; background: transparent; gap: 0; }
+.provider-settings .api-config-card-head { padding: 20px; border: 0; gap: 12px; flex-wrap: wrap; }
+.provider-settings .api-config-card-head h3 { overflow-wrap: anywhere; }
+.provider-settings .api-config-card-head-actions { flex-wrap: wrap; gap: 12px; }
+.provider-settings .provider-toggle { padding: 0; }
+.provider-settings .api-config-form { gap: 0; min-width: 0; }
+.provider-settings .provider-config-layout { grid-template-columns: minmax(0, 1fr); }
+.provider-settings .provider-config-tabs { flex-direction: row; flex-wrap: wrap; width: fit-content; max-width: calc(100% - 40px); gap: 4px; padding: 3px; margin: 0 20px; border: 0; border-radius: 4px; }
+.provider-settings .provider-config-tab { min-height: 32px; padding: 6px 12px; border: 0; gap: 6px; }
+.provider-settings .provider-config-tab-icon { display: none; }
+.provider-settings .provider-config-tab[aria-selected="true"] { color: var(--text); box-shadow: 0 2px 6px -2px rgb(0 0 0 / 16%); }
+.provider-settings .provider-config-panel { padding: 20px; overflow: visible; scrollbar-gutter: auto; }
+.provider-settings .provider-connection-fields, .provider-settings .provider-config-section { display: grid; gap: 14px; min-width: 0; }
+.provider-settings .provider-connection-fields > .form-group-title { display: none; }
+.provider-settings .api-form-grid { gap: 16px; }
+.provider-settings .api-form-grid > label { align-content: start; }
+.provider-settings .provider-local-actions { margin-top: 16px; gap: 10px; flex-wrap: wrap; }
+.provider-settings .provider-config-section { padding: 0; margin: 0; border: 0; }
+.provider-settings .provider-maintenance { margin-top: 20px; padding: 16px; justify-items: start; border: 0; border-radius: 4px; background: var(--surface-subtle); }
+.provider-settings .provider-config-footer { border: 0; padding: 14px 20px; box-shadow: 0 -3px 14px -8px rgb(15 23 42 / 20%); border-radius: 0 0 6px 6px; }
+.provider-settings .api-config-actions { justify-content: flex-end; flex-wrap: wrap; }
+.provider-settings .ghost-button { background: var(--surface-subtle); }
+.provider-settings .ghost-button.danger-text { background: var(--red-soft); color: var(--red-text); }
+.provider-settings .provider-config-empty { padding: 24px; }
+.provider-add-inline .provider-add-dialog-card { width: 100%; max-height: none; padding: 20px; border: 0; border-radius: 6px; background: transparent; box-shadow: none; }
+.provider-add-inline .provider-add-dialog-header { border: 0; }
+.provider-add-inline .provider-add-option { border: 0; border-radius: 4px; box-shadow: 0 2px 8px -4px rgb(15 23 42 / 22%); background: var(--surface-subtle); }
+.provider-add-inline .provider-add-option:hover { background: var(--admin-selected); }
+.provider-add-inline .provider-add-option-mark { border-radius: 4px; }
+.provider-add-inline .provider-add-dialog-footer { border: 0; }
+@media (max-width: 760px) {
+  .provider-settings .api-config-card-head, .provider-settings .provider-config-panel { padding: 16px 12px; }
+  .provider-settings .provider-config-tabs { margin-inline: 12px; max-width: calc(100% - 24px); }
+  .provider-settings .provider-config-tab { flex: initial; }
+  .provider-settings .api-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .provider-settings .provider-config-footer { padding: 12px; }
+  .provider-add-inline .provider-add-dialog-card { padding: 16px 12px; }
+  .provider-add-inline .provider-add-option-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.codex-import-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: 85vh;
+  overflow: auto;
+  color: inherit;
+  border: 1px solid var(--claw-edge);
+  border-radius: var(--claw-dialog-radius, 14px);
+  background: var(--chat-paper, var(--card));
+  box-shadow: var(--claw-dialog-shadow);
+}
+.codex-import-dialog::backdrop { background: var(--claw-scrim); }
+.codex-import-dialog [hidden] { display: none; }
+.codex-import-dialog :is(select, textarea) { max-width: 100%; }
+.codex-import-dialog p { overflow-wrap: anywhere; }
+
+
+/* 可选运行时状态与按需安装/更新条：未安装时提醒启用，已安装时紧凑展示版本号与更新入口。 */
+.provider-runtime-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, var(--border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--amber-soft), transparent 30%);
+}
+.provider-runtime-banner.is-installed {
+  border-color: var(--border);
+  background: var(--surface-subtle);
+}
+.provider-runtime-banner.hidden,
+.provider-runtime-banner .hidden { display: none; }
+.provider-runtime-banner-text {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+.provider-runtime-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.provider-runtime-install-btn,
+.provider-runtime-check-btn { flex: 0 0 auto; white-space: nowrap; }

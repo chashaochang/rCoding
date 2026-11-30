@@ -1,0 +1,47 @@
+/* 保留流水、计划和图片轨道已有的网格线。工具只借用标签行右端，不新建标题行。 */
+.session-detail-pane:has(> .session-detail:not(.hidden)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(44px, max-content) 0 0 0 minmax(0, 1fr) auto;
+  & > :not(.session-tabs,.session-detail), & .session-detail > :not(.session-tool-dock) { grid-column: 1 / -1; }
+  & .session-tabs { grid-area: 1 / 1; align-items: center; padding-block: 0; }
+}
+.session-tool-dock {
+  position: relative; grid-area: 1 / 2; z-index: 7; align-self: center;
+  display: flex; align-items: center; height: 0; min-width: 0; margin-inline: 4px 10px;
+}
+.session-tool-dock .session-detail-actions, #sessionToolDockToggle {
+  border: 1px solid var(--claw-edge); border-radius: var(--claw-menu-radius);
+  box-shadow: var(--claw-menu-shadow); background: var(--card);
+}
+.session-tool-dock .session-detail-actions {
+  position: relative; display: flex; flex: none; flex-wrap: nowrap; align-items: center; width: max-content;
+  gap: 2px; padding: 2px; margin: 0;
+}
+#sessionToolDockToggle { display: none; }
+.session-tool-dock :is(.session-message-filter-control,.session-message-search-control,.session-message-search-control.is-open) {
+  position: static; flex: none; width: auto;
+}
+.session-tool-dock .session-message-search-control.is-open .session-message-search-toggle { display: inline-grid; background: var(--surface-active); }
+.session-tool-dock :is(.session-message-filter-menu,.session-message-search-panel) {
+  position: absolute; inset: calc(100% + 5px) 0 auto auto; margin: 0; max-width: calc(100vw - 12px);
+}
+.session-tool-dock .session-message-search-panel { width: min(340px, calc(100vw - 12px)); }
+.session-drawer:not([data-tool="details"]) .session-branch-source { display: none; }
+.session-message-stream > .session-pending-banner { width: fit-content; max-width: 100%; margin: 0 0 4px auto; }
+@media (max-width: 600px) {
+  .session-detail-pane:has(> .session-detail:not(.hidden)) { grid-template-rows: minmax(52px, max-content) 0 0 0 minmax(0, 1fr) auto; }
+  .session-tool-dock { margin-inline: 2px 4px; }
+  #sessionToolDockToggle { position: relative; display: inline-grid; width: 44px; height: 44px; }
+  .session-tool-dock:has(#sessionPendingToggle:not(.hidden)) #sessionToolDockToggle::after {
+    content: ""; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+  }
+  .session-tool-dock .session-detail-actions {
+    position: absolute; inset: 28px 0 auto auto; gap: 0; padding: 2px; max-width: calc(100vw - 4px);
+    justify-content: end; flex-wrap: wrap;
+  }
+  #sessionToolDockToggle[aria-expanded="false"] + .session-detail-actions { display: none; }
+  .session-detail-pane:has(#sessionToolDockToggle[aria-expanded="true"]) .session-tool-layer { inset-block-start: 58px; }
+}
+@media (max-width: 319px) {
+  .session-detail-pane:has(#sessionToolDockToggle[aria-expanded="true"]) .session-tool-layer { inset-block-start: 103px; }
+}

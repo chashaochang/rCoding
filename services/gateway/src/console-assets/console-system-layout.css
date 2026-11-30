@@ -1,0 +1,188 @@
+/* 系统页按任务分区，复用原控件与状态；不影响其他管理页。 */
+#view-system { gap: 12px; }
+#view-system > .form-error:empty { display: none; }
+#view-system .gateway-section-block { border-radius: 10px; }
+#view-system .gateway-section-heading { min-height: 38px; padding: 6px 10px; gap: 6px 12px; }
+#view-system .gateway-section-heading > div:first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+}
+#view-system .gateway-section-heading .subtle { margin: 0; }
+#view-system .panel-heading { align-items: center; gap: 6px 12px; }
+#view-system .panel-heading h2 { margin: 0; }
+#view-system .panel-heading > div:first-child { min-width: 0; }
+#view-system .gateway-section-block > .panel { margin: 0; background: transparent; border-radius: 0; }
+#view-system .gateway-section-block > .system-grid { padding: 0; }
+#view-system .gateway-section-block .system-drawer { background: transparent; border-radius: 0; }
+#view-system .relay-access-details { background: transparent; border-radius: 0; padding-inline: 0; }
+#view-system .server-health-card,
+#view-system .diagnostic-grid > .item-card { min-height: 0; }
+#view-system .notification-channel-list > .empty-state { padding: 10px; background: transparent; }
+
+/* 中继是短配置，扫码连接需要完整二维码和地址列，不再机械地各占一半。 */
+#view-system #gatewayConnectionSection { display: grid; grid-template-columns: minmax(0, 1fr); }
+#view-system #gatewayConnectionSection > .panel { align-content: start; margin: 0; padding: 10px; }
+#view-system #gatewayConnectionSection > .panel + .panel { border: 0; }
+#view-system .relay-access-heading { flex-wrap: wrap; }
+#view-system .relay-access-controls { flex-wrap: wrap; gap: 6px; }
+#view-system .relay-access-details { gap: 6px; padding-top: 6px; }
+#view-system .relay-access-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+#view-system .relay-access-grid > div { grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 6px 0; align-items: baseline; }
+#view-system .relay-access-grid strong { text-align: right; }
+#view-system .connection-pairing-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#view-system .connection-pairing-details .connection-url-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+#view-system .connection-primary-url { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 10px; }
+#view-system .connection-pairing-details .connection-url-item { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; gap: 8px; }
+#view-system .connection-pairing-details .connection-url-item > span { grid-column: 1; }
+#view-system .connection-pairing-details .connection-url-item > strong { grid-column: 2; min-width: 0; }
+#view-system .connection-pairing-details .connection-url-item > .connection-download-actions { grid-column: 3; grid-row: 1; }
+
+/* 授权数字是辅助读数，不再做大块统计卡；两个业务列表保持各自操作。 */
+#view-system .system-approval-section { grid-template-columns: minmax(0, 1fr); padding: 8px 10px 10px; gap: 10px; }
+#view-system .approval-page-heading { grid-column: 1 / -1; padding: 0 0 6px; }
+#view-system .approval-stats { display: flex; flex-wrap: wrap; min-width: 0; gap: 4px 16px; }
+#view-system .approval-stat { display: flex; align-items: baseline; gap: 6px; padding: 0; background: transparent; }
+#view-system .approval-section { min-width: 0; margin: 0; container: approval-list / inline-size; }
+#view-system .approval-section-heading { align-items: center; gap: 8px; }
+#view-system .approval-section-heading > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+#view-system .approval-section-heading p { margin: 0; }
+#view-system .approval-group-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 8px; background: transparent; }
+#view-system .approval-row {
+  grid-template-columns: minmax(0, 1fr); align-content: start; gap: 3px;
+  min-height: 0; padding: 7px 9px; border-radius: 5px;
+}
+#view-system .approval-row-meta, #view-system .approval-row-scope {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0;
+}
+#view-system .approval-row :is(.approval-row-title, .approval-row-command, .approval-row-type,
+  .approval-row-source, .approval-row-time, .approval-group-title, .approval-group-path, .tag) {
+  display: block; max-width: 100%; white-space: normal; overflow: visible; overflow-wrap: anywhere;
+  -webkit-line-clamp: unset; text-overflow: clip;
+}
+#view-system .approval-row .approval-row-command { white-space: pre-wrap; }
+#view-system .approval-row-time { margin-inline-start: auto; }
+#view-system .approval-empty-row { grid-column: 1 / -1; }
+@container approval-list (min-width: 640px) {
+  #view-system #approvalRulesList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#view-system .approval-group-list > .empty-state { padding: 10px; }
+
+/* 通知标题、渠道摘要与接入操作共用一条工具栏，条件绑定面板仍由业务控制。 */
+#view-system .system-notification-section { margin-top: 0; }
+#view-system .notification-channel-toolbar-actions { flex-wrap: wrap; gap: 6px; }
+#view-system .notification-channel-row { background: var(--surface-subtle); border: 0; border-radius: 8px; }
+#view-system .notification-channel-list { gap: 6px; }
+
+/* 状态卡以浅底和留白分组，读数优先，说明完整换行，不靠密集边线分隔。 */
+#view-system .connection-status-panel { gap: 4px; }
+#view-system .connection-status-grid { grid-template-columns: minmax(0, 1fr); gap: 4px 20px; }
+#view-system .system-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+#view-system .system-drawer { min-width: 0; }
+#view-system .system-session-actions { padding: 6px 0; }
+
+#view-system .gateway-section-heading,
+#view-system .gateway-section-block > .panel,
+#view-system .gateway-section-block > .system-grid,
+#view-system .system-drawer,
+#view-system .relay-access-details,
+#view-system .relay-access-grid > div,
+#view-system .connection-url-item,
+#view-system .connection-status-item,
+#view-system .approval-group-list { border: 0; }
+#view-system .gateway-section-block > .system-grid { padding: 0 4px 6px; }
+#view-system .system-health-grid,
+#view-system .diagnostic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#view-system .system-health-risks { gap: 8px; }
+#view-system .server-health-card,
+#view-system .diagnostic-grid > .item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+}
+#view-system .server-health-card > .row-between,
+#view-system .diagnostic-grid > .item-card > .row-between {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+#view-system .server-health-card .item-title,
+#view-system .diagnostic-grid .item-title { color: var(--text-muted); white-space: normal; }
+#view-system .server-health-card .tag,
+#view-system .diagnostic-grid .tag {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--font-size-section);
+  line-height: var(--line-height-section);
+  font-weight: var(--weight-title);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#view-system .server-health-card > .item-meta,
+#view-system .diagnostic-grid > .item-card > .item-meta {
+  margin: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+/* 异常保留颜色和文字标识，不用满卡红底干扰正常读数。 */
+#view-system .server-health-card.risk .tag,
+#view-system .diagnostic-grid > .item-card.risk .tag { color: var(--red-text); }
+#view-system .server-health-card.attention .tag,
+#view-system .diagnostic-grid > .item-card.attention .tag { color: var(--amber-text); }
+/* 监控始终可见，普通标题不再显示加减号或占用可点击折叠区域。 */
+#view-system .system-monitor-group { min-width: 0; }
+#view-system .system-monitor-heading {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: var(--font-size-section);
+  line-height: var(--line-height-section);
+  font-weight: var(--weight-title);
+}
+#view-system .system-monitor-group > :not(.system-monitor-heading) { padding: 0 10px 10px; }
+/* 覆盖旧details的:not([open])隐藏规则，普通section始终显示服务读数。 */
+#view-system .connection-status-panel > .connection-status-grid { display: grid; }
+#view-system .connection-status-grid { padding-block: 4px; }
+#view-system .connection-status-item { padding: 8px 10px; border-radius: 8px; background: var(--surface-subtle); }
+
+@media (min-width: 761px) {
+  #view-system .connection-pairing-layout { grid-template-columns: minmax(294px, 342px) minmax(0, 1fr); }
+  #view-system .connection-status-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #view-system .system-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #view-system .system-drawer + .system-drawer { border: 0; }
+}
+@media (min-width: 1200px) {
+  #view-system #gatewayConnectionSection { grid-template-columns: minmax(280px, 0.8fr) minmax(0, 2fr); }
+  #view-system #gatewayConnectionSection > .panel + .panel { border: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  #view-system .notification-channel-row { min-height: 42px; padding: 6px 10px; }
+  #view-system .notification-channel-toolbar-actions button { min-height: 28px; }
+}
+@media (any-pointer: coarse) {
+  #view-system .gateway-disclosure-button { min-width: 44px; min-height: 44px; }
+  #view-system .gateway-security-summary,
+  #view-system .system-drawer summary,
+  #view-system .notification-channel-toolbar-actions button { min-height: 44px; }
+}
+@media (max-width: 760px) {
+  #view-system .connection-pairing-details .connection-url-item { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; }
+  #view-system .connection-pairing-details .connection-url-item > strong { grid-column: 1; }
+  #view-system .connection-pairing-details .connection-url-item > .connection-download-actions { grid-column: 2; grid-row: 1 / 3; }
+}

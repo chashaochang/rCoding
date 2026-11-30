@@ -1,0 +1,53 @@
+name: Bug Report / 问题反馈
+description: 报告 rCodex Gateway、App、Desktop、Relay 或插件的异常问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！请勿在日志或截图中包含真实密码、API Key、Token 或内网敏感凭据。
+        Please sanitize any passwords, API keys, tokens, or private secrets before posting.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / 受影响模块
+      options:
+        - Gateway (@rcodex-lab/gateway)
+        - Web Console
+        - Mobile App (Android)
+        - Mobile App (iOS)
+        - Desktop (Windows / macOS)
+        - Relay Service
+        - Feishu Plugin
+        - ESP32 Board
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions & Environment / 版本与运行环境
+      placeholder: "e.g. Gateway 1.5.51 (Ubuntu 24.04 / Node 22), Mobile 1.5.50 (Android 15)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug / 问题描述
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs / 脱敏后的日志
+      render: text

@@ -1,0 +1,50 @@
+services:
+  gateway:
+    image: ${RCODEX_GATEWAY_IMAGE}
+    container_name: ${RCODEX_CONTAINER_NAME}
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT}:${GATEWAY_PORT}"
+    environment:
+      GATEWAY_HOST: 0.0.0.0
+      GATEWAY_PORT: ${GATEWAY_PORT}
+      GATEWAY_NAME: ${GATEWAY_NAME}
+      GATEWAY_VERSION: ${GATEWAY_VERSION}
+      GATEWAY_DATA_DIR: /app/data
+      GATEWAY_ALLOWED_PATHS: ${GATEWAY_ALLOWED_PATHS}
+      GATEWAY_UPDATE_MANIFEST_URL: ${GATEWAY_UPDATE_MANIFEST_URL}
+      GATEWAY_AUTH_USERNAME: ${GATEWAY_AUTH_USERNAME}
+      GATEWAY_AUTH_PASSWORD: ${GATEWAY_AUTH_PASSWORD}
+      GATEWAY_AUTH_TOKEN: ${GATEWAY_AUTH_TOKEN}
+      CODEX_COMMAND: codex
+      CODEX_APP_SERVER_PORT: ${CODEX_APP_SERVER_PORT}
+      CODEX_APP_SERVER_STARTUP_TIMEOUT_MS: ${CODEX_APP_SERVER_STARTUP_TIMEOUT_MS}
+      CODEX_AVAILABLE_MODELS: ${CODEX_AVAILABLE_MODELS}
+      GATEWAY_ENABLE_CLAUDE_CODE: ${GATEWAY_ENABLE_CLAUDE_CODE}
+      CLAUDE_COMMAND: ${CLAUDE_COMMAND}
+      CLAUDE_HOME: /root/.claude
+      CLAUDE_DEFAULT_MODEL: ${CLAUDE_DEFAULT_MODEL}
+      CLAUDE_AVAILABLE_MODELS: ${CLAUDE_AVAILABLE_MODELS}
+      CLAUDE_PERMISSION_MODE: ${CLAUDE_PERMISSION_MODE}
+      CLAUDE_AUTO_APPROVE: ${CLAUDE_AUTO_APPROVE}
+    volumes:
+      - ${RCODEX_GATEWAY_DATA_HOST_PATH}:/app/data
+      # /root/.codex 使用 Linux named volume 承载 Codex SQLite 运行态，避免 Windows bind mount 上的 disk I/O error。
+      # 只把宿主机 Codex 登录态和 sessions 单独挂入，确保 rCodex 仍能读取 CLI / VS Code 会话。
+      - rcodex-codex-home:/root/.codex
+      - ${RCODEX_CODEX_HOME_HOST_PATH}/sessions:/root/.codex/sessions
+      - ${RCODEX_CODEX_HOME_HOST_PATH}/auth.json:/root/.codex/auth.json
+      - ${RCODEX_CODEX_HOME_HOST_PATH}/config.toml:/root/.codex/config.toml
+      - ${RCODEX_CODEX_HOME_HOST_PATH}/version.json:/root/.codex/version.json
+      - ${RCODEX_CODEX_HOME_HOST_PATH}/installation_id:/root/.codex/installation_id
+      - ${RCODEX_CODEX_HOME_HOST_PATH}/.codex-global-state.json:/root/.codex/.codex-global-state.json
+      - ${RCODEX_CLAUDE_HOME_HOST_PATH}:/root/.claude
+      - ${RCODEX_WORKSPACE_HOST_PATH}:${RCODEX_WORKSPACE_CONTAINER_PATH}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:${GATEWAY_PORT}/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  rcodex-codex-home:

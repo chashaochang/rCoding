@@ -1,0 +1,118 @@
+/* 来源是导航，工作区是上下文；过滤与刷新保持在同一条工具栏。 */
+#view-extensions .extension-context { display: grid; gap: 14px; padding: 0; min-width: 0; }
+#view-extensions .extension-source-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+#view-extensions .extension-source-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding: 4px;
+}
+#view-extensions .extension-source-button {
+  flex: 0 0 auto;
+  max-width: 280px;
+  min-height: 36px;
+  padding: 8px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+#view-extensions .extension-source-button:hover { background: var(--surface-subtle); }
+#view-extensions .extension-source-button[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: var(--weight-title);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow);
+}
+#view-extensions .extension-source-button[aria-disabled="true"] { cursor: progress; }
+#view-extensions .extension-workspace-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  max-width: 280px;
+  min-width: 0;
+}
+#view-extensions .extension-workspace-field.hidden { display: none; }
+#view-extensions .extension-workspace-field .themed-select { width: auto; min-width: 0; }
+#view-extensions .extension-workspace-field .themed-select-trigger {
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 6px;
+}
+#view-extensions .extension-workspace-field .themed-select-trigger:hover { background: var(--surface-subtle); }
+#view-extensions .extension-context-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--text-muted);
+}
+#view-extensions .extension-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+#view-extensions .extension-tabs { align-self: center; }
+#view-extensions .extension-tool-actions { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; }
+#view-extensions .extension-search-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: clamp(180px, 23vw, 300px);
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow);
+}
+#view-extensions .extension-search-field:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+#view-extensions .extension-search-field input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#view-extensions .extension-search-field input:focus { outline: none; box-shadow: none; }
+#view-extensions .extension-refresh-button { min-height: 36px; width: 36px; padding: 8px; border: 0; background: transparent; }
+#view-extensions .extension-source-summary { justify-content: flex-start; padding: 0 4px; gap: 8px; }
+#view-extensions .extension-category-status { padding-left: 0; }
+#view-extensions #extensionSummary { margin-left: auto; }
+@media (max-width: 760px) {
+  #view-extensions .extension-source-bar { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #view-extensions .extension-workspace-field { justify-self: start; max-width: 100%; padding-inline: 4px; }
+  #view-extensions .extension-tool-actions { flex: 1 1 100%; margin-left: 0; }
+  #view-extensions .extension-search-field { flex: 1; width: auto; max-width: none; }
+}
+@media (any-pointer: coarse) {
+  #view-extensions :is(.extension-source-button, .extension-workspace-field .themed-select-trigger, .extension-search-field input, .extension-refresh-button) { min-height: 44px; }
+  #view-extensions .extension-refresh-button { width: 44px; }
+}

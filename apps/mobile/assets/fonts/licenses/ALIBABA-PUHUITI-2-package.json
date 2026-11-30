@@ -1,0 +1,31 @@
+{
+  "name": "@fontpkg/alibaba-pu-hui-ti-2-0",
+  "version": "2.0.2",
+  "description": "Font package for 阿里巴巴普惠体 2.0",
+  "keywords": [
+    "font",
+    "fonts",
+    "alibaba-pu-hui-ti-2-0",
+    "阿里巴巴普惠体 2.0"
+  ],
+  "license": "SEE LICENSE IN README.md",
+  "files": [
+    "AlibabaPuHuiTi-2-75-SemiBold.ttf",
+    "AlibabaPuHuiTi-2-35-Thin.ttf",
+    "AlibabaPuHuiTi-2-85-Bold.ttf",
+    "AlibabaPuHuiTi-2-65-Medium.ttf",
+    "AlibabaPuHuiTi-2-45-Light.ttf",
+    "AlibabaPuHuiTi-2-95-ExtraBold.ttf",
+    "AlibabaPuHuiTi-2-55-Regular.ttf",
+    "AlibabaPuHuiTi-2-105-Heavy.ttf",
+    "AlibabaPuHuiTi-2-115-Black.ttf"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/fontpkg"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

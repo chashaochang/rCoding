@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability / 安全漏洞私密上报
+    url: https://github.com/liu-x-x-lab/rcodex/security/advisories/new
+    about: 请通过 Security Advisories 私密上报安全漏洞，勿在公开 Issue 披露。

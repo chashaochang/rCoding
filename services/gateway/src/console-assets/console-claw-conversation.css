@@ -1,0 +1,203 @@
+/* OpenClaw 2026.11.5 的 Claw 主题图，许可随同目录的 OpenClaw-background-LICENSE.txt 分发。 */
+:root[data-theme="openclaw"] {
+  --chat-canvas: #f8f8f8; --chat-list: #f4f4f4; --chat-rail: #f0f0f0; --chat-paper: #fbfbfb;
+  --chat-ink: #353535; --chat-secondary: #575757; --chat-muted: #686868;
+  --chat-edge: rgb(0 0 0 / 6%); --chat-rule: rgb(0 0 0 / 3%); --chat-selected: #e6e6e6;
+  --chat-hover: #ebebeb; --chat-accent: #bc4331;
+  --chat-pattern: url("./claw-light.webp");
+  --chat-side-shadow: 1px 0 0 rgb(0 0 0 / 4%), 3px 0 8px -5px rgb(0 0 0 / 18%);
+  --chat-hover-shadow: inset 0 0 0 1px rgb(0 0 0 / 4%);
+  --chat-selection-shadow: inset 0 0 0 1px rgb(0 0 0 / 5%), inset 0 1px 0 rgb(255 255 255 / 65%), 0 1px 2px rgb(0 0 0 / 9%);
+  --chat-list-overlay-shadow: 1px 0 var(--chat-edge), 5px 0 18px -6px rgb(0 0 0 / 21%);
+  --chat-input-shadow: 0 0 0 1px #0000000f, 0 1px 2px -1px #0000000f, 0 2px 4px #0000000a;
+  --chat-popup-shadow: 0 4px 12px #3c2a1812;
+}
+:root[data-theme="openclaw"][data-resolved-theme="dark"] {
+  --chat-canvas: #1b1b1b; --chat-list: #202020; --chat-rail: #242424; --chat-paper: #292929;
+  --chat-ink: #e6e6e6; --chat-secondary: #ccc; --chat-muted: #a7a7a7;
+  --chat-edge: rgb(255 255 255 / 9%); --chat-rule: rgb(255 255 255 / 6%); --chat-selected: #363636;
+  --chat-hover: #2a2a2a; --chat-accent: #ee8a76; --chat-pattern: url("./claw-dark.webp");
+  --chat-side-shadow: 1px 0 0 #ffffff0c, 3px 0 8px -4px #0006;
+  --chat-hover-shadow: inset 0 0 0 1px #ffffff0d;
+  --chat-selection-shadow: inset 0 0 0 1px #ffffff14, inset 0 1px 0 #ffffff0a, 0 1px 3px #0004;
+  --chat-list-overlay-shadow: 1px 0 var(--chat-edge), 5px 0 18px -5px #0008;
+  --chat-input-shadow: 0 0 0 1px #ffffff15, 0 2px 4px #0004;
+  --chat-popup-shadow: 0 4px 16px #0000004d;
+}
+
+:root[data-theme="openclaw"] .session-workbench {
+  --text: var(--chat-ink); --text-secondary: var(--chat-secondary); --text-muted: var(--chat-muted);
+  --console-content: var(--chat-canvas); --surface-section: var(--chat-paper); --card: var(--chat-paper);
+  --surface-subtle: var(--chat-list); --surface-active: var(--chat-selected); --claw-edge: var(--chat-edge);
+  --claw-menu-shadow: var(--chat-popup-shadow); --primary: var(--chat-accent);
+  gap: 0;
+}
+:root[data-theme="openclaw"] .session-detail-pane {
+  background: var(--chat-canvas);
+}
+:root[data-theme="openclaw"] .session-detail-pane::before {
+  /* 原图以整窗为画布，再由会话区裁切；否则曲线会横移半个侧栏宽。 */
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 0 auto auto; width: 100vw; height: 100dvh; background: var(--chat-pattern) center top / cover no-repeat;
+}
+:root[data-theme="openclaw"] .session-detail-pane :is(.session-tabs, .session-detail-header, .session-message-stream, .session-input-bar) {
+  background: transparent; border: 0; box-shadow: none;
+}
+:root[data-theme="openclaw"] .session-list-pane {
+  border: 0; background: var(--chat-list); box-shadow: var(--chat-side-shadow);
+}
+:root[data-theme="openclaw"] .session-list-toolbar {
+  background: transparent; box-shadow: none; border-bottom: 0; min-height: 44px; padding: 6px 14px 6px 16px;
+}
+:root[data-theme="openclaw"] .session-list-toolbar-title { font-size: var(--font-size-section); font-weight: 500; color: var(--chat-secondary); }
+:root[data-theme="openclaw"] .session-list { padding: 0 12px 12px; }
+:root[data-theme="openclaw"] .session-list-pane :is(.session-primary-section, .session-primary-head, .session-workspace-head) {
+  border: 0; background: transparent; box-shadow: none; letter-spacing: 0;
+}
+:root[data-theme="openclaw"] .session-primary-head { padding: 5px 8px; color: var(--chat-secondary); }
+:root[data-theme="openclaw"] .session-primary-icon { stroke: var(--chat-muted); }
+:root[data-theme="openclaw"] .session-list-pane .session-list-row {
+  min-width: 0; border: 0; background: transparent; border-radius: 6px; box-shadow: none;
+}
+@media (hover: hover) {
+  :root[data-theme="openclaw"] .session-list-pane :is(.session-list-row,.session-workspace-head,.session-primary-head):hover {
+    background: var(--chat-hover); box-shadow: var(--chat-hover-shadow);
+  }
+  :root[data-theme="openclaw"] .session-list-row:hover .session-list-title-row { padding-inline-end: 25px; }
+}
+:root[data-theme="openclaw"] .session-list-pane .session-list-row.active {
+  background: var(--chat-selected); box-shadow: var(--chat-selection-shadow);
+}
+:root[data-theme="openclaw"] .session-list-row:has(:focus-visible) {
+  outline: 2px solid var(--chat-accent); outline-offset: -2px;
+}
+:root[data-theme="openclaw"] .session-list-card:focus-visible { outline: none; }
+:root[data-theme="openclaw"] .session-list-card { min-height: 34px; padding: 5px 9px; }
+:root[data-theme="openclaw"] .session-list-title-row { gap: 8px; }
+:root[data-theme="openclaw"] .session-list-title-row > :not(strong) { order: 1; }
+:root[data-theme="openclaw"] .session-list-row:has(:focus-visible) .session-list-title-row { padding-inline-end: 25px; }
+:root[data-theme="openclaw"] .session-list-title-row strong { color: var(--chat-secondary); font-size: var(--font-size-content); font-weight: 450; }
+:root[data-theme="openclaw"] .session-list-row.active .session-list-title-row strong { color: var(--chat-ink); font-weight: 600; }
+:root[data-theme="openclaw"] .session-list-action-button { background: transparent; }
+:root[data-theme="openclaw"] .session-list-action-button:is(:hover,[aria-expanded="true"]) { background: var(--chat-selected); }
+:root[data-theme="openclaw"] .session-workspace-head { padding-block: 4px; border-radius: 5px; }
+:root[data-theme="openclaw"] .session-workspace-path { padding-inline-start: 21px; }
+:root[data-theme="openclaw"] .session-workspace-head:focus-visible { outline: 2px solid var(--chat-accent); }
+
+:root[data-theme="openclaw"] .session-message-list,
+:root[data-theme="openclaw"] .session-history-control { width: min(780px, 100%); margin-inline: auto; }
+:root[data-theme="openclaw"] .session-message-stream { scrollbar-gutter: auto; }
+:root[data-theme="openclaw"] .session-pending-banner {
+  justify-self: end; justify-content: end; gap: 6px; margin: 2px 14px 0; padding: 0;
+  border: 0; color: var(--chat-secondary); background: transparent; font-size: var(--font-size-meta); font-weight: 450;
+}
+:root[data-theme="openclaw"] .session-pending-banner button {
+  padding-inline: 6px; border: 0; color: var(--chat-accent); background: transparent;
+}
+:root[data-theme="openclaw"] .session-pending-banner button:hover { background: var(--chat-hover); }
+:root[data-theme="openclaw"] .session-message.assistant :is(.session-message-bubble,.markdown-content),
+:root[data-theme="openclaw"] .session-stage-assistant :is(.session-message-bubble,.markdown-content) { width: 100%; }
+:root[data-theme="openclaw"] .session-message :is(.markdown-content, .session-message-bubble) {
+  font-size: var(--font-size-section); line-height: 1.5; color: var(--chat-ink); letter-spacing: 0;
+}
+:root[data-theme="openclaw"] .session-message .markdown-content h2 {
+  font-size: var(--font-size-reading-h1); line-height: 1.3; margin-block: 1.15em .6em;
+}
+:root[data-theme="openclaw"] .session-message .markdown-content :is(h1,h2,h3,strong,b) { color: inherit; font-weight: 650; }
+:root[data-theme="openclaw"] .session-message .markdown-table-wrap {
+  margin-block: 12px 24px; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+:root[data-theme="openclaw"] .session-message .markdown-content table {
+  width: 100%; min-width: 100%; border: 0; color: inherit; background: transparent; font-size: var(--font-size-content);
+}
+:root[data-theme="openclaw"] .session-message .markdown-content :is(th,td) {
+  padding: 12px 10px; border: 0; border-bottom: 1px solid var(--chat-rule); background: transparent;
+  line-height: var(--line-height-content); text-align: start;
+}
+:root[data-theme="openclaw"] .session-message .markdown-content th { border-color: color-mix(in srgb, var(--chat-ink) 17%, transparent); }
+:root[data-theme="openclaw"] .session-message .markdown-content tr > :first-child { padding-inline-start: 0; }
+:root[data-theme="openclaw"] .session-message .markdown-content tbody tr:last-child td { border: 0; }
+:root[data-theme="openclaw"] .session-input-bar { padding: 6px 28px 16px; }
+:root[data-theme="openclaw"] .session-input-bar > :is(.session-agent-panel,.session-quick-prompts,.session-quick-prompt-form,.session-input-box) { width: 100%; max-width: 780px; margin-inline: auto; }
+:root[data-theme="openclaw"] .session-input-box {
+  min-height: 88px; padding: 4px 6px; gap: 0; border: 1px solid transparent; border-radius: 20px;
+  color: var(--chat-ink); background: var(--chat-paper); box-shadow: var(--chat-input-shadow);
+}
+:root[data-theme="openclaw"] .session-input-box:focus-within { border-color: color-mix(in srgb, var(--chat-ink) 23%, transparent); }
+:root[data-theme="openclaw"] .session-input-box.drag-active { border-color: var(--primary); }
+:root[data-theme="openclaw"] .session-input-box textarea {
+  display: block; min-height: 38px; font-size: var(--font-size-section); line-height: 1.5; padding: 8px 8px 4px;
+}
+:root[data-theme="openclaw"] .session-composer-toolbar { padding: 2px 3px; }
+:root[data-theme="openclaw"] .session-send-button { width: 32px; height: 32px; min-width: 32px; min-height: 32px; flex-basis: 32px; }
+:root[data-theme="openclaw"] .session-input-box:not(:focus-within):has(textarea:placeholder-shown) .session-send-button:not(.is-interrupt) {
+  color: var(--chat-muted); border-color: transparent; background: var(--chat-hover);
+}
+
+.session-turn-speed {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 6px;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--chat-muted, var(--text-muted));
+  white-space: nowrap;
+}
+.session-rail-create-slot:empty { display: none; }
+@media (min-width: 1101px) {
+  :root[data-theme="openclaw"] .session-list-pane { position: relative; z-index: 3; }
+  .session-rail-vertical:not(.login-active) .app-shell {
+    grid-template: minmax(0, 1fr) / 56px minmax(0, 1fr);
+  }
+  .session-rail-vertical:not(.login-active) .topbar {
+    position: relative; z-index: 4;
+    display: flex; flex-direction: column; gap: 10px; padding: 10px 6px;
+    border: 0; box-shadow: var(--rail-side-shadow); background: var(--chat-rail);
+  }
+  :root[data-theme="openclaw"] .session-rail-create-slot {
+    align-self: stretch; text-align: center; border-bottom: 0; padding: 4px 0 8px;
+  }
+  :root[data-theme="openclaw"] .session-rail-create-slot .icon-button {
+    display: inline-grid; width: 30px; height: 30px; min-height: 30px; border: 0;
+    border-radius: 8px; background: var(--chat-accent); color: white;
+  }
+  .session-rail-vertical .topbar :is(.brand-copy,.tab-button > span) { display: none; }
+  .session-rail-vertical .topbar-main-strip { flex: 1; min-height: 0; flex-direction: column; }
+  .session-rail-vertical .topbar .console-rail,
+  .session-rail-vertical .topbar-actions { flex-direction: column; align-items: center; gap: 5px; overflow: visible; }
+  .session-rail-vertical .topbar .tab-button {
+    display: grid; place-items: center; grid-template: 1fr / 1fr; width: 36px; min-width: 36px; height: 36px;
+    min-height: 36px; padding: 0; border: 0; border-radius: 8px; color: var(--chat-secondary);
+  }
+  .session-rail-vertical .topbar .tab-button[aria-selected="true"] { background: var(--chat-selected); }
+  .session-rail-vertical .topbar .tab-button svg { width: 18px; height: 18px; color: inherit; }
+  .session-rail-vertical .topbar .topbar-runtime-strip { position: fixed; top: auto; right: auto; bottom: 12px; left: 55px; }
+  .session-rail-vertical .topbar .topbar-health-alerts {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 44px;
+    overflow: visible;
+  }
+  :root[data-theme="openclaw"] .session-workbench:not(.session-list-collapsed):not(.changes-open) {
+    grid-template-columns: 258px minmax(0, 1fr);
+  }
+  :root[data-theme="openclaw"] .session-tabs { padding-inline-start: 14px; }
+  :root[data-theme="openclaw"] .session-tab { background: transparent; border: 0; box-shadow: none; }
+  :root[data-theme="openclaw"] .session-tab.active:not(:only-child) { background: var(--chat-selected); }
+}
+@media (max-width: 1100px) {
+  :root[data-theme="openclaw"] .session-workbench.session-layout-compact .session-list-pane { box-shadow: var(--chat-list-overlay-shadow); }
+}
+@media (max-width: 760px) {
+  :root[data-theme="openclaw"] .session-message-stream { scrollbar-gutter: auto; }
+  :root[data-theme="openclaw"] .session-input-bar { padding: 4px 8px max(8px, env(safe-area-inset-bottom)); }
+  :root[data-theme="openclaw"] .session-input-box { min-height: 64px; border-radius: 16px; }
+  :root[data-theme="openclaw"] .session-list-card { min-height: 44px; }
+}
+@media (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root[data-theme="openclaw"] .session-detail-pane::before { background-image: none; }
+}

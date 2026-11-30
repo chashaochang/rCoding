@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f7f8;
+  --surface-active: #e9ebee;
+  --text: #1a1a1e;
+  --text-muted: #6a6a6f;
+  --border: #e5e5ea;
+  font-family: "Inter Variable", "PingFang SC", "Microsoft YaHei UI", system-ui, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  color: var(--text);
+  background: var(--bg);
+}
+
+button {
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.titlebar {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 40px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.titlebar-brand {
+  display: flex;
+  min-width: 0;
+  max-width: calc(env(titlebar-area-width, 100vw) - 52px);
+  align-items: center;
+  gap: 8px;
+  padding-left: calc(env(titlebar-area-x, 0px) + 12px);
+}
+
+[data-platform="darwin"] .titlebar-brand {
+  max-width: calc(100vw - 132px);
+  padding-left: 84px;
+}
+
+.titlebar-logo {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.titlebar-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titlebar-menu-button {
+  position: absolute;
+  top: 4px;
+  left: calc(env(titlebar-area-x, 0px) + env(titlebar-area-width, 100vw) - 40px);
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+[data-platform="darwin"] .titlebar-menu-button {
+  right: 8px;
+  left: auto;
+}
+
+.titlebar-menu-button span {
+  font-family: "Segoe UI Symbol", "Segoe UI", sans-serif;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.titlebar-menu-button:hover {
+  color: var(--text);
+  background: var(--surface-active);
+}
+
+.titlebar-menu-button:focus-visible {
+  outline: 2px solid var(--text-muted);
+  outline-offset: -2px;
+}
+
+.titlebar-menu-button:active {
+  background: var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1015;
+    --surface-active: #242936;
+    --text: #f4f4f5;
+    --text-muted: #8b8b94;
+    --border: #1e2028;
+  }
+}

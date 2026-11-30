@@ -1,0 +1,66 @@
+{
+  "latestTrim": {
+    "current": ["e1", "e2"],
+    "incoming": ["e3", "e4"],
+    "maxEntries": 3,
+    "expected": ["e2", "e3", "e4"]
+  },
+  "olderDedupe": {
+    "current": ["e3", "e4"],
+    "incoming": ["e1", "e2", "e3"],
+    "expected": ["e1", "e2", "e3", "e4"]
+  },
+  "cursorAdvance": {
+    "current": "2026-09-29T01:00:00.000Z",
+    "next": "2026-09-29T00:59:00.000Z",
+    "hasMore": true,
+    "expectedHasMore": true,
+    "expectedNext": "2026-09-29T00:59:00.000Z"
+  },
+  "cursorStalled": {
+    "current": "2026-09-29T01:00:00.000Z",
+    "next": "2026-09-29T01:00:00.000Z",
+    "hasMore": true,
+    "expectedHasMore": false,
+    "expectedNext": ""
+  },
+  "timelineSequence": {
+    "initial": [
+      {"id": "t1", "firstSequence": 1, "lastSequence": 3, "text": "完整回答"}
+    ],
+    "incoming": [
+      {"id": "t1", "firstSequence": 1, "lastSequence": 2, "text": "旧的部分回答"},
+      {"id": "t2", "firstSequence": 4, "lastSequence": 4, "text": "新回答"}
+    ],
+    "expectedOrder": ["t1", "t2"],
+    "expectedText": {"t1": "完整回答", "t2": "新回答"}
+  },
+  "historyRealtime": {
+    "initial": ["e1", "e2", "e3"],
+    "incoming": "e4",
+    "maxEntries": 3,
+    "expected": ["e1", "e2", "e3", "e4"]
+  },
+  "historyTimelineRealtime": {
+    "initial": ["t1", "t2", "t3"],
+    "incoming": "t4",
+    "maxItems": 3,
+    "expected": ["t1", "t2", "t3", "t4"]
+  },
+  "autoChain": {
+    "maxPages": 5,
+    "continueAtLoadedPages": 4,
+    "stopAtLoadedPages": 5
+  },
+  "returnToLatest": {
+    "current": ["h1", "h2", "l1"],
+    "incoming": ["l1", "l2"],
+    "expected": ["h1", "h2", "l1", "l2"]
+  },
+  "turnFiles": {
+    "current": {"turn-1": 1, "turn-2": 2},
+    "incoming": {"turn-2": 3, "turn-3": 1},
+    "retainedTurnIds": ["turn-2", "turn-3"],
+    "expected": {"turn-2": 3, "turn-3": 1}
+  }
+}

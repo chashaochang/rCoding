@@ -1,0 +1,94 @@
+{
+  "name": "@rcodex-lab/gateway",
+  "version": "1.5.51",
+  "license": "AGPL-3.0-only",
+  "private": false,
+  "homepage": "https://rcodex.org/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liu-x-x-lab/rcodex.git",
+    "directory": "services/gateway"
+  },
+  "bugs": {
+    "url": "https://github.com/liu-x-x-lab/rcodex/issues"
+  },
+  "type": "module",
+  "description": "Self-hosted rCodex Gateway for connecting Codex sessions, apps, consoles, schedules, and notification channels.",
+  "bin": {
+    "rcodex-gateway": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "node scripts/check-console-typography.mjs && tsc -p tsconfig.json && node scripts/copy-console-assets.mjs && node scripts/build-console-code-reader.mjs && node scripts/compress-console-assets.mjs && node scripts/verify-windows-launcher.mjs && node scripts/copy-runtime-assets.mjs",
+    "check:console-typography": "node scripts/check-console-typography.mjs",
+    "benchmark:session-history": "npm run build --silent && node scripts/benchmark-session-history.mjs",
+    "benchmark:agent-timeline": "node --import tsx scripts/benchmark-agent-timeline.mjs",
+    "verify:assistant-session": "node scripts/verify-assistant-session.mjs",
+    "test": "node --import tsx --test --test-concurrency=8 src/*.test.ts",
+    "test:coverage": "node --import tsx --test --experimental-test-coverage --test-concurrency=8 src/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:file": "node --import tsx --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "1.8.0",
+    "@hono/node-server": "1.19.17",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@xmldom/xmldom": "0.8.15",
+    "body-parser": "2.3.0",
+    "busboy": "^1.6.0",
+    "croner": "^9.1.0",
+    "cross-spawn": "^7.0.6",
+    "fast-uri": "3.1.6",
+    "fast-xml-parser": "^5.8.0",
+    "hono": "4.13.5",
+    "ip-address": "10.5.0",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.12.0",
+    "qrcode": "^1.5.4",
+    "qs": "6.16.0",
+    "smol-toml": "1.9.1",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.311",
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.11",
+    "@codemirror/lang-java": "^6.0.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.5.1",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-rust": "^6.0.2",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/language": "^6.12.4",
+    "@codemirror/legacy-modes": "^6.5.3",
+    "@codemirror/search": "^6.7.1",
+    "@codemirror/state": "^6.7.1",
+    "@codemirror/view": "^6.43.6",
+    "@fontsource-variable/inter": "5.2.8",
+    "@lezer/highlight": "^1.2.3",
+    "@types/busboy": "^1.5.4",
+    "@types/node": "^22.15.3",
+    "@types/qrcode": "^1.5.6",
+    "@types/ws": "^8.18.1",
+    "esbuild": "^0.28.1",
+    "marked": "18.0.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3"
+  }
+}

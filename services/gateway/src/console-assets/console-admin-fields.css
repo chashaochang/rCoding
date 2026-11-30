@@ -1,0 +1,117 @@
+/* 管理页及其专属设置层使用独立尺寸，避免影响会话输入、登录和全局选择器。 */
+:is(.console-admin-page, #scheduleEditorDialog, #scheduleFeishuDialog, #modelReasoningDialog) {
+  --admin-control-height: 40px;
+  --admin-form-width: 680px;
+  --admin-field-shadow: 0 1px 3px rgb(15 23 42 / 5%);
+}
+:is(.console-admin-page, #scheduleEditorDialog, #scheduleFeishuDialog, #modelReasoningDialog)
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select:not(.native-select-enhanced), .themed-select-trigger) {
+  box-sizing: border-box;
+  height: var(--admin-control-height);
+  min-height: var(--admin-control-height);
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: var(--admin-field-shadow);
+}
+:is(.console-admin-page, #scheduleEditorDialog, #scheduleFeishuDialog, #modelReasoningDialog) textarea {
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 12px;
+  border-radius: 4px;
+  box-shadow: var(--admin-field-shadow);
+  resize: vertical;
+}
+:is(.console-admin-page, #scheduleEditorDialog, #scheduleFeishuDialog, #modelReasoningDialog)
+:is(input, textarea, .themed-select-trigger):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+:is(.console-admin-page, #scheduleEditorDialog, #scheduleFeishuDialog, #modelReasoningDialog)
+:is(.api-form-grid, .schedule-form-grid, .model-reasoning-editor) > label {
+  align-content: start;
+  gap: 8px;
+}
+:is(#scheduleEditorDialog, #scheduleFeishuDialog) .schedule-form-grid { gap: 16px; }
+:is(#scheduleEditorDialog, #scheduleFeishuDialog) .schedule-form-grid > label > span:not(.themed-select) { margin-bottom: 0; }
+
+/* 名称成对排列，地址与密钥保留中等宽度，不随大屏拉成整栏长条。 */
+#view-providers .provider-settings :is(.provider-connection-fields, .provider-advanced, .provider-pi-model-detail) {
+  width: 100%;
+  max-width: var(--admin-form-width);
+}
+#view-providers .provider-settings .api-form-grid { max-width: var(--admin-form-width); gap: 18px 20px; }
+#view-providers .provider-settings .provider-local-actions { max-width: var(--admin-form-width); }
+#view-providers .provider-model-add-row { max-width: var(--admin-form-width); align-items: center; }
+#view-providers [data-role="modelSearch"] { max-width: 320px; }
+#view-providers .provider-model-add-row button { min-height: var(--admin-control-height); }
+#view-providers .provider-search-field input { padding-inline: 12px; }
+
+/* 下拉菜单挂在 body 下，单独标记 Provider，避免影响会话页的选择器。 */
+.provider-select-menu {
+  border: 0;
+  border-radius: 6px;
+  padding: 6px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 16%), 0 1px 4px rgb(0 0 0 / 8%);
+}
+.provider-select-menu .themed-select-option {
+  min-height: 36px;
+  padding: 8px 30px 8px 10px;
+}
+.provider-select-menu .themed-select-check { top: 50%; right: 9px; transform: translateY(-50%); }
+@media (pointer: coarse) {
+  .provider-select-menu .themed-select-option { min-height: 44px; }
+}
+
+/* 工具栏按输入用途分配宽度；筛选控件和操作按钮保持同高。 */
+.console-admin-page :is(.schedule-toolbar, .extension-toolbar) { --toolbar-control-height: var(--admin-control-height); }
+.console-admin-page .schedule-toolbar {
+  grid-template-columns: minmax(180px, 320px) 170px 170px;
+  justify-content: start;
+  gap: 12px;
+}
+.console-admin-page #scheduleRunsPanel .schedule-toolbar { grid-template-columns: 170px minmax(180px, 320px) auto; }
+.console-admin-page .schedule-toolbar > button { min-height: var(--admin-control-height); }
+#view-extensions .extension-search-field { width: clamp(220px, 23vw, 300px); }
+#view-extensions .extension-search-field input {
+  height: var(--admin-control-height);
+  min-height: var(--admin-control-height);
+  padding: 8px 0;
+  background: transparent;
+  box-shadow: none;
+}
+#view-extensions .extension-search-field input:focus-visible { outline: none; }
+#view-extensions .extension-workspace-field .themed-select-trigger {
+  min-height: var(--admin-control-height);
+  padding: 8px;
+  box-shadow: none;
+}
+#view-extensions .extension-refresh-button { width: var(--admin-control-height); min-height: var(--admin-control-height); }
+#view-extensions .extension-oauth-field { max-width: 860px; }
+#view-extensions .extension-oauth-field button { min-height: var(--admin-control-height); }
+
+/* 页面专属编辑层也保持同一比例：短名称限宽，正文和配置文本可纵向展开。 */
+:is(#scheduleEditorDialog, #scheduleFeishuDialog) { --radius: 4px; --radius-lg: 6px; }
+#scheduleEditorDialog #scheduleEditorName,
+#scheduleFeishuDialog #scheduleFeishuName { max-width: 340px; }
+#scheduleEditorDialog #scheduleEditorPrompt { min-height: 160px; }
+#scheduleFeishuDialog .schedule-feishu-search { max-width: 340px; }
+#scheduleFeishuDialog .schedule-feishu-allowlist-form { align-items: center; }
+#scheduleFeishuDialog .schedule-feishu-allowlist-form > button { min-height: var(--admin-control-height); }
+#modelReasoningDialog .model-reasoning-toolbar label { flex: 0 1 240px; min-width: 0; }
+#modelReasoningDialog .model-reasoning-toolbar > button { min-height: var(--admin-control-height); }
+#modelReasoningDialog .model-reasoning-editor { max-width: 720px; }
+#modelReasoningDialog #modelReasoningJson { min-height: 240px; }
+
+@media (max-width: 760px) {
+  .console-admin-page .schedule-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .console-admin-page .schedule-toolbar .schedule-search-field { grid-column: 1 / -1; max-width: 360px; }
+  .console-admin-page #scheduleRunsPanel .schedule-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .console-admin-page #scheduleRunsPanel .schedule-toolbar > label { max-width: 360px; }
+  .console-admin-page #scheduleRunsPanel .schedule-toolbar > button { justify-self: start; }
+  #view-extensions .extension-search-field { width: auto; }
+  #modelReasoningDialog .model-reasoning-toolbar label { flex-basis: 100%; }
+}
+@media (any-pointer: coarse) {
+  :is(.console-admin-page, #scheduleEditorDialog, #scheduleFeishuDialog, #modelReasoningDialog) { --admin-control-height: 44px; }
+}

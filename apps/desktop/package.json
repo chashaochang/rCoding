@@ -1,0 +1,105 @@
+{
+  "name": "@rcodex-lab/desktop",
+  "version": "0.3.7",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "homepage": "https://rcodex.org/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liu-x-x-lab/rcodex.git",
+    "directory": "apps/desktop"
+  },
+  "bugs": {
+    "url": "https://github.com/liu-x-x-lab/rcodex/issues"
+  },
+  "type": "module",
+  "description": "rCodex desktop client for connecting to an existing Gateway Console.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check-source.js && npm test",
+    "icon:generate": "python3 scripts/generate-rounded-icon.py",
+    "icon:verify": "python3 scripts/generate-rounded-icon.py --verify",
+    "smoke": "node scripts/smoke-electron.js",
+    "release:prepare": "node scripts/prepare-release-files.js",
+    "verify:windows": "pwsh -ExecutionPolicy Bypass -File ./scripts/verify-windows-package.ps1",
+    "verify:macos": "bash ./scripts/verify-macos-package.sh",
+    "pack:windows:dir": "electron-builder --win dir --x64",
+    "pack:windows": "electron-builder --win nsis --x64",
+    "build:windows:fixed": "bash ../../scripts/build_desktop_windows_remote.sh",
+    "build:windows:local": "bash ../../scripts/build_desktop_windows.sh",
+    "build:macos:remote": "bash ../../scripts/build_desktop_macos_remote.sh",
+    "build:release": "bash ../../scripts/build_desktop_release.sh",
+    "pack:macos:dir": "electron-builder --mac dir --arm64 --publish never",
+    "pack:macos": "electron-builder --mac dmg zip --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.0.0",
+    "electron-builder": "26.15.3",
+    "js-yaml": "4.3.2"
+  },
+  "build": {
+    "appId": "org.rcodex.desktop",
+    "productName": "rCodex",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "publish": {
+      "provider": "generic",
+      "url": "https://dl.rcodex.org/rcodex/desktop/",
+      "channel": "latest"
+    },
+    "win": {
+      "icon": "assets/rcodex.png",
+      "artifactName": "rCodex-${version}-windows-${arch}-setup.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "icon": "assets/rcodex-macos.png",
+      "category": "public.app-category.developer-tools",
+      "artifactName": "rCodex-${version}-macos-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "notarize": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "rCodex"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.9"
+  }
+}

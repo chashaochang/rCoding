@@ -1,0 +1,225 @@
+/* 密度仅调整尺寸与留白，不改变导航、三栏网格、阅读宽度和业务状态。 */
+:root {
+  --density-panel-padding: 10px;
+  --density-section-gap: 10px;
+}
+
+/* 管理页与表单：减少多层容器叠加的空白，保留内容分组。 */
+.console-canvas { padding: 10px; }
+.panel, .api-config-card { padding: var(--density-panel-padding); }
+.panel-heading, .section-heading { gap: 8px; margin-bottom: 8px; }
+.workspace-row, .extension-row { padding: 8px 10px; border-radius: var(--radius); }
+.workspace-list, .usage-metric-grid, .overview-metric-grid { gap: 6px; }
+.usage-metric-card { padding: 10px; border-radius: var(--radius); }
+.schedule-editor-body { gap: var(--density-section-gap); }
+.form-options { padding: 8px 10px; }
+.form-options[open] > summary { margin-bottom: 8px; }
+.form-options > .schedule-form-grid, .form-options > .session-create-grid { margin-top: 8px; }
+.provider-statistics { margin-top: 12px; }
+.provider-usage-details, .provider-maintenance { margin-block: 8px; }
+.provider-local-actions { gap: 6px; margin-block: 8px; }
+.schedule-run-outcome, .schedule-run-diagnostics { margin-bottom: 10px; }
+.session-cockpit-state { gap: 6px; padding: 8px 10px; }
+.session-cockpit-section[open] > summary { margin-bottom: 8px; }
+
+/* Provider 列表随页面滚动，不再形成独立滚动区。 */
+.provider-page .provider-strip { max-height: none; overflow: visible; scrollbar-gutter: auto; }
+
+/* 系统按连接、安全授权、通知、诊断分组；内容展开后仍沿用页面滚动。 */
+.system-page { gap: 10px; }
+.system-page .gateway-section-heading { min-height: 38px; padding: 8px 10px; }
+.system-page .gateway-section-heading .subtle { margin-top: 2px; }
+.system-page .gateway-section-block > .panel { padding: 10px; }
+.system-page .system-grid { gap: 8px; }
+.system-page .system-drawer summary { min-height: 34px; padding-inline: 10px; }
+.system-page .system-drawer > :not(summary) { padding: 0 10px 10px; }
+
+@media (min-width: 1000px) {
+  #gatewayConnectionSection { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #gatewayConnectionSection > .gateway-section-heading { grid-column: 1 / -1; }
+  #gatewayConnectionSection > .panel + .panel { border-top: 0; border-inline-start: 1px solid var(--border); }
+}
+
+/* 监控以单行读数呈现，标题、状态与说明不再上下堆叠。 */
+.system-page .system-health-grid,
+.system-page .diagnostic-grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.system-page .server-health-card,
+.system-page .diagnostic-grid > .item-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 5px 0;
+}
+.system-page .server-health-card > .row-between,
+.system-page .diagnostic-grid > .item-card > .row-between { flex: 0 0 auto; gap: 8px; }
+.system-page .server-health-card .item-title,
+.system-page .diagnostic-grid .item-title { margin: 0; white-space: nowrap; }
+.system-page .server-health-card > .item-meta,
+.system-page .diagnostic-grid > .item-card > .item-meta {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.system-page .connection-status-grid { gap: 2px; }
+.system-page .connection-status-item { padding-block: 4px; }
+.system-page .connection-status-item strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 完整监控始终收在浮窗中，宽屏也不自动展开。 */
+.topbar .icon-button.topbar-status-button { display: inline-grid; }
+.topbar .topbar-runtime-strip {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 10px;
+  z-index: 85;
+  width: min(420px, calc(100vw - 20px));
+  max-height: min(360px, calc(100vh - 96px));
+  display: none;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  padding: 8px;
+  box-shadow: var(--shadow);
+}
+.topbar .topbar-runtime-strip.is-open { display: grid; grid-template-columns: minmax(0, 1fr); }
+.topbar .topbar-runtime-strip .topbar-version {
+  width: 100%;
+  min-height: 34px;
+  justify-content: flex-start;
+  margin-left: 0;
+  border-left: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 0 8px 8px;
+}
+.topbar .topbar-runtime-strip .topbar-health-strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.topbar .topbar-runtime-strip .topbar-health-item {
+  min-width: 0;
+  border: 0;
+  padding: 6px 8px;
+}
+.topbar .topbar-runtime-strip .topbar-health-item small { overflow: hidden; text-overflow: ellipsis; }
+/* 常驻区只呈现红色项；窄屏横向滚动，不挤掉导航与状态入口。 */
+.topbar-health-alerts { display: flex; flex: 0 1 auto; min-width: 0; max-width: 45%; overflow-x: auto; }
+.topbar-health-alerts[hidden] { display: none; }
+.topbar .topbar-health-alerts .topbar-health-item { flex: 0 0 auto; min-width: 0; }
+
+/* 顶部展开的硬件监控同样单行，不让补充说明撑高导航栏。 */
+.topbar .topbar-health-item { display: flex; flex-wrap: nowrap; min-width: 0; gap: 5px; padding: 2px 6px; white-space: nowrap; }
+.topbar .topbar-health-item small { grid-column: auto; }
+.topbar .topbar-health-item strong { flex-shrink: 0; }
+
+/* 品牌与导航保持单行；窄屏继续沿用图标导航，避免挤压操作按钮。 */
+.topbar .brand-block { gap: 6px; }
+.topbar .brand-copy .eyebrow { margin: 0; letter-spacing: 0; text-transform: none; }
+.topbar .brand-copy h1 { font-size: var(--font-size-content); line-height: var(--line-height-content); }
+.topbar .brand-mark { width: 26px; height: 26px; }
+.topbar .tab-button { white-space: nowrap; }
+@media (min-width: 761px) {
+  .topbar .brand-copy { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+}
+
+/* 会话身份始终可见，覆盖文件抽屉曾隐藏标题的规则。 */
+.session-detail-header .session-detail-heading > :is(#sessionDetailTitle, #sessionDetailMeta) { display: block; }
+.session-detail-header .session-detail-heading { min-width: 0; flex: 1 1 auto; }
+.session-detail-header #sessionDetailTitle,
+.session-detail-header #sessionDetailMeta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.session-detail-actions .session-message-tool-button { position: relative; flex: 0 0 auto; padding: 0; }
+.session-detail-actions .session-message-tool-button svg { width: 16px; height: 16px; }
+.session-detail-actions #sessionDrawerBadge { position: absolute; top: -3px; right: -4px; pointer-events: none; }
+
+/* 消息保留独立阅读行高；输入框不设固定高度，继续支持多行与自动增高。 */
+.session-message-stream { padding: 8px 12px 12px; }
+.session-message, .session-message.stage { margin-bottom: 8px; }
+.session-message.event { margin-bottom: 4px; }
+.session-input-bar { gap: 6px; padding: 8px 10px 10px; }
+.session-input-box { gap: 4px; border-radius: 8px; }
+.session-input-box textarea { padding: 8px 10px 4px; }
+.session-composer-toolbar { padding: 0 6px 6px; }
+
+/* 只在鼠标环境压缩工具控件，窄屏与混合触摸设备另行保留点击面积。 */
+@media (hover: hover) and (pointer: fine) {
+  .topbar { padding: 9px 10px; column-gap: 8px; }
+  .topbar .tab-button { min-height: 28px; padding-block: 3px; }
+  .icon-button, .ghost-button, .primary-button, .danger-button,
+  .connection-download-actions a, .period-tabs button,
+  .session-message-action-button, .session-action-row button {
+    min-height: 28px;
+    padding-inline: 8px;
+  }
+  .icon-button { width: 28px; height: 28px; padding: 0; }
+  .session-list-toolbar { min-height: 38px; padding: 4px 8px; gap: 6px; }
+  .session-list-search-field { min-height: 28px; }
+  .session-tabs { padding: 4px 8px; gap: 3px; }
+  .session-tab { padding: 4px 6px; gap: 5px; }
+  .session-tab-main { min-height: 22px; }
+  .session-primary-head { padding: 6px 8px; }
+  .session-workspace-head { min-height: 30px; padding: 5px 8px; }
+  .session-workspace-create { width: 28px; height: 28px; }
+  .session-list { gap: 6px; }
+  .session-list-card { min-height: 34px; padding: 5px 10px; }
+  /* 视口外预估高度跟随列表密度，不移除已有的跳过布局优化。 */
+  .session-list-row { contain-intrinsic-size: 34px; }
+  .session-detail-header { padding: 7px 10px; gap: 8px; }
+  .session-detail-meta { margin-top: 2px; }
+  .session-drawer-header { padding: 8px 10px; }
+  .session-plan-toggle { min-height: 30px; padding: 5px 8px; gap: 6px; }
+  .session-create-runtime .session-runtime-config-button { min-height: 30px; padding: 5px 8px; }
+  .extension-tabs, .schedule-tabs { padding: 3px; }
+  .extension-tabs button, .schedule-tabs button { min-height: 28px; padding-block: 4px; }
+  .extension-row { min-height: 104px; contain-intrinsic-size: auto 104px; }
+  .schedule-task-row, .schedule-run-row { padding-block: 8px; }
+  .console-tool-page :is(input:not([type="checkbox"]):not([type="radio"]), select),
+  .session-create-grid :is(input:not([type="checkbox"]):not([type="radio"]), select) {
+    min-height: 30px;
+    padding-block: 5px;
+  }
+}
+
+/* 原生下拉会替换为按钮；密度同时覆盖实际可见控件，避免搜索与筛选高低不齐。 */
+.console-tool-page :is(.schedule-toolbar, .extension-toolbar, .workspace-toolbar, .session-import-toolbar) {
+  --toolbar-control-height: 38px;
+}
+.console-tool-page :is(.schedule-toolbar, .extension-toolbar, .workspace-toolbar, .session-import-toolbar) label { gap: 5px; }
+.console-tool-page .schedule-toolbar label > span:not(.themed-select) { margin-bottom: 0; }
+.console-tool-page .schedule-toolbar label > .themed-select { margin-bottom: 0; }
+.console-tool-page :is(.schedule-toolbar, .extension-toolbar, .workspace-toolbar, .session-import-toolbar) :is(input:not(.native-select-enhanced), select:not(.native-select-enhanced), .themed-select-trigger),
+.console-tool-page .schedule-toolbar > :is(.primary-button, .ghost-button) {
+  height: var(--toolbar-control-height);
+  min-height: var(--toolbar-control-height);
+  padding-block: 0;
+  box-sizing: border-box;
+}
+/* 隐藏的原生select不参与命中或布局，紧凑表单不把它重新撑高。 */
+.console-tool-page select.native-select-enhanced { min-height: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .console-tool-page :is(.schedule-toolbar, .extension-toolbar, .workspace-toolbar, .session-import-toolbar) { --toolbar-control-height: 30px; }
+  .console-tool-page .themed-select-trigger { min-height: 30px; padding-block: 5px; }
+}
+@media (any-pointer: coarse) {
+  .console-tool-page :is(.schedule-toolbar, .extension-toolbar, .workspace-toolbar, .session-import-toolbar) { --toolbar-control-height: 44px; }
+  .console-tool-page .themed-select-trigger { min-height: 44px; }
+}
+
+/* 混合设备以触摸能力兜底；不靠缩小命中区换取视觉密度。 */
+@media (any-pointer: coarse) {
+  .icon-button, .ghost-button, .primary-button, .danger-button,
+  .connection-download-actions a, .period-tabs button,
+  .session-message-action-button, .session-action-row button,
+  .tab-button, .session-tab-main, .session-plan-toggle,
+  .extension-tabs button, .schedule-tabs button,
+  .session-workspace-head, .session-list-card,
+  .session-create-runtime .session-runtime-config-button,
+  .console-tool-page :is(input:not([type="checkbox"]):not([type="radio"]), select),
+  .session-create-grid :is(input:not([type="checkbox"]):not([type="radio"]), select) { min-height: 44px; }
+  .icon-button, .session-workspace-create { min-width: 44px; min-height: 44px; height: 44px; }
+  .session-list-row { contain-intrinsic-size: 44px; }
+}
+
+@media (max-width: 760px) {
+  .console-canvas { padding: 8px; }
+  .session-message-stream { padding-inline: 10px; }
+  .session-input-bar { padding: 6px 8px 8px; }
+}

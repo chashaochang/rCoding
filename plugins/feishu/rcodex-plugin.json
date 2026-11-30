@@ -1,0 +1,12 @@
+{
+  "id": "feishu",
+  "name": "飞书",
+  "apiVersion": 1,
+  "entry": "dist/worker.js",
+  "capabilities": [
+    "notification.outbound",
+    "conversation.inbound",
+    "approval.action"
+  ]
+}
+

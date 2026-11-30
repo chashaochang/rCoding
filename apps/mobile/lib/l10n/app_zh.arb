@@ -1,0 +1,10 @@
+{
+  "@@locale": "zh",
+  "appTitle": "rCodex",
+  "localePresetSystem": "跟随系统",
+  "localePresetSystemDescription": "自动使用手机系统语言，暂不支持时回退中文。",
+  "localePresetChinese": "中文",
+  "localePresetChineseDescription": "固定使用简体中文界面。",
+  "localePresetEnglish": "English",
+  "localePresetEnglishDescription": "Use the English interface."
+}

@@ -1,0 +1,374 @@
+/* 新建会话以选项卡内草稿页呈现：项目上下文在上、输入居中、模型与参数在下。 */
+.session-create-draft {
+  /* 父级是会话 Grid；必须占满标签下方所有行，弹性留白才按可用高度计算。 */
+  grid-row: 2 / -1;
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+}
+
+/* 上下用 3:2 的弹性留白，把输入框放在中线略偏下；内容超高时留白收缩为 0，仍可滚动。 */
+.session-create-draft::before,
+.session-create-draft::after {
+  content: "";
+  flex: 3 1 0;
+  min-height: 0;
+}
+
+.session-create-draft::after {
+  flex-grow: 2;
+}
+
+.session-create-draft.hidden {
+  display: none;
+}
+
+.session-create-draft .session-create-card {
+  width: min(760px, 100%);
+  max-height: none;
+  display: grid;
+  grid-template-rows: none;
+  gap: 10px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.session-create-context {
+  min-width: 0;
+  display: flex;
+  padding: 0 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-create-context .session-create-type-control {
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, max-content);
+  gap: 2px;
+  padding: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.session-create-context .session-create-type-button {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.session-create-context .session-create-type-button[aria-checked="true"] {
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.session-create-context .session-create-workspace-field {
+  min-width: min(260px, 100%);
+  flex: 1 1 260px;
+  grid-column: auto;
+}
+
+.session-create-context .session-create-workspace-control > input {
+  height: 36px;
+  border-color: transparent;
+  background: transparent;
+  font-family: var(--font-mono, monospace);
+  font-size: var(--font-size-control);
+}
+
+.session-create-context .session-create-workspace-control > input:hover,
+.session-create-context .session-create-workspace-control > input:focus {
+  border-color: transparent;
+  background: var(--soft);
+}
+
+.session-create-context .session-create-workspace-control > .icon-button {
+  width: 36px;
+  height: 36px;
+}
+
+/* 输入框本身显示完整路径，草稿页不再重复一行路径预览。 */
+.session-create-context .session-create-workspace-preview {
+  display: none;
+}
+
+/* 候选列表浮在下方，不把输入框整体顶下去。 */
+.session-create-context .session-create-workspace-field {
+  position: relative;
+}
+
+.session-create-context .session-workspace-dropdown {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.session-workspace-dropdown[hidden] {
+  display: none;
+}
+
+.session-workspace-dropdown .session-workspace-search {
+  width: 100%;
+  height: 34px;
+  margin-bottom: 6px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: var(--font-size-control);
+}
+
+.session-workspace-dropdown .session-workspace-suggestions {
+  height: auto;
+  max-height: min(260px, 32dvh);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.session-create-compose {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  padding: 8px 8px 8px 4px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--soft);
+  box-shadow: none;
+}
+
+/* 默认不描边；输入聚焦时保留可达性轮廓。 */
+.session-create-compose:has(textarea:focus-visible) {
+  outline: 2px solid color-mix(in srgb, var(--primary) 40%, transparent);
+  outline-offset: 2px;
+}
+
+.session-create-draft .session-create-prompt {
+  min-width: 0;
+  display: block;
+}
+
+.session-create-draft .session-create-prompt textarea {
+  width: 100%;
+  min-height: 64px;
+  max-height: min(320px, 40dvh);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 10px;
+  resize: none;
+  font-size: var(--font-size-reading);
+  line-height: var(--line-height-reading);
+}
+
+.session-create-chip svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.session-create-controls {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 0 4px;
+}
+
+.session-create-chip {
+  min-width: 0;
+  max-width: 100%;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+.session-create-chip > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-create-chip:hover:not(:disabled),
+.session-create-chip[aria-expanded="true"] {
+  background: var(--soft);
+  color: var(--text);
+}
+
+.session-create-model-button {
+  flex: 0 1 auto;
+}
+
+.session-create-options {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+/* 参数只在弹层内操作；数据源及主题 select 包装器整体隐藏。 */
+.session-create-runtime-storage {
+  display: none !important;
+}
+
+.session-create-runtime-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.session-create-runtime-controls .session-runtime-config-wrap,
+.session-create-runtime-controls .session-permission-wrap {
+  margin: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.session-create-runtime-controls .session-runtime-config-button {
+  max-width: min(240px, 60vw);
+}
+
+.session-create-runtime-controls .session-permission-button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+/* fixed 定位由控制器按视口钳制；保留会话页的面板、滑轨和权限选项样式。 */
+.session-create-runtime-controls :is(.session-runtime-config-popover, .session-permission-popover) {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+
+.session-create-runtime-controls .session-runtime-config-button {
+  min-height: 44px;
+}
+
+/* 低频参数以紧凑下拉呈现，标签只给读屏，减少视觉噪音。 */
+.session-create-option {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.session-create-option.hidden {
+  display: none;
+}
+
+.session-create-option > span:not(.themed-select) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 主题下拉会把 select 包进 .themed-select；按内容定宽，否则在行内弹性布局中会被压成 0。 */
+.session-create-option .themed-select {
+  width: auto;
+}
+
+.session-create-option .themed-select-trigger {
+  width: auto;
+  max-width: 200px;
+  min-height: 36px;
+  gap: 4px;
+  padding: 0 8px 0 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.session-create-option .themed-select-trigger:hover:not(:disabled),
+.session-create-option .themed-select-trigger[aria-expanded="true"] {
+  background: var(--soft);
+  color: var(--text);
+}
+
+.session-create-option .session-create-agent-preset-hint {
+  display: none;
+}
+
+.session-create-error {
+  min-height: 0;
+  margin: 0;
+  padding: 0 6px;
+}
+
+.session-create-error:empty {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .session-create-draft {
+    padding: 20px 12px 24px;
+  }
+
+  /* 手机贴近顶部，给软键盘和下方参数留空间。 */
+  .session-create-draft::before {
+    flex: 0 0 8px;
+  }
+
+  .session-create-draft .session-create-prompt textarea {
+    min-height: 96px;
+    font-size: var(--font-size-reading);
+  }
+
+  .session-create-controls {
+    padding: 0;
+  }
+
+  .session-create-chip,
+  .session-create-option .themed-select-trigger {
+    min-height: 44px;
+  }
+
+}

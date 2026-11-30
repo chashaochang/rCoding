@@ -1,0 +1,118 @@
+/* 标题保留辅助语义；会话身份由上方 tab 呈现，操作栏只保留独有的分支来源。 */
+.session-detail-heading > :is(#sessionDetailTitle, #sessionDetailMeta) { display: none; }
+.session-detail-header { min-height: 42px; padding-block: 4px; }
+.session-detail-heading { flex: 1 1 auto; }
+.session-detail-actions { margin-left: auto; }
+.session-drawer-metadata { display: grid; gap: 6px; padding-top: 8px; }
+.session-drawer-metadata .session-drawer-project { white-space: normal; overflow-wrap: anywhere; }
+
+.session-workbench { --file-browser-width: clamp(280px, 28vw, 360px); }
+.session-workbench.files-open:not(.changes-open) {
+  grid-template-columns: minmax(238px, 292px) minmax(0, 1fr) var(--file-browser-width);
+}
+.session-workbench.session-list-collapsed.files-open:not(.changes-open) {
+  grid-template-columns: minmax(0, 1fr) var(--file-browser-width);
+}
+.session-workbench.files-open .session-drawer,
+.session-workbench.changes-open .session-file-drawer { display: none; }
+.session-file-drawer {
+  min-width: 0; min-height: 0; height: 100%; overflow: hidden;
+  background: var(--surface-section);
+}
+.session-file-drawer.hidden { display: none; }
+.session-file-drawer .session-file-workspace {
+  width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none;
+}
+.session-file-drawer .session-file-header { padding: 12px; border-bottom: 0; }
+.session-file-drawer .session-file-header h2 {
+  margin: 0; font-size: var(--font-size-section); line-height: var(--line-height-section);
+}
+.session-file-drawer .session-file-path { max-width: 100%; margin-top: 3px; }
+.session-file-drawer .session-file-layout { display: block; }
+.session-file-drawer .session-file-browser {
+  display: grid; height: 100%; border: 0; background: transparent;
+}
+/* 文件条目顺排：数百个 Grid auto 行会竞争有限高度，将 min-height:0 的阅读器压扁。 */
+.session-file-drawer .session-file-tree { display: block; }
+/* 阅读区紧贴右侧文件列表向左展开，独立占满工作台高度。 */
+.session-file-reader-drawer {
+  position: absolute; z-index: 7; top: 0; bottom: 0;
+  right: var(--file-browser-width);
+  width: min(960px, calc(100% - var(--file-browser-width)));
+  height: 100%; margin: 0; border: 0; border-radius: 0;
+  box-shadow: -12px 0 28px rgb(0 0 0 / 10%);
+  animation: file-reader-enter 160ms ease-out;
+}
+.session-file-reader-drawer[hidden] { display: none; }
+.session-file-reader-drawer .session-file-reader-toolbar {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 8px; padding: 12px 16px; border-bottom: 0;
+}
+.session-file-reader-drawer .session-file-reader-title span { white-space: normal; overflow-wrap: anywhere; }
+.session-file-reader-drawer .session-file-reader-actions { flex-wrap: wrap; }
+.session-file-reader-drawer .session-file-reader-actions button,
+.session-file-reader-drawer .session-file-reader-close { min-height: 36px; }
+.session-file-reader-drawer .session-file-preview-image {
+  width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 16px;
+}
+.session-file-reader-drawer .session-file-preview-body > .empty-state { padding: 24px; overflow-wrap: anywhere; }
+.session-file-download-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 10px;
+  color: var(--text-muted);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+}
+.session-file-download-progress[hidden] { display: none; }
+.session-file-download-progress progress {
+  width: 100%;
+  min-width: 0;
+  height: 6px;
+  accent-color: var(--accent);
+}
+.session-file-download-progress span {
+  min-width: 0;
+  white-space: nowrap;
+}
+@keyframes file-reader-enter {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .session-file-reader-drawer { animation: none; }
+}
+
+.session-file-drawer .session-file-row { position: relative; padding-right: 24px; min-height: 44px; }
+.session-file-drawer .session-file-row::after {
+  content: ""; position: absolute; right: 10px; top: 17px;
+  width: 6px; height: 6px; border-right: 1px solid var(--text-muted);
+  border-bottom: 1px solid var(--text-muted); transform: rotate(-45deg);
+}
+.session-file-drawer .session-file-row[aria-expanded="true"]::after { transform: rotate(45deg); }
+.session-file-drawer .session-file-name { white-space: normal; overflow-wrap: anywhere; }
+.session-file-drawer .session-file-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* 目录图标和名字同排，只有加载中才显示临时状态。 */
+.session-file-drawer .session-file-row.directory:not(:has(.session-file-meta)) .session-file-icon { grid-row: 1; }
+.session-file-drawer .session-file-row.directory:not(:has(.session-file-meta)) { gap: 0 8px; }
+.session-file-drawer .session-file-search input { border: 0; background: var(--soft); }
+
+/* 使用与既有详情抽屉一致的窄屏右侧位置，不锁住整个页面，也不增加居中遮罩。 */
+.session-workbench.session-layout-compact.files-open:not(.changes-open) { grid-template-columns: minmax(0, 1fr); }
+.session-workbench.session-layout-compact .session-file-drawer {
+  position: absolute; inset: 0 0 0 auto; z-index: 6;
+  width: min(var(--file-browser-width), 100%); box-shadow: var(--shadow-sm);
+}
+
+/* 窄屏阅读时覆盖列表，关闭后回到原来的目录和滚动位置。 */
+@media (max-width: 900px) {
+  .session-file-reader-drawer { right: 0; width: 100%; }
+  .session-file-reader-drawer .session-file-reader-toolbar { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 12px; }
+  .session-file-reader-drawer .session-file-reader-close { grid-column: 2; grid-row: 1; }
+  .session-file-reader-drawer .session-file-reader-actions { grid-column: 1 / -1; grid-row: 2; }
+  .session-file-reader-drawer .session-file-language { display: none; }
+  .session-file-reader-drawer .session-file-reader-actions button { min-height: 44px; }
+  .session-file-reader-drawer .session-file-markdown { padding: 16px; }
+}

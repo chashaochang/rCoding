@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
+  >
+  <title>rCodex 菜单</title>
+  <link rel="stylesheet" href="./menu.css">
+</head>
+<body>
+  <main class="menu-shell" aria-label="rCodex 菜单">
+    <section class="menu-section space-section" aria-labelledby="spaceHeading">
+      <h1 id="spaceHeading">空间</h1>
+      <div id="gatewayList" class="gateway-list" role="listbox"></div>
+      <p id="emptyState" class="empty-state" hidden>暂无已保存的空间</p>
+      <div class="section-commands">
+        <button class="menu-command" type="button" data-action="new">新增空间</button>
+        <button class="menu-command" type="button" data-action="manage">管理空间</button>
+      </div>
+    </section>
+
+    <section class="menu-section command-section" aria-label="页面操作">
+      <button class="menu-command" type="button" data-action="reload">重新加载</button>
+      <button class="menu-command" type="button" data-action="forceReload">强制重新加载</button>
+      <button class="menu-command" type="button" data-action="checkUpdate">检查更新</button>
+    </section>
+
+    <section class="menu-section zoom-section" aria-label="缩放">
+      <span class="zoom-label">缩放</span>
+      <div class="zoom-controls">
+        <button type="button" data-action="zoomOut" aria-label="缩小" title="缩小">−</button>
+        <button id="zoomValue" type="button" data-action="resetZoom" aria-label="恢复实际大小">100%</button>
+        <button type="button" data-action="zoomIn" aria-label="放大" title="放大">+</button>
+      </div>
+    </section>
+
+    <section class="menu-section exit-section">
+      <button class="menu-command danger-command" type="button" data-action="quit">退出 rCodex</button>
+    </section>
+  </main>
+  <script type="module" src="./menu.js"></script>
+</body>
+</html>

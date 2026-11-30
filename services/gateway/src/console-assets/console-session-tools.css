@@ -1,0 +1,60 @@
+/* 借用工具栏和输入区之间的网格线定位；浮层不参与正文排版，空白处仍可选择消息。 */
+.session-tool-layer {
+  position: absolute;
+  grid-area: 3 / 1 / 6 / -1;
+  inset: 6px 10px 8px;
+  z-index: 6;
+  pointer-events: none;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: start end;
+}
+.session-tool-layer > :is(.session-drawer, .session-file-drawer, .session-file-reader,
+  .session-agent-detail-drawer, .workspace-git-diff) {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+  pointer-events: auto;
+  width: min(340px, 100%);
+  min-width: 0;
+  max-height: 100%;
+  height: auto;
+  overflow: hidden;
+  border: 1px solid var(--claw-edge);
+  border-radius: var(--claw-menu-radius);
+  background: var(--card);
+  box-shadow: var(--claw-menu-shadow);
+}
+.session-tool-layer .session-drawer[aria-hidden="false"] { display: grid; }
+.session-tool-layer .session-drawer { max-height: min(480px, 100%); }
+.session-workbench .session-tool-layer .session-file-drawer { width: min(340px, 100%); height: min(390px, 100%); position: relative; inset: auto; box-shadow: var(--claw-menu-shadow); }
+.session-tool-layer .session-drawer.is-git { height: min(420px, 100%); }
+.session-tool-layer :is(.session-drawer-header, .session-file-header, .session-agent-detail-header) {
+  background: var(--card); padding: 6px 10px; border-bottom: 1px solid var(--claw-edge);
+}
+.session-tool-layer .session-drawer:is([data-tool="details"], [data-tool="usage"]) { width: min(300px, 100%); }
+.session-tool-layer .session-drawer[data-tool="pending"] { width: min(360px, 100%); }
+.session-tool-layer .session-cockpit-scroll { padding: 6px 14px 12px; }
+.session-tool-layer .session-file-reader, .session-tool-layer .workspace-git-diff {
+  width: min(760px, 100%); height: min(560px, 100%);
+}
+.session-tool-layer .workspace-git-diff { background: var(--surface-section); }
+.session-tool-layer .session-agent-detail-drawer { width: min(420px, 100%); height: min(440px, 100%); }
+.session-tool-layer .session-file-tree { overscroll-behavior: contain; }
+.session-detail-actions [data-session-tool][aria-expanded="true"] { background: var(--surface-active); color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .session-tool-layer > :not([hidden]):not(.hidden) { animation: console-surface-enter var(--claw-normal) var(--claw-ease); }
+  .session-drawer.is-git #sessionGitPanel, .session-drawer:not(.is-git) #sessionCockpitScroll { animation: console-tool-switch var(--claw-fast) ease-out; }
+}
+@keyframes console-tool-switch { from { opacity: .65; } }
+@media (max-width: 760px) {
+  .session-tool-layer { inset-inline: 6px; }
+  .session-detail-actions:not(.search-open) { display: flex; width: 100%; flex-wrap: wrap; gap: 2px; }
+  .session-detail-actions.search-open { display: flex; flex-wrap: wrap; }
+  .session-detail-actions.search-open .session-message-search-control { order: 1; width: 100%; }
+}
+@media (max-width: 360px) {
+  /* 七个入口各保留 44px 触摸区；更窄时可换行，不让点击触发整页横移。 */
+  .session-detail-header { padding-inline: 4px; }
+  .session-detail-actions:not(.search-open) { gap: 0; }
+}

@@ -1,0 +1,27 @@
+{
+  "channel": "stable",
+  "publishedAt": "2026-11-27T14:50:00Z",
+  "gateway": {
+    "latestVersion": "1.5.51",
+    "npmPackage": "@rcodex-lab/gateway",
+    "installCommand": "npm install -g @rcodex-lab/gateway",
+    "upgradeDocUrl": "https://dl.rcodex.org/rcodex/deploy.html",
+    "releaseHighlights": [
+      "新增 DevEco Code Provider（ACP 协议接入），支持运行中插话、网关侧 ask/auto/full 审批代答与工具归档",
+      "适配鸿蒙 PC 运行环境：无 Codex 运行时环境下网关仍可正常探测并启动",
+      "Console 补齐过程摘要、思考内容与消息流内联可折叠执行计划（Plan）展示",
+      "全 Provider 新增精确回复生成速度（tok/s）与分段耗时统计"
+    ],
+    "releaseNotesUrl": "https://dl.rcodex.org/rcodex/releases/1.5.51.html"
+  },
+  "app": {
+    "latestVersion": "1.5.50",
+    "apkUrl": "https://dl.rcodex.org/rcodex/rCodex-latest.apk",
+    "ipaUrl": "https://dl.rcodex.org/rcodex/rCodex-latest.ipa",
+    "releaseNotesUrl": "https://dl.rcodex.org/rcodex/releases/latest.html"
+  },
+  "compatibility": {
+    "minAppVersion": "1.4.41",
+    "minGatewayVersion": "1.4.41"
+  }
+}

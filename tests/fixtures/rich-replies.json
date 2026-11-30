@@ -1,0 +1,24 @@
+{
+  "mixed": "##### 发布检查\n\n- [x] __构建__\n  - 保留 ~~旧说明~~\n- [ ] 复核 ***结果***\n\n| 状态 | 示例 |\n| :--- | ---: |\n| <span style=\"color:#b3261e\"><strong>警告</strong></span> | `**原样**` |\n| <mark>待核对</mark> | A \\| B |\n\n> [!WARNING]\n> 请先核对目标。\n\n```json\n{\"ok\":true}\n```",
+  "fullHtml": "<!doctype html><html><head><title>运行报告</title></head><body><details><summary>详情</summary>完成</details><button onclick=\"this.textContent='已切换'\">切换</button></body></html>",
+  "fragment": "<button>示例按钮</button>",
+  "partialHtml": "<!doctype html><html><body><p>还在生成",
+  "colorCases": ["#b3261e", "#fff", "rebeccapurple", "rgb(12, 120, 80)"],
+  "literal": "`<mark>**不是高亮**</mark>`",
+  "strongBoundaries": [
+    ["**已经复制到 ATV 里了。**20 款游戏", "已经复制到 ATV 里了。20 款游戏", ["已经复制到 ATV 里了。"]],
+    ["说明。**请选「确认」。**官方说明；**已完成！**下一步。", "说明。请选「确认」。官方说明；已完成！下一步。", ["请选「确认」。", "已完成！"]],
+    ["**请先*确认*。**再试", "请先确认。再试", ["请先确认。"]],
+    ["**先看 `report.txt`。**再打开 `notes.txt`", "先看 report.txt。再打开 notes.txt", ["先看 report.txt。"]],
+    ["**结果（通过）**A 组；**完成？**𠮷", "结果（通过）A 组；完成？𠮷", ["结果（通过）", "完成？"]],
+    ["说明。**下一条**也重要", "说明。下一条也重要", ["下一条"]],
+    ["`**示例。**正文` 和 \\*\\*示例。\\*\\*后", "**示例。**正文 和 **示例。**后", []],
+    ["**还在生成。", "**还在生成。", []],
+    ["**还在生成。**", "还在生成。", ["还在生成。"]],
+    ["**还在生成。**下", "还在生成。下", ["还在生成。"]],
+    ["**English.**Next", "**English.**Next", []],
+    ["**空白。 **继续", "**空白。 **继续", []],
+    ["普通 **加粗**，还有 ***嵌套***。", "普通 加粗，还有 嵌套。", ["加粗", "嵌套"]]
+  ],
+  "previewPolicy": "<!doctype html><html><head><meta http-equiv=\"refresh\" content=\"0;url=https://outside.invalid\"><style>p { color: rgb(12, 120, 80) }</style></head><body><details><summary>详情</summary><p>完成</p></details><img src=\"data:image/png;base64,iVBORw0KGgo=\"><img src=\"https://outside.invalid/image\"><a href=\"https://outside.invalid\" onclick=\"return false\">外部链接</a><iframe></iframe><script>document.title='changed'</script></body></html>"
+}

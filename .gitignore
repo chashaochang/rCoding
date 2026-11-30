@@ -1,0 +1,60 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.iml
+
+# Local agent / tool directories and secrets
+AGENTS.local.md
+process_log.md
+PROJECT_DESIGN.md
+docs/ops/
+docs/plans/
+docs/research/
+docs/archive/
+docs/superpowers/
+.claude/
+.codex/
+.agents/
+.aws/
+.worktrees/
+.env
+*.env.local
+apps/mobile/ios/Flutter/LocalSigning.xcconfig
+services/gateway/backups/
+services/gateway/plugins/store/
+
+# Logs
+*.log
+.codex-home/
+.rcodex/
+.superpowers/
+.local/
+*.local.env
+docs/ops/assets/
+
+# Common build outputs
+dist/
+build/
+!apps/desktop/build/
+!apps/desktop/build/**
+coverage/
+node_modules/
+node_modules
+__pycache__/
+*.pyc
+services/gateway/data/
+
+# Flutter / Android
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+android/.gradle/
+android/app/build/
+android/local.properties
+android/key.properties
+*.keystore

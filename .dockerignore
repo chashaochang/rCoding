@@ -1,0 +1,10 @@
+.git
+.agents
+.codex
+.codex-home
+apps/mobile/build
+services/gateway/node_modules
+services/gateway/data
+services/gateway/dist
+**/.DS_Store
+**/*.log

@@ -1,0 +1,24 @@
+OpenMausBot
+Copyright 2026 Milind Soni and OpenMausBot contributors
+
+OpenMausBot was relicensed from the MIT License to the Apache License,
+Version 2.0, with the consent of all contributors whose copyright was
+incorporated before the transition.
+
+rCodex Gateway memory capture adaptation
+
+Upstream project: https://github.com/milind-soni/OpenMausBot
+Upstream revision: c444029f3dc97a65caab20b4c9a9f398f435c2f2
+Upstream reference files:
+  server/memory-capture.ts
+  server/memory-fact-checks.ts
+  server/memory-upkeep.ts
+
+rCodex adapts the capture contract and evidence checks into its own memory
+curator. Changes include Chinese instructions and sentence validation,
+durable-memory admission for every candidate kind, binding evidence to
+trusted source events, and persistence through rCodex's SQLite job queue.
+The original project and its complete memory runtime are not bundled.
+
+The Apache License, Version 2.0, accompanies this notice in LICENSE.
+Only upstream attribution relevant to this adaptation is reproduced here.

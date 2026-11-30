@@ -1,0 +1,37 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "board_config.c"
+        "board_settings.c"
+        "board_power.c"
+        "board_ui.c"
+        "board_provisioning.c"
+        "board_http_server.c"
+        "board_gateway_client.c"
+        "display.c"
+        "wifi_comm.c"
+        "audio.c"
+        "font_loader.c"
+        "wifi_store.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        esp_lcd
+        esp_lcd_touch_gt911
+        esp_timer
+        driver
+        lvgl
+        esp_lvgl_port
+        esp_wifi
+        esp_event
+        esp_netif
+        lwip
+        mdns
+        esp_http_client
+        esp_http_server
+        mbedtls
+        nvs_flash
+        json
+        spiffs
+)
+
+spiffs_create_partition_image(fonts ${CMAKE_CURRENT_LIST_DIR}/../fonts FLASH_IN_PROJECT)

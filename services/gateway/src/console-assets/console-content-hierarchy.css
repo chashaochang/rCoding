@@ -1,0 +1,120 @@
+/* 分组依赖阅读顺序和留白，维护信息按需展开；不增加贯穿装饰线。 */
+.form-options { min-width: 0; border: 0; border-radius: var(--radius); background: var(--surface-subtle); padding: 10px 12px; }
+.form-options > summary { color: var(--text-secondary); font-weight: var(--weight-label); overflow-wrap: anywhere; }
+.form-options[open] > summary { margin-bottom: 12px; }
+.form-options > .schedule-form-grid, .form-options > .session-create-grid { margin-top: 12px; }
+.form-group-title { margin: 0; font-size: var(--font-size-section); line-height: var(--line-height-section); }
+.schedule-editor-body { display: grid; gap: 20px; }
+.session-create-workspace-field { min-width: 0; }
+.session-create-prompt { margin-top: 0; }
+.provider-statistics { margin-top: 20px; }
+.provider-statistics > summary { font-size: var(--font-size-section); line-height: var(--line-height-section); }
+.provider-local-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
+.provider-local-actions .subtle { flex: 1 1 180px; }
+.provider-maintenance > button { margin: 8px 0; }
+.provider-usage-details, .provider-maintenance { margin-block: 12px; }
+.provider-connection-fields { min-width: 0; }
+.workspace-latest { margin: 2px 0 0; color: var(--text-secondary); overflow-wrap: anywhere; }
+.workspace-statistics { color: var(--text-muted); font-size: var(--font-size-meta); line-height: var(--line-height-meta); }
+.workspace-statistics .workspace-metrics { margin-top: 10px; }
+.workspace-metric-value { color: var(--text-secondary); font-weight: var(--weight-body); overflow-wrap: anywhere; }
+.workspace-title span { white-space: normal; overflow-wrap: anywhere; }
+.schedule-plan-cell > strong { font-weight: var(--weight-body); }
+.schedule-next-run { color: var(--text); font-weight: var(--weight-label); }
+.schedule-action-button.schedule-edit-button { width: auto; gap: 4px; padding-inline: 8px; }
+.session-approval-once, .session-approval-persistent { display: grid; gap: 8px; margin-top: 12px; min-width: 0; }
+.session-approval-persistent summary { color: var(--text-secondary); }
+.session-approval-scope { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-secondary); margin: 0; }
+.session-approval-once > .session-approval-persistent { margin-top: 0; }
+.session-approval-once .session-action-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+.session-approval-once .session-action-row button { min-height: 44px; padding-inline: 14px; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .session-approval-once .session-action-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .session-approval-once .session-action-row button:last-child { grid-column: 1 / -1; }
+}
+.session-action-dialog-message, .console-confirm-dialog-message { white-space: pre-wrap; }
+.attention-text { color: var(--amber-text); }
+.extension-action-notice { margin: 8px 0; overflow-wrap: anywhere; }
+.extension-detail-line p { white-space: pre-wrap; }
+.model-reasoning-capabilities > span { display: block; padding-top: 8px; overflow-wrap: anywhere; }
+.model-reasoning-help { margin-top: 0; }
+.model-reasoning-help .model-reasoning-hint + .model-reasoning-hint { margin-top: 8px; }
+.session-import-source-status { padding: 8px 10px; }
+.session-import-source-status > summary { font-weight: var(--weight-body); }
+.session-import-source-status[open] .session-import-source-list { margin-top: 8px; }
+.notification-channel-maintenance { position: relative; min-width: 0; }
+.notification-channel-maintenance > summary { padding: 8px; color: var(--text-secondary); }
+.notification-channel-maintenance[open] { display: flex; flex-wrap: wrap; gap: 6px; }
+.notification-channel-maintenance > button { margin: 4px; }
+.notification-channel-actions { flex-wrap: wrap; justify-content: flex-start; }
+.notification-channel-action-button { width: auto; height: auto; min-height: 36px; padding: 6px 8px; gap: 4px; }
+.feishu-stage { margin: 0; color: var(--text); font-weight: var(--weight-label); }
+.schedule-run-outcome { margin: 0 0 16px; color: var(--text-secondary); font-weight: var(--weight-label); }
+.needs-attention { color: var(--amber-text); }
+.schedule-run-log-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.schedule-run-diagnostics { margin-bottom: 16px; }
+.session-cockpit-section > summary { color: var(--text-secondary); }
+.session-cockpit-section > summary h4 { display: inline; font-size: var(--font-size-content); line-height: var(--line-height-content); }
+.session-cockpit-section[open] > summary { margin-bottom: 12px; }
+.session-cockpit-state { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; padding: 10px 14px; color: var(--text-secondary); font-size: var(--font-size-content); line-height: var(--line-height-content); font-weight: var(--weight-body); }
+.session-cockpit-state:empty { display: none; }
+.session-cockpit-state-label { min-width: 0; overflow-wrap: anywhere; }
+.session-cockpit-state.needs-attention { color: var(--amber-text); }
+.session-cockpit-state.is-failed { color: var(--red-text); }
+.session-cockpit-metric strong { font-size: var(--font-size-content); line-height: var(--line-height-content); font-weight: var(--weight-body); }
+.session-cockpit-section:not(.needs-attention) .session-cockpit-context-ring { color: var(--text-secondary); }
+.schedule-raw-plan { color: var(--text-muted); overflow-wrap: anywhere; }
+.schedule-raw-plan > span { display: block; padding-top: 4px; }
+.schedule-task-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* 复用会话工具浮窗的表面；遮罩仍拦截背景操作，图片画布不叠加滤镜。 */
+.session-generated-image-preview-overlay { background: var(--claw-scrim); }
+.session-generated-image-preview-panel {
+  box-sizing: border-box; grid-template-rows: 40px minmax(0, 1fr);
+  border: 1px solid var(--claw-edge); border-radius: var(--claw-menu-radius);
+  background: var(--card); box-shadow: var(--claw-menu-shadow);
+}
+.session-generated-image-preview-toolbar {
+  color: var(--text); background: var(--card); border-bottom-color: var(--claw-edge);
+}
+.session-generated-image-preview-toolbar > span { font-size: var(--font-size-control); font-weight: var(--weight-label); }
+.session-generated-image-preview-body { color: var(--text-secondary); background: var(--surface-subtle); }
+.console-image-preview-overlay .session-generated-image-preview-toolbar { gap: 6px; padding-inline: 10px 4px; }
+.console-image-preview-overlay .session-generated-image-preview-toolbar > span { flex: 1; }
+.console-image-preview-overlay .console-image-preview-actions { gap: 2px; }
+.console-image-preview-actions > :is(button, a) {
+  display: grid; place-items: center; width: 32px; height: 32px; min-height: 0;
+  padding: 0; border: 0; border-radius: var(--claw-inset-radius); color: var(--text-secondary); background: transparent;
+}
+.console-image-preview-actions > [hidden] { display: none; }
+.session-generated-image-preview-close { color: var(--text-secondary); }
+.session-generated-image-preview-close:is(:hover, :focus-visible),
+.console-image-preview-actions > :is(button, a):is(:hover, :focus-visible, [aria-pressed="true"]) { color: var(--text); background: var(--surface-active); }
+.console-image-preview-actions > :focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.console-image-preview-actions > :disabled { opacity: .45; }
+.console-image-preview-actions svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.console-image-preview-overlay .session-generated-image-preview-body { display: flex; padding: 0; overscroll-behavior: contain; overflow-anchor: none; align-items: center; justify-content: center; }
+.console-image-preview-overlay .session-generated-image-preview-body:has(img) { align-items: initial; justify-content: initial; }
+.console-image-preview-overlay .session-generated-image-preview-full { flex: none; margin: auto; align-self: start; }
+@media (pointer: coarse) {
+  .console-image-preview-overlay .session-generated-image-preview-panel { grid-template-rows: 44px minmax(0, 1fr); }
+  .console-image-preview-actions > :is(button, a) { width: 44px; height: 44px; }
+}
+@media (max-width: 760px) {
+  .session-generated-image-preview-overlay {
+    padding: max(8px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .session-generated-image-preview-overlay:not([hidden]) .session-generated-image-preview-panel {
+    animation: console-surface-enter var(--claw-normal) var(--claw-ease);
+  }
+}
+@media (max-width: 760px) {
+  .provider-management-heading { align-items: stretch; }
+  .provider-management-actions { gap: 8px; }
+  .provider-statistics .usage-metric-card strong { font-size: var(--font-size-stat); }
+  .workspace-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .approval-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; width: 100%; }
+  .approval-stat span { white-space: normal; overflow-wrap: anywhere; }
+}

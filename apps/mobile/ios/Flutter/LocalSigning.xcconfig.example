@@ -1,0 +1,8 @@
+// 复制本文件为 LocalSigning.xcconfig 并填写你自己的 Apple 团队与描述文件配置。
+// Copy this file to LocalSigning.xcconfig and set your own Apple signing values.
+// LocalSigning.xcconfig is gitignored and optionally included by Release.xcconfig.
+//
+// CODE_SIGN_STYLE = Manual
+// DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
+// PROVISIONING_PROFILE_SPECIFIER = your_provisioning_profile
+// CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution

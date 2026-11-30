@@ -1,0 +1,155 @@
+.provider-edit-open { overflow: hidden; }
+.provider-edit-dialog {
+  position: fixed;
+  z-index: 1400;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 0.34);
+}
+.provider-edit-dialog-card {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(920px, 100%);
+  height: min(760px, calc(100dvh - 48px));
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.provider-edit-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.provider-edit-dialog-header h2 { margin: 0; font-size: var(--font-size-dialog); line-height: var(--line-height-dialog); }
+.provider-edit-dialog .api-config-detail {
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  display: grid;
+  overflow: hidden;
+}
+.provider-edit-dialog .api-config-card {
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  background: var(--card);
+}
+.provider-edit-dialog .api-config-card-head {
+  padding: 12px 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.provider-edit-dialog .api-config-card-head > div:first-child { min-width: 0; }
+.provider-edit-dialog .api-config-card-head h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.provider-edit-dialog .api-config-form {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0;
+}
+.provider-config-layout { display: grid; grid-template-columns: 152px minmax(0, 1fr); min-height: 0; }
+.provider-config-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 10px;
+  background: var(--surface-subtle);
+  border-right: 1px solid var(--border);
+}
+.provider-config-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  font-size: var(--font-size-content);
+  line-height: var(--line-height-content);
+  font-weight: var(--weight-label);
+  cursor: pointer;
+}
+.provider-config-tab:hover:not(:disabled) { background: var(--soft); color: var(--text); }
+.provider-config-tab[aria-selected="true"] {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--primary);
+  box-shadow: inset 3px 0 var(--primary), var(--shadow-sm);
+}
+.provider-config-tab-icon { display: flex; flex: 0 0 auto; }
+.provider-config-tab-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.provider-config-panels { min-height: 0; min-width: 0; display: grid; }
+.provider-config-panel {
+  min-width: 0;
+  min-height: 0;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.provider-config-panel[hidden] { display: none; }
+.provider-edit-dialog .provider-connection-fields,
+.provider-edit-dialog .provider-config-section { display: grid; gap: 14px; min-width: 0; }
+.provider-edit-dialog .api-form-grid { gap: 14px 16px; }
+.provider-edit-dialog .provider-local-actions { margin: 16px 0 0; gap: 10px; }
+.provider-edit-dialog .provider-config-section { padding: 0; margin: 0; }
+.provider-edit-dialog .provider-config-section + .provider-usage-details { margin-top: 20px; }
+.provider-edit-dialog .provider-maintenance {
+  justify-items: start;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.provider-edit-dialog .provider-maintenance > button { margin: 0; }
+.provider-edit-dialog .provider-maintenance .form-group-title { color: var(--text-secondary); }
+.provider-edit-dialog .provider-usage-details { margin-block: 0; }
+.provider-config-footer {
+  display: grid;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+.provider-config-footer .api-config-message:empty { display: none; }
+.provider-edit-dialog .api-config-actions { flex-wrap: wrap; }
+.provider-edit-dialog .api-config-actions > button { min-width: 96px; }
+/* 次操作使用App同类实体表面，危险操作继续使用既有语义色。 */
+.provider-edit-dialog .ghost-button { background: var(--surface-subtle); }
+.provider-edit-dialog .ghost-button:hover:not(:disabled) { background: var(--soft); }
+.provider-edit-dialog .ghost-button:active:not(:disabled) { background: var(--surface-active); }
+.provider-edit-dialog .ghost-button.danger-text { background: var(--red-soft); color: var(--red-text); }
+.provider-edit-dialog .ghost-button.danger-text:hover:not(:disabled) { background: var(--red-soft); box-shadow: inset 0 0 0 1px var(--red-text); }
+.provider-edit-dialog button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.provider-edit-dialog button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+@media (max-width: 760px) {
+  .provider-edit-dialog { padding: 12px; }
+  .provider-edit-dialog-card { height: min(760px, calc(100dvh - 24px)); }
+  .provider-edit-dialog-header,
+  .provider-edit-dialog .api-config-card-head { padding: 10px 12px; }
+  .provider-edit-dialog .api-config-card-head { flex-wrap: wrap; gap: 6px; }
+  .provider-config-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .provider-config-tabs { flex-direction: row; padding: 6px; gap: 4px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .provider-config-tab { flex: 1; justify-content: center; gap: 6px; padding: 6px; white-space: nowrap; }
+  .provider-config-tab[aria-selected="true"] { box-shadow: inset 0 -2px var(--primary), var(--shadow-sm); }
+  .provider-config-panel { padding: 14px 12px; }
+  .provider-config-footer { padding: 10px 12px; }
+  .provider-edit-dialog .api-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .provider-edit-dialog .api-config-actions > button { flex: 1 1 40%; min-width: 0; }
+  .provider-edit-dialog .provider-model-editor-head { flex-wrap: wrap; }
+}

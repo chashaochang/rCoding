@@ -1,0 +1,690 @@
+/* 模型能力内联工作台：无弹窗、无外层卡片框，紧凑 4 列主表 + 可折叠高级设置 + 内联 models.dev 导入区。 */
+.model-capabilities-panel[hidden],
+.model-capabilities-workspace [hidden] {
+  display: none !important;
+}
+
+.model-capabilities-workspace {
+  gap: 14px;
+}
+
+.model-reasoning-more-menu {
+  position: relative;
+}
+
+.model-reasoning-more-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 32px;
+  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.model-reasoning-more-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.model-reasoning-more-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  min-width: 128px;
+  display: grid;
+  gap: 2px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--claw-menu-radius, 10px);
+  background: var(--chat-paper, var(--card));
+  box-shadow: var(--claw-menu-shadow);
+}
+
+.model-reasoning-more-popover > button {
+  width: 100%;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.model-reasoning-more-popover > button:hover:not(:disabled) {
+  background: var(--chat-hover, var(--surface-subtle));
+}
+
+/* 顶部单行筛选条：生效范围 + 搜索，紧贴画布不占多余高度 */
+.model-reasoning-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.model-reasoning-filter-field {
+  flex: 0 1 260px;
+  min-width: 180px;
+}
+
+.model-reasoning-search-field {
+  flex: 1 1 240px;
+  min-width: 180px;
+}
+
+.model-reasoning-toolbar :is(input, select) {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+/* 内联 models.dev 导入区：单层轻阴影纸面卡片，无外边框 */
+.models-dev-import-panel {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--chat-paper, var(--card));
+  box-shadow: var(--surface-shadow-sm);
+}
+
+.models-dev-import-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.models-dev-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--chat-list, var(--surface-subtle));
+}
+
+.models-dev-mode-btn {
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--chat-secondary, var(--text-secondary));
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  cursor: pointer;
+}
+
+.models-dev-mode-btn.is-active {
+  background: var(--chat-paper, var(--card));
+  color: var(--chat-ink, var(--text));
+  font-weight: 600;
+  box-shadow: var(--chat-selection-shadow, none);
+}
+
+.models-dev-target-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: var(--font-size-meta);
+  color: var(--chat-muted, var(--text-muted));
+}
+
+.models-dev-target-field > span {
+  white-space: nowrap;
+  flex: none;
+}
+
+.models-dev-target-field .themed-select,
+.models-dev-target-select {
+  width: auto;
+  min-width: 180px;
+  max-width: 240px;
+  min-height: 30px;
+  font-size: var(--font-size-control);
+}
+
+.models-dev-target-select {
+  padding: 4px 10px;
+}
+
+.models-dev-search-bar {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.models-dev-search-bar :is(input, select) {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: var(--font-size-control);
+}
+
+.models-dev-match-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.models-dev-status {
+  margin: 0;
+  font-size: var(--font-size-meta);
+}
+
+.models-dev-list {
+  max-height: 280px;
+  overflow-y: auto;
+  border-top: 1px solid var(--chat-rule, var(--claw-edge));
+  border-bottom: 1px solid var(--chat-rule, var(--claw-edge));
+}
+
+.models-dev-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--chat-rule, var(--claw-edge));
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.models-dev-row:last-child {
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .models-dev-row:hover {
+    background: var(--chat-hover, var(--surface-subtle));
+  }
+}
+
+.models-dev-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--chat-accent, var(--primary));
+}
+
+.models-dev-row-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.models-dev-row-id {
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-control);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.models-dev-row-sub {
+  font-size: var(--font-size-meta);
+}
+
+.models-dev-row-meta {
+  font-size: var(--font-size-meta);
+  color: var(--chat-muted, var(--text-muted));
+  white-space: nowrap;
+}
+
+.models-dev-empty {
+  margin: 0;
+  padding: 16px 6px;
+  text-align: center;
+}
+
+.models-dev-import-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.models-dev-pager,
+.models-dev-apply-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.models-dev-apply-actions {
+  margin-left: auto;
+}
+
+/* 4 列紧凑主表格：无卡片外框，通栏细横线 */
+.model-reasoning-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.model-reasoning-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.model-reasoning-table thead tr {
+  border-bottom: 1px solid color-mix(in srgb, var(--chat-ink, var(--text)) 15%, transparent);
+}
+
+.model-reasoning-table th {
+  padding: 9px 10px;
+  color: var(--chat-muted, var(--text-muted));
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.model-reasoning-table :is(th, td):first-child {
+  padding-inline-start: 12px;
+}
+
+.model-reasoning-table :is(th, td):last-child {
+  padding-inline-end: 12px;
+}
+
+.model-reasoning-table tbody tr {
+  border-bottom: 1px solid var(--chat-rule, var(--claw-edge));
+}
+
+@media (hover: hover) {
+  .model-reasoning-table tbody tr:hover {
+    background: var(--chat-hover, var(--surface-subtle));
+  }
+}
+
+.model-reasoning-table td {
+  padding: 8px 10px;
+  vertical-align: middle;
+  font-size: var(--font-size-content);
+  line-height: var(--line-height-content);
+}
+
+.model-reasoning-id {
+  min-width: 220px;
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.model-reasoning-id-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.model-reasoning-brand-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: contain;
+}
+
+.model-reasoning-id strong {
+  font-weight: 500;
+}
+
+.model-reasoning-sub {
+  display: inline-block;
+  margin-left: 0;
+  font-family: inherit;
+  font-size: var(--font-size-meta);
+}
+
+.model-reasoning-badge {
+  display: inline-block;
+  margin-left: 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--chat-list, var(--surface-subtle));
+  color: var(--chat-muted, var(--text-muted));
+  font-family: inherit;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+}
+
+.model-reasoning-scope {
+  white-space: nowrap;
+}
+
+.model-reasoning-scope-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--chat-list, var(--surface-subtle));
+  color: var(--chat-secondary, var(--text-secondary));
+  font-family: inherit;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+}
+
+.model-reasoning-scope-pill.is-provider {
+  background: color-mix(in srgb, var(--chat-accent, var(--primary)) 12%, transparent);
+  color: var(--chat-accent, var(--primary));
+  font-weight: 500;
+}
+
+.model-reasoning-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.model-reasoning-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 1px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--chat-secondary, var(--text-secondary));
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  white-space: nowrap;
+}
+
+.model-reasoning-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.model-reasoning-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  min-width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--chat-muted, var(--text-muted));
+  cursor: pointer;
+}
+
+.model-reasoning-icon-btn:hover:not(:disabled) {
+  border-color: var(--chat-edge, var(--claw-edge));
+  background: var(--surface-subtle);
+  color: var(--chat-ink, var(--text));
+}
+
+.model-reasoning-icon-btn.is-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--red-text, var(--red)) 35%, transparent);
+  background: var(--red-soft);
+  color: var(--red-text, var(--red));
+}
+
+.model-reasoning-icon-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.model-reasoning-actions button + button {
+  margin-left: 4px;
+}
+
+.model-reasoning-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.model-reasoning-pages span {
+  margin-right: auto;
+  color: var(--chat-muted, var(--text-muted));
+  font-size: var(--font-size-meta);
+}
+
+/* 内联紧凑编辑区：单层轻阴影卡片，无边框 */
+#view-providers.console-workbench-page .model-reasoning-editor,
+.model-reasoning-editor {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--chat-paper, var(--card));
+  box-shadow: var(--surface-shadow-sm);
+}
+
+.model-reasoning-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+}
+
+.model-reasoning-cost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 14px;
+}
+
+.model-reasoning-editor label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: var(--font-size-meta);
+  color: var(--chat-muted, var(--text-muted));
+}
+
+.model-reasoning-editor :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: var(--font-size-control);
+  color: var(--chat-ink, var(--text));
+}
+
+.model-reasoning-check-field {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  align-self: end;
+  gap: 8px !important;
+  min-height: 32px;
+  color: var(--chat-ink, var(--text)) !important;
+  cursor: pointer;
+}
+
+.model-reasoning-check-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--chat-accent, var(--primary));
+}
+
+.model-reasoning-efforts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.model-reasoning-field-label {
+  font-size: var(--font-size-meta);
+  color: var(--chat-muted, var(--text-muted));
+}
+
+.model-reasoning-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.model-reasoning-level {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  color: var(--chat-ink, var(--text)) !important;
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-meta);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.model-reasoning-level input {
+  accent-color: var(--chat-accent, var(--primary));
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  margin: 0;
+}
+
+.model-reasoning-advanced {
+  border-top: 1px solid var(--chat-rule, var(--claw-edge));
+  padding-top: 10px;
+}
+
+.model-reasoning-advanced > summary {
+  cursor: pointer;
+  color: var(--chat-muted, var(--text-muted));
+  font-size: var(--font-size-meta);
+}
+
+.model-reasoning-advanced-body {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.model-reasoning-custom {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.model-reasoning-custom label {
+  flex: 1;
+}
+
+.model-reasoning-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.model-reasoning-json {
+  display: grid;
+  gap: 12px;
+}
+
+.model-reasoning-json label {
+  display: grid;
+  gap: 6px;
+}
+
+.model-reasoning-json textarea {
+  min-height: 360px;
+  padding: 10px 12px;
+  resize: vertical;
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-code);
+  line-height: var(--line-height-code);
+  tab-size: 2;
+}
+
+.model-reasoning-status {
+  margin: 0;
+  font-size: var(--font-size-meta);
+}
+
+.model-reasoning-status:empty {
+  display: none;
+}
+
+.model-reasoning-status[data-tone="risk"] {
+  color: var(--red-text);
+}
+
+.model-reasoning-status[data-tone="ok"] {
+  color: var(--green-text);
+}
+
+@media (max-width: 760px) {
+  .models-dev-search-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .models-dev-target-field {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .models-dev-target-select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .models-dev-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .models-dev-row-meta {
+    grid-column: 2;
+    white-space: normal;
+  }
+
+  .model-reasoning-table thead {
+    display: none;
+  }
+
+  .model-reasoning-table,
+  .model-reasoning-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .model-reasoning-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 10px 2px;
+  }
+
+  .model-reasoning-table td {
+    display: block;
+    padding: 0;
+  }
+
+  .model-reasoning-actions {
+    text-align: left;
+    padding-top: 4px;
+  }
+}

@@ -1,0 +1,37 @@
+.session-drawer { grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.session-drawer-heading { min-width: 0; }
+.session-drawer-heading h3 { margin: 0; color: var(--text); font-size: var(--font-size-section); line-height: var(--line-height-section); }
+.session-cockpit-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.session-facts { margin: 0; display: grid; }
+.session-facts > div {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline;
+  gap: 0 12px; min-width: 0; padding: 4px 0; color: var(--text);
+  font-size: var(--font-size-content); line-height: var(--line-height-content);
+}
+.session-facts dt { color: var(--text-muted); font-size: var(--font-size-meta); }
+.session-facts dd { min-width: 0; margin: 0; text-align: end; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.session-facts .session-fact-project {
+  grid-template-columns: minmax(0, 1fr); padding-bottom: 9px; margin-bottom: 5px; border-bottom: 1px solid var(--claw-edge);
+}
+.session-fact-project dd { display: grid; gap: 2px; text-align: start; }
+.session-fact-project dt { display: flex; justify-content: space-between; gap: 8px; }
+.session-fact-project dd strong { font-size: var(--font-size-section); overflow-wrap: anywhere; }
+.session-fact-project .session-drawer-project {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px; justify-self: start;
+  color: var(--text-secondary); font-size: var(--font-size-meta);
+}
+.session-drawer-project svg { align-self: start; width: 13px; height: 13px; margin-top: 3px; color: var(--text-muted); }
+.session-drawer-project {
+  min-width: 0; max-width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit;
+  text-align: left; overflow-wrap: anywhere; white-space: normal; cursor: copy; user-select: text;
+}
+.session-drawer-project:hover { text-decoration: underline; }
+.session-facts progress {
+  grid-column: 1 / -1; width: 100%; height: 5px; margin: 6px 0 4px; appearance: none;
+  background: var(--surface-active); border: 0; border-radius: 3px; overflow: hidden; color: var(--primary);
+}
+.session-facts progress::-webkit-progress-bar { background: var(--surface-active); }
+.session-facts progress::-webkit-progress-value { background: var(--primary); }
+.session-facts progress::-moz-progress-bar { background: var(--primary); }
+.session-fact-total { font-weight: var(--weight-title); }
+.session-facts div + .session-fact-total { border-top: 1px solid var(--claw-edge); margin-top: 4px; padding-top: 9px; }

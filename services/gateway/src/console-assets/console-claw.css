@@ -1,0 +1,437 @@
+/* 只分发拉丁子集；中文直接使用系统字形。斜体和代码字体按实际内容加载。 */
+@font-face {
+  font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("fonts/instrument-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans"; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url("fonts/instrument-sans-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --workbench-left-shadow: none; --workbench-center-shadow: none; --workbench-right-shadow: none;
+  --chrome-separator-shadow: none;
+  --claw-edge: color-mix(in srgb, var(--border) 78%, transparent);
+  --surface-shadow-sm: 0 1px 2px rgb(15 23 42 / 5%), 0 2px 8px -2px rgb(15 23 42 / 7%);
+  --surface-shadow-input: 0 0 0 1px rgb(15 23 42 / 7%), 0 1px 2px rgb(15 23 42 / 4%);
+  --surface-shadow-input-hover: 0 0 0 1px rgb(15 23 42 / 14%), 0 1px 3px rgb(15 23 42 / 6%);
+  --rail-side-shadow: 1px 0 0 rgb(15 23 42 / 4%), 2px 0 8px -4px rgb(15 23 42 / 12%);
+  --claw-menu-shadow: 0 3px 10px rgb(23 24 27 / 8%), 0 8px 24px rgb(23 24 27 / 7%);
+  --claw-dialog-shadow: 0 16px 48px rgb(23 24 27 / 18%), 0 2px 8px rgb(23 24 27 / 8%);
+  --claw-scrim: rgb(24 25 28 / 30%);
+  --claw-menu-radius: 10px; --claw-inset-radius: 6px; --claw-dialog-radius: 14px;
+  --claw-fast: 100ms; --claw-normal: 180ms; --claw-drawer: 300ms;
+  --claw-ease: cubic-bezier(.16, 1, .3, 1);
+}
+:root[data-resolved-theme="dark"] {
+  --surface-shadow-sm: 0 1px 3px rgb(0 0 0 / 28%), 0 4px 12px -3px rgb(0 0 0 / 34%);
+  --surface-shadow-input: 0 0 0 1px rgb(255 255 255 / 9%), 0 1px 2px rgb(0 0 0 / 28%);
+  --surface-shadow-input-hover: 0 0 0 1px rgb(255 255 255 / 16%), 0 1px 3px rgb(0 0 0 / 34%);
+  --rail-side-shadow: 1px 0 0 rgb(255 255 255 / 5%), 3px 0 10px -4px rgb(0 0 0 / 45%);
+  --claw-menu-shadow: 0 4px 14px rgb(0 0 0 / 32%), 0 8px 24px rgb(0 0 0 / 18%);
+  --claw-dialog-shadow: 0 16px 48px rgb(0 0 0 / 42%), 0 2px 10px rgb(0 0 0 / 30%);
+  --claw-scrim: rgb(5 6 8 / 55%);
+}
+
+/* 默认主题与会话页共用中性灰白/炭灰体系；不覆盖备用 rCodex 配色及 Git、错误、授权的语义色。 */
+:root[data-theme="openclaw"] {
+  --bg: #f8f8f8; --bg-accent: #f0f0f0; --canvas: #f8f8f8;
+  --card: #fbfbfb; --panel: #f4f4f4; --soft: #f0f0f0; --soft-2: #f4f4f4;
+  --surface-section: #fbfbfb; --surface-subtle: #f4f4f4; --surface-active: #e6e6e6;
+  --text: #353535; --text-secondary: #575757; --text-muted: #686868;
+  --border: rgb(0 0 0 / 10%); --border-strong: rgb(0 0 0 / 20%); --input: #fbfbfb;
+  --primary: #bc4331; --primary-foreground: #fff;
+  --console-chrome: #f4f4f4; --console-rail: #f0f0f0; --console-content: #f8f8f8;
+  --console-canvas: var(--canvas);
+  --claw-edge: rgb(0 0 0 / 6%);
+}
+:root[data-theme="openclaw"][data-resolved-theme="dark"] {
+  --bg: #1b1b1b; --bg-accent: #202020; --canvas: #1b1b1b;
+  --card: #292929; --panel: #202020; --soft: #2a2a2a; --soft-2: #242424;
+  --surface-section: #292929; --surface-subtle: #242424; --surface-active: #363636;
+  --text: #e6e6e6; --text-secondary: #ccc; --text-muted: #a7a7a7;
+  --border: rgb(255 255 255 / 12%); --border-strong: rgb(255 255 255 / 24%); --input: #292929;
+  --primary: #ee8a76; --primary-foreground: #291811;
+  --console-chrome: #202020; --console-rail: #242424; --console-content: #1b1b1b;
+  --claw-edge: rgb(255 255 255 / 9%);
+}
+
+.topbar { border-bottom: 0; }
+.topbar .tab-button { border-radius: var(--claw-inset-radius); }
+/* 主导航属于 Console 外壳，切换业务页不改变位置；用侧向柔和阴影替代硬边线，左右留出 6px 安全边距。 */
+body:not(.login-active):not(.auth-pending) .app-shell {
+  --nav-rail-width: 56px;
+  grid-template: minmax(0, 1fr) / var(--nav-rail-width) minmax(0, 1fr);
+}
+.app-shell > main { min-width: 0; }
+body:not(.login-active):not(.auth-pending) .app-shell > .topbar {
+  position: relative; z-index: 4;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  align-items: center; gap: 10px; padding: 10px 6px;
+  border: 0; box-shadow: var(--rail-side-shadow);
+  background: var(--chat-rail, var(--console-rail)); overflow: auto; scrollbar-width: none;
+}
+.app-shell > .topbar :is(.brand-copy, .tab-button > span) { display: none; }
+.app-shell > .topbar .topbar-main-strip {
+  width: 100%; flex: 1 0 auto; display: flex; flex-direction: column; overflow: visible;
+}
+.app-shell > .topbar :is(.console-rail, .topbar-actions) {
+  display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 5px; overflow: visible;
+}
+.app-shell > .topbar .console-rail .tab-button {
+  display: grid; place-items: center; grid-template: 1fr / 1fr;
+  width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; gap: 0;
+  border: 0; border-radius: 8px; color: var(--chat-secondary, var(--text-secondary));
+}
+.app-shell > .topbar .console-rail .tab-button[aria-selected="true"] { background: var(--chat-selected, var(--surface-active)); }
+.app-shell > .topbar .console-rail svg { width: 18px; height: 18px; color: inherit; }
+/* 左侧窄导航栏内将风险告警改为纵向双行紧凑徽章，避免“磁盘 92%”被横向截断。 */
+.app-shell > .topbar .topbar-health-alerts {
+  flex-direction: column;
+  align-items: stretch;
+  align-self: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 44px;
+  margin-top: 4px;
+  overflow: visible;
+}
+.app-shell > .topbar .topbar-health-alerts .topbar-health-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 2px;
+  border: 1px solid color-mix(in srgb, var(--red) 32%, transparent);
+  border-radius: 8px;
+  text-align: center;
+}
+.app-shell > .topbar .topbar-health-alerts .topbar-health-label,
+.app-shell > .topbar .topbar-health-alerts .topbar-health-item strong {
+  max-width: 100%;
+  line-height: 1.15;
+}
+.app-shell > .topbar .topbar-health-alerts .topbar-health-item strong {
+  justify-self: center;
+  color: var(--red-text, var(--red));
+}
+.app-shell > .topbar .topbar-runtime-strip,
+.app-shell > .topbar .topbar-quota-strip {
+  position: fixed; inset: auto auto 12px calc(var(--nav-rail-width) + 10px);
+  width: min(420px, calc(100% - var(--nav-rail-width) - 20px));
+}
+.topbar-quota-strip {
+  display: none;
+  z-index: 30;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--claw-menu-shadow);
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+}
+.topbar-quota-strip.is-open { display: flex; }
+.topbar-quota-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.topbar-quota-head strong { font-size: var(--font-size-content); color: var(--text); }
+.topbar-quota-refresh { min-height: 26px; padding: 2px 8px; font-size: var(--font-size-meta); }
+.topbar-quota-list { display: grid; gap: 8px; }
+.topbar-quota-card {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+}
+.topbar-quota-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.topbar-quota-card-head strong { font-size: var(--font-size-control); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-quota-badge {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  font-size: var(--font-size-meta);
+}
+.topbar-quota-group { display: grid; gap: 5px; padding-top: 6px; border-top: 0; }
+.topbar-quota-group-title { font-size: var(--font-size-meta); font-weight: 600; color: var(--text-secondary); }
+.topbar-quota-meter { display: grid; gap: 4px; }
+.topbar-quota-meter-meta { display: flex; justify-content: space-between; gap: 8px; font-size: var(--font-size-meta); color: var(--text-secondary); }
+.topbar-quota-reset { color: var(--text-muted); }
+.topbar-quota-bar { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--border) 70%, transparent); overflow: hidden; }
+.topbar-quota-bar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 220ms ease-out; }
+.topbar-quota-bar-fill.is-warn { background: var(--amber); }
+.topbar-quota-bar-fill.is-risk { background: var(--red); }
+.topbar-quota-value { margin: 0; font-size: var(--font-size-control); font-weight: 600; color: var(--text); }
+.topbar-quota-note,
+.topbar-quota-empty { margin: 0; font-size: var(--font-size-meta); line-height: 1.45; color: var(--text-muted); }
+.topbar-quota-note.is-error { color: var(--red-text, var(--red)); }
+@media (max-width: 760px) {
+  body:not(.login-active):not(.auth-pending) .app-shell { --nav-rail-width: 46px; }
+  body:not(.login-active):not(.auth-pending) .app-shell > .topbar { padding-inline: 0; gap: 4px; }
+  .app-shell > .topbar :is(.console-rail, .topbar-actions) { gap: 1px; }
+  .app-shell > .topbar .console-rail .tab-button, .app-shell > .topbar .topbar-actions .icon-button {
+    width: 44px; min-width: 44px; height: 44px; min-height: 44px;
+  }
+}
+.session-workbench { gap: 0; background: var(--canvas); }
+.session-list-pane .session-primary-section { border-radius: 0; background: transparent; }
+/* 把折叠开关留在滚动条带以外，左右滚动标签时也不会盖住文字。 */
+.session-workbench.session-list-collapsed .session-tabs,
+.session-workbench.session-layout-compact:not(.session-list-compact-open) .session-tabs {
+  margin-inline-start: 56px; padding-inline-start: 4px;
+}
+.session-list-expand-button { box-shadow: none; }
+.session-detail-header, .session-tabs, .session-drawer-header { box-shadow: none; }
+.session-detail-header { border-bottom: 0; }
+@media (min-width: 1000px) {
+  .session-message-stream { padding: 14px 28px 18px; }
+  .session-input-bar { padding-inline: 28px; }
+}
+.session-input-box {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: none;
+}
+.session-input-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 17%, transparent);
+}
+.session-input-box.drag-active { border-color: var(--blue); }
+.session-quick-prompts { gap: 4px; }
+.session-quick-prompts .session-quick-chip {
+  border: 0; border-radius: var(--claw-inset-radius); background: transparent;
+}
+.session-quick-chip:hover, .session-quick-chip:focus-within { background: var(--surface-subtle); }
+.session-quick-prompts :is(.session-quick-prompt-button, .session-quick-add-button, .session-quick-remove-button) {
+  border: 0; border-radius: var(--claw-inset-radius); background: transparent; color: var(--text-secondary);
+  min-height: 32px; font-weight: var(--weight-label);
+}
+.session-quick-prompts .session-quick-prompt-button { display: block; padding-inline: 8px; }
+.session-quick-prompts :is(.session-quick-prompt-button, .session-quick-add-button):hover:not(:disabled),
+.session-quick-prompts button:active:not(:disabled) { background: var(--surface-active); color: var(--text); }
+.session-quick-prompts button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.session-quick-prompts .session-quick-remove-button:hover { color: var(--red-text); background: var(--red-soft); }
+/* 已缓存的旧控制器仍可能创建序号；让旧节点也立即采用无编号布局。 */
+.session-quick-prompts .session-quick-index { display: none; }
+.session-input-bar > .session-quick-prompts {
+  --quick-height: 32px;
+  position: relative; display: flex; align-items: center; flex-wrap: nowrap; overflow: visible;
+  min-width: 0; height: var(--quick-height); padding-block: 0;
+}
+.session-quick-items {
+  display: flex; gap: 4px; align-items: center; flex: 0 1 auto; min-width: 0;
+  overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none;
+}
+.session-quick-items > * { flex: 0 0 auto; }
+.session-quick-prompts > .session-quick-add-button { flex: none; }
+.session-quick-prompts > .session-quick-prompt-form {
+  position: relative; display: flex; align-items: center; flex: 0 0 auto; min-width: 0;
+  width: min(212px, 100%); height: var(--quick-height); padding: 0 2px; gap: 0;
+  background: var(--card); border: 1px solid var(--claw-edge); border-radius: var(--claw-inset-radius);
+  box-shadow: var(--claw-menu-shadow);
+}
+.session-quick-prompt-form input { flex: 1; width: 0; min-width: 0; height: 100%; padding: 0 6px; border: 0; background: transparent; }
+.session-quick-prompts .session-quick-prompt-form button {
+  display: grid; place-items: center; width: 30px; min-width: 30px; min-height: 0;
+  height: 100%; padding: 0; border: 0; color: var(--text-secondary); background: transparent; box-shadow: none;
+}
+.session-quick-prompt-form button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.session-quick-prompt-form .form-error:not(:empty) {
+  position: absolute; bottom: calc(100% + 4px); inset-inline-end: 0; padding: 3px 7px;
+  border: 1px solid var(--claw-edge); border-radius: var(--claw-inset-radius); background: var(--card); box-shadow: var(--claw-menu-shadow);
+}
+.session-quick-prompt-form .form-error:empty { display: none; }
+@media (pointer: coarse) {
+  .session-input-bar > .session-quick-prompts { --quick-height: 44px; }
+  .session-quick-prompts .session-quick-prompt-form button { min-width: 44px; }
+  .session-quick-prompts button { min-height: 44px; }
+  .session-quick-prompts :is(.session-quick-add-button, .session-quick-remove-button) { min-width: 44px; }
+}
+.session-message.user .session-message-bubble { border-radius: 8px; }
+.session-message .markdown-content, .session-input-box textarea { letter-spacing: 0; }
+.console-admin-page, :root[data-resolved-theme="dark"] .console-admin-page { --admin-shadow: none; }
+.session-workbench.session-layout-compact.drawer-open .session-drawer { box-shadow: var(--claw-menu-shadow); }
+
+.console-model-picker, .session-runtime-config-popover, .session-permission-popover,
+.session-create-runtime-controls :is(.session-runtime-config-popover, .session-permission-popover),
+.session-message-filter-menu, .session-context-menu, .topbar .topbar-runtime-strip {
+  border: 0; border-radius: var(--claw-menu-radius);
+  background: var(--card); box-shadow: var(--claw-menu-shadow); backdrop-filter: none;
+  font-family: var(--font-sans);
+}
+.console-model-picker { padding: 4px; }
+.console-model-picker :is(button, input) { border-radius: var(--claw-inset-radius); }
+.console-model-picker-option[aria-selected="true"] { background: var(--surface-active); }
+.console-confirm-dialog, .session-action-dialog { background: var(--claw-scrim); }
+.console-confirm-dialog-card, .session-action-dialog-card {
+  box-sizing: border-box; max-height: calc(100dvh - 24px); overflow-y: auto; overflow-wrap: anywhere;
+  border: 0; border-radius: var(--claw-dialog-radius);
+  background: var(--card); box-shadow: var(--claw-dialog-shadow);
+}
+.console-confirm-dialog-message, .session-action-dialog-message {
+  font-size: var(--font-size-content); line-height: var(--line-height-reading);
+}
+
+/* 导入与会话工具共用浮层表面；分组和会话行用留白区分，不再叠放卡片。 */
+.session-import-dialog { background: var(--claw-scrim); }
+.session-import-card {
+  width: min(704px, 100%); background: var(--card);
+  border: 0; border-radius: var(--claw-menu-radius); box-shadow: var(--claw-menu-shadow);
+}
+.session-import-header { min-height: 38px; padding: 5px 8px 0 12px; }
+.session-import-header h3 { margin: 0; font-size: var(--font-size-name); line-height: var(--line-height-name); }
+.session-import-toolbar { padding: 4px 10px 8px; gap: 4px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.session-import-toolbar-actions { gap: 2px; }
+.session-import-toolbar input { width: 100%; min-width: 0; }
+.session-import-card :is(input[type="search"], button) { border-radius: var(--claw-inset-radius); }
+.session-import-card .ghost-button { min-height: 30px; padding: 3px 7px; background: transparent; border-color: transparent; box-shadow: none; }
+.session-import-card .ghost-button:hover:not(:disabled), .session-import-group-toggle:hover,
+.session-import-row:hover { background: var(--surface-subtle); color: var(--text); }
+.session-import-card :is(input, button):focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.session-import-error:not(:empty) { padding: 5px 12px; overflow-wrap: anywhere; }
+.session-import-list { padding: 0 8px 4px; }
+.session-import-list:empty { padding: 0; }
+.session-import-group { border-color: var(--claw-edge); }
+.session-import-group-heading { gap: 2px; }
+.session-import-group-toggle { gap: 4px; min-height: 32px; padding-inline: 3px; }
+.session-import-group-body { padding-left: 4px; }
+.session-import-row {
+  grid-template-columns: 16px minmax(0, 1fr); padding: 3px 6px; min-height: 32px; gap: 8px;
+  border-bottom: 0; border-radius: var(--claw-inset-radius);
+}
+.session-import-row.selected { background: var(--surface-active); }
+.session-import-checkbox { accent-color: var(--primary); }
+.session-import-row-main { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; }
+.session-import-summary { min-width: 0; display: grid; }
+.session-import-meta { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.session-import-meta, .session-import-row-preview { color: var(--text-muted); font-size: var(--font-size-meta); line-height: var(--line-height-meta); }
+.session-import-meta .session-import-row-time { display: inline; font-variant-numeric: tabular-nums; }
+.session-import-history-limit { background: var(--surface-subtle); color: var(--text-secondary); border-radius: 3px; padding-inline: 4px; }
+.session-import-row-progress-wrap { grid-column: 1 / -1; }
+.session-import-actions { background: var(--card); border-top: 1px solid var(--claw-edge); padding: 6px 10px; }
+.session-import-actions .primary-button { min-height: 32px; padding: 3px 14px; }
+@media (max-width: 520px) {
+  .session-import-dialog { padding: 8px; }
+  .session-import-card { max-height: calc(100dvh - 16px); }
+  .session-import-row-main { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .session-import-row .session-import-meta { gap: 6px; }
+  .session-import-toolbar-actions { flex-wrap: wrap; }
+}
+@media (pointer: coarse) {
+  .session-import-card :is(button, .ghost-button, .primary-button, input[type="search"]), .session-import-row { min-height: 44px; }
+  .session-import-card .icon-button, .session-import-pagination button { min-width: 44px; }
+}
+
+/* 焦点和隐藏状态立即生效。只给交互表面安排入场，不为流式正文建立动画。 */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.icon-button, .tab-button, .primary-button, .ghost-button, .session-send-button, .console-model-picker-option) {
+    transition: background-color var(--claw-fast) ease, color var(--claw-fast) ease, border-color var(--claw-fast) ease;
+  }
+  .console-model-picker:not([hidden]), .session-runtime-config-popover:not(.hidden), .session-permission-popover:not(.hidden),
+  .console-confirm-dialog:not(.hidden) .console-confirm-dialog-card, .session-action-dialog:not(.hidden) .session-action-dialog-card {
+    animation: console-surface-enter var(--claw-normal) var(--claw-ease);
+  }
+  .session-workbench.drawer-open .session-drawer, .session-file-reader-drawer {
+    animation: console-drawer-enter var(--claw-drawer) var(--claw-ease);
+  }
+}
+@keyframes console-surface-enter { from { opacity: 0; translate: 0 4px; } }
+@keyframes console-drawer-enter { from { opacity: 0; translate: 10px 0; } }
+
+/* 常驻页面用分隔线组织内容；只有暂时打开的菜单和对话框有投影。 */
+.console-admin-page, #view-system.console-admin-page {
+  --admin-selected: var(--surface-active);
+  --admin-field-shadow: none;
+  gap: 12px;
+}
+.console-admin-page :is(.admin-tabs, .extension-tabs, .schedule-tabs, .provider-config-tabs),
+#view-extensions .extension-source-switcher {
+  background: transparent; padding: 2px; gap: 2px;
+}
+.console-admin-page :is(.admin-tabs, .extension-tabs, .schedule-tabs, .provider-config-tabs) button,
+#view-extensions .extension-source-button {
+  border-radius: var(--claw-inset-radius); padding-inline: 10px; letter-spacing: 0;
+}
+.console-admin-page :is(.admin-tabs, .extension-tabs, .schedule-tabs, .provider-config-tabs) button:hover:not(:disabled) {
+  background: var(--surface-subtle);
+}
+.console-admin-page :is(.admin-tabs, .extension-tabs, .schedule-tabs, .provider-config-tabs) button:is(.active, [aria-selected="true"]),
+#view-extensions .extension-source-button[aria-pressed="true"] {
+  background: var(--surface-active); color: var(--text); box-shadow: none;
+}
+.console-admin-page .provider-config-workspace { gap: 8px; }
+.provider-settings :is(.api-config-card-head, .provider-config-panel) { padding: 12px; }
+.provider-settings .provider-config-tabs { margin-inline: 12px; max-width: calc(100% - 24px); }
+.provider-settings .provider-config-footer { padding: 10px 12px; border-top: 1px solid var(--claw-edge); box-shadow: none; }
+.provider-add-inline .provider-add-option { box-shadow: none; border-radius: var(--claw-inset-radius); }
+#view-extensions .extension-context { gap: 8px; }
+.console-admin-page .extension-row { min-height: 52px; contain-intrinsic-size: auto 52px; padding-block: 8px; gap: 8px; }
+.console-admin-page :is(.schedule-task-row, .schedule-run-row) { padding-block: 8px; }
+.console-admin-page .schedule-table-shell { padding: 4px; }
+#view-system.console-admin-page .gateway-section-heading { padding-bottom: 10px; border-bottom: 1px solid var(--claw-edge); }
+#view-system.console-admin-page .gateway-section-block { padding: 12px; }
+#view-system.console-admin-page .notification-channel-row { padding: 8px 10px; }
+#memoryContent { border-color: var(--claw-edge); }
+#memoryContent .galaxy-category { border-radius: var(--claw-inset-radius); }
+
+/* 通用下拉挂在 body，不能靠页面后代选择器覆盖。定位和焦点仍由原控件管理。 */
+.themed-select-menu, #memoryContent > .memory-panel {
+  border: 0; border-radius: var(--claw-menu-radius);
+  background: var(--card); box-shadow: var(--claw-menu-shadow);
+}
+.themed-select-menu { padding: 4px; }
+.themed-select-menu .themed-select-option {
+  min-height: 32px; padding: 6px 28px 6px 8px; border-radius: var(--claw-inset-radius);
+  text-align: start; overflow-wrap: anywhere;
+}
+.themed-select-menu .themed-select-check { top: 50%; right: 8px; transform: translateY(-50%); }
+.themed-select-menu .themed-select-option[aria-selected="true"] { background: var(--surface-active); color: var(--text); }
+.themed-select-menu .themed-select-option:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.extension-dialog, .model-reasoning-dialog, .schedule-editor-dialog, .memory-dialog-overlay { background: var(--claw-scrim); }
+.extension-dialog-card, .model-reasoning-card, .memory-dialog, .schedule-editor-drawer {
+  background: var(--card); border: 0; box-shadow: var(--claw-dialog-shadow);
+}
+.extension-dialog-card, .model-reasoning-card, .memory-dialog { border-radius: var(--claw-dialog-radius); }
+
+/* 动态原生选择器保留浏览器键盘和辅助语义；不支持可定制选择器的平台使用系统菜单。 */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  :is(.console-admin-page, .codex-import-dialog) select:not(.native-select-enhanced),
+  :is(.console-admin-page, .codex-import-dialog) select:not(.native-select-enhanced)::picker(select) { appearance: base-select; }
+  :is(.console-admin-page, .codex-import-dialog) select:not(.native-select-enhanced)::picker(select) {
+    padding: 4px; color: var(--text); background: var(--card);
+    border: 0; border-radius: var(--claw-menu-radius);
+    box-shadow: var(--claw-menu-shadow); max-height: min(260px, 50dvh); overflow-y: auto;
+  }
+  :is(.console-admin-page, .codex-import-dialog) select:not(.native-select-enhanced) option {
+    min-height: 32px; padding: 6px 8px; border-radius: var(--claw-inset-radius); overflow-wrap: anywhere;
+  }
+  :is(.console-admin-page, .codex-import-dialog) select:not(.native-select-enhanced) option:checked { background: var(--surface-active); }
+}
+@media (any-pointer: coarse) {
+  .themed-select-menu .themed-select-option, .console-admin-page select:not(.native-select-enhanced) option,
+  #memoryContent :is(.galaxy-category, .memory-close, .primary-button) { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .themed-select-menu:not([hidden]), #memoryContent > .memory-panel:not([hidden]),
+  .memory-dialog, .extension-dialog:not(.hidden) .extension-dialog-card,
+  .model-reasoning-dialog:not(.hidden) .model-reasoning-card {
+    animation: console-surface-enter var(--claw-normal) var(--claw-ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.icon-button, .tab-button, .primary-button, .ghost-button, .session-send-button, .console-model-picker-option,
+    .console-model-picker-group-chevron, .session-stage-chevron) { transition: none; }
+}

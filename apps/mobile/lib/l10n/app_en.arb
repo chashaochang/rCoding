@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "appTitle": "rCodex",
+  "localePresetSystem": "Follow system",
+  "localePresetSystemDescription": "Use your device language automatically and fall back to Chinese when unsupported.",
+  "localePresetChinese": "Chinese",
+  "localePresetChineseDescription": "Always use the Simplified Chinese interface.",
+  "localePresetEnglish": "English",
+  "localePresetEnglishDescription": "Always use the English interface."
+}

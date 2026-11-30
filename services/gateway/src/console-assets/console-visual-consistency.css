@@ -1,0 +1,412 @@
+/* Console visual consistency 20260923
+ * 普通内容优先通过留白与表面层级分组，只为控件、浮层和状态保留明确边界。
+ */
+:root {
+  --surface-raised: var(--card);
+  --surface-grouped: color-mix(in srgb, var(--surface-subtle) 72%, var(--surface-section));
+  --divider-subtle: color-mix(in srgb, var(--border) 58%, transparent);
+  --workbench-panel-gap: 4px;
+  --workbench-side-surface: var(--console-rail, color-mix(in srgb, var(--surface-section) 88%, var(--surface-subtle)));
+  --workbench-edge-shadow: color-mix(in srgb, var(--text) 18%, transparent);
+  --workbench-left-shadow: 10px 0 18px -18px var(--workbench-edge-shadow);
+  --workbench-center-shadow: 0 8px 24px -22px var(--workbench-edge-shadow);
+  --workbench-right-shadow: -10px 0 18px -18px var(--workbench-edge-shadow);
+  --chrome-separator-shadow: 0 10px 22px -21px var(--workbench-edge-shadow);
+}
+
+/* 全局导航使用对称留白与短距离阴影，保持无横线的稳定层级。 */
+.topbar {
+  padding-block: 11px;
+  border-bottom: 0;
+  box-shadow: var(--chrome-separator-shadow);
+}
+
+.topbar-version,
+.topbar-health-item {
+  border-left: 0;
+}
+
+/* 会话工作台贴合可用边界，其他管理页继续保留页面内边距。 */
+.console-canvas:has(#view-sessions:not([hidden])) {
+  padding: 0;
+}
+
+/* 三栏之间保留分组间距，外侧不再叠加一圈留白。 */
+.session-workbench {
+  gap: var(--workbench-panel-gap);
+  padding: 0;
+  background: var(--surface-subtle);
+}
+
+.session-list-pane,
+.session-detail-pane,
+.session-drawer {
+  border-radius: 0;
+  background: var(--workbench-side-surface);
+}
+
+.session-list-pane {
+  border-right: 0;
+  box-shadow: var(--workbench-left-shadow);
+}
+
+.session-detail-pane {
+  background: var(--console-content, var(--surface-section));
+  box-shadow: var(--workbench-center-shadow);
+}
+
+.session-drawer {
+  border-left: 0;
+  box-shadow: var(--workbench-right-shadow);
+}
+
+.session-drawer-header {
+  position: relative;
+  z-index: 1;
+  border-bottom: 0;
+  background: var(--workbench-side-surface);
+  box-shadow: var(--chrome-separator-shadow);
+}
+
+.workspace-toolbar,
+.extension-toolbar {
+  padding-bottom: 6px;
+  border-bottom: 0;
+}
+
+.workspace-list {
+  gap: 6px;
+}
+
+.workspace-row {
+  padding: 11px 12px;
+  border-bottom: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-section);
+}
+
+.usage-metric-grid,
+.overview-metric-grid {
+  gap: 8px;
+  background: transparent;
+}
+
+.usage-metric-card,
+.usage-metric-grid .usage-metric-card:nth-child(n),
+.overview-metric-grid .usage-metric-card:nth-child(n) {
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-section);
+}
+
+.extension-source-bar,
+.extension-oauth-config {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-grouped);
+}
+
+.extension-tabs,
+.schedule-tabs {
+  gap: 4px;
+  align-items: center;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-subtle);
+}
+
+.extension-tabs button,
+.schedule-tabs button {
+  min-height: 32px;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.extension-tabs button:hover,
+.schedule-tabs button:hover {
+  background: color-mix(in srgb, var(--surface-active) 72%, transparent);
+}
+
+.extension-tabs button.active,
+.schedule-tabs button.active {
+  border-bottom-color: transparent;
+  background: var(--surface-section);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.extension-row {
+  border-color: transparent;
+  border-radius: var(--radius-lg);
+}
+
+.extension-row:hover {
+  border-color: transparent;
+  background: var(--surface-grouped);
+}
+
+.session-tabs {
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 0;
+  background: var(--surface-subtle);
+}
+
+.session-tab {
+  padding-block: 7px;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.session-tab.active {
+  border-color: transparent;
+  background: var(--surface-section);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.session-list-toolbar,
+.session-detail-header {
+  border-bottom: 0;
+}
+
+/* Plan 与消息流共享 820px 阅读节奏，窄屏保留左右 16px 安全边距。 */
+.session-plan-panel {
+  width: min(820px, calc(100% - 32px));
+  margin: 8px auto 0;
+}
+
+.session-list {
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.session-primary-section {
+  overflow: hidden;
+  border-top: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-section);
+}
+
+.session-primary-section + .session-primary-section {
+  margin-top: 0;
+}
+
+.session-primary-head {
+  grid-template-columns: 18px minmax(0, 1fr) auto 14px;
+  padding: 9px 10px;
+  border-bottom: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-grouped);
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.session-primary-head:hover {
+  background: var(--surface-active);
+}
+
+.session-primary-head:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--blue), transparent 78%);
+  outline-offset: -3px;
+}
+
+.session-primary-head::after {
+  width: 7px;
+  height: 7px;
+  justify-self: center;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  color: var(--text-muted);
+  content: "";
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: transform 140ms ease;
+}
+
+.session-primary-section.collapsed .session-primary-head::after {
+  transform: rotate(-45deg);
+}
+
+.session-primary-section.collapsed .session-primary-body {
+  display: none;
+}
+
+.session-primary-body,
+.session-primary-conversation-list {
+  gap: 2px;
+  padding: 2px 0 4px;
+}
+
+.session-workspace-group + .session-workspace-group {
+  margin-top: 2px;
+}
+
+.session-workspace-group.has-running-session .session-workspace-folder-icon {
+  color: var(--primary);
+}
+
+.session-workspace-head {
+  border-bottom: 0;
+  border-radius: var(--radius);
+}
+
+.session-workspace-head:hover,
+.session-workspace-head:focus-visible {
+  background: var(--surface-grouped);
+}
+
+.session-workspace-sessions {
+  gap: 2px;
+}
+
+.session-list-row {
+  border-bottom: 0;
+  border-radius: var(--radius);
+}
+
+.session-list-row:hover,
+.session-list-row:focus-within {
+  box-shadow: none;
+}
+
+.session-list-row.active {
+  border-color: transparent;
+}
+
+.provider-management-heading,
+.approval-page-heading,
+.relay-access-details,
+.system-session-actions {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.relay-access-details {
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-grouped);
+}
+
+.relay-access-grid > div,
+.connection-url-item,
+.connection-status-item {
+  border-bottom: 0;
+}
+
+.approval-group-list {
+  display: grid;
+  gap: 8px;
+  border-top: 0;
+  background: transparent;
+}
+
+.approval-group {
+  overflow: hidden;
+  border-bottom: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-section);
+}
+
+.approval-row-list {
+  gap: 2px;
+  padding: 2px 0;
+  background: var(--surface-grouped);
+}
+
+.approval-row,
+.approval-empty-row {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.gateway-page {
+  /* 系统页由自身滚动；隐式行必须按内容撑开，避免区块圆角裁切二维码等高内容。 */
+  grid-auto-rows: max-content;
+}
+
+.gateway-section-block {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-section);
+}
+
+.gateway-section-heading {
+  border-bottom: 0;
+  background: transparent;
+}
+
+.gateway-section-block > .panel {
+  margin: 0 8px 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface-grouped);
+}
+
+.gateway-section-block > .panel + .panel,
+.gateway-section-block > .system-grid {
+  border-top: 0;
+}
+
+.gateway-section-block > .system-grid {
+  gap: 8px;
+  padding: 0 8px 8px;
+}
+
+.gateway-section-block .system-drawer {
+  border-bottom: 0;
+  border-radius: var(--radius);
+  background: var(--surface-grouped);
+}
+
+.schedule-table-header {
+  border-bottom: 0;
+}
+
+@media (min-width: 761px) {
+  .schedule-task-row,
+  .schedule-run-row {
+    border-bottom: 0;
+  }
+
+  /* 桌面表格以交替底色和悬停定位行，窄屏继续使用有间距的独立卡片。 */
+  .schedule-task-row:nth-child(even),
+  .schedule-run-row:nth-child(even) {
+    background: var(--surface-subtle);
+  }
+
+  .schedule-task-row:hover,
+  .schedule-run-row:hover,
+  .schedule-task-row:focus-within,
+  .schedule-run-row:focus-within {
+    background: var(--surface-grouped);
+  }
+}
+
+@media (max-width: 1500px) {
+  .topbar-runtime-strip.is-open {
+    gap: 4px;
+  }
+
+  .topbar-runtime-strip .topbar-version {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .topbar-runtime-strip .topbar-health-strip {
+    gap: 4px;
+  }
+
+  .topbar-runtime-strip .topbar-health-item,
+  .topbar-runtime-strip .topbar-health-item:first-child {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .session-workbench.session-layout-compact .session-list-pane {
+    border-right: 0;
+  }
+}

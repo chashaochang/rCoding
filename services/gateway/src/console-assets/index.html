@@ -1,0 +1,2260 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>rCodex Console</title>
+    <link id="consoleFavicon" rel="icon" href="console/favicon.ico?v=console-icon-20260630-schedule-recovery-20261020" sizes="any">
+    <link id="consoleFaviconPng" rel="icon" type="image/png" sizes="192x192" href="console/app-icon.png?v=console-icon-20260630-schedule-recovery-20261020">
+    <link rel="icon" media="(prefers-color-scheme: dark)" href="console/favicon-dark.ico?v=console-icon-20260630-schedule-recovery-20261020" sizes="any">
+    <link rel="apple-touch-icon" href="console/app-icon.png?v=console-icon-20260630-schedule-recovery-20261020">
+    <link rel="stylesheet" href="console/console-agent-relationships.css?v=agent-turn-compact-20261120">
+    <link rel="stylesheet" href="console/console.css?v=console-model-switch-20260923-typography-readability-20260923-session-first-frame-20260923-console-history-loader-20260928-console-workbench-polish-20260928-console-session-restore-skeleton-20260928-console-rich-links-20260929-console-workspace-input-20261008-v2-runtime-compact-20261010-system-cards-20261014-console-notice-copy-20261014-console-image-preview-20261014-console-feed-smooth-20261014-runtime-app-style-20261015-model-only-effort-default-message-wrap-20261016-structured-questions-20261016-console-whitespace-20261019-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-console-tone-20261020-app-palette-20261020-composer-action-size-20261020-console-file-preview-20261020-console-hierarchy-20261020-console-polish-20261020-app-process-colors-20261021-app-event-policy-20261021-console-single-line-20261021-provider-hierarchy-20261021-native-error-color-20261021-composer-layout-20261029-floating-selection-20261029-file-drawer-20261030-provider-token-chart-20261030-million-wide-topbar-no-underline-20261030-soft-dark-20261030-process-tones-20261030-dark-layers-20261030-app-dark-20261030-subagent-stop-20261101-usage-report-20261106-gateway-version-row-20261118-claw-20261120-tool-floats-20261123-file-download-progress-antigravity-reasoning-wrap-20261123">
+    <link rel="stylesheet" href="console/console-session-cockpit.css?v=console-cockpit-readability-20260911-typography-readability-20260923-schedule-recovery-20261020-console-hierarchy-20261020-info-20261120">
+    <link rel="stylesheet" href="console/console-session-diff.css?v=console-session-diff-20260910-typography-readability-20260923-schedule-recovery-20261020-console-hierarchy-20261020">
+    <link rel="stylesheet" href="console/console-memory.css?v=memory-monthly-budget-20261119-memory-galaxy-hover-20261120-unified-workbench-20261125-v2-shadow-spacing-20261127">
+    <link rel="stylesheet" href="console/console-schedules.css?v=console-schedules-channel-split-20260828-typography-readability-20260923-schedule-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-tone-20261020-console-hierarchy-20261020">
+    <link rel="stylesheet" href="/console/console-schedule-run-details.css?v=schedule-recovery-20261020-ilink-onboarding-20261020-console-tone-20261020-console-hierarchy-20261020">
+    <link rel="stylesheet" href="console/console-notification-channels.css?v=console-notification-channels-20260828-typography-readability-20260923-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-tone-20261020-console-hierarchy-20261020">
+    <link rel="stylesheet" href="console/console-visual-consistency.css?v=console-visual-consistency-20260929-tabbed-workbench-schedule-recovery-20261020-console-tone-20261020-console-hierarchy-20261020-console-single-line-20261021-topbar-spacing-20261030-dark-layers-20261030-app-dark-20261030">
+    <link rel="stylesheet" href="console/console-model-reasoning.css?v=console-model-capabilities-20261006-schedule-recovery-20261020-console-tone-20261020-console-hierarchy-20261020-models-dev-inline-20261125-shadow-spacing-20261127">
+    <link rel="stylesheet" href="console/console-provider-model-editor.css?v=model-list-20261007-default-model-20261007-schedule-recovery-20261020-console-tone-20261020-console-hierarchy-20261020-pi-levels-20261028">
+    <link rel="stylesheet" href="console/console-workspace-git.css?v=console-workspace-git-20261008-schedule-recovery-20261020-console-hierarchy-20261020-git-navigation-20261105-usage-report-20261106">
+    <link rel="stylesheet" href="console/console-session-branch.css?v=console-session-branch-20261014-console-notice-copy-20261014-schedule-recovery-20261020-console-hierarchy-20261020-handoff-20261119">
+    <link rel="stylesheet" href="console/console-provider-edit-dialog.css?v=provider-dialog-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-console-tone-20261020-console-hierarchy-20261020-provider-hierarchy-20261021">
+    <link rel="stylesheet" href="console/console-typography.css?v=console-density-20261029-claw-20261120">
+    <link rel="stylesheet" href="console/console-content-hierarchy.css?v=console-hierarchy-20261020-console-polish-20261020-image-surface-20261120">
+    <link rel="stylesheet" href="console/console-session-interactions.css?v=console-interactions-20261020-console-polish-20261020-short-viewport-floating-images-20261021-create-draft-20261029-process-plan-20261127">
+    <link rel="stylesheet" href="console/console-image-feedback.css?v=console-image-feedback-20261020">
+    <link rel="stylesheet" href="console/console-model-picker.css?v=create-draft-20261029-context-create-20261029-floating-selection-20261029-create-tone-20261029-unified-picker-v2-20261127">
+    <link rel="stylesheet" href="console/console-session-create-draft.css?v=create-draft-20261029-context-create-20261029-compact-project-20261029-create-tone-20261029-ui-complete-20261030-create-popovers-20261030">
+    <link rel="stylesheet" href="console/console-file-drawer.css?v=file-drawer-20261029-wide-reader-20261029-download-progress-20261123">
+    <link rel="stylesheet" href="console/console-system-layout.css?v=console-system-layout-20261029-soft-cards-open-monitor">
+    <link rel="stylesheet" href="console/console-loading.css?v=console-light-loading-20261105">
+    <link rel="stylesheet" href="console/console-density.css?v=console-header-restore-20261029-console-monitor-fold-20261029-toolbar-align-topbar-spacing-20261030">
+    <link rel="stylesheet" href="console/console-admin-pages.css?v=console-shadow-panels-20261104-compact-heading-20261105-provider-inline-20261105-system-tabs-20261105-unified-workbench-20261125">
+    <link rel="stylesheet" href="console/console-extension-toolbar.css?v=extension-tools-20261105">
+    <link rel="stylesheet" href="console/console-admin-fields.css?v=admin-fields-20261105-provider-select-20261105">
+    <link rel="stylesheet" href="console/console-claw.css?v=20261125-unified-workbench-shadow-spacing-20261127">
+    <link rel="stylesheet" href="console/console-session-tools.css?v=tools-20261120-info">
+    <link rel="stylesheet" href="console/console-claw-conversation.css?v=claw-reference-20261120-shadow-spacing-20261127-turn-speed-20261127-session-list-no-glyph-20261130">
+    <link rel="stylesheet" href="console/console-session-tool-dock.css?v=dock-20261120">
+    <link rel="stylesheet" href="console/console-workbench-unified.css?v=unified-workbench-20261125-v3-shadow-spacing-20261127">
+  </head>
+  <body class="auth-pending login-active">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <img class="brand-icon brand-icon-light" src="console/app-icon.png?v=console-icon-20260630-schedule-recovery-20261020" alt="">
+            <img class="brand-icon brand-icon-dark" src="console/app-icon-dark.png?v=console-icon-20260630-schedule-recovery-20261020" alt="">
+          </div>
+          <div class="brand-copy">
+            <p class="eyebrow">rCodex</p>
+            <h1>Console</h1>
+          </div>
+        </div>
+        <div id="sessionRailCreateSlot" class="session-rail-create-slot"></div>
+        <div class="topbar-main-strip">
+          <nav class="story-nav console-rail" aria-label="Console 导航" data-i18n-aria-label="Console 导航" role="tablist" aria-orientation="vertical">
+            <button class="tab-button" type="button" role="tab" data-view="sessions" title="会话" data-i18n-title="会话" aria-label="会话" data-i18n-aria-label="会话" aria-controls="view-sessions">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path id="sessionChatOutline" d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"></path>
+              </svg>
+              <span data-i18n="会话">会话</span>
+            </button>
+            <button class="tab-button" type="button" role="tab" data-view="providers" title="模型与扩展" data-i18n-title="模型与扩展" aria-label="模型与扩展" data-i18n-aria-label="模型与扩展" aria-controls="view-providers">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16"></path>
+                <path d="M4 12h16"></path>
+                <path d="M4 18h16"></path>
+                <path d="M8 6v12"></path>
+                <path d="M16 6v12"></path>
+              </svg>
+              <span data-i18n="模型与扩展">模型与扩展</span>
+            </button>
+            <button class="tab-button" type="button" role="tab" data-view="automation" title="自动化" data-i18n-title="自动化" aria-label="自动化" data-i18n-aria-label="自动化" aria-controls="view-automation">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 2v4"></path>
+                <path d="M16 2v4"></path>
+                <path d="M3 10h18"></path>
+                <path d="M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path>
+                <circle cx="15.5" cy="15.5" r="3.5"></circle>
+                <path d="M15.5 13.8v2l1.4.8"></path>
+              </svg>
+              <span data-i18n="自动化">自动化</span>
+            </button>
+            <button class="tab-button" type="button" role="tab" data-view="memory" title="记忆" data-i18n-title="记忆" aria-label="记忆" data-i18n-aria-label="记忆" aria-controls="view-memory">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.1 14a7 7 0 1 1 7.8 0C14.6 15 15 17 15 18H9c0-1 .4-3-1-4Z"></path></svg>
+              <span data-i18n="记忆">记忆</span>
+            </button>
+            <button class="tab-button" type="button" role="tab" data-view="system" title="系统" data-i18n-title="系统" aria-label="系统" data-i18n-aria-label="系统" aria-controls="view-system">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"></path>
+                <path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"></path>
+              </svg>
+              <span data-i18n="系统">系统</span>
+            </button>
+          </nav>
+          <div id="topbarHealthAlerts" class="topbar-health-alerts" aria-label="风险" data-i18n-aria-label="风险" hidden></div>
+          <div id="topbarRuntimeStrip" class="topbar-runtime-strip" aria-hidden="true" role="region" aria-label="Gateway 与系统状态" data-i18n-aria-label="Gateway 与系统状态">
+            <button id="gatewayVersion" class="topbar-version" type="button" disabled>Gateway --</button>
+            <details id="gatewayUpdateNotes" class="gateway-update-notes" hidden>
+              <summary data-i18n="更新说明">更新说明</summary>
+              <p id="gatewayUpdatePopoverTitle" class="gateway-update-popover-title"></p>
+              <ul id="gatewayUpdatePopoverList" class="gateway-update-popover-list"></ul>
+              <a id="gatewayUpdatePopoverLink" class="gateway-update-popover-link" target="_blank" rel="noopener noreferrer" hidden data-i18n="查看完整说明">查看完整说明</a>
+            </details>
+            <div id="topbarHealthStrip" class="topbar-health-strip" aria-label="服务器硬件监控" data-i18n-aria-label="服务器硬件监控">
+              <span class="topbar-health-item muted">CPU --</span>
+              <span class="topbar-health-item muted" data-i18n="内存 --">内存 --</span>
+              <span class="topbar-health-item muted" data-i18n="磁盘 --">磁盘 --</span>
+              <span class="topbar-health-item muted" data-i18n="客户端 --">客户端 --</span>
+            </div>
+          </div>
+          <div id="topbarQuotaStrip" class="topbar-quota-strip" aria-hidden="true" role="region" aria-label="模型额度" data-i18n-aria-label="模型额度">
+            <div class="topbar-quota-head">
+              <strong data-i18n="模型额度">模型额度</strong>
+              <button id="topbarQuotaRefresh" class="ghost-button topbar-quota-refresh" type="button" data-i18n="刷新">刷新</button>
+            </div>
+            <div id="topbarQuotaList" class="topbar-quota-list"></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="topbarQuotaButton" class="icon-button topbar-quota-button" type="button" title="模型额度" data-i18n-title="模型额度" aria-label="模型额度" data-i18n-aria-label="模型额度" aria-controls="topbarQuotaStrip" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2v20"></path>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </button>
+          <button id="topbarStatusButton" class="icon-button topbar-status-button" type="button" title="系统状态" data-i18n-title="系统状态" aria-label="系统状态" data-i18n-aria-label="系统状态" aria-controls="topbarRuntimeStrip" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 14a8 8 0 1 1 16 0"></path>
+              <path d="M12 14 16 9"></path>
+              <path d="M5 18h14"></path>
+            </svg>
+          </button>
+          <button id="soundToggleButton" class="icon-button sound-toggle" type="button" title="开启提示音" data-i18n-title="开启提示音" aria-label="开启提示音" data-i18n-aria-label="开启提示音" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+          </button>
+          <button id="localeToggleButton" class="icon-button locale-toggle" type="button" title="切换到英文" data-i18n-title="切换到英文" aria-label="切换到英文" data-i18n-aria-label="切换到英文">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18"></path>
+              <path d="M12 3a15 15 0 0 1 0 18"></path>
+              <path d="M12 3a15 15 0 0 0 0 18"></path>
+            </svg>
+            <span class="locale-toggle-label" data-i18n="中">中</span>
+          </button>
+          <button id="themeToggleButton" class="icon-button" type="button" title="切换主题" data-i18n-title="切换主题" aria-label="切换主题" data-i18n-aria-label="切换主题" aria-pressed="false">
+            <svg data-theme-icon="system" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <path d="M8 21h8"></path><path d="M12 17v4"></path>
+            </svg>
+            <svg data-theme-icon="light" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg data-theme-icon="dark" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 7.4A9 9 0 1 1 12 3Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="loginView" class="login-panel">
+          <div class="login-signal-field" aria-hidden="true">
+            <span class="login-signal-node login-signal-node-a"></span>
+            <span class="login-signal-node login-signal-node-b"></span>
+            <span class="login-signal-node login-signal-node-c"></span>
+            <span class="login-signal-node login-signal-node-d"></span>
+            <span class="login-signal-track login-signal-track-a">
+              <span class="login-signal-pulse"></span>
+            </span>
+            <span class="login-signal-track login-signal-track-b">
+              <span class="login-signal-pulse"></span>
+            </span>
+            <span class="login-signal-track login-signal-track-c">
+              <span class="login-signal-pulse"></span>
+            </span>
+            <span class="login-signal-track login-signal-track-d">
+              <span class="login-signal-pulse"></span>
+            </span>
+          </div>
+          <div class="login-preference-actions" data-login-animate>
+            <button id="loginLocaleToggleButton" class="icon-button locale-toggle login-locale-toggle" type="button" title="切换到英文" data-i18n-title="切换到英文" aria-label="切换到英文" data-i18n-aria-label="切换到英文">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a15 15 0 0 1 0 18"></path>
+                <path d="M12 3a15 15 0 0 0 0 18"></path>
+              </svg>
+              <span class="locale-toggle-label" data-i18n="中">中</span>
+            </button>
+            <button id="loginThemeToggleButton" class="icon-button login-theme-toggle" type="button" title="切换主题" data-i18n-title="切换主题" aria-label="切换主题" data-i18n-aria-label="切换主题" aria-pressed="false">
+              <svg data-theme-icon="system" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <path d="M8 21h8"></path><path d="M12 17v4"></path>
+              </svg>
+              <svg data-theme-icon="light" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+              </svg>
+              <svg data-theme-icon="dark" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 7.4A9 9 0 1 1 12 3Z"></path>
+              </svg>
+              <span class="theme-mode-label" data-i18n="系统">系统</span>
+            </button>
+          </div>
+          <form id="loginForm" class="login-card">
+            <div class="login-brand-lockup" data-login-animate>
+              <div class="login-brand-mark" aria-hidden="true">
+                <img class="login-brand-icon login-brand-icon-light" src="console/app-icon.png?v=console-icon-20260630-schedule-recovery-20261020" alt="">
+                <img class="login-brand-icon login-brand-icon-dark" src="console/app-icon-dark.png?v=console-icon-20260630-schedule-recovery-20261020" alt="">
+              </div>
+              <div>
+                <p class="eyebrow">rCodex Console</p>
+                <h2 data-i18n="登录到工作台">登录到工作台</h2>
+              </div>
+            </div>
+            <p class="login-lead" data-login-animate data-i18n="使用 Gateway 凭证进入会话、模型和系统控制台。">使用 Gateway 凭证进入会话、模型和系统控制台。</p>
+            <div class="login-form-fields">
+              <label class="login-field" data-login-animate>
+                <span data-i18n="用户名">用户名</span>
+                <input id="usernameInput" name="username" autocomplete="username" required>
+              </label>
+              <label class="login-field" data-login-animate>
+                <span data-i18n="密码">密码</span>
+                <input id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+              </label>
+              <label class="login-field" data-login-animate>
+                <span data-i18n="算术验证">算术验证</span>
+                <span class="login-captcha-row">
+                  <input id="captchaInput" name="captcha" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" placeholder="输入答案" data-i18n-placeholder="输入答案" required>
+                  <span class="captcha-preview login-captcha-preview">
+                    <img id="captchaImage" alt="算术验证码" data-i18n-alt="算术验证码" data-i18n-aria-label="算术验证码" draggable="false">
+                  </span>
+                  <button id="captchaRefreshButton" class="captcha-refresh" type="button" title="刷新验证码" data-i18n-title="刷新验证码" aria-label="刷新验证码" data-i18n-aria-label="刷新验证码">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 11a8 8 0 1 0 2 5"></path>
+                      <path d="M20 4v7h-7"></path>
+                    </svg>
+                  </button>
+                </span>
+              </label>
+              <p id="loginError" class="form-error login-error" role="alert"></p>
+              <button id="loginSubmitButton" class="primary-button login-submit" type="submit" data-login-animate>
+                <span class="login-submit-label" data-i18n="登录">登录</span>
+                <span class="login-submit-progress" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8"></circle>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="dashboardView" class="dashboard hidden report-dashboard" aria-live="polite">
+          <div class="console-canvas">
+            <div class="view-stack">
+            <section id="view-sessions" class="view-section report-section session-workbench-section" role="tabpanel" data-animate="section">
+              <div id="sessionWorkspacePickerDialog" class="session-workspace-picker-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="sessionWorkspacePickerTitle" aria-hidden="true">
+                <section class="session-workspace-picker-card">
+                  <header class="session-workspace-picker-header">
+                    <div>
+                      <p class="eyebrow" data-i18n="工作区">工作区</p>
+                      <h3 id="sessionWorkspacePickerTitle" data-i18n="选择工作区">选择工作区</h3>
+                    </div>
+                    <button id="sessionWorkspacePickerClose" class="icon-button" type="button" aria-label="关闭目录选择" data-i18n-aria-label="关闭目录选择">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                      </svg>
+                    </button>
+                  </header>
+                  <div class="session-workspace-picker-body">
+                    <div class="session-workspace-picker-roots">
+                      <label class="session-workspace-picker-root-field">
+                        <span data-i18n="授权根目录">授权根目录</span>
+                        <select id="sessionWorkspacePickerRoot">
+                          <option value="" data-i18n="正在加载">正在加载</option>
+                        </select>
+                      </label>
+                      <button id="sessionWorkspaceRootAdd" class="ghost-button" type="button"></button>
+                    </div>
+                    <form id="sessionWorkspaceRootForm" class="session-workspace-root-form" hidden>
+                      <label>
+                        <span id="sessionWorkspaceRootPathLabel"></span>
+                        <input id="sessionWorkspaceRootPath" type="text" autocomplete="off" maxlength="4096" aria-describedby="sessionWorkspaceRootHint sessionWorkspaceRootError" required>
+                      </label>
+                      <p id="sessionWorkspaceRootHint"></p>
+                      <div class="session-workspace-root-actions">
+                        <button id="sessionWorkspaceRootCancel" class="ghost-button" type="button" data-i18n="取消">取消</button>
+                        <button id="sessionWorkspaceRootSave" class="primary-button" type="submit"></button>
+                      </div>
+                      <span id="sessionWorkspaceRootError" class="error" role="alert"></span>
+                    </form>
+                    <div class="session-workspace-picker-toolbar">
+                      <button id="sessionWorkspacePickerUp" class="icon-button" type="button" aria-label="返回上级目录" data-i18n-aria-label="返回上级目录" title="返回上级目录" data-i18n-title="返回上级目录">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                      </button>
+                      <span id="sessionWorkspacePickerPath" class="session-workspace-picker-path" data-i18n="请选择授权根目录">请选择授权根目录</span>
+                      <button id="sessionWorkspacePickerRefresh" class="icon-button" type="button" aria-label="刷新目录" data-i18n-aria-label="刷新目录" title="刷新目录" data-i18n-title="刷新目录">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M20 11a8 8 0 1 0-2.34 5.66"></path>
+                          <path d="M20 4v7h-7"></path>
+                        </svg>
+                      </button>
+                    </div>
+                    <div id="sessionWorkspacePickerList" class="session-workspace-picker-list" role="listbox" aria-label="子目录" data-i18n-aria-label="子目录"></div>
+                  </div>
+                  <footer class="session-workspace-picker-actions">
+                    <span id="sessionWorkspacePickerStatus" class="session-workspace-picker-status" role="status"></span>
+                    <button id="sessionWorkspacePickerCancel" class="ghost-button" type="button" data-i18n="取消">取消</button>
+                    <button id="sessionWorkspacePickerSelect" class="primary-button" type="button" data-i18n="选择此目录">选择此目录</button>
+                  </footer>
+                </section>
+              </div>
+
+              <div id="sessionImportDialog" class="session-import-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="sessionImportTitle" aria-hidden="true">
+                <section id="sessionImportPanel" class="session-import-card">
+                  <header class="session-import-header">
+                    <h3 id="sessionImportTitle" data-i18n="导入会话">导入会话</h3>
+                    <button id="sessionImportClose" class="icon-button" type="button" aria-label="关闭导入会话" data-i18n-aria-label="关闭导入会话">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                      </svg>
+                    </button>
+                  </header>
+                  <div class="session-import-toolbar">
+                    <label class="search-field">
+                      <span class="sr-only" data-i18n="搜索会话">搜索会话</span>
+                      <input id="sessionImportSearchInput" type="search" placeholder="搜索会话" data-i18n-placeholder="搜索会话">
+                    </label>
+                    <div class="session-import-toolbar-actions">
+                      <button id="sessionImportSelectAllButton" class="ghost-button" type="button" data-i18n="全选当前结果">全选当前结果</button>
+                      <button id="sessionImportRefreshButton" class="ghost-button" type="button" data-i18n="刷新">刷新</button>
+                    </div>
+                  </div>
+                  <div id="sessionImportError" class="form-error session-import-error" role="alert"></div>
+                  <template id="sessionImportCopyIcon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="console/console-preview-icons.svg?v=import-20261120#copy"></use></svg></template>
+                  <div id="sessionImportList" class="session-import-list"></div>
+                  <footer class="session-import-actions">
+                    <span id="sessionImportSelectionStatus" class="session-import-selection-status" role="status"></span>
+                    <button id="sessionImportSubmitButton" class="primary-button" type="button" disabled data-i18n="导入">导入</button>
+                  </footer>
+                </section>
+              </div>
+
+              <div id="sessionWorkbench" class="session-workbench is-restoring-session" aria-busy="true">
+                <aside id="sessionListPane" class="session-list-pane" aria-label="会话列表" data-i18n-aria-label="会话列表">
+                  <div id="sessionListToolbar" class="session-list-toolbar">
+                    <strong class="session-list-toolbar-title" data-i18n="会话">会话</strong>
+                    <div id="sessionListSearchPanel" class="session-list-search-panel hidden">
+                      <label class="session-list-search-field">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="11" cy="11" r="7"></circle>
+                          <path d="m20 20-4-4"></path>
+                        </svg>
+                        <span class="sr-only" data-i18n="搜索会话">搜索会话</span>
+                        <input id="sessionSearchInput" type="search" name="sessionSearch" autocomplete="off" maxlength="120" placeholder="搜索会话…" data-i18n-placeholder="搜索会话…">
+                      </label>
+                      <button id="sessionListSearchClose" class="icon-button session-list-search-close" type="button" aria-label="关闭会话搜索" data-i18n-aria-label="关闭会话搜索" title="关闭会话搜索" data-i18n-title="关闭会话搜索">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M18 6 6 18"></path>
+                          <path d="m6 6 12 12"></path>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="session-list-toolbar-actions">
+                      <button id="sessionCreateToggle" class="icon-button session-list-create-toggle" type="button" aria-label="新建会话" data-i18n-aria-label="新建会话" title="新建会话" data-i18n-title="新建会话" aria-expanded="false" aria-controls="sessionCreateDialog">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 5v14M5 12h14"></path>
+                        </svg>
+                      </button>
+                      <button id="sessionImportToggle" class="icon-button session-list-import-toggle" type="button" aria-label="导入会话" data-i18n-aria-label="导入会话" title="导入会话" data-i18n-title="导入会话" aria-expanded="false" aria-controls="sessionImportDialog">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"></path>
+                        </svg>
+                      </button>
+                      <button id="sessionListSearchToggle" class="icon-button session-list-search-toggle" type="button" aria-label="搜索会话" data-i18n-aria-label="搜索会话" title="搜索会话" data-i18n-title="搜索会话" aria-controls="sessionListSearchPanel" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="11" cy="11" r="7"></circle>
+                          <path d="m20 20-4-4"></path>
+                        </svg>
+                      </button>
+                      <button id="sessionListCollapseButton" class="icon-button session-list-collapse-button" type="button" aria-label="收起会话列表" data-i18n-aria-label="收起会话列表" title="收起会话列表" data-i18n-title="收起会话列表" aria-controls="sessionListPane" aria-expanded="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                          <path d="M9 3v18"></path>
+                          <path d="m16 15-3-3 3-3"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div id="sessionList" class="session-list"></div>
+                </aside>
+
+                <section class="session-detail-pane" aria-label="会话详情" data-i18n-aria-label="会话详情">
+                  <button id="sessionListExpandButton" class="icon-button session-list-expand-button" type="button" aria-label="展开会话列表" data-i18n-aria-label="展开会话列表" title="展开会话列表" data-i18n-title="展开会话列表" aria-controls="sessionListPane" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                      <path d="M9 3v18"></path>
+                      <path d="m14 9 3 3-3 3"></path>
+                    </svg>
+                  </button>
+                  <div id="sessionTabs" class="session-tabs hidden" role="tablist" aria-label="已打开会话" data-i18n-aria-label="已打开会话"></div>
+                  <div id="sessionCreateDialog" class="session-create-draft hidden" role="tabpanel" aria-labelledby="sessionCreateTitle" aria-hidden="true">
+                  <form id="sessionCreatePanel" class="session-create-card" novalidate>
+                    <h3 id="sessionCreateTitle" class="sr-only" data-i18n="新建会话">新建会话</h3>
+                    <div class="session-create-context">
+                      <div id="sessionCreateType" class="session-create-type-control" role="radiogroup" aria-label="会话类型" data-i18n-aria-label="会话类型">
+                          <button id="sessionCreateTypeDevelopment" class="session-create-type-button" type="button" role="radio" aria-checked="true" data-session-type="development" data-i18n="研发会话">研发会话</button>
+                          <button id="sessionCreateTypeAssistant" class="session-create-type-button" type="button" role="radio" aria-checked="false" data-session-type="assistant" data-i18n="日常助手">日常助手</button>
+                        </div>
+                      <div id="sessionCreateWorkspaceField" class="session-create-workspace-field">
+                        <label class="sr-only" data-i18n="工作区" for="sessionCreateWorkspace">工作区</label>
+                        <div class="session-create-workspace-control">
+                          <input id="sessionCreateWorkspace" name="workspacePath" role="combobox" aria-autocomplete="list" aria-controls="sessionWorkspaceSuggestions" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="输入工作区路径" data-i18n-placeholder="输入工作区路径" required="">
+                          <button id="sessionWorkspacePickerOpen" class="icon-button" type="button" aria-label="选择授权目录" data-i18n-aria-label="选择授权目录" title="选择授权目录" data-i18n-title="选择授权目录">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                              <path d="M3 7.5h6l2 2h10v9.5H3z">
+                              </path>
+                              <path d="M3 7.5V5h6l2 2h8">
+                              </path>
+                            </svg>
+                          </button>
+                        </div>
+                        <small id="sessionCreateWorkspacePreview" class="session-create-workspace-preview" hidden="">
+                        </small>
+                        <div id="sessionWorkspaceDropdown" class="session-workspace-dropdown" hidden>
+                          <input id="sessionWorkspaceSearch" class="session-workspace-search" type="search" role="combobox" aria-autocomplete="list" aria-controls="sessionWorkspaceSuggestions" aria-expanded="false" aria-label="搜索" data-i18n-aria-label="搜索" placeholder="搜索" data-i18n-placeholder="搜索" autocomplete="off" spellcheck="false">
+                          <div id="sessionWorkspaceSuggestions" class="session-workspace-suggestions" role="listbox" aria-label="选择工作区" data-i18n-aria-label="选择工作区" hidden=""></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="session-create-compose">
+                      <label class="session-create-prompt">
+                        <span class="sr-only" data-i18n="需求内容">需求内容</span>
+                        <textarea id="sessionCreatePrompt" name="prompt" rows="3" placeholder="描述要执行的任务" data-i18n-placeholder="描述要执行的任务" required=""></textarea>
+                      </label>
+                      <button id="sessionCreateSubmit" class="session-send-button" type="submit" aria-labelledby="sessionCreateSubmitLabel">
+                        <svg class="session-send-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+                        <span id="sessionCreateSubmitLabel" class="sr-only" data-i18n="发送">发送</span>
+                      </button>
+                    </div>
+                    <div class="session-create-controls">
+                      <button id="sessionCreateModelPickerButton" class="session-create-chip session-create-model-button" type="button">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16"></path><path d="M12 4a12 12 0 0 1 0 16"></path><path d="M12 4a12 12 0 0 0 0 16"></path></svg>
+                        <span id="sessionCreateModelPickerLabel" data-i18n="选择模型">选择模型</span>
+                      </button>
+                      <div class="session-create-options">
+                        <div id="sessionCreateRuntimeControls" class="session-create-runtime-controls"></div>
+                        <div class="session-create-runtime-storage" hidden>
+                          <select id="sessionCreateReasoning" name="reasoningEffort" aria-hidden="true" tabindex="-1"></select>
+                          <select id="sessionCreateSpeed" name="serviceTier" aria-hidden="true" tabindex="-1">
+                            <option data-i18n="标准" value="">标准</option>
+                            <option data-i18n="快速" value="fast">快速</option>
+                          </select>
+                          <select id="sessionCreatePermission" name="permissionMode" aria-hidden="true" tabindex="-1"></select>
+                        </div>
+                        <label id="sessionCreateAgentPresetField" class="session-create-option hidden">
+                            <span data-i18n="Agent 模式">Agent 模式</span>
+                            <select id="sessionCreateAgentPreset" name="agentPreset">
+                            </select>
+                            <small id="sessionCreateAgentPresetHint" class="session-create-agent-preset-hint">
+                            </small>
+                          </label>
+                      </div>
+                    </div>
+                    <div class="session-create-storage" hidden>
+                      <label id="sessionCreateProviderField">
+                          <span>Provider</span>
+                          <select id="sessionCreateProvider" name="provider">
+                            <option value="codex">Codex</option>
+                            <option value="claude-code">Claude Code</option>
+                          </select>
+                        </label>
+                      <label>
+                          <span data-i18n="模型">模型</span>
+                          <select id="sessionCreateModel" name="model">
+                            <option data-i18n="选择模型" value="" disabled>选择模型</option>
+                          </select>
+                        </label>
+                    </div>
+                    <p id="sessionCreateError" class="form-error session-create-error" role="alert"></p>
+                  </form>
+                </div>
+                  <div id="sessionDetailEmpty" class="hidden" aria-hidden="true"></div>
+
+                  <div id="sessionDetail" class="session-detail hidden">
+                    <div id="sessionToolDock" class="session-tool-dock" role="group" aria-label="会话工具" data-i18n-aria-label="会话工具">
+                      <button id="sessionToolDockToggle" class="icon-button" type="button" aria-expanded="false" aria-controls="sessionToolActions" aria-label="会话工具" data-i18n-aria-label="会话工具" title="会话工具" data-i18n-title="会话工具">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>
+                      </button>
+                      <div id="sessionToolActions" class="session-detail-actions">
+                        <div class="session-message-filter-control">
+                          <button id="sessionMessageFilterToggle" class="icon-button session-message-tool-button" type="button" title="筛选消息类型" data-i18n-title="筛选消息类型" aria-label="筛选消息类型，当前为全部" data-i18n-aria-label="筛选消息类型，当前为全部" aria-haspopup="menu" aria-expanded="false" aria-controls="sessionMessageFilterMenu">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M4 5h16"></path>
+                              <path d="M7 12h10"></path>
+                              <path d="M10 19h4"></path>
+                            </svg>
+                          </button>
+                          <div id="sessionMessageFilterMenu" class="session-message-filter-menu hidden" role="menu" aria-label="消息类型" data-i18n-aria-label="消息类型" aria-hidden="true">
+                            <button class="active" type="button" role="menuitemradio" aria-checked="true" data-message-filter="all" data-i18n="全部">全部</button>
+                            <button type="button" role="menuitemradio" aria-checked="false" data-message-filter="assistant" data-i18n="回答">回答</button>
+                            <button type="button" role="menuitemradio" aria-checked="false" data-message-filter="command" data-i18n="命令">命令</button>
+                            <button type="button" role="menuitemradio" aria-checked="false" data-message-filter="file" data-i18n="文件">文件</button>
+                            <button type="button" role="menuitemradio" aria-checked="false" data-message-filter="approval" data-i18n="授权">授权</button>
+                            <button type="button" role="menuitemradio" aria-checked="false" data-message-filter="input" data-i18n="输入">输入</button>
+                          </div>
+                        </div>
+                        <div id="sessionMessageSearchControl" class="session-message-search-control">
+                          <button id="sessionMessageSearchToggle" class="icon-button session-message-tool-button session-message-search-toggle" type="button" title="搜索当前消息" data-i18n-title="搜索当前消息" aria-label="搜索当前消息" data-i18n-aria-label="搜索当前消息" aria-expanded="false" aria-controls="sessionMessageSearchPanel">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <circle cx="11" cy="11" r="7"></circle>
+                              <path d="m20 20-3.5-3.5"></path>
+                            </svg>
+                          </button>
+                          <div id="sessionMessageSearchPanel" class="session-message-search-panel hidden" role="search" aria-hidden="true">
+                            <label class="session-message-search-field">
+                              <span class="sr-only" data-i18n="搜索当前消息">搜索当前消息</span>
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="m20 20-3.5-3.5"></path>
+                              </svg>
+                              <input id="sessionMessageSearchInput" type="search" placeholder="搜索当前消息" data-i18n-placeholder="搜索当前消息" autocomplete="off" spellcheck="false">
+                            </label>
+                            <span id="sessionMessageSearchCount" class="session-message-search-count" aria-live="polite">0 / 0</span>
+                            <button id="sessionMessageSearchPrevious" class="icon-button" type="button" title="上一个" data-i18n-title="上一个" aria-label="上一个搜索结果" data-i18n-aria-label="上一个搜索结果" disabled>
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m18 15-6-6-6 6"></path>
+                              </svg>
+                            </button>
+                            <button id="sessionMessageSearchNext" class="icon-button" type="button" title="下一个" data-i18n-title="下一个" aria-label="下一个搜索结果" data-i18n-aria-label="下一个搜索结果" disabled>
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"></path>
+                              </svg>
+                            </button>
+                            <button id="sessionMessageSearchClose" class="icon-button" type="button" title="关闭搜索" data-i18n-title="关闭搜索" aria-label="关闭搜索" data-i18n-aria-label="关闭搜索">
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18 6 6 18"></path>
+                                <path d="m6 6 12 12"></path>
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+                        <button id="sessionFilesToggle" data-session-tool="files" class="icon-button session-message-tool-button" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="sessionFilePane sessionFileReader" title="文件" data-i18n-title="文件" aria-label="文件" data-i18n-aria-label="文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3Z"></path><path d="M3 7V5h6l2 2h9v2"></path></svg></button>
+                        <button id="sessionDrawerToggle" data-session-tool="details" class="icon-button session-message-tool-button" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="sessionDrawer" title="会话信息" data-i18n-title="会话信息" aria-label="会话信息" data-i18n-aria-label="会话信息"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4m0-4h.01"></path></svg></button>
+                        <button id="sessionUsageToggle" data-session-tool="usage" class="icon-button session-message-tool-button hidden" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="sessionDrawer" title="会话用量" data-i18n-title="会话用量" aria-label="会话用量" data-i18n-aria-label="会话用量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9m-5 8V5m-5 12v-4"></path></svg></button>
+                        <button id="sessionPendingToggle" data-session-tool="pending" class="icon-button session-message-tool-button hidden" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="sessionDrawer" title="待处理" data-i18n-title="待处理" aria-label="待处理" data-i18n-aria-label="待处理"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 12-3.5-7a2 2 0 0 0-1.8-1H7.3a2 2 0 0 0-1.8 1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2ZM2 12h6l2 3h4l2-3h6"></path></svg><span id="sessionDrawerBadge" class="mini-count hidden" aria-hidden="true">0</span></button>
+                        <button id="sessionGitToggle" data-session-tool="git" class="icon-button session-message-tool-button session-git-toggle" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="sessionDrawer" title="Git" data-i18n-title="Git" aria-label="Git" data-i18n-aria-label="Git"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"></circle><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M6 7v10M18 8a10 10 0 0 1-10 10"></path></svg></button>
+                      </div>
+                    </div>
+                    <section id="sessionPlanPanel" class="session-plan-panel hidden" aria-label="当前计划" data-i18n-aria-label="当前计划">
+                      <button id="sessionPlanToggle" class="session-plan-toggle" type="button" aria-label="展开计划" data-i18n-aria-label="展开计划" aria-expanded="false" aria-controls="sessionPlanSteps">
+                        <span class="session-plan-current-marker" aria-hidden="true"></span>
+                        <span id="sessionPlanActiveStep" class="session-plan-active-step"></span>
+                        <strong id="sessionPlanProgress">0 / 0</strong>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                      </button>
+                      <div id="sessionPlanProgressTrack" class="session-plan-progress-track" role="progressbar" aria-label="计划完成进度" data-i18n-aria-label="计划完成进度" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span id="sessionPlanProgressBar"></span></div>
+                      <div id="sessionPlanSteps" class="session-plan-steps hidden" role="list" tabindex="0" aria-label="计划" data-i18n-aria-label="计划"></div>
+                    </section>
+                    <div id="sessionMessages" class="session-message-stream" aria-live="polite" tabindex="0">
+                      <div id="sessionPendingBanner" class="session-pending-banner hidden" role="status"></div>
+                      <div id="sessionHistoryControl" class="session-history-control hidden">
+                        <button id="sessionHistoryButton" type="button" aria-label="历史记录" data-i18n-aria-label="历史记录"></button>
+                      </div>
+                      <div id="sessionMessageList" class="session-message-list"></div>
+                    </div>
+
+                    <form id="sessionInputForm" class="session-input-bar">
+                      <section id="sessionAgentPanel" class="session-agent-panel hidden" aria-label="Agent 活动" data-i18n-aria-label="Agent 活动">
+                        <button id="sessionAgentToggle" class="session-agent-toggle" type="button" aria-expanded="false" aria-controls="sessionAgentBody">
+                          <span class="agent-directory-faces" aria-hidden="true"></span>
+                          <span id="sessionAgentSummary" class="session-agent-summary"></span>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"></path>
+                          </svg>
+                        </button>
+                        <div id="sessionAgentBody" class="session-agent-body hidden"></div>
+                      </section>
+                      <div id="sessionQuickPrompts" class="session-quick-prompts" aria-label="快捷命令" data-i18n-aria-label="快捷命令">
+                        <div class="session-quick-items">
+                        <button class="session-quick-prompt-button" type="button" data-prompt="继续" data-i18n="继续">继续</button>
+                        <button class="session-quick-prompt-button" type="button" data-prompt="开干" data-i18n="开干">开干</button>
+                        <button class="session-quick-prompt-button" type="button" data-prompt="给我整理思路" data-i18n="给我整理思路">给我整理思路</button>
+                        <button class="session-quick-prompt-button" type="button" data-prompt="给我设计一下" data-i18n="给我设计一下">给我设计一下</button>
+                        </div>
+                        <button class="session-quick-add-button" type="button" data-action="add-quick-prompt" aria-label="添加常用指令" data-i18n-aria-label="添加常用指令" title="添加常用指令" data-i18n-title="添加常用指令" aria-controls="sessionQuickPromptForm" aria-expanded="false">+</button>
+                        <div id="sessionQuickPromptForm" class="session-quick-prompt-form hidden" role="group" aria-label="添加常用指令" data-i18n-aria-label="添加常用指令">
+                          <input id="sessionQuickPromptInput" name="quickPrompt" maxlength="120" autocomplete="off" aria-label="常用指令" data-i18n-aria-label="常用指令" aria-describedby="sessionQuickPromptError" placeholder="输入常用指令" data-i18n-placeholder="输入常用指令">
+                          <button id="sessionQuickPromptSave" class="primary-button" type="button" aria-label="保存" data-i18n-aria-label="保存" title="保存" data-i18n-title="保存"><svg aria-hidden="true"><use href="console/console-preview-icons.svg?v=import-20261120#check"></use></svg></button>
+                          <button id="sessionQuickPromptCancel" class="ghost-button" type="button" aria-label="取消" data-i18n-aria-label="取消" title="取消" data-i18n-title="取消"><svg aria-hidden="true"><use href="console/console-preview-icons.svg?v=import-20261120#close"></use></svg></button>
+                          <span id="sessionQuickPromptError" class="form-error" role="alert"></span>
+                        </div>
+                      </div>
+                      <div id="sessionInputBox" class="session-input-box">
+                        <div id="sessionPendingContext" class="session-pending-context hidden" aria-live="polite"></div>
+                        <div class="session-composer-body">
+                          <textarea id="sessionPromptInput" rows="1" placeholder="继续输入需求，Ctrl+Enter 发送" data-i18n-placeholder="继续输入需求，Ctrl+Enter 发送"></textarea>
+                        </div>
+                        <div class="session-composer-toolbar">
+                          <div class="session-context-menu-wrap">
+                            <button id="sessionContextMenuButton" class="session-context-button" type="button" title="添加内容" data-i18n-title="添加内容" aria-label="添加内容" data-i18n-aria-label="添加内容" aria-haspopup="menu" aria-expanded="false" aria-controls="sessionContextMenu">
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 5v14"></path>
+                                <path d="M5 12h14"></path>
+                              </svg>
+                            </button>
+                            <div id="sessionContextMenu" class="session-context-menu hidden" role="menu" aria-label="添加内容" data-i18n-aria-label="添加内容">
+                              <button id="sessionAttachmentButton" class="session-context-menu-item" type="button" role="menuitem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="m21.4 11.6-8.8 8.8a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path>
+                                </svg>
+                                <span id="sessionAttachmentButtonLabel" data-i18n="添加附件">添加附件</span>
+                              </button>
+                              <button id="sessionReferenceButton" class="session-context-menu-item" type="button" role="menuitem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="M3 6h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+                                  <path d="M3 10h18"></path>
+                                </svg>
+                                <span data-i18n="引用工作区文件">引用工作区文件</span>
+                              </button>
+                            </div>
+                            <input id="sessionAttachmentInput" class="hidden" type="file" multiple>
+                          </div>
+                          <div class="session-permission-wrap">
+                            <button id="sessionPermissionButton" class="session-permission-button is-ask" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sessionPermissionPopover">
+                              <svg class="session-permission-icon session-permission-icon-ask" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3 5 6v5c0 4.6 2.8 8.3 7 10 4.2-1.7 7-5.4 7-10V6Z"></path>
+                              </svg>
+                              <svg class="session-permission-icon session-permission-icon-auto" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3 5 6v5c0 4.6 2.8 8.3 7 10 4.2-1.7 7-5.4 7-10V6Z"></path>
+                                <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+                              </svg>
+                              <svg class="session-permission-icon session-permission-icon-full" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3 5 6v5c0 4.6 2.8 8.3 7 10 4.2-1.7 7-5.4 7-10V6Z"></path>
+                                <path d="M12 8v5"></path>
+                                <circle class="session-permission-alert-dot" cx="12" cy="16.5" r=".75"></circle>
+                              </svg>
+                              <span id="sessionPermissionLabel" data-i18n="请求批准">请求批准</span>
+                            </button>
+                            <div id="sessionPermissionPopover" class="session-permission-popover hidden" role="dialog" aria-label="权限模式" data-i18n-aria-label="权限模式" aria-hidden="true">
+                              <div class="session-permission-heading">
+                                <strong data-i18n="权限模式">权限模式</strong>
+                              </div>
+                              <div id="sessionPermissionOptions" class="session-permission-options" role="radiogroup" aria-label="权限模式" data-i18n-aria-label="权限模式"></div>
+                            </div>
+                          </div>
+                          <div class="session-runtime-config-wrap">
+                            <button id="sessionRuntimeConfigButton" class="session-runtime-config-button" type="button" aria-label="运行配置" data-i18n-aria-label="运行配置" aria-haspopup="dialog" aria-expanded="false" aria-controls="sessionRuntimeConfigPopover">
+                              <span id="sessionContextUsage" class="session-context-usage hidden" aria-hidden="true">
+                                <svg class="session-context-usage-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                  <circle class="session-context-usage-track" cx="8" cy="8" r="6.8"></circle>
+                                  <circle id="sessionContextUsageProgress" class="session-context-usage-progress" cx="8" cy="8" r="6.8" pathLength="100"></circle>
+                                </svg>
+                                <span id="sessionContextUsagePercent" class="session-context-usage-percent">0%</span>
+                              </span>
+                              <span id="sessionRuntimeConfigSummary" class="session-runtime-config-summary" data-i18n="运行配置">运行配置</span>
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m9 18 6-6-6-6"></path>
+                              </svg>
+                            </button>
+                            <div id="sessionRuntimeConfigPopover" class="session-runtime-config-popover hidden" role="dialog" aria-label="运行配置" data-i18n-aria-label="运行配置" aria-hidden="true">
+                              <div id="sessionRuntimeRootPanel" class="session-runtime-config-panel session-runtime-root-panel">
+                                <div class="session-runtime-summary-row">
+                                  <button id="sessionRuntimeFastToggle" class="session-runtime-fast-toggle" type="button" aria-pressed="false" aria-label="快速" data-i18n-aria-label="快速" title="快速" data-i18n-title="快速">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                      <path d="M13.2 2.6 5.4 13.1a.7.7 0 0 0 .56 1.12h4.84l-1.1 7.1c-.1.62.7.95 1.07.44l7.8-10.5a.7.7 0 0 0-.56-1.12h-4.84l1.1-7.1c.1-.62-.7-.95-1.07-.44Z"></path>
+                                    </svg>
+                                  </button>
+                                  <div class="session-runtime-summary-copy">
+                                    <strong id="sessionRuntimeReasoningValue" class="session-runtime-summary-title" data-i18n="默认 Default">默认 Default</strong>
+                                    <button id="sessionRuntimeModelButton" class="session-runtime-model-entry" type="button" aria-haspopup="dialog" title="选择模型" data-i18n-title="选择模型">
+                                      <span id="sessionRuntimeModelValue" data-i18n="选择模型">选择模型</span>
+                                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                      </svg>
+                                    </button>
+                                  </div>
+                                </div>
+                                <section id="sessionRuntimeReasoningSection" class="session-runtime-effort-section" aria-label="推理强度" data-i18n-aria-label="推理强度">
+                                  <div id="sessionRuntimeReasoningGroup" class="session-runtime-effort-track" role="radiogroup" aria-label="推理强度" data-i18n-aria-label="推理强度">
+                                    <span class="session-runtime-effort-fill" aria-hidden="true"></span>
+                                    <span class="session-runtime-effort-stops"></span>
+                                    <span class="session-runtime-effort-thumb" aria-hidden="true"></span>
+                                  </div>
+                                </section>
+                              </div>
+                            </div>
+                          </div>
+                          <button id="sessionSubmitButton" class="session-send-button" type="submit" aria-label="发送" data-i18n-aria-label="发送">
+                            <svg class="session-send-icon" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M12 19V5"></path>
+                              <path d="m5 12 7-7 7 7"></path>
+                            </svg>
+                            <svg class="session-stop-icon" viewBox="0 0 24 24" aria-hidden="true">
+                              <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="session-tool-layer">
+                  <aside id="sessionAgentDetailDrawer" class="session-agent-detail-drawer hidden" aria-hidden="true" aria-label="子 Agent 详情" data-i18n-aria-label="子 Agent 详情">
+                    <header class="session-agent-detail-header">
+                      <div>
+                        <strong id="sessionAgentDetailTitle">Agent</strong>
+                        <span id="sessionAgentDetailMeta"></span>
+                      </div>
+                      <button id="sessionAgentDetailClose" class="icon-button" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭子 Agent 详情" data-i18n-aria-label="关闭子 Agent 详情">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M18 6 6 18"></path>
+                          <path d="m6 6 12 12"></path>
+                        </svg>
+                      </button>
+                    </header>
+                    <div id="sessionAgentDetailHistory" class="session-agent-detail-history hidden">
+                      <button id="sessionAgentDetailLoadOlder" type="button" data-i18n="加载更早内容">加载更早内容</button>
+                    </div>
+                    <div id="sessionAgentDetailBody" class="session-agent-detail-body"></div>
+                    <button id="sessionAgentDetailLatest" class="session-agent-detail-latest hidden" type="button" data-i18n="回到最新">回到最新</button>
+                  </aside>
+                <div id="sessionFilePane" class="session-file-drawer hidden" role="dialog" aria-labelledby="sessionFileDialogTitle" aria-hidden="true">
+                  <section class="session-file-workspace">
+                    <header class="session-file-header">
+                      <div class="session-file-heading">
+                        <h2 id="sessionFileDialogTitle" data-i18n="文件">文件</h2>
+                        <span id="sessionFilePath" class="session-file-path" data-i18n="工作区根目录">工作区根目录</span>
+                      </div>
+                      <div class="session-file-actions">
+                        <button id="sessionFileRefresh" class="icon-button" type="button" title="刷新文件树" data-i18n-title="刷新文件树" aria-label="刷新文件树" data-i18n-aria-label="刷新文件树">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 12a9 9 0 0 1-9 9 9.6 9.6 0 0 1-6.7-2.7"></path>
+                            <path d="M3 12a9 9 0 0 1 9-9 9.6 9.6 0 0 1 6.7 2.7"></path>
+                            <path d="M3 19v-5h5"></path>
+                            <path d="M21 5v5h-5"></path>
+                          </svg>
+                        </button>
+                        <button id="sessionFileClose" class="icon-button" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭" data-i18n-aria-label="关闭">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 6 6 18"></path>
+                            <path d="m6 6 12 12"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </header>
+                    <div class="session-file-layout">
+                      <aside id="sessionFileBrowser" class="session-file-browser" aria-label="文件列表" data-i18n-aria-label="文件列表">
+                        <label class="session-file-search">
+                          <span class="sr-only" data-i18n="搜索文件">搜索文件</span>
+                          <input id="sessionFileSearchInput" type="search" placeholder="搜索文件" data-i18n-placeholder="搜索文件" autocomplete="off" spellcheck="false">
+                        </label>
+                        <div id="sessionFileSearchStatus" class="session-file-search-status" aria-live="polite"></div>
+                        <div id="sessionFileError" class="form-error" role="alert"></div>
+                        <div id="sessionFileTree" class="session-file-tree" role="tree"></div>
+                      </aside>
+
+                    </div>
+                  </section>
+                </div>
+
+                <section id="sessionFileReader" class="session-file-reader session-file-reader-drawer" role="dialog" aria-labelledby="sessionFilePreviewTitle" hidden>
+                  <div class="session-file-reader-toolbar">
+                    <div class="session-file-reader-title">
+                      <strong id="sessionFilePreviewTitle" tabindex="-1" data-i18n="选择文件">选择文件</strong>
+                      <span id="sessionFilePreviewMeta" data-i18n="选择一个文件查看内容">选择一个文件查看内容</span>
+                    </div>
+                    <span id="sessionFileLanguage" class="session-file-language" data-i18n="纯文本">纯文本</span>
+                    <div class="session-file-reader-actions">
+                      <button id="sessionFileMarkdownToggle" class="ghost-button hidden" type="button" title="查看源码" data-i18n-title="查看源码" aria-label="查看源码" data-i18n-aria-label="查看源码" disabled data-i18n="源码">源码</button>
+                      <button id="sessionFileSearchCode" class="icon-button" type="button" title="在代码中搜索" data-i18n-title="在代码中搜索" aria-label="在代码中搜索" data-i18n-aria-label="在代码中搜索" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                      </button>
+                      <button id="sessionFileWrapToggle" class="icon-button" type="button" title="自动换行" data-i18n-title="自动换行" aria-label="自动换行" data-i18n-aria-label="自动换行" aria-pressed="false" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h12a4 4 0 0 1 0 8h-2"></path><path d="m16 17-3 3 3 3"></path></svg>
+                      </button>
+                      <button id="sessionFileCopy" class="icon-button" type="button" title="复制内容" data-i18n-title="复制内容" aria-label="复制内容" data-i18n-aria-label="复制内容" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                      </button>
+                      <button id="sessionFilePreviewReference" class="ghost-button" type="button" disabled data-i18n="引用">引用</button>
+                      <button id="sessionFileDownload" class="ghost-button" type="button" disabled data-i18n="下载">下载</button>
+                    </div>
+                    <button id="sessionFileReaderClose" class="icon-button session-file-reader-close" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭预览" data-i18n-aria-label="关闭预览">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                    </button>
+                  </div>
+                  <div id="sessionFileDownloadProgress" class="session-file-download-progress" role="status" aria-live="polite" hidden>
+                    <progress id="sessionFileDownloadProgressBar" max="100" aria-label="下载" data-i18n-aria-label="下载"></progress>
+                    <span id="sessionFileDownloadProgressStatus"></span>
+                  </div>
+                  <div id="sessionFilePreviewBody" class="session-file-preview-body" aria-live="polite"></div>
+                </section>
+
+                <aside id="sessionDrawer" class="session-drawer" role="dialog" aria-labelledby="sessionDrawerTitle" aria-hidden="true">
+                  <div class="session-drawer-header">
+                    <div id="sessionDetailsHeading" class="session-drawer-heading">
+                      <h3 id="sessionDrawerTitle"></h3>
+                    </div>
+                    <div id="sessionGitHeading" class="session-git-heading hidden">
+                      <h3 id="sessionGitTitle" data-i18n="Git 信息">Git 信息</h3>
+                    </div>
+                    <button id="sessionGitRefresh" class="icon-button hidden" type="button" title="刷新 Git 信息" data-i18n-title="刷新 Git 信息" aria-label="刷新 Git 信息" data-i18n-aria-label="刷新 Git 信息">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M4 17v-5h5"></path><path d="M6.3 7a7 7 0 0 1 11.5-2L20 8M4 16l2.2 3a7 7 0 0 0 11.5-2"></path></svg>
+                    </button>
+                    <button id="sessionDrawerClose" class="icon-button" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭" data-i18n-aria-label="关闭">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div id="sessionCockpitScroll" class="session-cockpit-scroll">
+                    <dl id="sessionInfoPanel" class="session-facts hidden"></dl>
+                    <div id="sessionBranchSource" class="session-branch-source hidden">
+                      <button id="sessionBranchSourceButton" type="button" class="session-branch-source-button"><span id="sessionBranchSourceTitle"></span></button>
+                      <span id="sessionBranchSourceNote" class="session-branch-source-note"></span>
+                      <span id="sessionBranchSourceError" class="session-branch-source-error hidden" role="status"></span>
+                    </div>
+                    <dl id="sessionUsagePanel" class="session-facts hidden"></dl>
+                    <div id="sessionPendingPanel" class="session-drawer-content hidden"></div>
+                  </div>
+
+                  <div id="sessionGitPanel" class="session-git-panel hidden">
+                    <div id="sessionGitSummary" class="session-git-summary"></div>
+                    <div class="session-git-tabs" role="tablist" aria-label="Git 信息" data-i18n-aria-label="Git 信息">
+                      <button id="sessionGitFilesTab" type="button" role="tab" aria-selected="true" aria-controls="sessionGitFilesSection" data-i18n="变更文件">变更文件</button>
+                      <button id="sessionGitHistoryTab" type="button" role="tab" aria-selected="false" aria-controls="sessionGitHistorySection" tabindex="-1" data-i18n="提交记录">提交记录</button>
+                    </div>
+                    <section id="sessionGitFilesSection" class="session-git-section" role="tabpanel" aria-labelledby="sessionGitFilesTab">
+                      <div id="sessionGitFilesList" class="session-git-list" tabindex="0" aria-label="查看 Git 文件变更" data-i18n-aria-label="查看 Git 文件变更">
+                        <div id="sessionGitFilesContent" aria-label="变更分组" data-i18n-aria-label="变更分组"></div>
+                        <footer class="session-git-footer">
+                          <span id="sessionGitFilesMessage" class="session-git-message" role="status"></span>
+                          <button id="sessionGitFilesMore" class="ghost-button hidden" type="button" data-i18n="加载更多">加载更多</button>
+                        </footer>
+                      </div>
+                    </section>
+                    <section id="sessionGitHistorySection" class="session-git-section hidden" role="tabpanel" aria-labelledby="sessionGitHistoryTab">
+                      <div id="sessionGitHistoryList" class="session-git-list" tabindex="0" aria-label="查看 Git 提交记录" data-i18n-aria-label="查看 Git 提交记录">
+                        <div id="sessionGitHistoryContent"></div>
+                        <footer class="session-git-footer">
+                          <span id="sessionGitHistoryMessage" class="session-git-message" role="status"></span>
+                          <button id="sessionGitHistoryMore" class="ghost-button hidden" type="button" data-i18n="加载更多">加载更多</button>
+                        </footer>
+                      </div>
+                    </section>
+                  </div>
+                </aside>
+
+                  </div>
+                </section>
+
+                <aside id="sessionChangesWorkbench" class="session-changes-workbench hidden" role="dialog" aria-modal="false" aria-labelledby="sessionChangesWorkbenchTitle" aria-hidden="true">
+                  <header class="session-changes-header">
+                    <div>
+                      <h2 id="sessionChangesWorkbenchTitle" data-i18n="改动审阅">改动审阅</h2>
+                      <span id="sessionChangesSessionTitle"></span>
+                    </div>
+                    <button id="sessionChangesClose" class="icon-button" type="button" title="关闭改动审阅" data-i18n-title="关闭改动审阅" aria-label="关闭改动审阅" data-i18n-aria-label="关闭改动审阅">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                    </button>
+                  </header>
+                  <div class="session-changes-layout">
+                    <aside class="session-changes-browser" aria-label="改动文件" data-i18n-aria-label="改动文件">
+                      <label class="session-changes-search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                        <input id="sessionChangesSearch" type="search" placeholder="搜索改动文件" data-i18n-placeholder="搜索改动文件" autocomplete="off" spellcheck="false">
+                      </label>
+                      <div id="sessionChangesFilters" class="session-changes-filters" aria-label="改动状态" data-i18n-aria-label="改动状态">
+                        <button type="button" data-change-status="" aria-pressed="true" data-i18n="全部">全部</button>
+                        <button type="button" data-change-status="added" aria-label="新增文件" data-i18n-aria-label="新增文件" aria-pressed="false">A</button>
+                        <button type="button" data-change-status="modified" aria-label="修改文件" data-i18n-aria-label="修改文件" aria-pressed="false">M</button>
+                        <button type="button" data-change-status="deleted" aria-label="删除文件" data-i18n-aria-label="删除文件" aria-pressed="false">D</button>
+                        <button type="button" data-change-status="renamed" aria-label="重命名文件" data-i18n-aria-label="重命名文件" aria-pressed="false">R</button>
+                      </div>
+                      <div class="session-changes-list-heading">
+                        <strong id="sessionChangesSummary">0</strong>
+                        <span id="sessionChangesError" class="form-error" role="alert"></span>
+                      </div>
+                      <div id="sessionChangesList" class="session-changes-list" role="listbox" aria-label="改动文件列表" data-i18n-aria-label="改动文件列表"></div>
+                      <footer class="session-changes-pagination">
+                        <button id="sessionChangesPrevious" class="icon-button" type="button" title="上一页" data-i18n-title="上一页" aria-label="上一页" data-i18n-aria-label="上一页" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                        <span id="sessionChangesPageStatus"></span>
+                        <button id="sessionChangesNext" class="icon-button" type="button" title="下一页" data-i18n-title="下一页" aria-label="下一页" data-i18n-aria-label="下一页" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+                      </footer>
+                    </aside>
+                    <section class="session-diff-workspace">
+                      <div id="sessionDiffWorkbenchEmpty" class="session-diff-empty">
+                        <strong data-i18n="选择文件查看差异">选择文件查看差异</strong>
+                        <span data-i18n="从左侧选择本会话修改过的文件。">从左侧选择本会话修改过的文件。</span>
+                      </div>
+                      <div id="sessionDiffWorkbenchContent" class="session-diff-workspace-content hidden">
+                        <header class="session-diff-toolbar">
+                          <div class="session-diff-file-heading">
+                            <div>
+                              <strong id="sessionDiffWorkbenchTitle" data-i18n="文件差异">文件差异</strong>
+                              <span id="sessionDiffWorkbenchPath"></span>
+                            </div>
+                            <span id="sessionDiffWorkbenchStatus" class="session-diff-status"></span>
+                            <span id="sessionDiffWorkbenchLanguage" class="session-file-language" data-i18n="纯文本">纯文本</span>
+                          </div>
+                          <div class="session-diff-toolbar-actions">
+                            <div class="session-diff-mode" role="group" aria-label="差异视图" data-i18n-aria-label="差异视图">
+                              <button id="sessionDiffUnified" type="button" aria-pressed="true" data-i18n="统一">统一</button>
+                              <button id="sessionDiffSplit" type="button" aria-pressed="false" data-i18n="并排">并排</button>
+                            </div>
+                            <button id="sessionDiffIgnoreWhitespace" class="ghost-button" type="button" aria-pressed="false" data-i18n="忽略空白">忽略空白</button>
+                            <button id="sessionDiffWrap" class="icon-button" type="button" title="自动换行" data-i18n-title="自动换行" aria-label="自动换行" data-i18n-aria-label="自动换行" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h12a4 4 0 0 1 0 8h-2"></path><path d="m16 17-3 3 3 3"></path></svg></button>
+                            <button id="sessionDiffPreviousChange" class="icon-button" type="button" title="上一处差异" data-i18n-title="上一处差异" aria-label="上一处差异" data-i18n-aria-label="上一处差异"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button>
+                            <button id="sessionDiffNextChange" class="icon-button" type="button" title="下一处差异" data-i18n-title="下一处差异" aria-label="下一处差异" data-i18n-aria-label="下一处差异"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+                          </div>
+                        </header>
+                        <div id="sessionDiffWorkbenchError" class="form-error session-diff-error" role="alert"></div>
+                        <div class="session-diff-reader-shell">
+                          <div id="sessionDiffWorkbenchReader" class="session-diff-reader"></div>
+                          <pre id="sessionDiffWorkbenchFallback" class="session-diff-fallback"></pre>
+                        </div>
+                        <footer class="session-diff-pagination">
+                          <button id="sessionDiffPreviousPage" class="ghost-button" type="button" disabled data-i18n="上一页">上一页</button>
+                          <span id="sessionDiffPageStatus"></span>
+                          <button id="sessionDiffNextPage" class="ghost-button" type="button" disabled data-i18n="下一页">下一页</button>
+                        </footer>
+                      </div>
+                    </section>
+                  </div>
+                </aside>
+
+                <div id="sessionRestoreLoading" class="session-restore-loading" role="status" aria-live="polite" aria-hidden="false">
+                  <span class="sr-only" data-i18n="正在加载会话">正在加载会话</span>
+                  <div class="session-restore-sidebar" aria-hidden="true">
+                    <div class="session-restore-sidebar-lines">
+                      <span class="session-restore-line session-restore-line-long"></span>
+                      <span class="session-restore-line session-restore-line-medium"></span>
+                      <span class="session-restore-line session-restore-line-short"></span>
+                    </div>
+                  </div>
+                  <div class="session-restore-main" aria-hidden="true">
+                    <div class="session-restore-signal">
+                      <span class="session-restore-pixels">
+                        <i class="session-restore-pixel"></i>
+                        <i class="session-restore-pixel"></i>
+                        <i class="session-restore-pixel"></i>
+                        <i class="session-restore-pixel"></i>
+                      </span>
+                    </div>
+                    <div class="session-restore-message-stack">
+                      <div class="session-restore-message">
+                        <span class="session-restore-line session-restore-line-long"></span>
+                        <span class="session-restore-line session-restore-line-medium"></span>
+                        <span class="session-restore-line session-restore-line-short"></span>
+                      </div>
+                      <div class="session-restore-message session-restore-message-compact">
+                        <span class="session-restore-line session-restore-line-medium"></span>
+                        <span class="session-restore-line session-restore-line-short"></span>
+                      </div>
+                    </div>
+                    <div class="session-restore-composer"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="sessionDiffDialog" class="session-diff-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="sessionDiffTitle">
+                <div class="session-diff-card">
+                  <header class="session-diff-header">
+                    <div>
+                      <p class="eyebrow" data-i18n="差异">差异</p>
+                      <h3 id="sessionDiffTitle" data-i18n="文件改动">文件改动</h3>
+                    </div>
+                    <button id="sessionDiffClose" class="icon-button" type="button" aria-label="关闭 diff" data-i18n-aria-label="关闭 diff">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                      </svg>
+                    </button>
+                  </header>
+                  <div id="sessionDiffError" class="form-error" role="alert"></div>
+                  <pre id="sessionDiffContent" class="session-diff-content"></pre>
+                  <div class="session-diff-actions">
+                    <button id="sessionDiffLoadMore" class="ghost-button" type="button" data-i18n="加载更多">加载更多</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="sessionActionMenu" class="session-action-menu hidden" role="menu" aria-label="会话操作" data-i18n-aria-label="会话操作"></div>
+
+              <div id="sessionActionDialog" class="session-action-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="sessionActionDialogTitle">
+                <div class="session-action-dialog-card">
+                  <header>
+                    <div>
+                      <h3 id="sessionActionDialogTitle" data-i18n="会话操作">会话操作</h3>
+                    </div>
+                    <button id="sessionActionDialogClose" class="icon-button" type="button" aria-label="关闭会话操作" data-i18n-aria-label="关闭会话操作">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                      </svg>
+                    </button>
+                  </header>
+                  <p id="sessionActionDialogMessage" class="session-action-dialog-message"></p>
+                  <label id="sessionActionNameField" class="field hidden" for="sessionActionNameInput">
+                    <span data-i18n="会话名称">会话名称</span>
+                    <input id="sessionActionNameInput" type="text" maxlength="80" autocomplete="off" placeholder="留空将恢复默认标题" data-i18n-placeholder="留空将恢复默认标题">
+                  </label>
+                  <div id="sessionActionDialogError" class="form-error" role="alert"></div>
+                  <div class="session-action-dialog-actions">
+                    <button id="sessionActionNameClear" class="ghost-button hidden" type="button" data-i18n="清除名称">清除名称</button>
+                    <button id="sessionActionDialogCancel" class="ghost-button" type="button" data-i18n="取消">取消</button>
+                    <button id="sessionActionDialogConfirm" class="primary-button" type="button" data-i18n="确认">确认</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="view-workspaces" class="view-section report-section console-tool-page workspace-page" role="tabpanel" data-animate="section">
+              <div class="workspace-toolbar">
+                <span id="workspaceResultCount" class="subtle" data-i18n="0 个工作区">0 个工作区</span>
+                <label class="search-field">
+                  <span data-i18n="搜索">搜索</span>
+                  <input id="workspaceSearchInput" type="search" placeholder="名称或路径" data-i18n-placeholder="名称或路径">
+                </label>
+              </div>
+              <div id="workspaceList" class="workspace-list"></div>
+            </section>
+
+            <section id="view-system" class="view-section report-section console-tool-page connection-page gateway-page system-page console-admin-page console-workbench-page" role="tabpanel" data-animate="section">
+              <div class="console-workbench system-workbench">
+                <aside class="console-workbench-sidebar system-workbench-sidebar" aria-label="系统设置" data-i18n-aria-label="系统设置">
+                  <div class="console-workbench-sidebar-head">
+                    <strong class="console-workbench-sidebar-title" data-i18n="系统">系统</strong>
+                  </div>
+                  <div class="console-workbench-sidebar-scroll">
+                    <nav class="console-workbench-sidebar-group system-navigation" aria-label="系统设置" data-i18n-aria-label="系统设置">
+                      <div class="console-workbench-nav system-tab-list admin-tabs" role="tablist" aria-label="系统设置" data-i18n-aria-label="系统设置" aria-orientation="vertical">
+                        <button id="systemConnectionTab" class="console-workbench-nav-item" type="button" role="tab" data-tool-tab="connection" aria-controls="gatewayConnectionSection" aria-selected="true">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"></path></svg>
+                            <span data-i18n="连接与设备">连接与设备</span>
+                          </span>
+                        </button>
+                        <button id="systemDiagnosticsTab" class="console-workbench-nav-item" type="button" role="tab" data-tool-tab="diagnostics" aria-controls="gatewayDiagnosticsSection" aria-selected="false" tabindex="-1">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg>
+                            <span data-i18n="运行与诊断">运行与诊断</span>
+                          </span>
+                        </button>
+                        <button id="systemSecurityTab" class="console-workbench-nav-item" type="button" role="tab" data-tool-tab="security" aria-controls="gatewaySecuritySection" aria-selected="false" tabindex="-1">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8.3 7 10 4.2-1.7 7-5.4 7-10V6Z"></path></svg>
+                            <span data-i18n="安全与授权">安全与授权</span>
+                          </span>
+                          <span class="console-workbench-nav-badge gateway-security-pending"><strong id="approvalSecurityPendingCount">0</strong></span>
+                        </button>
+                      </div>
+                    </nav>
+                  </div>
+                  <div class="console-workbench-sidebar-footer system-workbench-footer">
+                    <div class="system-gateway-version">
+                      <span class="subtle" data-i18n="Gateway 版本">Gateway 版本</span>
+                      <button id="systemGatewayVersion" class="topbar-version" type="button" disabled>Gateway --</button>
+                    </div>
+                    <div class="system-session-actions">
+                      <button id="logoutButton" class="ghost-button danger-button system-logout-button hidden" type="button" title="退出" data-i18n-title="退出" aria-label="退出" data-i18n-aria-label="退出">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M10 17 15 12 10 7"></path>
+                          <path d="M15 12H3"></path>
+                          <path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path>
+                        </svg>
+                        <span data-i18n="退出">退出</span>
+                      </button>
+                    </div>
+                  </div>
+                </aside>
+
+                <div class="console-workbench-main system-content">
+                  <div id="connectionError" class="form-error system-workbench-error" role="alert"></div>
+
+                  <section id="gatewayConnectionSection" class="console-workbench-panel gateway-section-block" aria-labelledby="systemConnectionTab" role="tabpanel" data-tool-panel="connection">
+                    <header class="console-workbench-main-header gateway-section-heading">
+                      <div class="console-workbench-main-heading">
+                        <h3 id="gatewayConnectionSectionTitle" data-i18n="连接服务">连接服务</h3>
+                        <p class="subtle" data-i18n="管理中继服务和 App 连接。">管理中继服务和 App 连接。</p>
+                      </div>
+                      <div class="console-workbench-main-actions">
+                        <button id="connectionRefreshButton" class="ghost-button" type="button" data-i18n="刷新连接信息">刷新连接信息</button>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner system-connection-grid">
+                        <article class="panel relay-access-panel" data-animate="card">
+                          <div class="panel-heading relay-access-heading">
+                            <div>
+                              <h2 data-i18n="中继服务">中继服务</h2>
+                            </div>
+                            <div class="relay-access-controls">
+                              <span id="relayAccessStatus" class="tag" data-i18n="未加载">未加载</span>
+                              <label class="provider-toggle relay-access-toggle">
+                                <input id="relayAccessToggleSwitch" type="checkbox" role="switch" aria-label="开启中继" data-i18n-aria-label="开启中继" disabled>
+                                <span class="provider-toggle-track"></span>
+                              </label>
+                              <span id="relayAccessToggleLabel" class="relay-access-toggle-label" data-i18n="开启中继">开启中继</span>
+                              <button id="relayAccessDetailsButton" class="gateway-disclosure-button relay-access-details-button" type="button" aria-expanded="true" aria-controls="relayAccessDetails" aria-label="收起" data-i18n-aria-label="收起" title="收起" data-i18n-title="收起">-</button>
+                            </div>
+                          </div>
+                          <div id="relayAccessDetails" class="relay-access-details">
+                            <p id="relayAccessDescription" class="subtle" data-i18n="正在读取中继状态。">正在读取中继状态。</p>
+                            <div class="relay-access-grid">
+                              <div><span data-i18n="服务状态">服务状态</span><strong id="relayAccessConfigured">--</strong></div>
+                              <div><span data-i18n="Gateway ID">Gateway ID</span><strong id="relayAccessGatewayId">--</strong></div>
+                              <div class="relay-access-url"><span data-i18n="公网地址">公网地址</span><strong id="relayAccessPublicUrl">--</strong></div>
+                            </div>
+                            <div class="usage-report-row">
+                              <div>
+                                <strong data-i18n="匿名使用统计">匿名使用统计</strong>
+                                <p class="subtle" data-i18n="每天上报一次版本和设备型号，不含会话内容、账号或网络地址。">每天上报一次版本和设备型号，不含会话内容、账号或网络地址。</p>
+                              </div>
+                              <label class="provider-toggle">
+                                <input id="usageReportToggleSwitch" type="checkbox" role="switch" aria-label="匿名使用统计" data-i18n-aria-label="匿名使用统计" disabled>
+                                <span class="provider-toggle-track"></span>
+                              </label>
+                            </div>
+                            <span id="relayAccessMessage" class="form-error" role="status" aria-live="polite"></span>
+                          </div>
+                        </article>
+
+                        <article class="panel connection-qr-panel" data-animate="card">
+                          <div class="panel-heading">
+                            <div>
+                              <h2 data-i18n="连接到 Gateway">连接到 Gateway</h2>
+                            </div>
+                            <div class="connection-details-controls">
+                              <span id="connectionGatewayStatus" class="tag" data-i18n="未加载">未加载</span>
+                              <button id="connectionDetailsButton" class="gateway-disclosure-button connection-details-button" type="button" aria-expanded="true" aria-controls="connectionDetails" aria-label="收起" data-i18n-aria-label="收起" title="收起" data-i18n-title="收起">-</button>
+                            </div>
+                          </div>
+                          <div id="connectionDetails" class="connection-details">
+                            <div class="connection-pairing-layout">
+                              <div class="connection-qr-block">
+                                <div id="gatewayConnectionQr" class="qr-frame" aria-label="Gateway 连接二维码" data-i18n-aria-label="Gateway 连接二维码"></div>
+                                <div id="connectionQrExpiry" class="connection-qr-expiry idle" role="status" aria-live="polite">
+                                  <span data-i18n="有效期">有效期</span>
+                                  <strong id="connectionQrCountdown">--:--</strong>
+                                  <span id="connectionQrCountdownStatus" data-i18n="等待加载">等待加载</span>
+                                </div>
+                              </div>
+                              <div class="connection-pairing-details">
+                                <div class="connection-primary-url">
+                                  <span data-i18n="当前地址">当前地址</span>
+                                  <strong id="connectionPrimaryUrl">--</strong>
+                                </div>
+                                <div class="connection-actions">
+                                  <button id="connectionCopyButton" class="primary-button" type="button" data-i18n="复制地址">复制地址</button>
+                                  <button id="connectionCopyUriButton" class="ghost-button" type="button" data-i18n="复制连接码">复制连接码</button>
+                                </div>
+                                <div class="connection-inline-heading">
+                                  <strong data-i18n="可用地址">可用地址</strong>
+                                  <span data-i18n="手机与 Gateway 需使用可互通的网络。">手机与 Gateway 需使用可互通的网络。</span>
+                                </div>
+                                <div id="connectionUrlList" class="connection-url-list"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="gatewayDiagnosticsSection" class="console-workbench-panel gateway-section-block" aria-labelledby="systemDiagnosticsTab" role="tabpanel" data-tool-panel="diagnostics" hidden>
+                    <header class="console-workbench-main-header gateway-section-heading">
+                      <div class="console-workbench-main-heading">
+                        <h3 id="gatewayDiagnosticsSectionTitle" data-i18n="运行与诊断">运行与诊断</h3>
+                        <p class="subtle" data-i18n="查看 Gateway 与主机运行状态。">查看 Gateway 与主机运行状态。</p>
+                      </div>
+                      <div class="console-workbench-main-actions">
+                        <span id="connectionSampledAt" class="subtle">--</span>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner">
+                        <section class="panel connection-status-panel" data-animate="card">
+                          <header class="panel-heading">
+                            <div>
+                              <h2 data-i18n="服务状态">服务状态</h2>
+                            </div>
+                          </header>
+                          <div id="connectionStatusGrid" class="connection-status-grid"></div>
+                        </section>
+
+                        <div class="system-grid">
+                          <section class="system-monitor-group">
+                            <h3 class="system-monitor-heading" data-i18n="本机探针">本机探针</h3>
+                            <div id="serverHealthGrid" class="system-health-grid"></div>
+                            <div id="serverHealthRisks" class="system-health-risks"></div>
+                          </section>
+
+                          <section class="system-monitor-group">
+                            <h3 class="system-monitor-heading" data-i18n="Gateway 体检">Gateway 体检</h3>
+                            <div id="diagnosticList" class="diagnostic-grid"></div>
+                          </section>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="gatewaySecuritySection" class="console-workbench-panel gateway-section-block gateway-security-section" role="tabpanel" data-tool-panel="security" aria-labelledby="systemSecurityTab" hidden>
+                    <header class="console-workbench-main-header gateway-section-heading gateway-security-summary">
+                      <div class="console-workbench-main-heading">
+                        <h3 id="gatewaySecuritySectionTitle" data-i18n="安全与授权">安全与授权</h3>
+                        <p class="subtle" data-i18n="管理待处理授权和自动授权规则。">管理待处理授权和自动授权规则。</p>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner">
+                        <div class="approval-page system-approval-section">
+                          <div class="approval-page-heading">
+                            <div id="approvalStats" class="approval-stats" aria-label="授权概览" data-i18n-aria-label="授权概览">
+                              <div class="approval-stat">
+                                <span data-i18n="待处理">待处理</span>
+                                <strong id="approvalPendingCount">0</strong>
+                              </div>
+                              <div class="approval-stat">
+                                <span data-i18n="自动规则">自动规则</span>
+                                <strong id="approvalRuleCount">0</strong>
+                              </div>
+                              <div class="approval-stat">
+                                <span data-i18n="风险">风险</span>
+                                <strong id="approvalRiskCount">0</strong>
+                              </div>
+                              <div class="approval-stat">
+                                <span data-i18n="工作区">工作区</span>
+                                <strong id="approvalWorkspaceCount">0</strong>
+                              </div>
+                            </div>
+                          </div>
+
+                          <section id="approvalPendingSection" class="approval-section approval-pending-section">
+                            <div class="approval-section-heading">
+                              <div>
+                                <h3 data-i18n="待处理授权">待处理授权</h3>
+                                <p data-i18n="需要在对应会话中确认">需要在对应会话中确认</p>
+                              </div>
+                              <span id="approvalPendingSectionCount" class="tag attention">0</span>
+                            </div>
+                            <div id="approvalPendingList" class="approval-group-list" aria-live="polite"></div>
+                          </section>
+
+                          <section id="approvalRulesSection" class="approval-section approval-rules-section">
+                            <div class="approval-section-heading">
+                              <div>
+                                <h3 data-i18n="自动授权规则">自动授权规则</h3>
+                                <p data-i18n="后续同类型请求将按工作区自动允许">后续同类型请求将按工作区自动允许</p>
+                              </div>
+                              <span id="approvalRuleSectionCount" class="tag">0</span>
+                            </div>
+                            <div id="approvalRulesList" class="approval-group-list" aria-live="polite"></div>
+                          </section>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <section id="view-providers" class="view-section report-section console-dashboard-page console-tool-page usage-dashboard model-page provider-page extension-page console-admin-page console-workbench-page" role="tabpanel" data-animate="section">
+              <div class="console-workbench provider-workbench">
+                <aside class="console-workbench-sidebar provider-workbench-sidebar" aria-label="模型与扩展" data-i18n-aria-label="模型与扩展">
+                  <div class="console-workbench-sidebar-head">
+                    <strong class="console-workbench-sidebar-title" data-i18n="模型与扩展">模型与扩展</strong>
+                    <div class="console-workbench-sidebar-actions">
+                      <button id="addProviderButton" aria-controls="providerAddDialog" aria-expanded="false" class="icon-button provider-add-button" type="button" title="添加 Provider" data-i18n-title="添加 Provider" aria-label="添加 Provider" data-i18n-aria-label="添加 Provider">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="console-workbench-sidebar-scroll">
+                    <div class="console-workbench-sidebar-group">
+                      <div class="console-workbench-group-head">
+                        <span data-i18n="能力与统计">能力与统计</span>
+                      </div>
+                      <div class="console-workbench-nav admin-tabs" role="tablist" aria-label="Provider 管理" data-i18n-aria-label="Provider 管理" aria-orientation="vertical">
+                        <button id="providerConfigTab" class="console-workbench-nav-item" type="button" role="tab" data-tool-tab="config" aria-controls="providerConfigPanel" aria-selected="true">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 6v12M16 6v12"></path></svg>
+                            <span data-i18n="服务配置">服务配置</span>
+                          </span>
+                        </button>
+                        <button id="providerUsageTab" class="console-workbench-nav-item" type="button" role="tab" data-tool-tab="usage" aria-controls="providerUsagePanel" aria-selected="false" tabindex="-1">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9m-5 8V5m-5 12v-4"></path></svg>
+                            <span data-i18n="用量统计">用量统计</span>
+                          </span>
+                        </button>
+                        <button id="providerExtensionsTab" class="console-workbench-nav-item" type="button" role="tab" data-tool-tab="extensions" aria-controls="providerExtensionsPanel" aria-selected="false" tabindex="-1">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v4M16 3v4M5 7h14v5a7 7 0 0 1-14 0ZM12 19v2"></path></svg>
+                            <span data-i18n="扩展中心">扩展中心</span>
+                          </span>
+                        </button>
+                        <button id="modelReasoningTrigger" class="console-workbench-nav-item provider-reasoning-nav" type="button" role="tab" data-tool-tab="capabilities" aria-controls="providerCapabilitiesPanel" aria-selected="false" tabindex="-1">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path></svg>
+                            <span data-i18n="模型能力">模型能力</span>
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="console-workbench-sidebar-group provider-list-panel">
+                      <div class="console-workbench-group-head provider-list-heading">
+                        <span data-i18n="已配置的 Provider">已配置的 Provider</span>
+                        <span id="providerCount" class="console-workbench-nav-badge">0</span>
+                      </div>
+                      <label class="provider-search-field">
+                        <input id="providerSearchInput" type="search" autocomplete="off" placeholder="搜索 Provider…" data-i18n-placeholder="搜索 Provider…" aria-label="搜索 Provider" data-i18n-aria-label="搜索 Provider">
+                      </label>
+                      <div class="provider-strip-shell">
+                        <div id="providerStrip" class="provider-strip" role="list" aria-label="Provider 列表" data-i18n-aria-label="Provider 列表"></div>
+                      </div>
+                      <p id="providerEmptyMessage" class="subtle" data-i18n="请添加 Provider 后进行配置。" hidden="">请添加 Provider 后进行配置。</p>
+                      <p id="providerSearchEmpty" class="subtle" data-i18n="没有匹配的 Provider" hidden>没有匹配的 Provider</p>
+                    </div>
+                  </div>
+                  <div class="console-workbench-sidebar-footer">
+                    <span id="apiConfigUpdated" class="subtle" data-i18n="未加载">未加载</span>
+                  </div>
+                </aside>
+
+                <div class="console-workbench-main provider-workbench-main">
+                  <div id="providerConfigPanel" class="console-workbench-panel provider-config-workspace" role="tabpanel" data-tool-panel="config" aria-labelledby="providerConfigTab">
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner provider-settings-workspace">
+                        <section id="providerEditDialog" class="provider-settings" aria-label="Provider 配置" data-i18n-aria-label="Provider 配置">
+                          <div class="api-config-detail" id="providerConfigGrid"></div>
+                        </section>
+                        <div id="providerAddDialog" class="provider-add-inline hidden" role="region" aria-labelledby="providerAddDialogTitle" aria-describedby="providerAddDialogDescription" aria-hidden="true">
+                          <article class="provider-add-dialog-card">
+                            <header class="provider-add-dialog-header">
+                              <div>
+                                <h2 id="providerAddDialogTitle" data-i18n="添加 Provider">添加 Provider</h2>
+                                <p id="providerAddDialogDescription" data-i18n="选择要连接的模型运行方式。">选择要连接的模型运行方式。</p>
+                              </div>
+                              <button id="providerAddDialogClose" class="icon-button" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭添加 Provider" data-i18n-aria-label="关闭添加 Provider">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                              </button>
+                            </header>
+                            <div id="providerAddDialogOptions" class="provider-add-option-grid">
+                              <button class="provider-add-option" type="button" data-provider-type="codex-import">
+                                <span class="provider-add-option-mark" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"></path></svg>
+                                </span>
+                                <span><strong data-i18n="从 Codex 导入">从 Codex 导入</strong><small data-i18n="使用已有的 Provider 配置">使用已有的 Provider 配置</small></span>
+                              </button>
+                              <button class="provider-add-option" type="button" data-provider-type="codex">
+                                <span class="provider-add-option-mark" aria-hidden="true">CX</span>
+                                <span><strong>Codex</strong><small data-i18n="使用 Codex CLI 与 OpenAI 账号">使用 Codex CLI 与 OpenAI 账号</small></span>
+                              </button>
+                              <button class="provider-add-option" type="button" data-provider-type="openai-compatible">
+                                <span class="provider-add-option-mark" aria-hidden="true">API</span>
+                                <span><strong>OpenAI Compatible</strong><small data-i18n="连接兼容 OpenAI API 的模型服务">连接兼容 OpenAI API 的模型服务</small></span>
+                              </button>
+                              <button class="provider-add-option" type="button" data-provider-type="claude-code">
+                                <span class="provider-add-option-mark" aria-hidden="true">CC</span>
+                                <span><strong>Claude Code</strong><small data-i18n="使用 Claude Code 运行研发任务">使用 Claude Code 运行研发任务</small></span>
+                              </button>
+                              <button class="provider-add-option" type="button" data-provider-type="pi-agent">
+                                <span class="provider-add-option-mark" aria-hidden="true">PI</span>
+                                <span><strong>PI Agent</strong><small data-i18n="连接 PI Agent 多模型运行时">连接 PI Agent 多模型运行时</small></span>
+                              </button>
+                              <button class="provider-add-option" type="button" data-provider-type="deepseek-harness">
+                                <span class="provider-add-option-mark" aria-hidden="true">DH</span>
+                                <span><strong>DeepSeek Harness</strong><small data-i18n="使用 DeepSeek Harness 运行研发任务">使用 DeepSeek Harness 运行研发任务</small></span>
+                              </button>
+                              <button class="provider-add-option" type="button" data-provider-type="antigravity">
+                                <span class="provider-add-option-mark" aria-hidden="true">AG</span>
+                                <span><strong>Antigravity CLI</strong><small data-i18n="使用本机 Antigravity CLI">使用本机 Antigravity CLI</small></span>
+                              </button>
+                              <button class="provider-add-option" type="button" data-provider-type="deveco-code">
+                                <span class="provider-add-option-mark" aria-hidden="true">DC</span>
+                                <span><strong>DevEco Code</strong><small data-i18n="使用本机 DevEco Code 运行研发任务">使用本机 DevEco Code 运行研发任务</small></span>
+                              </button>
+                            </div>
+                            <footer class="provider-add-dialog-footer">
+                              <p id="providerAddDialogStatus" role="status" aria-live="polite"></p>
+                              <button id="providerAddDialogCancel" class="ghost-button" type="button" data-i18n="取消">取消</button>
+                            </footer>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <section id="providerUsagePanel" class="console-workbench-panel provider-statistics" role="tabpanel" data-tool-panel="usage" aria-labelledby="providerUsageTab" hidden>
+                    <header class="console-workbench-main-header">
+                      <div class="console-workbench-main-heading">
+                        <h2 data-i18n="用量统计">用量统计</h2>
+                        <span id="updatedAt" class="subtle">--</span>
+                      </div>
+                      <div class="console-workbench-main-actions usage-dashboard-actions usage-dashboard-toolbar">
+                        <div aria-label="时间范围" class="period-tabs" data-i18n-aria-label="时间范围">
+                          <button class="active" data-i18n="今日" data-period="today" type="button">今日</button>
+                          <button data-i18n="7 天" data-period="7d" type="button">7 天</button>
+                          <button data-i18n="14 天" data-period="14d" type="button">14 天</button>
+                          <button data-i18n="30 天" data-period="30d" type="button">30 天</button>
+                          <button data-i18n="全部" data-period="all" type="button">全部</button>
+                        </div>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner">
+                        <section aria-label="核心用量指标" class="usage-metric-grid usage-core-metrics" data-animate="cards" data-i18n-aria-label="核心用量指标">
+                          <article class="usage-metric-card">
+                            <span data-i18n="累计总 Token">累计总 Token</span>
+                            <strong id="usageTotalTokensCard">0</strong>
+                          </article>
+                          <article class="usage-metric-card">
+                            <span data-i18n="Token">Token</span>
+                            <strong id="usageTokensCard">0</strong>
+                          </article>
+                          <article class="usage-metric-card">
+                            <span data-i18n="活跃会话">活跃会话</span>
+                            <strong id="usageSessionsCard">0</strong>
+                          </article>
+                          <article class="usage-metric-card">
+                            <span data-i18n="缓存命中率">缓存命中率</span>
+                            <strong id="usageCacheHitCard">0%</strong>
+                          </article>
+                        </section>
+                        <section class="panel usage-calendar-panel" data-animate="card">
+                          <div class="panel-heading">
+                            <div>
+                              <p class="eyebrow" data-i18n="年度活跃">年度活跃</p>
+                              <h2 data-i18n="过去一年">过去一年</h2>
+                            </div>
+                            <span id="usageCalendarSummary" class="subtle" data-i18n="暂无数据">暂无数据</span>
+                          </div>
+                          <div id="usageCalendar" class="usage-calendar" aria-label="年度 Token 活跃日历" data-i18n-aria-label="年度 Token 活跃日历"></div>
+                        </section>
+                        <div class="story-grid usage-analysis-grid">
+                          <section class="panel token-trend-panel" data-animate="card">
+                            <div class="panel-heading">
+                              <div>
+                                <h2 data-i18n="Token 趋势">Token 趋势</h2>
+                              </div>
+                              <span id="usageTotal" class="subtle" data-i18n="总计 0">总计 0</span>
+                            </div>
+                            <div id="tokenTrend" class="token-trend" aria-label="Token 趋势" data-i18n-aria-label="Token 趋势"></div>
+                          </section>
+                          <section class="panel usage-provider-panel" data-animate="card">
+                            <div class="panel-heading">
+                              <div>
+                                <h2 data-i18n="Provider 构成">Provider 构成</h2>
+                              </div>
+                              <span id="usageProviderSummary" class="subtle">--</span>
+                            </div>
+                            <div id="usageProviderBreakdown" class="usage-provider-breakdown"></div>
+                          </section>
+                        </div>
+                        <p id="usageAnalyticsMessage" class="usage-analytics-message" role="status" aria-live="polite"></p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="providerExtensionsPanel" class="console-workbench-panel extension-workbench-panel" role="tabpanel" data-tool-panel="extensions" aria-labelledby="providerExtensionsTab" hidden>
+                    <header class="console-workbench-main-header extension-workbench-header">
+                      <div class="extension-source-bar">
+                        <div id="extensionSourceSwitcher" class="extension-source-switcher" role="toolbar" aria-label="扩展来源" data-i18n-aria-label="扩展来源"></div>
+                        <label id="extensionWorkspaceField" class="extension-workspace-field hidden" title="工作区" data-i18n-title="工作区">
+                          <svg class="extension-context-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11H3z"></path></svg>
+                          <select id="extensionWorkspaceSelect" name="extensionWorkspace" aria-label="扩展工作区" data-i18n-aria-label="扩展工作区"></select>
+                        </label>
+                      </div>
+                      <div class="console-workbench-main-actions">
+                        <button id="extensionRefreshButton" class="icon-button extension-refresh-button" type="button" title="刷新扩展" data-i18n-title="刷新扩展" aria-label="刷新扩展" data-i18n-aria-label="刷新扩展">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M4 18v-5h5"></path><path d="M18.5 9a7 7 0 0 0-12-2.5L4 11"></path><path d="M5.5 15a7 7 0 0 0 12 2.5L20 13"></path></svg>
+                        </button>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner extension-body-inner">
+                        <div class="extension-context">
+                          <div class="extension-toolbar">
+                            <div id="extensionTabs" class="extension-tabs" role="tablist" aria-label="扩展类型" data-i18n-aria-label="扩展类型" aria-orientation="horizontal"></div>
+                            <div class="extension-tool-actions">
+                              <label class="extension-search-field">
+                                <svg class="extension-context-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+                                <input id="extensionSearchInput" name="extensionSearch" type="search" autocomplete="off" placeholder="搜索扩展…" data-i18n-placeholder="搜索扩展…" aria-label="搜索扩展" data-i18n-aria-label="搜索扩展">
+                              </label>
+                            </div>
+                          </div>
+                          <div class="extension-source-summary">
+                            <div id="extensionSourceStatus" class="extension-source-status" aria-live="polite"></div>
+                            <span id="extensionCategoryStatus" class="extension-category-status"></span>
+                            <span id="extensionSummary" class="subtle" data-i18n="未加载">未加载</span>
+                          </div>
+                        </div>
+                        <section id="mcpOauthManualPanel" class="extension-oauth-config hidden" aria-labelledby="mcpOauthManualTitle">
+                          <div class="extension-oauth-copy">
+                            <strong id="mcpOauthManualTitle" data-i18n="完成 OAuth 授权">完成 OAuth 授权</strong>
+                            <p data-i18n="请在 10 分钟内完成授权。若返回页面无法访问，请复制地址栏中的完整地址并在这里提交。">请在 10 分钟内完成授权。若返回页面无法访问，请复制地址栏中的完整地址并在这里提交。</p>
+                            <div class="extension-oauth-actions">
+                              <a id="mcpOauthAuthorizationLink" class="primary-button" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="打开授权页面">打开授权页面</a>
+                              <button id="mcpOauthAuthorizationCopyButton" class="ghost-button" type="button" data-i18n="复制授权链接">复制授权链接</button>
+                            </div>
+                          </div>
+                          <div class="extension-oauth-field">
+                            <input id="mcpOauthCallbackUrlInput" type="url" maxlength="8192" autocomplete="off" placeholder="http://127.0.0.1:46015/callback?code=...&state=..." aria-label="授权完成后的完整地址" data-i18n-aria-label="授权完成后的完整地址">
+                            <button id="mcpOauthCallbackSubmitButton" class="primary-button" type="button" data-i18n="提交回调">提交回调</button>
+                            <button id="mcpOauthCallbackCancelButton" class="ghost-button" type="button" data-i18n="取消">取消</button>
+                          </div>
+                          <span id="mcpOauthManualStatus" class="subtle"></span>
+                        </section>
+                        <div id="extensionError" class="form-error extension-error" role="alert"></div>
+                        <div id="extensionList" class="extension-list" aria-live="polite"></div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="providerCapabilitiesPanel" class="console-workbench-panel model-capabilities-panel" role="tabpanel" data-tool-panel="capabilities" aria-labelledby="modelReasoningTrigger" hidden>
+                    <header class="console-workbench-main-header">
+                      <div class="console-workbench-main-heading">
+                        <h2 id="modelReasoningTitle" data-i18n="模型能力">模型能力</h2>
+                        <span id="modelReasoningDescription" class="subtle" data-i18n="管理各模型推理档位、上下文窗口与多模态能力。">管理各模型推理档位、上下文窗口与多模态能力。</span>
+                      </div>
+                      <div class="console-workbench-main-actions">
+                        <button id="modelReasoningImportToggle" class="ghost-button" type="button" data-i18n="从 models.dev 导入">从 models.dev 导入</button>
+                        <button id="modelReasoningAdd" class="primary-button" type="button" data-i18n="添加型号">添加型号</button>
+                        <details class="model-reasoning-more-menu">
+                          <summary class="ghost-button" data-i18n="更多">更多</summary>
+                          <div class="model-reasoning-more-popover">
+                            <button id="modelReasoningReload" class="ghost-button" type="button" data-i18n="重新加载">重新加载</button>
+                            <button id="modelReasoningJsonToggle" class="ghost-button" type="button" aria-pressed="false" data-i18n="JSON">JSON</button>
+                          </div>
+                        </details>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div id="modelReasoningDialog" class="console-workbench-body-inner model-capabilities-workspace">
+                        <section id="modelReasoningImportPanel" class="models-dev-import-panel" hidden></section>
+
+                        <div class="model-reasoning-toolbar">
+                          <label class="model-reasoning-filter-field" hidden>
+                            <select id="modelReasoningFilter" aria-label="生效范围" data-i18n-aria-label="生效范围">
+                              <option data-i18n="全部范围" value="">全部范围</option>
+                            </select>
+                          </label>
+                          <label class="model-reasoning-search-field">
+                            <input id="modelReasoningSearch" type="search" maxlength="256" autocomplete="off" placeholder="搜索模型名称…" data-i18n-placeholder="搜索模型名称…" aria-label="搜索型号" data-i18n-aria-label="搜索型号">
+                          </label>
+                        </div>
+
+                        <p id="modelReasoningStatus" class="model-reasoning-status" role="status" aria-live="polite"></p>
+
+                        <form id="modelReasoningEditor" class="model-reasoning-editor" hidden>
+                          <div class="model-reasoning-editor-grid">
+                            <label>
+                              <span data-i18n="完整模型名称">完整模型名称</span>
+                              <input id="modelReasoningModel" maxlength="256" required autocomplete="off" placeholder="例如 gpt-5.4 / claude-sonnet-4-6" data-i18n-placeholder="例如 gpt-5.4 / claude-sonnet-4-6">
+                            </label>
+                            <label>
+                              <span data-i18n="运行方式">运行方式</span>
+                              <select id="modelReasoningProtocol" required></select>
+                            </label>
+                            <label>
+                              <span data-i18n="默认推理档位">默认推理档位</span>
+                              <select id="modelReasoningDefault">
+                                <option data-i18n="不指定" value="">不指定</option>
+                              </select>
+                            </label>
+                            <label>
+                              <span data-i18n="上下文窗口（Token）">上下文窗口（Token）</span>
+                              <input id="modelReasoningContextWindow" type="number" min="1" max="10000000" step="1" placeholder="可选" data-i18n-placeholder="可选">
+                            </label>
+                            <label>
+                              <span data-i18n="最大输出（Token）">最大输出（Token）</span>
+                              <input id="modelReasoningMaxTokens" type="number" min="1" max="1000000" step="1" placeholder="可选" data-i18n-placeholder="可选">
+                            </label>
+                          </div>
+
+                          <div class="model-reasoning-efforts-row">
+                            <span class="model-reasoning-field-label" data-i18n="推理档位">推理档位</span>
+                            <div id="modelReasoningEfforts" class="model-reasoning-levels"></div>
+                          </div>
+
+                          <details id="modelReasoningAdvanced" class="model-reasoning-advanced">
+                            <summary data-i18n="更多能力设置">更多能力设置</summary>
+                            <div class="model-reasoning-advanced-body">
+                              <div class="model-reasoning-editor-grid">
+                                <label>
+                                  <span data-i18n="显示名称">显示名称</span>
+                                  <input id="modelReasoningDisplayName" maxlength="160" autocomplete="off" placeholder="可选" data-i18n-placeholder="可选">
+                                </label>
+                                <label>
+                                  <span data-i18n="覆盖范围">覆盖范围</span>
+                                  <select id="modelReasoningProviderScope">
+                                    <option value="" data-i18n="该协议全部 Provider 通用">该协议全部 Provider 通用</option>
+                                  </select>
+                                </label>
+                                <label class="model-reasoning-check-field">
+                                  <input id="modelReasoningInputImage" type="checkbox">
+                                  <span data-i18n="支持图片输入">支持图片输入</span>
+                                </label>
+                              </div>
+                              <div class="model-reasoning-efforts-row">
+                                <span class="model-reasoning-field-label" data-i18n="可用速度档位">可用速度档位</span>
+                                <div id="modelReasoningServiceTiers" class="model-reasoning-levels"></div>
+                              </div>
+                              <div id="modelReasoningCustomField" class="model-reasoning-custom" hidden>
+                                <label>
+                                  <span data-i18n="自定义档位名称">自定义档位名称</span>
+                                  <input id="modelReasoningCustomEffort" maxlength="64" autocomplete="off">
+                                </label>
+                                <button id="modelReasoningAddEffort" class="ghost-button" type="button" data-i18n="添加档位">添加档位</button>
+                              </div>
+                              <div class="model-reasoning-cost-grid">
+                                <label>
+                                  <span data-i18n="输入单价 ($/1M)">输入单价 ($/1M)</span>
+                                  <input id="modelReasoningCostInput" type="number" min="0" max="1000000" step="any" placeholder="可选" data-i18n-placeholder="可选">
+                                </label>
+                                <label>
+                                  <span data-i18n="输出单价 ($/1M)">输出单价 ($/1M)</span>
+                                  <input id="modelReasoningCostOutput" type="number" min="0" max="1000000" step="any" placeholder="可选" data-i18n-placeholder="可选">
+                                </label>
+                                <label>
+                                  <span data-i18n="缓存读取 ($/1M)">缓存读取 ($/1M)</span>
+                                  <input id="modelReasoningCostCacheRead" type="number" min="0" max="1000000" step="any" placeholder="可选" data-i18n-placeholder="可选">
+                                </label>
+                                <label>
+                                  <span data-i18n="缓存写入 ($/1M)">缓存写入 ($/1M)</span>
+                                  <input id="modelReasoningCostCacheWrite" type="number" min="0" max="1000000" step="any" placeholder="可选" data-i18n-placeholder="可选">
+                                </label>
+                              </div>
+                            </div>
+                          </details>
+
+                          <div class="model-reasoning-form-actions">
+                            <button id="modelReasoningCancelEdit" class="ghost-button" type="button" data-i18n="取消">取消</button>
+                            <button id="modelReasoningSaveEntry" class="primary-button" type="submit" data-i18n="保存型号">保存型号</button>
+                          </div>
+                        </form>
+
+                        <div id="modelReasoningTablePanel">
+                          <div class="model-reasoning-table-scroll">
+                            <table class="model-reasoning-table">
+                              <thead>
+                                <tr>
+                                  <th data-i18n="模型" scope="col">模型</th>
+                                  <th data-i18n="能力摘要" scope="col">能力摘要</th>
+                                  <th data-i18n="操作" scope="col">操作</th>
+                                </tr>
+                              </thead>
+                              <tbody id="modelReasoningRows"></tbody>
+                            </table>
+                          </div>
+                          <div class="model-reasoning-pages">
+                            <span id="modelReasoningPagination" aria-live="polite"></span>
+                            <button id="modelReasoningPrev" class="ghost-button" type="button" data-i18n="上一页">上一页</button>
+                            <button id="modelReasoningNext" class="ghost-button" type="button" data-i18n="下一页">下一页</button>
+                          </div>
+                        </div>
+
+                        <div id="modelReasoningJsonPanel" class="model-reasoning-json" hidden>
+                          <label>
+                            <span data-i18n="模型规则 JSON">模型规则 JSON</span>
+                            <textarea id="modelReasoningJson" spellcheck="false"></textarea>
+                          </label>
+                          <div class="model-reasoning-form-actions">
+                            <button id="modelReasoningSaveJson" class="primary-button" type="button" data-i18n="保存 JSON">保存 JSON</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <section id="view-memory" class="view-section console-tool-page console-admin-page memory-page console-workbench-page" role="tabpanel" hidden aria-hidden="true">
+              <div id="memoryContent" class="memory-content"><p class="subtle" data-i18n="正在加载…">正在加载…</p></div>
+            </section>
+
+            <section id="view-automation" class="view-section report-section console-tool-page schedule-page automation-page console-admin-page console-workbench-page" role="tabpanel" data-animate="section" data-tool-tabs-managed="true">
+              <div class="console-workbench automation-workbench">
+                <aside class="console-workbench-sidebar automation-workbench-sidebar" aria-label="自动化" data-i18n-aria-label="自动化">
+                  <div class="console-workbench-sidebar-head">
+                    <strong class="console-workbench-sidebar-title" data-i18n="自动化">自动化</strong>
+                    <div class="console-workbench-sidebar-actions">
+                      <button id="scheduleCreateButton" class="icon-button" type="button" title="新建任务" data-i18n-title="新建任务" aria-label="新建任务" data-i18n-aria-label="新建任务">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="console-workbench-sidebar-scroll">
+                    <div class="console-workbench-sidebar-group">
+                      <div class="console-workbench-nav schedule-tabs" role="tablist" aria-label="定时任务管理" data-i18n-aria-label="定时任务管理" aria-orientation="vertical">
+                        <button id="automationTasksTab" class="console-workbench-nav-item active" type="button" role="tab" data-tool-tab="tasks" data-schedule-tab="tasks" aria-controls="scheduleTasksPanel" aria-selected="true">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path></svg>
+                            <span data-i18n="定时任务">定时任务</span>
+                          </span>
+                          <span id="scheduleActiveCount" class="console-workbench-nav-badge">--</span>
+                        </button>
+                        <button id="automationRunsTab" class="console-workbench-nav-item" type="button" role="tab" data-tool-tab="runs" data-schedule-tab="runs" aria-controls="scheduleRunsPanel" aria-selected="false" tabindex="-1">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                            <span data-i18n="执行记录">执行记录</span>
+                          </span>
+                          <span id="scheduleRunCount" class="console-workbench-nav-badge">--</span>
+                        </button>
+                        <button id="automationNotificationsTab" class="console-workbench-nav-item" type="button" role="tab" data-tool-tab="notifications" aria-controls="gatewayNotificationSection" aria-selected="false" tabindex="-1">
+                          <span class="console-workbench-nav-item-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>
+                            <span data-i18n="通知渠道">通知渠道</span>
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+
+                <div class="console-workbench-main automation-workbench-main">
+                  <section id="scheduleTasksPanel" class="console-workbench-panel schedule-tab-panel" role="tabpanel" data-tool-panel="tasks" data-schedule-panel="tasks" aria-labelledby="automationTasksTab">
+                    <header class="console-workbench-main-header">
+                      <div class="console-workbench-main-heading">
+                        <h2 data-i18n="定时任务">定时任务</h2>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner">
+                        <div class="schedule-toolbar">
+                          <label class="search-field schedule-search-field">
+                            <span data-i18n="搜索">搜索</span>
+                            <input id="scheduleSearchInput" type="search" autocomplete="off" placeholder="名称或描述…" data-i18n-placeholder="名称或描述…">
+                          </label>
+                          <label>
+                            <span data-i18n="状态">状态</span>
+                            <select id="scheduleStatusFilter">
+                              <option value="" data-i18n="全部">全部</option>
+                              <option value="active" data-i18n="活动">活动</option>
+                              <option value="paused" data-i18n="已暂停">已暂停</option>
+                              <option value="expired" data-i18n="已过期">已过期</option>
+                              <option value="disabled" data-i18n="已停用">已停用</option>
+                            </select>
+                          </label>
+                          <label>
+                            <span data-i18n="模式">模式</span>
+                            <select id="scheduleModeFilter">
+                              <option value="" data-i18n="全部">全部</option>
+                              <option value="assistant" data-i18n="日常助手">日常助手</option>
+                              <option value="development" data-i18n="研发任务">研发任务</option>
+                              <option value="heartbeat">Heartbeat</option>
+                            </select>
+                          </label>
+                        </div>
+                        <div class="schedule-table-shell">
+                          <div class="schedule-table schedule-task-table schedule-table-header" aria-hidden="true">
+                            <span data-i18n="任务">任务</span><span data-i18n="模式">模式</span><span data-i18n="计划">计划</span><span data-i18n="下次执行">下次执行</span><span data-i18n="状态">状态</span><span data-i18n="操作">操作</span>
+                          </div>
+                          <div id="scheduleTaskList" class="schedule-table-body" aria-live="polite"></div>
+                        </div>
+                        <div class="schedule-pager">
+                          <span id="scheduleTaskPageInfo" class="subtle" data-i18n="0 项">0 项</span>
+                          <div>
+                            <button id="scheduleTaskPrev" class="icon-button" type="button" title="上一页" data-i18n-title="上一页" aria-label="上一页" data-i18n-aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                            <button id="scheduleTaskNext" class="icon-button" type="button" title="下一页" data-i18n-title="下一页" aria-label="下一页" data-i18n-aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="scheduleRunsPanel" class="console-workbench-panel schedule-tab-panel" role="tabpanel" data-tool-panel="runs" data-schedule-panel="runs" aria-labelledby="automationRunsTab" hidden>
+                    <header class="console-workbench-main-header">
+                      <div class="console-workbench-main-heading">
+                        <h2 data-i18n="执行记录">执行记录</h2>
+                      </div>
+                      <div class="console-workbench-main-actions">
+                        <button id="scheduleRunRefreshButton" class="ghost-button" type="button">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M4 18v-5h5"></path><path d="M18.5 9a7 7 0 0 0-12-2.5L4 11"></path><path d="M5.5 15a7 7 0 0 0 12 2.5L20 13"></path></svg>
+                          <span data-i18n="刷新">刷新</span>
+                        </button>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner">
+                        <div class="schedule-toolbar schedule-run-toolbar">
+                          <label>
+                            <span data-i18n="状态">状态</span>
+                            <select id="scheduleRunStatusFilter">
+                              <option value="" data-i18n="全部">全部</option>
+                              <option value="queued" data-i18n="排队中">排队中</option>
+                              <option value="waiting_session" data-i18n="等待会话">等待会话</option>
+                              <option value="running" data-i18n="执行中">执行中</option>
+                              <option value="succeeded" data-i18n="成功">成功</option>
+                              <option value="failed" data-i18n="失败">失败</option>
+                              <option value="skipped_busy" data-i18n="已跳过">已跳过</option>
+                              <option value="needs_attention" data-i18n="需要处理">需要处理</option>
+                            </select>
+                          </label>
+                          <label class="schedule-run-task-filter">
+                            <span data-i18n="任务 ID">任务 ID</span>
+                            <input id="scheduleRunTaskFilter" autocomplete="off" placeholder="全部任务" data-i18n-placeholder="全部任务">
+                          </label>
+                        </div>
+                        <div class="schedule-table-shell">
+                          <div class="schedule-table schedule-run-table schedule-table-header" aria-hidden="true">
+                            <span data-i18n="任务">任务</span><span data-i18n="计划时间">计划时间</span><span data-i18n="结果">结果</span><span data-i18n="用量">用量</span><span data-i18n="通知">通知</span><span data-i18n="详情">详情</span>
+                          </div>
+                          <div id="scheduleRunList" class="schedule-table-body" aria-live="polite"></div>
+                        </div>
+                        <div class="schedule-pager">
+                          <span id="scheduleRunPageInfo" class="subtle" data-i18n="0 项">0 项</span>
+                          <div>
+                            <button id="scheduleRunPrev" class="icon-button" type="button" title="上一页" data-i18n-title="上一页" aria-label="上一页" data-i18n-aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                            <button id="scheduleRunNext" class="icon-button" type="button" title="下一页" data-i18n-title="下一页" aria-label="下一页" data-i18n-aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="gatewayNotificationSection" class="console-workbench-panel system-notification-section" role="tabpanel" data-tool-panel="notifications" aria-labelledby="automationNotificationsTab" hidden>
+                    <header class="console-workbench-main-header">
+                      <div class="console-workbench-main-heading">
+                        <h2 id="gatewayNotificationSectionTitle" data-i18n="通知渠道">通知渠道</h2>
+                        <span id="gatewayChannelSummary" class="subtle" data-i18n="未加载">未加载</span>
+                      </div>
+                      <div class="console-workbench-main-actions notification-channel-toolbar-actions">
+                        <button id="gatewayFeishuManageButton" class="ghost-button" type="button">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"></path><path d="M8 9h8"></path><path d="M8 13h5"></path></svg>
+                          <span data-i18n="接入飞书">接入飞书</span>
+                        </button>
+                        <button id="gatewayIlinkBindButton" class="ghost-button" type="button">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"></path><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"></path></svg>
+                          <span data-i18n="接入微信通知">接入微信通知</span>
+                        </button>
+                      </div>
+                    </header>
+                    <div class="console-workbench-body">
+                      <div class="console-workbench-body-inner">
+                        <article class="notification-channel-panel" data-animate="card">
+                          <div id="gatewayIlinkBindingPanel" class="notification-ilink-binding hidden" aria-live="polite">
+                            <img id="gatewayIlinkQrImage" alt="微信扫码二维码" data-i18n-alt="微信扫码二维码" hidden>
+                            <div>
+                              <strong id="gatewayIlinkBindingTitle" data-i18n="连接微信通知">连接微信通知</strong>
+                              <p id="gatewayIlinkBindingStatus" data-i18n="等待扫码">等待扫码</p>
+                              <a id="gatewayIlinkQrLink" target="_blank" rel="noopener noreferrer" hidden data-i18n="打开二维码">打开二维码</a>
+                            </div>
+                            <div class="notification-ilink-binding-actions">
+                              <button id="gatewayIlinkBindingRefresh" class="ghost-button" type="button" data-i18n="刷新二维码">刷新二维码</button>
+                              <button id="gatewayIlinkBindingCancel" class="icon-button" type="button" title="取消连接" data-i18n-title="取消连接" aria-label="取消连接" data-i18n-aria-label="取消连接"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+                            </div>
+                          </div>
+                          <div id="gatewayChannelList" class="notification-channel-list" aria-live="polite"></div>
+                        </article>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <section id="view-health" class="view-section legacy-section" aria-hidden="true"></section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="console-toast-stack">
+      <div id="sessionNotice" class="console-toast hidden">
+        <span id="sessionNoticeMessage" class="console-toast-message" role="status" aria-live="polite"></span>
+        <button id="sessionNoticeClose" type="button" class="icon-button" title="关闭" aria-label="关闭" data-i18n-title="关闭" data-i18n-aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div id="sessionBranchNotice" class="console-toast session-branch-notice hidden">
+        <span id="sessionBranchNoticeMessage" class="console-toast-message" role="status" aria-live="polite"></span>
+        <button id="sessionBranchNoticeAction" type="button" class="ghost-button hidden"></button>
+        <button id="sessionBranchNoticeClose" type="button" class="icon-button hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+    </div>
+
+    <div id="consoleConfirmDialog" class="console-confirm-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="consoleConfirmDialogTitle" aria-describedby="consoleConfirmDialogMessage" aria-hidden="true">
+      <article class="console-confirm-dialog-card">
+        <header>
+          <h2 id="consoleConfirmDialogTitle" data-i18n="确认操作">确认操作</h2>
+          <button id="consoleConfirmDialogClose" class="icon-button" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭确认弹窗" data-i18n-aria-label="关闭确认弹窗">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </header>
+        <p id="consoleConfirmDialogMessage" class="console-confirm-dialog-message"></p>
+        <footer class="console-confirm-dialog-actions">
+          <button id="consoleConfirmDialogCancel" class="ghost-button" type="button" data-i18n="取消">取消</button>
+          <button id="consoleConfirmDialogConfirm" class="primary-button" type="button" data-i18n="确认">确认</button>
+        </footer>
+      </article>
+    </div>
+
+ <div id="scheduleEditorDialog" class="schedule-editor-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="scheduleEditorTitle" aria-hidden="true">
+      <form id="scheduleEditorForm" class="schedule-editor-drawer">
+        <header class="schedule-editor-header">
+          <div>
+            <h2 id="scheduleEditorTitle" data-i18n="新建任务">新建任务</h2>
+          </div>
+          <button id="scheduleEditorClose" class="icon-button" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭任务编辑" data-i18n-aria-label="关闭任务编辑">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M18 6 6 18">
+              </path>
+              <path d="m6 6 12 12">
+              </path>
+            </svg>
+          </button>
+        </header>
+        <div class="schedule-editor-body">
+          <input id="scheduleEditorId" type="hidden">
+          <input id="scheduleEditorVersion" type="hidden">
+          <div class="schedule-form-grid">
+            <label class="schedule-form-wide">
+              <span data-i18n="名称">名称</span>
+              <input id="scheduleEditorName" maxlength="120" required="">
+            </label>
+            <label>
+              <span data-i18n="模式">模式</span>
+              <select id="scheduleEditorMode">
+                <option data-i18n="日常助手" value="assistant">日常助手</option>
+                <option data-i18n="研发任务" value="development">研发任务</option>
+                <option value="heartbeat">Heartbeat</option>
+              </select>
+            </label>
+            <label class="schedule-mode-field schedule-form-wide hidden" data-schedule-mode-field="development">
+              <span data-i18n="工作区">工作区</span>
+              <input id="scheduleEditorWorkspace" list="scheduleWorkspaceOptions" maxlength="4096">
+              <datalist id="scheduleWorkspaceOptions">
+              </datalist>
+            </label>
+            <label class="schedule-mode-field schedule-form-wide hidden" data-schedule-mode-field="heartbeat">
+              <span data-i18n="目标会话">目标会话</span>
+              <input id="scheduleEditorTargetSession" list="scheduleSessionOptions" maxlength="200">
+              <datalist id="scheduleSessionOptions">
+              </datalist>
+            </label>
+            <label class="schedule-form-wide">
+              <span data-i18n="任务内容">任务内容</span>
+              <textarea id="scheduleEditorPrompt" maxlength="20000" required="">
+              </textarea>
+            </label>
+          </div>
+          <div class="schedule-form-grid">
+            <h3 class="form-group-title schedule-form-wide" data-i18n="执行时间">执行时间</h3>
+            <label>
+              <span data-i18n="触发方式">触发方式</span>
+              <select id="scheduleEditorTriggerType">
+                <option value="cron">Cron</option>
+                <option data-i18n="固定间隔" value="interval">固定间隔</option>
+                <option data-i18n="单次" value="once">单次</option>
+              </select>
+            </label>
+            <label class="schedule-trigger-field" data-schedule-trigger-field="cron">
+              <span data-i18n="Cron 表达式">Cron 表达式</span>
+              <input id="scheduleEditorCron" value="0 9 * * *" maxlength="200">
+            </label>
+            <label class="schedule-trigger-field hidden" data-schedule-trigger-field="interval">
+              <span data-i18n="间隔分钟">间隔分钟</span>
+              <input id="scheduleEditorInterval" type="number" min="5" max="525600" value="1440">
+            </label>
+            <label class="schedule-trigger-field hidden" data-schedule-trigger-field="interval">
+              <span data-i18n="开始时间">开始时间</span>
+              <input id="scheduleEditorIntervalStart" type="datetime-local">
+            </label>
+            <label class="schedule-trigger-field hidden" data-schedule-trigger-field="once">
+              <span data-i18n="执行时间">执行时间</span>
+              <input id="scheduleEditorRunAt" type="datetime-local">
+            </label>
+            <label>
+              <span data-i18n="时区">时区</span>
+              <input id="scheduleEditorTimezone" value="Asia/Shanghai" maxlength="100" required="">
+            </label>
+          </div>
+          <div class="schedule-form-grid">
+            <h3 class="form-group-title schedule-form-wide" data-i18n="通知对象">通知对象</h3>
+            <fieldset class="schedule-form-wide schedule-channel-fieldset">
+              <legend data-i18n="通知渠道">通知渠道</legend>
+              <select id="scheduleEditorNotificationMode" aria-label="通知方式" data-i18n-aria-label="通知方式">
+              </select>
+              <div id="scheduleEditorChannels" class="schedule-channel-options">
+              </div>
+            </fieldset>
+            <label class="schedule-checkbox-row schedule-form-wide">
+              <input id="scheduleEditorNotifyFailure" type="checkbox" checked="">
+              <span data-i18n="失败时也发送通知">失败时也发送通知</span>
+            </label>
+          </div>
+          <div class="schedule-form-grid">
+            <h3 class="form-group-title schedule-form-wide" data-i18n="模型配置">模型配置</h3>
+            <label>
+              <span>Provider</span>
+              <select id="scheduleEditorProvider" required="">
+              </select>
+            </label>
+            <label>
+              <span data-i18n="模型">模型</span>
+              <select id="scheduleEditorModel" required="">
+              </select>
+            </label>
+          </div>
+          <details class="form-options">
+            <summary data-i18n="高级设置">高级设置</summary>
+            <div class="schedule-form-grid">
+              <label class="schedule-form-wide">
+                <span data-i18n="描述">描述</span>
+                <input id="scheduleEditorDescription" maxlength="500">
+              </label>
+              <label class="schedule-mode-field hidden" data-schedule-mode-field="development">
+                <span>Skill</span>
+                <input id="scheduleEditorSkill" maxlength="200" placeholder="可选" data-i18n-placeholder="可选">
+              </label>
+              <div class="schedule-mode-field schedule-fixed-permission hidden" data-schedule-mode-field="development">
+                <span data-i18n="访问权限">访问权限</span>
+                <strong data-i18n="自动审查">自动审查</strong>
+              </div>
+              <p class="schedule-mode-field schedule-form-wide hidden" data-i18n="此任务沿用目标会话的 Provider 和模型" data-schedule-mode-field="heartbeat">此任务沿用目标会话的 Provider 和模型</p>
+              <label class="schedule-runtime-field">
+                <span data-i18n="推理强度">推理强度</span>
+                <select id="scheduleEditorReasoning">
+                  <option data-i18n="默认" value="">默认</option>
+                  <option data-i18n="无" value="none">无</option>
+                  <option data-i18n="极低" value="minimal">极低</option>
+                  <option data-i18n="低" value="low">低</option>
+                  <option data-i18n="中" value="medium">中</option>
+                  <option data-i18n="高" value="high">高</option>
+                  <option data-i18n="极高" value="xhigh">极高</option>
+                  <option value="max">Max</option>
+                  <option value="ultra">Ultra</option>
+                </select>
+              </label>
+              <label class="schedule-runtime-field">
+                <span data-i18n="速度">速度</span>
+                <select id="scheduleEditorSpeed">
+                  <option data-i18n="标准" value="">标准</option>
+                  <option data-i18n="快速" value="fast">快速</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="最长运行">最长运行</span>
+                <select id="scheduleEditorRuntime">
+                  <option data-i18n="5 分钟" value="300">5 分钟</option>
+                  <option data-i18n="15 分钟" selected="" value="900">15 分钟</option>
+                  <option data-i18n="30 分钟" value="1800">30 分钟</option>
+                  <option data-i18n="60 分钟" value="3600">60 分钟</option>
+                </select>
+              </label>
+              <label class="schedule-mode-field hidden" data-schedule-mode-field="heartbeat">
+                <span data-i18n="最长等待会话">最长等待会话</span>
+                <select id="scheduleEditorHeartbeatWait">
+                  <option data-i18n="2 分钟" value="120">2 分钟</option>
+                  <option data-i18n="10 分钟" selected="" value="600">10 分钟</option>
+                  <option data-i18n="30 分钟" value="1800">30 分钟</option>
+                  <option data-i18n="60 分钟" value="3600">60 分钟</option>
+                </select>
+              </label>
+            </div>
+          </details>
+          <label class="schedule-checkbox-row schedule-form-wide">
+            <input id="scheduleEditorPaused" type="checkbox">
+            <span data-i18n="保存后保持暂停">保存后保持暂停</span>
+          </label>
+        </div>
+        <footer class="schedule-editor-actions">
+          <p id="scheduleEditorError" class="form-error" role="alert">
+          </p>
+          <button id="scheduleEditorCancel" class="ghost-button" type="button" data-i18n="取消">取消</button>
+          <button id="scheduleEditorSubmit" class="primary-button" type="submit" data-i18n="保存">保存</button>
+        </footer>
+      </form>
+    </div>
+
+
+ <div id="scheduleFeishuDialog" class="schedule-editor-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="scheduleFeishuTitle" aria-hidden="true">
+      <form id="scheduleFeishuForm" class="schedule-editor-drawer schedule-feishu-drawer">
+        <header class="schedule-editor-header">
+          <div>
+            <p class="eyebrow">Feishu</p>
+            <h2 id="scheduleFeishuTitle" data-i18n="接入飞书">接入飞书</h2>
+          </div>
+          <button id="scheduleFeishuClose" class="icon-button" type="button" title="关闭" data-i18n-title="关闭" aria-label="关闭飞书管理" data-i18n-aria-label="关闭飞书管理">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M18 6 6 18">
+              </path>
+              <path d="m6 6 12 12">
+              </path>
+            </svg>
+          </button>
+        </header>
+        <div class="schedule-editor-body schedule-feishu-body">
+          <p class="feishu-stage" id="scheduleFeishuStage" role="status">
+          </p>
+          <section class="schedule-feishu-provider">
+            <div aria-hidden="true" class="schedule-feishu-mark">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z">
+                </path>
+                <path d="M8 9h8">
+                </path>
+                <path d="M8 13h5">
+                </path>
+              </svg>
+            </div>
+            <div>
+              <strong data-i18n="飞书">飞书</strong>
+              <p id="scheduleFeishuPluginSummary" data-i18n="正在读取状态">正在读取状态</p>
+            </div>
+            <span id="scheduleFeishuPluginStatus" class="status-pill muted" data-i18n="未安装">未安装</span>
+            <button id="scheduleFeishuUpdateButton" class="ghost-button hidden" type="button" data-i18n="更新组件">更新组件</button>
+          </section>
+          <section id="scheduleFeishuInstallSection" class="schedule-feishu-install">
+            <p data-i18n="按需安装官方飞书连接组件。安装后可发送定时通知、在飞书中继续日常对话，并由管理员处理单次授权。">按需安装官方飞书连接组件。安装后可发送定时通知、在飞书中继续日常对话，并由管理员处理单次授权。</p>
+            <button id="scheduleFeishuInstallButton" class="primary-button" type="button" data-i18n="安装飞书组件">安装飞书组件</button>
+          </section>
+          <div id="scheduleFeishuConfigSection" class="schedule-feishu-config hidden">
+            <section class="schedule-feishu-section">
+              <div class="schedule-feishu-section-heading">
+                <div>
+                  <strong data-i18n="应用配置">应用配置</strong>
+                  <p id="scheduleFeishuChannelSummary" data-i18n="填写应用凭据后创建飞书渠道">填写应用凭据后创建飞书渠道</p>
+                </div>
+                <span id="scheduleFeishuChannelStatus" class="status-pill muted" data-i18n="待配置">待配置</span>
+              </div>
+              <input id="scheduleFeishuChannelId" type="hidden">
+              <div class="schedule-form-grid">
+                <label class="schedule-form-wide">
+                  <span data-i18n="渠道名称">渠道名称</span>
+                  <input id="scheduleFeishuName" maxlength="80" value="飞书">
+                </label>
+                <label>
+                  <span>App ID</span>
+                  <input id="scheduleFeishuAppId" maxlength="256" autocomplete="off">
+                </label>
+                <label>
+                  <span>App Secret</span>
+                  <input id="scheduleFeishuAppSecret" type="password" maxlength="512" autocomplete="new-password">
+                </label>
+                <label>
+                  <span data-i18n="服务区域">服务区域</span>
+                  <select id="scheduleFeishuDomain">
+                    <option data-i18n="飞书" value="feishu">飞书</option>
+                    <option value="lark">Lark</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+            <section id="scheduleFeishuBindingSection" class="schedule-feishu-section hidden">
+              <div class="schedule-feishu-section-heading">
+                <div>
+                  <strong data-i18n="管理员">管理员</strong>
+                  <p data-i18n="生成绑定码后，在飞书中私聊机器人发送绑定码。">生成绑定码后，在飞书中私聊机器人发送绑定码。</p>
+                </div>
+                <div class="schedule-feishu-inline-actions">
+                  <button id="scheduleFeishuBindingRefresh" class="icon-button" type="button" title="刷新状态" data-i18n-title="刷新状态" aria-label="刷新绑定状态" data-i18n-aria-label="刷新绑定状态">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M20 11a8 8 0 1 0 2 5.3">
+                      </path>
+                      <path d="M20 4v7h-7">
+                      </path>
+                    </svg>
+                  </button>
+                  <button id="scheduleFeishuBindingCreate" class="ghost-button" type="button" data-i18n="生成绑定码">生成绑定码</button>
+                </div>
+              </div>
+              <div id="scheduleFeishuBindingResult" class="schedule-feishu-binding-code hidden">
+                <code id="scheduleFeishuBindingCode">
+                </code>
+                <span id="scheduleFeishuBindingExpires">
+                </span>
+              </div>
+              <div id="scheduleFeishuAdminList" class="schedule-feishu-identity-list">
+              </div>
+            </section>
+            <section id="scheduleFeishuAllowlistSection" class="schedule-feishu-section hidden">
+              <div class="schedule-feishu-section-heading">
+                <div>
+                  <strong data-i18n="对话白名单">对话白名单</strong>
+                  <p data-i18n="私聊按用户放行；群聊按群放行，并且需要 @机器人。">私聊按用户放行；群聊按群放行，并且需要 @机器人。</p>
+                </div>
+              </div>
+              <div class="schedule-feishu-allowlist-form">
+                <select id="scheduleFeishuAllowlistKind" aria-label="白名单类型" data-i18n-aria-label="白名单类型">
+                  <option data-i18n="用户 Open ID" value="user">用户 Open ID</option>
+                  <option data-i18n="群 Chat ID" value="chat">群 Chat ID</option>
+                </select>
+                <input id="scheduleFeishuAllowlistId" maxlength="512" autocomplete="off" placeholder="输入用户或群标识" data-i18n-placeholder="输入用户或群标识">
+                <button id="scheduleFeishuAllowlistAdd" class="ghost-button" type="button" data-i18n="添加">添加</button>
+              </div>
+              <label class="schedule-feishu-search">
+                <span data-i18n="搜索已添加项">搜索已添加项</span>
+                <input id="scheduleFeishuIdentitySearch" type="search" autocomplete="off" placeholder="名称或脱敏标识" data-i18n-placeholder="名称或脱敏标识">
+              </label>
+              <div class="schedule-feishu-identity-columns">
+                <div>
+                  <strong data-i18n="允许用户">允许用户</strong>
+                  <div id="scheduleFeishuUserList" class="schedule-feishu-identity-list">
+                  </div>
+                </div>
+                <div>
+                  <strong data-i18n="允许群聊">允许群聊</strong>
+                  <div id="scheduleFeishuChatList" class="schedule-feishu-identity-list">
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <details class="form-options" id="scheduleFeishuMaintenance">
+            <summary data-i18n="组件维护">组件维护</summary>
+            <div class="schedule-feishu-plugin-actions">
+              <button id="scheduleFeishuPluginToggle" class="ghost-button hidden" type="button" data-i18n="停用组件">停用组件</button>
+              <button id="scheduleFeishuUninstall" class="ghost-button danger-button hidden" type="button" data-i18n="卸载组件">卸载组件</button>
+            </div>
+          </details>
+        </div>
+        <footer class="schedule-editor-actions schedule-feishu-actions">
+
+          <p id="scheduleFeishuError" class="form-error" role="alert">
+          </p>
+          <button id="scheduleFeishuSave" class="primary-button hidden" type="submit" data-i18n="保存渠道">保存渠道</button>
+        </footer>
+      </form>
+    </div>
+
+
+    <div id="extensionDialog" class="extension-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="extensionDialogTitle" aria-hidden="true">
+      <article class="extension-dialog-card">
+        <header>
+          <div>
+            <p class="eyebrow" data-i18n="插件">插件</p>
+            <h2 id="extensionDialogTitle" data-i18n="插件详情">插件详情</h2>
+          </div>
+          <button id="extensionDialogClose" class="icon-button" type="button" aria-label="关闭插件详情" data-i18n-aria-label="关闭插件详情">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </header>
+        <div id="extensionDialogBody" class="extension-dialog-body"></div>
+      </article>
+    </div>
+
+    <script type="module" src="console/console.js?v=console-provider-daily-usage-20260923-console-history-reset-20260928-console-session-restore-skeleton-20260928-console-rich-links-20260929-console-file-change-labels-20260929-console-turn-files-scroll-anchor-20260929-console-turn-file-refresh-20260929-console-provider-auto-reasoning-20261006-console-history-retain-20261008-console-model-capabilities-20261006-claude-details-20261028-ui-complete-20261030-create-popovers-20261030-workspace-roots-20261030-all-sessions-20261030-provider-token-chart-20261030-million-wide-codex-provider-add-20261030-process-tones-20261030-subagent-stop-20261101-agent-card-icons-20261102-agent-metrics-20261102-agent-launch-20261102-agent-inline-20261102-agent-directory-detail-20261102-agent-stop-icons-20261102-agent-history-20261102-agent-recent-first-20261102-agent-display-merge-20261102-admin-shadow-20261104-extension-tools-20261105-light-loading-20261105-provider-inline-20261105-provider-select-20261105-git-navigation-20261105-usage-report-20261106-gateway-version-row-20261118-board-tones-20261119-memory-monthly-budget-20261119-memory-galaxy-hover-20261120-handoff-20261119-claw-20261120-tool-floats-20261120-import-tone-20261120-rail-inline-reference-20261120-main-compact-antigravity-20261121-unified-workbench-20261125-v3-turn-speed-v2-20261127-unified-picker-v2-20261127-process-plan-20261127-deveco-code-20261126-session-list-no-glyph-20261130-acp-context-snapshot-20261130"></script>
+    <script type="module" src="console/console-session-primary-collapse.js?v=console-session-primary-collapse-20260923-schedule-recovery-20261020"></script>
+    <div id="sessionCreateModelPickerPopover"></div>
+  </body>
+</html>

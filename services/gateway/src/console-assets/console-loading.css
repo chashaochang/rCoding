@@ -1,0 +1,50 @@
+/* 加载状态只供读屏读取，不占布局；失败时才展开可操作的重试提示。 */
+.console-load-state:not(.is-error) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.console-load-state.is-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 6px 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+}
+.console-load-state[hidden],
+.console-load-state button[hidden],
+.console-load-progress[hidden] { display: none; }
+.console-load-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 200;
+  overflow: hidden;
+  pointer-events: none;
+}
+.console-load-progress::after {
+  content: "";
+  display: block;
+  width: 30%;
+  height: 100%;
+  background: var(--primary);
+  opacity: 0.55;
+  animation: console-load-slide 1.4s ease-in-out infinite;
+}
+@keyframes console-load-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(334%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console-load-progress::after { width: 100%; opacity: 0.35; animation: none; }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rcodex_widget_description">rCodex 任务状态小组件</string>
+    <string name="rcodex_background_guard_channel">rCodex 后台守候</string>
+    <string name="rcodex_background_alert_channel">rCodex 守候提醒</string>
+</resources>

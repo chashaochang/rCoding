@@ -1,0 +1,70 @@
+/* 字号按阅读职责分配；例外仅用于阅读标题、品牌、独立统计、代码刻度与图标。 */
+:root {
+  --font-size-meta: 12px; --line-height-meta: 18px;
+  --font-size-content: 13px; --line-height-content: 20px;
+  --font-size-control: 13px; --line-height-control: 20px;
+  --font-size-name: 13px; --line-height-name: 20px;
+  --font-size-section: 14px; --line-height-section: 20px;
+  --font-size-dialog: 17px; --line-height-dialog: 24px;
+  --font-size-reading: 15px; --line-height-reading: 24px;
+  --font-size-reading-h1: 21px; --line-height-reading-h1: 30px;
+  --font-size-reading-h2: 19px; --line-height-reading-h2: 28px;
+  --font-size-reading-h3: 17px; --line-height-reading-h3: 26px;
+  --font-size-reading-h4: 15px; --line-height-reading-h4: 24px;
+  --font-size-code: 13px; --line-height-code: 20px;
+  --font-size-code-meta: 11px; --line-height-code-meta: 18px;
+  --font-size-chart: 11px; --line-height-chart: 16px;
+  --font-size-stat: 23px; --line-height-stat: 26px;
+  --font-size-brand: 15px; --line-height-brand: 22px;
+  --font-size-login: 19px; --line-height-login: 26px;
+  --font-size-icon-locale: 7px;
+  --font-size-icon-meta: 12px;
+  --font-size-icon-glyph: 20px;
+  --font-size-icon-close: 24px;
+}
+
+body { line-height: var(--line-height-content); }
+h1, h2, h3, h4, h5, h6, strong, b { font-weight: var(--weight-title); }
+small { font-size: var(--font-size-meta); line-height: var(--line-height-meta); }
+
+/* 三个阅读入口使用同一阶梯，不继承浏览器 h1 的两倍倍率。 */
+.markdown-content,
+.session-message .markdown-content,
+.session-file-markdown > .markdown-content,
+.schedule-run-output-body .markdown-content {
+  font-size: var(--font-size-reading);
+  line-height: var(--line-height-reading);
+}
+.markdown-content h1, .session-file-markdown h1 {
+  font-size: var(--font-size-reading-h1); line-height: var(--line-height-reading-h1);
+}
+.markdown-content h2, .session-file-markdown h2 {
+  font-size: var(--font-size-reading-h2); line-height: var(--line-height-reading-h2);
+}
+.markdown-content h3, .session-file-markdown h3, .schedule-run-details .markdown-content h3 {
+  font-size: var(--font-size-reading-h3); line-height: var(--line-height-reading-h3);
+}
+.markdown-content h4, .markdown-content h5, .markdown-content h6 {
+  font-size: var(--font-size-reading-h4); line-height: var(--line-height-reading-h4);
+}
+.markdown-content strong, .markdown-content b { font-weight: var(--weight-strong); }
+.markdown-content code, .markdown-content pre {
+  font-size: var(--font-size-code); line-height: var(--line-height-code);
+}
+.session-detail-header h3 { font-weight: var(--weight-title); }
+.console-tool-page .extension-row-heading strong {
+  font-size: var(--font-size-name); line-height: var(--line-height-name);
+}
+.session-diff-dialog h3, .session-action-dialog-card h3, .session-agent-detail-header strong {
+  font-size: var(--font-size-dialog); line-height: var(--line-height-dialog);
+}
+.workspace-metric strong, .session-info-card strong, .schedule-run-details-field strong {
+  font-weight: var(--weight-body);
+}
+.schedule-row-main .schedule-run-preview {
+  font-size: var(--font-size-content); line-height: var(--line-height-content); color: var(--text-secondary);
+}
+.schedule-row-main > strong { font-weight: var(--weight-title); }
+.session-detail-header h3, .session-drawer-heading h3, .provider-edit-dialog-header h2 {
+  overflow-wrap: anywhere;
+}
