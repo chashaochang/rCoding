@@ -235,3 +235,7 @@ docs/deploy/      用户部署、客户端使用与运维文档
 本项目采用 **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** 强开源协议发布，全文见 [LICENSE](LICENSE)。如果你对本软件进行了修改并通过网络对外提供交互式服务，须按 AGPL-3.0 条款向用户提供对应的完整修改源码。
 
 仓库内包含或适配的第三方开源组件与字体（以及移动端内置字体的单独商用授权边界）详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 友情链接
+
+- [LINUX DO 社区](https://linux.do/) —— 真诚、友善、团结、专业，共建你我引以为荣之社区。

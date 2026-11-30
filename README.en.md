@@ -237,3 +237,7 @@ Issues, documentation improvements, and pull requests are welcome! Please read t
 This project is licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** — see [LICENSE](LICENSE) for the full text. If you modify this software and make it accessible to users over a network, you must make the corresponding source code of your modified version available under AGPL-3.0.
 
 Third-party open-source components, bundled fonts (including the separate non-AGPL font license notice for Alibaba PuHuiTi 2.0 on mobile), and helper binaries are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Community Links
+
+- [LINUX DO Community](https://linux.do/) — Sincere, friendly, united, and professional community.
