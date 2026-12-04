@@ -10,7 +10,7 @@
     [string]$AndroidSdk = "$env:LOCALAPPDATA\Android\Sdk",
 
     # JDK 17 放在用户目录下，只给 Flutter/Gradle 使用，不强行覆盖系统 JDK 8。
-    [string]$ToolsRoot = "$env:LOCALAPPDATA\rCodex\android-tools",
+    [string]$ToolsRoot = "$env:LOCALAPPDATA\rCoding\android-tools",
 
     # Android 官方 command-line tools 下载地址；需要更新时可通过参数覆盖。
     [string]$CommandLineToolsUrl = "https://dl.google.com/android/repository/commandlinetools-win-13114758_latest.zip",
@@ -225,7 +225,7 @@ function Set-AndroidUserEnv {
     Write-Step "固化用户环境变量"
     [Environment]::SetEnvironmentVariable("ANDROID_HOME", $AndroidSdk, "User")
     [Environment]::SetEnvironmentVariable("ANDROID_SDK_ROOT", $AndroidSdk, "User")
-    [Environment]::SetEnvironmentVariable("RCODEX_ANDROID_JDK", $JdkDir, "User")
+    [Environment]::SetEnvironmentVariable("RCODING_ANDROID_JDK", $JdkDir, "User")
 
     $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
     $platformTools = Join-Path $AndroidSdk "platform-tools"
@@ -351,9 +351,9 @@ function Get-PubspecVersion {
 function Sync-FlutterApkName {
     param([pscustomobject]$Version)
 
-    $prodApk = Join-Path $MobileDir "build\app\outputs\apk\prod\release\rCodex-$($Version.Name).apk"
+    $prodApk = Join-Path $MobileDir "build\app\outputs\apk\prod\release\rCoding-$($Version.Name).apk"
     $flutterApkDir = Join-Path $MobileDir "build\app\outputs\flutter-apk"
-    $flutterNamedApk = Join-Path $flutterApkDir "rCodex-$($Version.Name).apk"
+    $flutterNamedApk = Join-Path $flutterApkDir "rCoding-$($Version.Name).apk"
     $flutterDefaultApk = Join-Path $flutterApkDir "app-prod-release.apk"
 
     # 命名 APK 是安装阶段的第一优先级，必须每次构建后强制覆盖，避免同版本调试包继续安装旧 UI。
@@ -390,7 +390,7 @@ function Assert-FreshApkLibApp {
     )
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $apkPath = Join-Path $MobileDir "build\app\outputs\flutter-apk\rCodex-$($Version.Name).apk"
+    $apkPath = Join-Path $MobileDir "build\app\outputs\flutter-apk\rCoding-$($Version.Name).apk"
     $strippedSo = Join-Path $MobileDir "build\app\intermediates\stripped_native_libs\prodRelease\stripProdReleaseDebugSymbols\out\lib\arm64-v8a\libapp.so"
     if (-not (Test-Path -LiteralPath $apkPath)) {
         throw "构建后未找到目标 APK：$apkPath"
@@ -467,8 +467,8 @@ function Invoke-Build {
 function Get-ReleaseApk {
     $version = Get-PubspecVersion
     $candidates = @(
-        (Join-Path $MobileDir "build\app\outputs\flutter-apk\rCodex-$($version.Name).apk"),
-        (Join-Path $MobileDir "build\app\outputs\apk\prod\release\rCodex-$($version.Name).apk")
+        (Join-Path $MobileDir "build\app\outputs\flutter-apk\rCoding-$($version.Name).apk"),
+        (Join-Path $MobileDir "build\app\outputs\apk\prod\release\rCoding-$($version.Name).apk")
     )
     foreach ($candidate in $candidates) {
         if (Test-Path -LiteralPath $candidate) {
@@ -578,7 +578,7 @@ function Invoke-Install {
     }
 
     if (-not $NoLaunch) {
-        Write-Step "启动 rCodex"
+        Write-Step "启动 rCoding"
         & $adb -s $target shell am force-stop $PackageName 2>$null
         & $adb -s $target shell monkey -p $PackageName -c android.intent.category.LAUNCHER 1
         if ($LASTEXITCODE -ne 0) {

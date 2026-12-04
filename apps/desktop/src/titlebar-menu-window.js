@@ -38,7 +38,7 @@ export function calculateTitlebarMenuBounds(
 
 export function buildTitlebarMenuWindowOptions(options = {}) {
   return {
-    title: "rCodex",
+    title: "rCoding",
     parent: options.parent,
     width: MENU_WIDTH,
     height: MENU_HEIGHT,

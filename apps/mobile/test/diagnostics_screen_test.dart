@@ -78,11 +78,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('rCodex Gateway'), findsOneWidget);
+    expect(find.text('rCoding Gateway'), findsOneWidget);
     api.fail = true;
     await tester.tap(find.byIcon(Icons.refresh));
     await tester.pumpAndSettle();
-    expect(find.text('rCodex Gateway'), findsOneWidget);
+    expect(find.text('rCoding Gateway'), findsOneWidget);
     expect(find.text('刷新失败，当前显示上次读取的数据。'), findsOneWidget);
   });
   test('统一 Provider 诊断最多解析 65 项且不回退旧字段', () {
@@ -203,7 +203,7 @@ const _config = AuthConfig(
 );
 
 const _baseJson = <String, dynamic>{
-  'gatewayName': 'rCodex Gateway',
+  'gatewayName': 'rCoding Gateway',
   'gatewayVersion': '1.0.0',
   'timestamp': '2026-09-12T00:00:00.000Z',
   'allowedFilesystemRoots': <String>[],

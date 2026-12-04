@@ -102,7 +102,7 @@ function approvalCard(payload: ApprovalCardPayload): object {
               elements: [{
                 tag: "button",
                 type: "default",
-                text: { tag: "plain_text", content: "在 rCodex 中查看" },
+                text: { tag: "plain_text", content: "在 rCoding 中查看" },
                 multi_url: { url: payload.openUrl },
               }],
             }] : []),
@@ -118,14 +118,14 @@ function approvalResultCard(payload: ApprovalCardUpdatePayload): object {
     accepted: "已允许本次操作",
     declined: "已拒绝本次操作",
     expired: "授权请求已过期",
-    resolved: "授权请求已在 rCodex 中处理",
+    resolved: "授权请求已在 rCoding 中处理",
   } as const;
   return {
     schema: "2.0",
     config: { wide_screen_mode: true },
     header: {
       template: payload.status === "accepted" ? "green" : "grey",
-      title: { tag: "plain_text", content: "rCodex 授权" },
+      title: { tag: "plain_text", content: "rCoding 授权" },
     },
     body: { elements: [{ tag: "markdown", content: labels[payload.status] }] },
   };
@@ -177,7 +177,7 @@ export class FeishuAdapter {
         debug: () => undefined,
         trace: () => undefined,
       },
-      source: "rcodex-channel-feishu",
+      source: "rcoding-channel-feishu",
       handshakeTimeoutMs: 15_000,
       safety: {
         dedup: { ttl: 24 * 60 * 60, maxEntries: 5_000 },

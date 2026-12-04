@@ -8,7 +8,7 @@ class WidgetRefreshService {
   WidgetRefreshService._();
 
   static final WidgetRefreshService instance = WidgetRefreshService._();
-  static const MethodChannel _channel = MethodChannel('rcodex/widget');
+  static const MethodChannel _channel = MethodChannel('rcoding/widget');
 
   Timer? _debounceTimer;
   DateTime? _lastRefreshAt;

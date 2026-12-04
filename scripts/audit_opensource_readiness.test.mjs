@@ -46,7 +46,7 @@ async function createMinimalValidRepo(rootDir) {
 }
 
 test("合规仓库在 repo 与 export 模式均通过审计", async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-oss-pass-"));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-oss-pass-"));
   try {
     await createMinimalValidRepo(tmpDir);
     await fs.writeFile(
@@ -65,7 +65,7 @@ test("合规仓库在 repo 与 export 模式均通过审计", async () => {
 });
 
 test("缺失 AGPL-3.0 协议文本或子包未声明 AGPL-3.0-only 时拦截", async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-oss-lic-"));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-oss-lic-"));
   try {
     await createMinimalValidRepo(tmpDir);
     await fs.writeFile(path.join(tmpDir, "LICENSE"), "MIT License\n");
@@ -84,7 +84,7 @@ test("缺失 AGPL-3.0 协议文本或子包未声明 AGPL-3.0-only 时拦截", a
 });
 
 test("命中 GSAP 产物、高危密钥或外置私有规则时拦截", async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-oss-leak-"));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-oss-leak-"));
   try {
     await createMinimalValidRepo(tmpDir);
     await fs.mkdir(path.join(tmpDir, "apps/website/vendor"), { recursive: true });
@@ -116,7 +116,7 @@ test("命中 GSAP 产物、高危密钥或外置私有规则时拦截", async ()
 });
 
 test("export 模式拦截残留的内部过程文档而 repo 模式跳过保留", async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-oss-export-"));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-oss-export-"));
   try {
     await createMinimalValidRepo(tmpDir);
     await fs.writeFile(path.join(tmpDir, "process_log.md"), "internal log entry\n");

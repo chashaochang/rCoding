@@ -24,7 +24,7 @@ test("Relay 服务提供健康检查和受保护管理接口", async () => {
   assert.ok(address && typeof address !== "string");
   const health = await requestJson(address.port, "/healthz");
   assert.equal(health.statusCode, 200);
-  assert.equal((health.body as { service: string }).service, "rcodex-relay");
+  assert.equal((health.body as { service: string }).service, "rcoding-relay");
   assert.equal((health.body as { database: string }).database, "ok");
 
   const gatewayHealth = await requestJson(

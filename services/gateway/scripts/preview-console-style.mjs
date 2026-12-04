@@ -12,7 +12,7 @@ const port = Number(process.env.CONSOLE_PREVIEW_PORT || 8894);
 const workspacePath = "/workspace/atlas";
 const catalogPath = "/workspace/catalog";
 const timestamp = "2026-11-20T01:35:00Z";
-const imageExample = adminPreview ? `\n\n![rCodex](data:image/png;base64,${readFileSync(path.join(assetsDir, "app-icon.png")).toString("base64")})` : "";
+const imageExample = adminPreview ? `\n\n![rCoding](data:image/png;base64,${readFileSync(path.join(assetsDir, "app-icon.png")).toString("base64")})` : "";
 const conversations = [
   ["review", "搜索质量评估", "比较六组检索结果。重点看标题命中、重复条目与响应耗时。",
     "已按同一组查询复核六个索引。下表分别列出检索条数、标题命中率与响应耗时。\n\n## 六组索引的复核结果\n\n**标题命中率只统计前十条结果**，不代表整个索引的完整度。\n\n| 索引 | 样本数 | 标题命中 | 重复条目 | 平均耗时 | 状态 |\n|---|---:|---:|---:|---:|---|\n| Atlas | 120 | 92% | 2 | 58 ms | 已复核 |\n| 文档目录 | 80 | 89% | 0 | 41 ms | 已复核 |\n| 技术笔记 | 64 | 81% | 1 | 46 ms | 已复核 |\n| 发布记录 | 48 | 88% | 0 | 36 ms | 已复核 |\n| 设计讨论 | 72 | 83% | 3 | 53 ms | 已复核 |\n| 归档索引 | 56 | 79% | 2 | 45 ms | 待复核 |\n\n**下一步：**\n\n- 对同名条目保留来源和更新时间。\n- 在相同输入下复测中文标题与英文缩写。"],

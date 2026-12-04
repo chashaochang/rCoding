@@ -1,6 +1,6 @@
-# rCodex Relay
+# rCoding Relay
 
-rCodex Relay 是仅供内测的独立公网转发服务。Gateway 主动建立出站 WebSocket，移动 App 使用 `https://relay.rcodex.org/<gatewayId>` 访问既有 HTTP 和 WebSocket 接口。
+rCoding Relay 是仅供内测的独立公网转发服务。Gateway 主动建立出站 WebSocket，移动 App 使用 `https://relay.rcodex.org/<gatewayId>` 访问既有 HTTP 和 WebSocket 接口。
 
 公网入口使用独立单域名（例如 `relay.rcodex.org`），请勿与其他服务共用域名、别名或反向代理入口。
 

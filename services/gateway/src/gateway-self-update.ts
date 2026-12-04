@@ -45,7 +45,7 @@ export function resolveGatewayNpmPrefix(
 
   if (
     pathApi.basename(packageRoot) !== "gateway" ||
-    pathApi.basename(scopeDirectory) !== "@rcodex-lab" ||
+    pathApi.basename(scopeDirectory) !== "@rcoding-lab" ||
     pathApi.basename(nodeModulesDirectory) !== "node_modules"
   ) {
     throw new Error(
@@ -82,13 +82,13 @@ export async function installGatewayVersion(
 
   // npm 安装成功前不接触后台服务，避免网络或目录权限问题中断现有 Gateway。
   dependencies.onStage?.("installing");
-  report(`Downloading rCodex Gateway ${targetVersion}`);
+  report(`Downloading rCoding Gateway ${targetVersion}`);
   const npmOutput = await runCommand(npmCommand, [
     "install",
     "--global",
     "--prefix",
     npmPrefix,
-    `@rcodex-lab/gateway@${targetVersion}`,
+    `@rcoding-lab/gateway@${targetVersion}`,
     "--no-fund",
     "--no-audit",
   ]);

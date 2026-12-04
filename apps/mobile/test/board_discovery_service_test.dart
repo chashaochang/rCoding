@@ -15,7 +15,7 @@ void main() {
           if (request.url.host == '192.168.1.42' &&
               request.url.path == '/pairing-info') {
             return http.Response(
-              '{"boardId":"esp32p4-1","boardUrl":"http://192.168.1.42:9876","pairingUri":"rcodex-board://pair?boardId=esp32p4-1&boardUrl=http%3A%2F%2F192.168.1.42%3A9876&name=rCodex%20Board","paired":false}',
+              '{"boardId":"esp32p4-1","boardUrl":"http://192.168.1.42:9876","pairingUri":"rcodex-board://pair?boardId=esp32p4-1&boardUrl=http%3A%2F%2F192.168.1.42%3A9876&name=rCoding%20Board","paired":false}',
               200,
             );
           }
@@ -36,7 +36,7 @@ void main() {
       expect(results, hasLength(1));
       expect(results.single.payload.boardId, 'esp32p4-1');
       expect(results.single.payload.boardUrl, 'http://192.168.1.42:9876');
-      expect(results.single.payload.name, 'rCodex Board');
+      expect(results.single.payload.name, 'rCoding Board');
       expect(requestedHosts, contains('192.168.1.42'));
       expect(requestedHosts, isNot(contains('code.rcodex.org')));
     },

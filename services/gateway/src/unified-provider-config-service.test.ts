@@ -38,7 +38,7 @@ test("Pi 停用配置测试透传草稿快照，未保存的端点和凭据不�
 });
 
 function createService(options = {}) {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-unified-provider-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-unified-provider-"));
   const persistence = new GatewayPersistence(directory);
   return {
     directory,

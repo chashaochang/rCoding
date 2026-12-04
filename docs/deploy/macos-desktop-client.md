@@ -1,16 +1,16 @@
-# rCodex macOS Desktop 使用说明
+# rCoding macOS Desktop 使用说明
 
 ## 适用设备
 
 当前 macOS 安装包只支持 Apple Silicon，也就是搭载 M 系列芯片的 MacBook、Mac mini、Mac Studio 或 iMac。安装包架构为 `arm64`，不支持 Intel Mac，也不是 Universal 包。
 
-客户端只连接已有 rCodex Gateway，不会在 Mac 上安装、启动或管理 Gateway。使用前需要准备可从这台 Mac 访问的 Gateway 地址。
+客户端只连接已有 rCoding Gateway，不会在 Mac 上安装、启动或管理 Gateway。使用前需要准备可从这台 Mac 访问的 Gateway 地址。
 
 ## 安装
 
-1. 下载并打开 `rCodex-macos-arm64.dmg`：`https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg`。
-2. 将 `rCodex` 拖到“应用程序”目录。
-3. 从“应用程序”打开 `rCodex`。
+1. 下载并打开 `rCoding-macos-arm64.dmg`：`https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg`。
+2. 将 `rCoding` 拖到“应用程序”目录。
+3. 从“应用程序”打开 `rCoding`。
 4. 首次使用时在主窗口的“空间管理”模态层填写空间名称和 Gateway 地址，连接成功后原地进入 Console。
 
 当前包使用 Developer ID Application 签名，但尚未完成 Apple notarization。若 macOS 首次启动时阻止打开，可在“系统设置 > 隐私与安全性”中确认应用名称和来源后选择“仍要打开”。不要在无法确认安装包来源和 SHA256 时绕过系统提示。
@@ -63,8 +63,8 @@ npm run verify:macos
 
 预期产物：
 
-- `apps/desktop/dist/mac-arm64/rCodex.app`
-- `apps/desktop/dist/rCodex-<版本>-macos-arm64.dmg`
+- `apps/desktop/dist/mac-arm64/rCoding.app`
+- `apps/desktop/dist/rCoding-<版本>-macos-arm64.dmg`
 
 `verify:macos` 会检查 DMG 完整性、主程序 ARM64 架构、ASAR 发布边界、Developer ID 签名、Team ID、SHA256 和 Gatekeeper 评估结果。Gatekeeper 评估失败不能被忽略；若原因是缺少 notarization，发布记录必须明确写为“已签名、未公证”。
 

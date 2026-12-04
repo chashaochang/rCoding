@@ -6,9 +6,9 @@ const CONSOLE_HTML = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-  <title>Mock rCodex Console</title>
+  <title>Mock rCoding Console</title>
 </head>
-<body><main data-testid="mock-console">Mock rCodex Console</main></body>
+<body><main data-testid="mock-console">Mock rCoding Console</main></body>
 </html>`;
 
 function sendJson(response, statusCode, body) {
@@ -20,7 +20,7 @@ function sendJson(response, statusCode, body) {
 }
 
 export async function startMockGateway(options = {}) {
-  const gatewayName = String(options.gatewayName || "Mock rCodex");
+  const gatewayName = String(options.gatewayName || "Mock rCoding");
   const server = http.createServer((request, response) => {
     if (request.method === "GET" && request.url === "/healthz") {
       sendJson(response, 200, { ok: true, gatewayName });
@@ -53,7 +53,7 @@ export async function startMockGateway(options = {}) {
 async function serveFromCommandLine() {
   const nameIndex = process.argv.indexOf("--name");
   const gateway = await startMockGateway({
-    gatewayName: nameIndex >= 0 ? process.argv[nameIndex + 1] : "Mock rCodex",
+    gatewayName: nameIndex >= 0 ? process.argv[nameIndex + 1] : "Mock rCoding",
   });
   console.log(gateway.origin);
   const close = async () => {

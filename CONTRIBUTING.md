@@ -1,8 +1,8 @@
-# Contributing to rCodex / 参与贡献
+# Contributing to rCoding / 参与贡献
 
-感谢你关注并为 rCodex 做出贡献！在提交代码或文档前，请阅读以下说明。
+感谢你关注并为 rCoding 做出贡献！在提交代码或文档前，请阅读以下说明。
 
-Thank you for your interest in contributing to rCodex! Please read the guidelines below before submitting changes.
+Thank you for your interest in contributing to rCoding! Please read the guidelines below before submitting changes.
 
 ---
 

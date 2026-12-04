@@ -16,10 +16,10 @@ function createConfig(port: number): GatewayConfig {
     port: 8787,
     gatewayName: "test-gateway",
     gatewayVersion: "0.0.0",
-    dataDir: "/tmp/rcodex-gateway-test",
-    assistantSessionDataDir: "/tmp/rcodex-assistant-test",
-    updateManifestFilePath: "/tmp/rcodex-version.json",
-    appReleaseDirectory: "/tmp/rcodex-releases",
+    dataDir: "/tmp/rcoding-gateway-test",
+    assistantSessionDataDir: "/tmp/rcoding-assistant-test",
+    updateManifestFilePath: "/tmp/rcoding-version.json",
+    appReleaseDirectory: "/tmp/rcoding-releases",
     allowedFilesystemRoots: ["/tmp"],
     codexCommand: "codex",
     codexDefaultArgs: [],
@@ -185,7 +185,7 @@ test("命名权限与配置贯通线程生命周期且不混用旧沙箱", async
   };
   const options = {
     cwd: "/tmp/assistant/session-a",
-    permissions: "rcodex-assistant-web",
+    permissions: "rcoding-assistant-web",
     environments: [] as [],
     runtimeWorkspaceRoots: ["/tmp/assistant/session-a"],
     baseInstructions: "纯对话助手",
@@ -207,7 +207,7 @@ test("命名权限与配置贯通线程生命周期且不混用旧沙箱", async
   });
 
   for (const call of calls) {
-    assert.equal(call.params.permissions, "rcodex-assistant-web");
+    assert.equal(call.params.permissions, "rcoding-assistant-web");
     assert.deepEqual(call.params.runtimeWorkspaceRoots, options.runtimeWorkspaceRoots);
     assert.equal("sandbox" in call.params, false);
     assert.equal("sandboxPolicy" in call.params, false);

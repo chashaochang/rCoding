@@ -8,7 +8,7 @@ import { TurnFileUndoStore } from '../dist/turn-file-undo-store.js';
 import { UndoWorkspaceAccess } from '../dist/turn-file-undo-files.js';
 
 // 只修改 mkdtemp 创建的独立工作区；不连接用户 Agent 或运行中的 Gateway。
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcodex-undo-benchmark-'));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcoding-undo-benchmark-'));
 const reports = [];
 try {
   for (const sample of [{ files: 1, bytes: 8192 }, { files: 128, bytes: 8192 }, { files: 1, bytes: 10 * 1024 * 1024 }]) {

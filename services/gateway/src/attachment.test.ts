@@ -139,7 +139,7 @@ test("普通文件没有上传大小上限，未知图片 MIME 不进入原生�
 });
 
 test("Office 文本提取失败仍返回原附件并保留原始字节", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-office-fallback-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-office-fallback-"));
   try {
     for (const extension of ["docx", "xlsx"]) {
       const filePath = path.join(tempDir, `invalid.${extension}`);
@@ -187,7 +187,7 @@ test("appendAttachmentPrompt 会追加可读附件路径说明", () => {
 });
 
 test("withExtractedOfficeText 会把 xlsx 抽取为可读文本文件", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-xlsx-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-xlsx-"));
   const xlsxPath = path.join(tempDir, "att_table.xlsx");
   const zip = new JSZip();
   zip.file("xl/workbook.xml", [

@@ -19,7 +19,7 @@ test("Console 编码协商尊重质量权重并在同权重时优先 Brotli", ()
 });
 
 test("Console ETag 基于实体内容且文件指纹变化后失效", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-console-etag-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-console-etag-"));
   const assetPath = path.join(tempDir, "app.js");
   const cache = new ConsoleAssetEtagCache();
   try {
@@ -51,13 +51,13 @@ test("If-None-Match 支持实体列表、弱比较和通配符", () => {
 });
 
 test("Console 构建预压缩只保留有收益的文本旁路文件", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-console-compress-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-console-compress-"));
   try {
     const largePath = path.join(tempDir, "app.js");
     const smallPath = path.join(tempDir, "small.css");
     const randomPath = path.join(tempDir, "random.txt");
     const imagePath = path.join(tempDir, "image.png");
-    await fs.writeFile(largePath, "const rcodex = 'console';\n".repeat(2_000));
+    await fs.writeFile(largePath, "const rcoding = 'console';\n".repeat(2_000));
     await fs.writeFile(smallPath, "body{}\n");
     await fs.writeFile(randomPath, randomBytes(8_192));
     await fs.writeFile(imagePath, Buffer.alloc(8_192, 1));

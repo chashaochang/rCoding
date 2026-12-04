@@ -37,7 +37,7 @@ class LoginHero extends StatelessWidget {
                 AppBrandMark(size: compact ? 62 : 72),
                 const SizedBox(height: AppLayoutTokens.spaceMd),
                 Text(
-                  'rCodex',
+                  'rCoding',
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: tokens.textPrimary,
                     letterSpacing: -0.5,

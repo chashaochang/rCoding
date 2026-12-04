@@ -1,5 +1,5 @@
 export const THEME_MODES = ["system", "light", "dark"];
-export const THEME_FAMILIES = ["openclaw", "rcodex"];
+export const THEME_FAMILIES = ["openclaw", "rcoding"];
 
 export function normalizeThemeMode(value) {
   return THEME_MODES.includes(value) ? value : "system";

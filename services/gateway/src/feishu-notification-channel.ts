@@ -46,7 +46,7 @@ export class FeishuNotificationChannelAdapter
     return await this.host.sendMessage(
       channel.id,
       channel.recipientId!,
-      "rCodex 飞书通知渠道连接正常。",
+      "rCoding 飞书通知渠道连接正常。",
     );
   }
 

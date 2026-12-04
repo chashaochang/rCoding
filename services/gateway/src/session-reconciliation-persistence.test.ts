@@ -11,7 +11,7 @@ import type { RemoteSession } from "./session.js";
 import type { ServerMessage } from "./protocol.js";
 
 test("万条磁盘历史与千条原生输出分页对账，缓存有界且只补缺失条目", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-self-healing-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-self-healing-"));
   const disk = new SegmentedEventHistoryStore(root, { segmentMaxBytes: 64 * 1024, activeSegmentLimit: 2 });
   t.after(async () => { await disk.close(); await fs.rm(root, { recursive: true, force: true }); });
   const history = new SessionHistoryStore({ maxCachedEntries: 50,

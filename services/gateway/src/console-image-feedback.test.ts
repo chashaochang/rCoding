@@ -60,7 +60,7 @@ test("草稿附件容量原子校验；不截断标注包；无区域无需标�
 });
 
 test("反馈经过真实multipart保存为独立附件，原路径覆盖不改变已保存副本", async (t) => {
-  const root = await mkdtemp(path.join(tmpdir(), "rcodex-image-feedback-"));
+  const root = await mkdtemp(path.join(tmpdir(), "rcoding-image-feedback-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const source = path.join(root, "result.png");
   const original = Buffer.from("original screenshot bytes");

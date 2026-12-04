@@ -1,6 +1,6 @@
-# rCodex 桌面客户端
+# rCoding 桌面客户端
 
-`apps/desktop` 是 rCodex 的 Electron 桌面客户端。当前支持 Windows 10/11 x64 和 Apple Silicon macOS arm64，客户端连接已有 Gateway 并直接加载 `<Gateway origin>/console`，不内置、不安装也不管理 Gateway。
+`apps/desktop` 是 rCoding 的 Electron 桌面客户端。当前支持 Windows 10/11 x64 和 Apple Silicon macOS arm64，客户端连接已有 Gateway 并直接加载 `<Gateway origin>/console`，不内置、不安装也不管理 Gateway。
 
 当前官网正式分发版本为 `0.3.5`。Windows x64 NSIS、Apple Silicon macOS ARM64 DMG 和自动更新 Feed 已上传 R2，同时保留版本化追溯文件和官网稳定下载入口；本版新增 Console 与 Desktop 原生标题栏、窗口按钮和本地弹层的明暗主题联动。Windows 安装包尚未使用代码签名证书，也未完成 Windows 10/11 真机完整验收；macOS 应用已使用 Developer ID Application 签名并启用 hardened runtime，但尚未完成 Apple notarization。
 
@@ -56,12 +56,12 @@ npm run pack:windows
 
 预期产物：
 
-- `dist/win-unpacked/rCodex.exe`
-- `dist/rCodex-<版本>-windows-x64-setup.exe`
+- `dist/win-unpacked/rCoding.exe`
+- `dist/rCoding-<版本>-windows-x64-setup.exe`
 
-安装后的应用、主程序、桌面快捷方式、开始菜单和卸载项统一显示为 `rCodex`。NSIS 使用当前用户安装、不申请管理员权限，并允许用户选择安装目录。
+安装后的应用、主程序、桌面快捷方式、开始菜单和卸载项统一显示为 `rCoding`。NSIS 使用当前用户安装、不申请管理员权限，并允许用户选择安装目录。
 
-为兼容已安装的 `0.2.0`，应用内部继续使用原 `rCodex Desktop` 用户数据目录，Gateway profiles、Console Cookie、本地存储和窗口状态不会因产品显示名变化而切换目录。
+为兼容已安装的 `0.2.0`，应用内部继续使用原 `rCoding Desktop` 用户数据目录，Gateway profiles、Console Cookie、本地存储和窗口状态不会因产品显示名变化而切换目录。
 
 Console 窗口右上角、Windows 最小化按钮左侧提供 `⋮` 菜单。菜单包含空间切换、新增/管理空间、重新加载、强制重新加载、缩放和退出；新增和管理空间会在当前 Console 内容区显示本地模态层，不再创建第二个业务窗口。原生 Electron 应用菜单已完全移除，按 `Alt` 不会显示备用菜单。`Alt+F4` 继续使用 Windows 原生关闭行为。
 
@@ -89,8 +89,8 @@ npm run verify:macos
 
 预期产物：
 
-- `dist/mac-arm64/rCodex.app`
-- `dist/rCodex-<版本>-macos-arm64.dmg`
+- `dist/mac-arm64/rCoding.app`
+- `dist/rCoding-<版本>-macos-arm64.dmg`
 
 macOS Console 使用系统原生红黄绿窗口按钮，`⋮` 菜单固定在窗口右侧。构建启用 hardened runtime 并使用 Developer ID Application 签名；当前未配置 Apple notarization 凭据，因此验证结果必须区分代码签名通过和 Gatekeeper 公证状态，不能把未公证产物描述为已完成公证。
 

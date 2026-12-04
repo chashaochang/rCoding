@@ -6,7 +6,7 @@ import '../models/session_open_request.dart';
 
 class SessionOpenRequestService {
   SessionOpenRequestService({
-    MethodChannel channel = const MethodChannel('rcodex/session_overlay'),
+    MethodChannel channel = const MethodChannel('rcoding/session_overlay'),
   }) : this._(channel);
 
   SessionOpenRequestService._(this._channel);

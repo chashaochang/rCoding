@@ -81,7 +81,7 @@ void main() {
           expect(find.text('Show all (256)'), findsOneWidget);
         }
         // 仅显式提供任务临时目录时输出视觉证据，不将预览图片打入 App。
-        final output = Platform.environment['RCODEX_DEFAULT_MODEL_PREVIEW_DIR'];
+        final output = Platform.environment['RCODING_DEFAULT_MODEL_PREVIEW_DIR'];
         if (output != null) {
           final boundary =
               boundaryKey.currentContext!.findRenderObject()!

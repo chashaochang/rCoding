@@ -9,7 +9,7 @@ import { SessionProviderResolver } from "./session-provider-resolver.js";
 import { UnifiedProviderConfigService } from "./unified-provider-config-service.js";
 
 function context() {
-  const directory = mkdtempSync(path.join(os.tmpdir(), "rcodex-official-isolation-"));
+  const directory = mkdtempSync(path.join(os.tmpdir(), "rcoding-official-isolation-"));
   const service = new UnifiedProviderConfigService(new GatewayPersistence(directory));
   return { service, resolver: new SessionProviderResolver(service),
     cleanup: () => rmSync(directory, { recursive: true, force: true }) };

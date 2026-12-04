@@ -1,5 +1,5 @@
 const DEFAULT_DOWNLOAD_URL =
-  "https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe";
+  "https://github.com/chashaochang/rCoding/releases";
 const DEFAULT_STARTUP_DELAY_MS = 6000;
 const DEFAULT_PROGRESS_INTERVAL_MS = 500;
 
@@ -179,7 +179,7 @@ export class DesktopUpdateController {
     const version = cleanVersion(this.downloadedInfo.version);
     const pending = this.showMessage({
       type: "info",
-      message: version ? `rCodex ${version} 已准备好。` : "rCodex 新版本已准备好。",
+      message: version ? `rCoding ${version} 已准备好。` : "rCoding 新版本已准备好。",
       detail: "可以立即重启安装，也可以稍后从菜单再次检查更新。",
       buttons: ["立即重启安装", "稍后"],
       defaultId: 0,
@@ -225,7 +225,7 @@ export class DesktopUpdateController {
   showMessage(options) {
     const parent = this.getParentWindow();
     const messageOptions = {
-      title: "rCodex",
+      title: "rCoding",
       noLink: true,
       ...options,
     };

@@ -11,11 +11,11 @@ test("session workspace picker 优先从当前输入的授权目录开始", () =
 
   assert.equal(
     selectWorkspacePickerStartPath(
-      "/home/user/projects/rcodex",
+      "/home/user/projects/rcoding",
       roots,
       "/data",
     ),
-    "/home/user/projects/rcodex",
+    "/home/user/projects/rcoding",
   );
   assert.equal(
     selectWorkspacePickerStartPath("/tmp/outside", roots, "/data"),

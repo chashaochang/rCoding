@@ -1,6 +1,6 @@
-# rCodex Gateway
+# rCoding Gateway
 
-rCodex Gateway 是运行在用户自己电脑或服务器上的连接层。它把本地 Codex、研发目录和会话数据安全地提供给 rCodex Console 与移动端，让用户可以在浏览器、手机和通知渠道中继续同一项工作，同时保留对模型、目录和运行权限的控制。
+rCoding Gateway 是运行在用户自己电脑或服务器上的连接层。它把本地 Codex、研发目录和会话数据安全地提供给 rCoding Console 与移动端，让用户可以在浏览器、手机和通知渠道中继续同一项工作，同时保留对模型、目录和运行权限的控制。
 
 ## 核心能力
 
@@ -68,23 +68,23 @@ curl -fsSL https://dl.rcodex.org/rcodex/install.sh | sh
 Manual npm install:
 
 ```bash
-npm install -g @rcodex-lab/gateway
-rcodex-gateway setup
-rcodex-gateway service install
-rcodex-gateway service start
+npm install -g @rcoding-lab/gateway
+rcoding-gateway setup
+rcoding-gateway service install
+rcoding-gateway service start
 ```
 
 已安装用户可执行：
 
 ```bash
-rcodex-gateway service update
-rcodex-gateway service status
+rcoding-gateway service update
+rcoding-gateway service status
 ```
 
 ### Antigravity CLI
 
 1. 在 Gateway 主机上[安装 Google 官方 Antigravity CLI](https://antigravity.google/docs/install?tab=cli)，以运行 Gateway 的系统用户执行 `agy acp --help`，确认已支持 ACP。
-2. 使用同一系统用户运行 `agy` 完成交互登录。已有的 CLI 登录可直接复用，Console 和 App 不需要填写 Google 凭据。后台服务的 `PATH` 找不到 `agy` 时，在 Gateway 的服务环境中将 `RCODEX_ANTIGRAVITY_COMMAND` 设为 CLI 可执行文件的绝对路径，不附加参数。
+2. 使用同一系统用户运行 `agy` 完成交互登录。已有的 CLI 登录可直接复用，Console 和 App 不需要填写 Google 凭据。后台服务的 `PATH` 找不到 `agy` 时，在 Gateway 的服务环境中将 `RCODING_ANTIGRAVITY_COMMAND` 设为 CLI 可执行文件的绝对路径，不附加参数。
 3. 在 Console 或 App 的 Provider 页面新增「Antigravity CLI」，保存后用它创建研发会话。模型使用 CLI 默认值；「测试连接」只检查 CLI 能否启动并握手，是否已登录以实际首轮为准。
 
 Gateway 启动的是[原生 `agy acp` 子进程](https://antigravity.google/docs/cli/acp)。这个 Provider 不导入终端会话，也不会改变现有 Codex Provider 的默认设置。
@@ -102,13 +102,13 @@ The Gateway package includes the official
 required. Codex still needs a valid ChatGPT login, API key, or configured
 provider credential for actual model requests.
 
-Use `rcodex-gateway start` only for foreground debugging. The `service` commands install a user-level background service with auto start.
+Use `rcoding-gateway start` only for foreground debugging. The `service` commands install a user-level background service with auto start.
 
-On Windows, new installations store configuration and data under `%LOCALAPPDATA%\rCodex\Gateway`. Existing `C:\ProgramData\rCodex\Gateway\gateway.env` installations remain supported. The background task runs after the current user logs in, uses that user's home directory and Codex credentials, creates no CMD or PowerShell window, and continues running after the terminal closes. Installation does not require administrator privileges or the Windows account password.
+On Windows, new installations store configuration and data under `%LOCALAPPDATA%\rCoding\Gateway`. Existing `C:\ProgramData\rCoding\Gateway\gateway.env` installations remain supported. The background task runs after the current user logs in, uses that user's home directory and Codex credentials, creates no CMD or PowerShell window, and continues running after the terminal closes. Installation does not require administrator privileges or the Windows account password.
 
-Use `rcodex-gateway service status` to check the scheduled task, Gateway process, HTTP health, and log paths. After upgrading an older Windows installation, run `rcodex-gateway service install` again before restarting so the latest task definition is applied.
+Use `rcoding-gateway service status` to check the scheduled task, Gateway process, HTTP health, and log paths. After upgrading an older Windows installation, run `rcoding-gateway service install` again before restarting so the latest task definition is applied.
 
-Use `rcodex-gateway service update` to update the same npm prefix that contains
+Use `rcoding-gateway service update` to update the same npm prefix that contains
 the running Gateway package, refresh the service definition, restart it, and
 print the final status. The command never invokes sudo automatically.
 
@@ -116,7 +116,7 @@ print the final status. The command never invokes sudo automatically.
 
 PI Agent 是可选运行组件，不会随 Gateway 启动或普通 Provider 配置检查自动安装。首次真正启动 PI Agent 会话时，Gateway 才会在用户目录下的隔离运行时目录中安装固定版本并动态加载；安装失败不会把 npm 输出、临时路径或环境细节展示给用户。默认目录为 `~/.rcodex/gateway/plugins/pi-agent`，也可通过 `GATEWAY_PI_AGENT_RUNTIME_DIR` 指定其他目录。该运行时不写入 Gateway 的 `package.json`、`package-lock.json` 或 `node_modules`。
 
-Use `rcodex-gateway config` to print the effective configuration after the local
+Use `rcoding-gateway config` to print the effective configuration after the local
 `gateway.env`, process environment, and built-in defaults are merged. Passwords,
 tokens, URL credentials, and sensitive command arguments are always hidden. The
 command is read-only and does not start or modify the Gateway.

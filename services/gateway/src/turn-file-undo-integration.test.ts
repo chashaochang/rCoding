@@ -17,7 +17,7 @@ import { TurnFileUndoError } from "./turn-file-undo-types.js";
 import type { RemoteSession, SessionProvider } from "./session.js";
 
 async function fixture(t: test.TestContext) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-undo-manager-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-undo-manager-"));
   const work = path.join(root, "work"); await fs.mkdir(work);
   const session = { id: "s1", provider: "codex", providerSessionId: "thread-1", workspacePath: work, title: "test",
     status: "completed", canResume: true, resumeStatus: "resumable", command: "fake", args: [], prompt: "fake", createdAt: "2026-10-19T00:00:00.000Z" } as RemoteSession;

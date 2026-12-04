@@ -10,7 +10,7 @@ import {
 } from "./workspace-path.js";
 
 test("normalizeWorkspacePath 清理尾部斜杠和相对片段", () => {
-  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-workspace-"));
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-workspace-"));
   const nested = path.join(workspace, "repo");
   fs.mkdirSync(nested);
 
@@ -21,12 +21,12 @@ test("normalizeWorkspacePath 清理尾部斜杠和相对片段", () => {
 });
 
 test("normalizeWorkspacePath 对不存在路径退回到 path.resolve", () => {
-  const missing = path.join(os.tmpdir(), "rcodex-missing", "..", "rcodex-next");
+  const missing = path.join(os.tmpdir(), "rcoding-missing", "..", "rcoding-next");
   assert.equal(normalizeWorkspacePath(missing), path.resolve(missing));
 });
 
 test("isPathWithinAllowedRoots 使用规范路径判断目录边界", () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-root-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-root-"));
   const child = path.join(root, "project");
   const sibling = `${root}-other`;
   fs.mkdirSync(child);

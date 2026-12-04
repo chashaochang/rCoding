@@ -26,7 +26,7 @@ async function writeExecutable(filePath, source) {
 }
 
 async function createFixture(options = {}) {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-gateway-watchdog-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-gateway-watchdog-"));
   const fakeBin = path.join(root, "bin");
   const fakeHome = path.join(root, "home");
   const systemdDirectory = path.join(root, "systemd-user");

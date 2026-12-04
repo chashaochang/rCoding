@@ -49,11 +49,11 @@ test("空间管理模态层 renderer 只使用受限 Desktop API", async () => {
   const renderer = await source("../src/space-modal/space-modal.js");
   const preload = await source("../src/space-modal-preload.cjs");
 
-  assert.match(renderer, /window\.rcodexDesktop\.getGatewayState\(\)/);
-  assert.match(renderer, /window\.rcodexDesktop\.saveGateway\(/);
-  assert.match(renderer, /window\.rcodexDesktop\.activateGateway\(/);
-  assert.match(renderer, /window\.rcodexDesktop\.removeGateway\(/);
-  assert.match(renderer, /window\.rcodexDesktop\.closeSpaceModal\(\)/);
+  assert.match(renderer, /window\.rcodingDesktop\.getGatewayState\(\)/);
+  assert.match(renderer, /window\.rcodingDesktop\.saveGateway\(/);
+  assert.match(renderer, /window\.rcodingDesktop\.activateGateway\(/);
+  assert.match(renderer, /window\.rcodingDesktop\.removeGateway\(/);
+  assert.match(renderer, /window\.rcodingDesktop\.closeSpaceModal\(\)/);
   assert.match(renderer, /!state\.dismissible/);
   assert.match(renderer, /"重新连接"/);
   assert.match(renderer, /event\.key === "Escape"/);
@@ -99,10 +99,10 @@ test("标题栏 renderer 只能通过固定 IPC 切换菜单", async () => {
   const renderer = await source("../src/titlebar/titlebar.js");
   const preload = await source("../src/titlebar-preload.cjs");
 
-  assert.match(renderer, /window\.rcodexTitlebar\.toggleMenu\(\)/);
+  assert.match(renderer, /window\.rcodingTitlebar\.toggleMenu\(\)/);
   assert.match(renderer, /document\.documentElement\.dataset\.platform/);
   assert.doesNotMatch(renderer, /fetch\(|WebSocket|require\(|process\./);
-  assert.match(preload, /contextBridge\.exposeInMainWorld\("rcodexTitlebar"/);
+  assert.match(preload, /contextBridge\.exposeInMainWorld\("rcodingTitlebar"/);
   assert.match(preload, /toggleMenu:\s*\(\)\s*=>\s*ipc\.send\(/);
   assert.match(preload, /desktop:toggle-titlebar-menu/);
   assert.match(preload, /platform:\s*process\.platform/);
@@ -150,12 +150,12 @@ test("菜单 renderer 只使用清洗状态和固定动作 API", async () => {
   const renderer = await source("../src/menu/menu.js");
   const preload = await source("../src/menu-preload.cjs");
 
-  assert.match(renderer, /window\.rcodexMenu\.getState\(\)/);
-  assert.match(renderer, /window\.rcodexMenu\.runAction\(/);
-  assert.match(renderer, /window\.rcodexMenu\.dismiss\(\)/);
+  assert.match(renderer, /window\.rcodingMenu\.getState\(\)/);
+  assert.match(renderer, /window\.rcodingMenu\.runAction\(/);
+  assert.match(renderer, /window\.rcodingMenu\.dismiss\(\)/);
   assert.match(renderer, /textContent/);
   assert.doesNotMatch(renderer, /innerHTML|fetch\(|WebSocket|require\(|process\./);
-  assert.match(preload, /contextBridge\.exposeInMainWorld\("rcodexMenu"/);
+  assert.match(preload, /contextBridge\.exposeInMainWorld\("rcodingMenu"/);
   assert.match(preload, /getState/);
   assert.match(preload, /runAction/);
   assert.match(preload, /dismiss/);

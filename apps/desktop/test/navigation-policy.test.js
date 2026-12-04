@@ -13,7 +13,7 @@ test("Gateway 同源导航允许", () => {
     NAVIGATION_ACTION.ALLOW,
   );
   assert.equal(
-    classifyNavigation("https://gateway.example.com/rcodex/file.zip", origin),
+    classifyNavigation("https://gateway.example.com/rcoding/file.zip", origin),
     NAVIGATION_ACTION.ALLOW,
   );
 });

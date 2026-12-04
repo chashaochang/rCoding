@@ -10,18 +10,18 @@ import {
 } from "./deveco-code-runtime-installer.js";
 
 test("findDevecoCodeExecutable 拒绝不存在的显式路径并在真实可执行文件上返回 env", async (t) => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "rcodex-deveco-bin-"));
+  const dir = await mkdtemp(path.join(os.tmpdir(), "rcoding-deveco-bin-"));
   t.after(async () => { await rm(dir, { recursive: true, force: true }); });
 
   const missingPath = path.join(dir, "missing-deveco");
   assert.equal(
-    findDevecoCodeExecutable({ RCODEX_DEVECO_CODE_COMMAND: missingPath, PATH: "", HOME: dir }, "linux"),
+    findDevecoCodeExecutable({ RCODING_DEVECO_CODE_COMMAND: missingPath, PATH: "", HOME: dir }, "linux"),
     undefined,
   );
 
   const scriptPath = path.join(dir, "custom-deveco");
   fs.writeFileSync(scriptPath, `#!/bin/sh\necho "deveco-cli 1.2.3"\n`, { mode: 0o755 });
-  const found = findDevecoCodeExecutable({ RCODEX_DEVECO_CODE_COMMAND: scriptPath, PATH: "", HOME: dir }, "linux");
+  const found = findDevecoCodeExecutable({ RCODING_DEVECO_CODE_COMMAND: scriptPath, PATH: "", HOME: dir }, "linux");
   assert.deepEqual(found, { executable: scriptPath, source: "env" });
 
   // Windows 下不探测非 Windows 的沙箱路径。
@@ -32,7 +32,7 @@ test("findDevecoCodeExecutable 拒绝不存在的显式路径并在真实可执�
 });
 
 test("DevecoCodeRuntimeInstaller 并发探测去重、遵守缓存 TTL 且过滤敏感环境变量", async (t) => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "rcodex-deveco-probe-"));
+  const dir = await mkdtemp(path.join(os.tmpdir(), "rcoding-deveco-probe-"));
   t.after(async () => { await rm(dir, { recursive: true, force: true }); });
 
   const scriptPath = path.join(dir, "deveco");
@@ -65,7 +65,7 @@ test("DevecoCodeRuntimeInstaller 并发探测去重、遵守缓存 TTL 且过滤
   let probeCalls = 0;
   let now = 1_000;
   const cachedInstaller = new DevecoCodeRuntimeInstaller({
-    env: { RCODEX_DEVECO_CODE_COMMAND: scriptPath, PATH: "", HOME: dir },
+    env: { RCODING_DEVECO_CODE_COMMAND: scriptPath, PATH: "", HOME: dir },
     now: () => now,
     probeVersion: async () => {
       probeCalls += 1;

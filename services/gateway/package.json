@@ -1,21 +1,21 @@
 {
-  "name": "@rcodex-lab/gateway",
+  "name": "@rcoding-lab/gateway",
   "version": "1.5.52",
   "license": "AGPL-3.0-only",
   "private": false,
-  "homepage": "https://rcodex.org/",
+  "homepage": "https://github.com/chashaochang/rCoding",
   "repository": {
     "type": "git",
-    "url": "https://github.com/liu-x-x-lab/rcodex.git",
+    "url": "https://github.com/chashaochang/rCoding.git",
     "directory": "services/gateway"
   },
   "bugs": {
-    "url": "https://github.com/liu-x-x-lab/rcodex/issues"
+    "url": "https://github.com/chashaochang/rCoding/issues"
   },
   "type": "module",
-  "description": "Self-hosted rCodex Gateway for connecting Codex sessions, apps, consoles, schedules, and notification channels.",
+  "description": "Self-hosted rCoding Gateway for connecting Codex sessions, apps, consoles, schedules, and notification channels.",
   "bin": {
-    "rcodex-gateway": "./dist/cli.js"
+    "rcoding-gateway": "./dist/cli.js"
   },
   "files": [
     "dist",

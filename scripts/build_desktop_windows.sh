@@ -4,8 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESKTOP_ROOT="$ROOT_DIR/apps/desktop"
 BUILDER_DOCKERFILE="$DESKTOP_ROOT/build/windows/Dockerfile"
-BUILDER_IMAGE="${RCODEX_DESKTOP_BUILDER_IMAGE:-rcodex-desktop-builder:node22-wine11}"
-BUILDER_CACHE="${RCODEX_DESKTOP_BUILDER_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/rcodex-desktop-builder}"
+BUILDER_IMAGE="${RCODING_DESKTOP_BUILDER_IMAGE:-rcoding-desktop-builder:node22-wine11}"
+BUILDER_CACHE="${RCODING_DESKTOP_BUILDER_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/rcoding-desktop-builder}"
 RUN_CHECKS=1
 REBUILD_IMAGE=0
 
@@ -15,8 +15,8 @@ usage() {
   ./scripts/build_desktop_windows.sh [--skip-checks] [--rebuild-image]
 
 环境变量:
-  RCODEX_DESKTOP_BUILDER_IMAGE  专用 Builder 镜像名
-  RCODEX_DESKTOP_BUILDER_CACHE  Electron/electron-builder 用户缓存目录
+  RCODING_DESKTOP_BUILDER_IMAGE  专用 Builder 镜像名
+  RCODING_DESKTOP_BUILDER_CACHE  Electron/electron-builder 用户缓存目录
 EOF
 }
 
@@ -60,10 +60,10 @@ done
 cd "$ROOT_DIR"
 
 version="$(node -p "require('$DESKTOP_ROOT/package.json').version")"
-installer="$DESKTOP_ROOT/dist/rCodex-${version}-windows-x64-setup.exe"
+installer="$DESKTOP_ROOT/dist/rCoding-${version}-windows-x64-setup.exe"
 installer_blockmap="$installer.blockmap"
 update_metadata="$DESKTOP_ROOT/dist/latest.yml"
-unpacked="$DESKTOP_ROOT/dist/win-unpacked/rCodex.exe"
+unpacked="$DESKTOP_ROOT/dist/win-unpacked/rCoding.exe"
 asar="$DESKTOP_ROOT/dist/win-unpacked/resources/app.asar"
 cache_electron="$BUILDER_CACHE/electron"
 cache_builder="$BUILDER_CACHE/electron-builder"
@@ -80,7 +80,7 @@ quarantine_invalid_installer() {
   bytes="$(stat -c '%s' "$installer")"
   if [ "$bytes" -lt 10000000 ]; then
     local quarantine
-    quarantine="$(mktemp "/tmp/rcodex-${version}-invalid-windows-XXXXXX.exe")"
+    quarantine="$(mktemp "/tmp/rcoding-${version}-invalid-windows-XXXXXX.exe")"
     mv "$installer" "$quarantine"
     log "已隔离不完整安装器: $quarantine"
   fi

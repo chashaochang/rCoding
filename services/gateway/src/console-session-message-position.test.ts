@@ -286,7 +286,7 @@ function fakeMarkdownRoot(sources: string[]) {
   const root: any = { children: [] as any[] };
   for (const source of sources) {
     const block: any = {
-      rcodexMarkdownSource: source,
+      rcodingMarkdownSource: source,
       replaceWith(other: any) { root.children[root.children.indexOf(block)] = other; },
     };
     root.children.push(block);
@@ -312,7 +312,7 @@ test("Console 流式重建消息时沿用未变化的 Markdown 块，只替换�
 
 test("Console 阶段原地更新同步助手说明，行替换前复用旧块", () => {
   const reconcile = block("function reconcileSessionMessageRows(", "function reconcileSessionMessageViews(");
-  assert.match(reconcile, /syncSessionStageAssistant\(stage, row\.rcodexMessageView\?\.assistant, view\.assistant, options\)/);
+  assert.match(reconcile, /syncSessionStageAssistant\(stage, row\.rcodingMessageView\?\.assistant, view\.assistant, options\)/);
   assert.match(reconcile, /adoptUnchangedMarkdownBlocks\(row, replacement\);\s*const replacesInsertionPoint/);
   assert.match(reconcile, /sessionMessagePredecessorKey\(view, key\)/);
   const markdown = readFileSync(new URL("./console-assets/console-markdown.js", import.meta.url), "utf8");

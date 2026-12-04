@@ -1,6 +1,6 @@
 # Third-Party Notices / 第三方组件与资产声明
 
-rCodex is licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** (see [LICENSE](LICENSE)). This document summarizes third-party code, fonts, runtime assets, and prebuilt helper binaries included in or referenced by this repository, along with their respective license terms.
+rCoding is licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** (see [LICENSE](LICENSE)). This document summarizes third-party code, fonts, runtime assets, and prebuilt helper binaries included in or referenced by this repository, along with their respective license terms.
 
 ---
 
@@ -47,14 +47,14 @@ rCodex is licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0
 ## 3. Prebuilt Windows Helper Binaries
 
 - **Files**:
-  - `services/gateway/runtime/windows-x64/rcodex-windows-launcher.exe`
-  - `services/gateway/runtime/windows-arm64/rcodex-windows-launcher.exe`
+  - `services/gateway/runtime/windows-x64/rcoding-windows-launcher.exe`
+  - `services/gateway/runtime/windows-arm64/rcoding-windows-launcher.exe`
 - **Corresponding Source Code**: [services/gateway/native/windows-launcher/](services/gateway/native/windows-launcher/) (Go source code, licensed under `AGPL-3.0-only`)
 - **Reproducible Build / 源码复现编译**:
   ```bash
   cd services/gateway/native/windows-launcher
-  GOOS=windows GOARCH=amd64 go build -o ../../runtime/windows-x64/rcodex-windows-launcher.exe .
-  GOOS=windows GOARCH=arm64 go build -o ../../runtime/windows-arm64/rcodex-windows-launcher.exe .
+  GOOS=windows GOARCH=amd64 go build -o ../../runtime/windows-x64/rcoding-windows-launcher.exe .
+  GOOS=windows GOARCH=arm64 go build -o ../../runtime/windows-arm64/rcoding-windows-launcher.exe .
   ```
 
 ---

@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/namespace_management_fixture.dart';
 
 void main() {
-  const channel = MethodChannel('rcodex/widget');
+  const channel = MethodChannel('rcoding/widget');
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

@@ -1,4 +1,4 @@
-export const CONSOLE_SOUND_ENABLED_KEY = "rcodexConsoleSoundEnabled";
+export const CONSOLE_SOUND_ENABLED_KEY = "rcodingConsoleSoundEnabled";
 const MAX_SOUND_EVENT_KEYS = 300;
 // 看板 audio.c 在 48 kHz 下用 200 帧做线性淡入淡出；浏览器按相同时长调度。
 const SOUND_FADE_SECONDS = 200 / 48000;

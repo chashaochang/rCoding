@@ -9,7 +9,7 @@ import {
 } from "../src/config-store.js";
 
 async function withTempStore(callback) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-desktop-config-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-desktop-config-"));
   const filePath = path.join(directory, "desktop-config.json");
   try {
     await callback({ directory, filePath, store: new DesktopConfigStore(filePath) });

@@ -12,7 +12,7 @@ const MINIMUM_REDUCTION_PERCENT = 80;
 const NOW = new Date("2026-08-26T04:00:00.000Z");
 
 const config = {
-  gatewayName: "rCodex",
+  gatewayName: "rCoding",
   gatewayVersion: "benchmark",
   allowedFilesystemRoots: ["/data"],
   codexCommandDisplay: "codex",

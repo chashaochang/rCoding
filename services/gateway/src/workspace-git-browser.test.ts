@@ -12,7 +12,7 @@ function git(cwd: string, ...args: string[]) {
   return execFileSync("git", ["-c", "commit.gpgSign=false", ...args], { cwd, encoding: "utf8", env: workspaceGitEnvironment(), stdio: ["pipe", "pipe", "pipe"] }).trim();
 }
 async function fixture(t: test.TestContext) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-git-browser-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-git-browser-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main"); git(root, "config", "user.name", "Test"); git(root, "config", "user.email", "test@example.invalid");
   await fs.writeFile(path.join(root, "a.txt"), "one\n"); git(root, "add", "."); git(root, "commit", "-m", "first");

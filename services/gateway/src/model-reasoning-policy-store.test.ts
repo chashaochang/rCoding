@@ -12,7 +12,7 @@ const builtin = (): ModelReasoningPolicyDocument => ({ schemaVersion: 1,
   models: [{ protocol: "codex", model: "known", efforts: ["high"], defaultEffort: "high" },
     { protocol: "claude-code", model: "removed", efforts: ["low"] }] });
 function file(t: test.TestContext) {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-reasoning-store-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-reasoning-store-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return path.join(dir, "model-reasoning-policy.json");
 }

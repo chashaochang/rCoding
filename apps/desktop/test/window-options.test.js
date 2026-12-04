@@ -19,7 +19,7 @@ test("Console 宿主窗口只加载受限本地标题栏", () => {
   const options = buildConsoleWindowOptions({
     platform: "win32",
     bounds: { x: 10, y: 20, width: 1440, height: 900 },
-    iconPath: "/tmp/rcodex.ico",
+    iconPath: "/tmp/rcoding.ico",
     titlebarPreloadPath: "/tmp/titlebar-preload.cjs",
   });
 
@@ -30,7 +30,7 @@ test("Console 宿主窗口只加载受限本地标题栏", () => {
     webSecurity: true,
     preload: "/tmp/titlebar-preload.cjs",
   });
-  assert.equal(options.title, "rCodex");
+  assert.equal(options.title, "rCoding");
   assert.equal(options.titleBarStyle, "hidden");
   assert.equal(options.autoHideMenuBar, true);
   assert.equal(options.titleBarOverlay.height, TITLEBAR_HEIGHT);
@@ -43,14 +43,14 @@ test("macOS Console 保留原生窗口按钮并移除 Windows overlay", () => {
   const options = buildConsoleWindowOptions({
     platform: "darwin",
     bounds: { x: 10, y: 20, width: 1440, height: 900 },
-    iconPath: "/tmp/rcodex.png",
+    iconPath: "/tmp/rcoding.png",
     titlebarPreloadPath: "/tmp/titlebar-preload.cjs",
   });
 
   assert.equal(options.titleBarStyle, "hiddenInset");
   assert.deepEqual(options.trafficLightPosition, { x: 12, y: 12 });
   assert.equal("titleBarOverlay" in options, false);
-  assert.equal(options.icon, "/tmp/rcodex.png");
+  assert.equal(options.icon, "/tmp/rcoding.png");
 });
 
 test("远程 Console WebContentsView 使用显式分区且只注入固定主题 preload", () => {

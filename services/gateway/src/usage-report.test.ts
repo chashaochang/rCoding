@@ -13,7 +13,7 @@ const GiB = 1024 ** 3;
 const APP_ID = `ai-${"a".repeat(32)}`;
 
 async function withTempDir<T>(run: (directory: string) => Promise<T>): Promise<T> {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-usage-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-usage-"));
   try {
     return await run(directory);
   } finally {

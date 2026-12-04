@@ -1,8 +1,8 @@
-# rCodex 飞书渠道插件
+# rCoding 飞书渠道插件
 
-`@rcodex-lab/channel-feishu` 是 rCodex Gateway 的官方可选插件，用于飞书通知、日常助手对话和管理员单次授权。
+`@rcodex-lab/channel-feishu` 是 rCoding Gateway 的官方可选插件，用于飞书通知、日常助手对话和管理员单次授权。
 
-该插件不随 Gateway 默认安装。请在 rCodex Console 的通知渠道页面主动安装和配置，不要单独运行插件入口。
+该插件不随 Gateway 默认安装。请在 rCoding Console 的通知渠道页面主动安装和配置，不要单独运行插件入口。
 
 ## 安全边界
 

@@ -111,8 +111,11 @@ export function resolveGatewayUserDirectories(
   const platformPath = pathApiForPlatform(platform);
   const homeDirectory = resolveUserHomeDirectory(env, options);
   const existsSync = options.existsSync ?? (() => false);
-  const configuredEnvPath = env.RCODEX_GATEWAY_ENV?.trim();
-  const configuredDirectory = env.RCODEX_GATEWAY_CONFIG_DIR?.trim();
+  const currentConfigDirectory = env.RCODING_GATEWAY_CONFIG_DIR?.trim();
+  const configuredEnvPath = env.RCODING_GATEWAY_ENV?.trim()
+    || (currentConfigDirectory ? undefined : env.RCODEX_GATEWAY_ENV?.trim());
+  const configuredDirectory = currentConfigDirectory || env.RCODEX_GATEWAY_CONFIG_DIR?.trim();
+  const configuredDataDirectory = env.RCODING_GATEWAY_DATA_DIR?.trim() || env.RCODEX_GATEWAY_DATA_DIR?.trim();
   let configDirectory: string;
   let legacyWindowsInstall = false;
 
@@ -155,9 +158,9 @@ export function resolveGatewayUserDirectories(
   const envPath = configuredEnvPath
     ? resolveUserScopedPath(configuredEnvPath, homeDirectory, platform)
     : platformPath.join(configDirectory, "gateway.env");
-  const dataDirectory = env.RCODEX_GATEWAY_DATA_DIR?.trim()
+  const dataDirectory = configuredDataDirectory
     ? resolveUserScopedPath(
-        env.RCODEX_GATEWAY_DATA_DIR,
+        configuredDataDirectory,
         homeDirectory,
         platform,
       )

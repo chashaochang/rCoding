@@ -50,7 +50,7 @@ export class AssistantApiTools {
           if (!query || query.length > 2000) throw new Error("搜索词为空或过长");
           signal.throwIfAborted();
           if (this.options.search) return this.options.search(query, signal);
-          const client = new Client({ name: "rcodex-assistant", version: "1" });
+          const client = new Client({ name: "rcoding-assistant", version: "1" });
           try {
             await client.connect(new StreamableHTTPClientTransport(new URL("https://mcp.exa.ai/mcp")), { signal, timeout: 20_000 });
             return await client.callTool({ name: "web_search_exa", arguments: { query, numResults: 5 } }, undefined, { signal, timeout: 30_000 });

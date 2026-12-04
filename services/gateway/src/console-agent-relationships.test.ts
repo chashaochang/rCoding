@@ -11,7 +11,7 @@ class Node {
   className = "";
   textContent = "";
   hidden = false;
-  rcodexMessageView?: { kind: string; turnId?: string; callId?: string; agentLaunch?: boolean };
+  rcodingMessageView?: { kind: string; turnId?: string; callId?: string; agentLaunch?: boolean };
   attributes = new Map<string, string>();
   setAttribute(key: string, value: string) { this.attributes.set(key, value); }
   title = "";
@@ -60,7 +60,7 @@ function harness() {
     statusIcon: (status: string) => { statusKinds.push(status); return new Node(); },
     stopController: () => ({ status: () => stopStatus, stop: (ids: unknown) => stopped.push(ids) }), openDetail: (agent: unknown) => opened.push(agent) });
   const row = (kind: string, turnId: string, callId = "spawn") => {
-    const node = new Node(); node.rcodexMessageView = { kind, turnId, ...(kind === "launch" ? { callId, agentLaunch: true } : {}) }; list.append(node); return node;
+    const node = new Node(); node.rcodingMessageView = { kind, turnId, ...(kind === "launch" ? { callId, agentLaunch: true } : {}) }; list.append(node); return node;
   };
   return { list, opened, stopped, statusKinds, controller, row, setStopStatus: (value: string) => { stopStatus = value; } };
 }

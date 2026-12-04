@@ -1,20 +1,21 @@
 <p align="center">
-  <img src="docs/assets/rcodex-logo-mark.svg" width="80" alt="rCodex 标志" />
+  <img src="docs/assets/rcoding-logo-mark.svg" width="80" alt="rCoding 标志" />
 </p>
 
-# rCodex
+# rCoding
 
 **在手机、桌面和浏览器中，继续同一项 AI 编程任务。**
 
 **简体中文** · [English](README.en.md)
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
-[![CI](https://github.com/liu-x-x-lab/rcodex/actions/workflows/ci.yml/badge.svg)](https://github.com/liu-x-x-lab/rcodex/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@rcodex-lab/gateway?label=%40rcodex-lab%2Fgateway)](https://www.npmjs.com/package/@rcodex-lab/gateway)
+[![CI](https://github.com/chashaochang/rCoding/actions/workflows/ci.yml/badge.svg)](https://github.com/chashaochang/rCoding/actions/workflows/ci.yml)
 
-[官网](https://rcodex.org/) · [快速开始](#快速开始) · [下载客户端](#下载客户端) · [更新说明](https://dl.rcodex.org/rcodex/releases/latest.html)
+[上游官网](https://rcodex.org/) · [快速开始](#快速开始) · [下载客户端](#下载客户端) · [上游更新说明](https://dl.rcodex.org/rcodex/releases/latest.html)
 
-rCodex 是一个自托管的 AI 开发控制台。把 Gateway 安装在你的电脑或服务器上，就能从其他设备发起任务、查看执行过程、处理审批，并继续已有会话。
+rCoding 基于 [rCodex](https://github.com/liu-x-x-lab/rcodex) 定制。当前版本从本仓库构建，`@rcoding-lab/*` 为定制包名。下方下载链接与在线安装脚本由上游提供，对应上游发行版。
+
+rCoding 是一个自托管的 AI 开发控制台。把 Gateway 安装在你的电脑或服务器上，就能从其他设备发起任务、查看执行过程、处理审批，并继续已有会话。
 
 默认情况下，任务在 Gateway 所在的机器上执行，使用那里的项目目录和工具链；接入远端运行服务时，使用对应服务的执行环境。客户端负责查看和操作，模型请求由你配置的 Provider 处理。
 
@@ -47,11 +48,16 @@ rCodex 是一个自托管的 AI 开发控制台。把 Gateway 安装在你的电
 准备一台 Windows、macOS 或 Linux 电脑，安装 **Node.js 22 或更高版本**及 npm，然后以日常使用的系统用户执行：
 
 ```bash
-npm install -g @rcodex-lab/gateway
-rcodex-gateway setup
-rcodex-gateway service install
-rcodex-gateway service start
-rcodex-gateway service status
+git clone https://github.com/chashaochang/rCoding.git
+cd rCoding/services/gateway
+npm ci
+npm run build
+npm pack
+npm install -g ./rcoding-lab-gateway-*.tgz
+rcoding-gateway setup
+rcoding-gateway service install
+rcoding-gateway service start
+rcoding-gateway service status
 ```
 
 Gateway 随 npm 包安装 Codex 运行时，无需额外全局安装 Codex CLI。执行模型任务仍需有效的账号登录态或 Provider 凭据。使用已发布的客户端不需要 Flutter、Android SDK 或源码构建环境。
@@ -75,7 +81,7 @@ http://localhost:8787/console
 | Windows | `%LOCALAPPDATA%\rCodex\Gateway\gateway.env` |
 | macOS / Linux | `~/.rcodex/gateway/gateway.env` |
 
-已有安装可能沿用原目录，以 `setup` 或 `rcodex-gateway config` 显示的路径为准。
+配置路径沿用上游命名，以兼容已有安装。实际路径可用 `rcoding-gateway config` 查看。
 
 ### 3. 配置模型并创建会话
 
@@ -86,6 +92,8 @@ http://localhost:8787/console
 从手机或另一台电脑连接时，使用可访问的 Gateway IP 或域名，例如 `https://gateway.example.com`。`localhost` 只指当前设备。项目编译、测试所需的依赖和工具链应安装在 Gateway 主机上。
 
 ## 下载客户端
+
+桌面及移动端的定制版构建命令见下方「开发」。这里列出上游安装包。
 
 | 平台 | 入口 | 说明 |
 | --- | --- | --- |
@@ -115,7 +123,7 @@ Provider 在 Console 中集中管理。模型是否可用、是否支持某个�
 
 ```mermaid
 flowchart LR
-  Mobile["Android / iOS App"] --> Gateway["rCodex Gateway"]
+  Mobile["Android / iOS App"] --> Gateway["rCoding Gateway"]
   Desktop["Windows / macOS Desktop"] --> Gateway
   Web["浏览器 Console"] --> Gateway
   Gateway --> Runtime["Agent 运行时"]
@@ -135,22 +143,23 @@ Gateway 负责认证、会话状态、历史记录、审批和实时消息。客
 
 ## 升级与日常管理
 
-已安装后台服务时，在任务空闲后执行：
+在任务空闲后，从本仓库的新版本重新构建并安装 Gateway，再刷新后台服务：
 
 ```bash
-rcodex-gateway service update
-rcodex-gateway service status
+rcoding-gateway service install
+rcoding-gateway service restart
+rcoding-gateway service status
 ```
 
-升级命令会更新 Gateway、刷新服务定义并重启服务，保留现有配置与会话数据。
+升级会保留现有配置与会话数据。
 
 | 命令 | 用途 |
 | --- | --- |
-| `rcodex-gateway config` | 查看生效配置与来源，凭据会隐藏 |
-| `rcodex-gateway service restart` | 修改配置后重启后台服务 |
-| `rcodex-gateway service stop` | 停止后台服务 |
-| `rcodex-gateway --version` | 查看已安装的 Gateway 版本 |
-| `rcodex-gateway start` | 在前台运行，关闭终端后停止 |
+| `rcoding-gateway config` | 查看生效配置与来源，凭据会隐藏 |
+| `rcoding-gateway service restart` | 修改配置后重启后台服务 |
+| `rcoding-gateway service stop` | 停止后台服务 |
+| `rcoding-gateway --version` | 查看已安装的 Gateway 版本 |
+| `rcoding-gateway start` | 在前台运行，关闭终端后停止 |
 
 App 下载使用上方固定入口。[App 更新说明](https://dl.rcodex.org/rcodex/releases/latest.html)与[Gateway 升级说明](https://dl.rcodex.org/rcodex/deploy.html)随发布更新。
 

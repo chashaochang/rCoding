@@ -13,7 +13,7 @@ import { CodexSessionImportService } from "../src/codex-session-import.js";
 import { loadGatewayConfig } from "../src/config.js";
 import { CodexProviderRuntimeConfig, isolatedCodexEnvironment, type CodexRuntimeProvider } from "../src/codex-provider-runtime-config.js";
 
-const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-isolation-smoke-"));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-isolation-smoke-"));
 let inferenceRequests = 0;
 const endpoint = http.createServer((req, res) => {
   if (req.url?.includes("responses") || req.url?.includes("completions")) inferenceRequests++;
@@ -82,7 +82,7 @@ try {
   assert.equal(officialAccount.account?.type, "apiKey");
   assert.equal(compatibleAccount.account, null);
   await assert.rejects(fs.stat(path.join(configs.homePath(compatible.id), "auth.json")), { code: "ENOENT" });
-  const catalog = JSON.parse(await fs.readFile(path.join(configs.homePath(compatible.id), "rcodex-model-catalog.json"), "utf8"));
+  const catalog = JSON.parse(await fs.readFile(path.join(configs.homePath(compatible.id), "rcoding-model-catalog.json"), "utf8"));
   assert.deepEqual(catalog.models.map((model: { slug: string }) => model.slug), ["private-smoke-model"]);
   const read = await router.request<{ thread: { id: string } }>("thread/read", { threadId: archiveId, includeTurns: false });
   assert.equal(read.thread.id, archiveId);

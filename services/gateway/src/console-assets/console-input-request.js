@@ -65,7 +65,7 @@ export function createInputRequestController({ documentRef = globalThis.document
   storage = globalThis.sessionStorage, submit, getSession, t = (value) => value }) {
   const cards = new Map();
   const drafts = new Map();
-  const storageKey = "rcodex-question-drafts";
+  const storageKey = "rcoding-question-drafts";
   let persistTimer;
   try {
     const saved = JSON.parse(storage?.getItem(storageKey) || "[]");

@@ -1,4 +1,4 @@
-const SESSION_PRIMARY_COLLAPSED_KEY = "rcodexConsoleCollapsedSessionPrimarySections";
+const SESSION_PRIMARY_COLLAPSED_KEY = "rcodingConsoleCollapsedSessionPrimarySections";
 const SESSION_PRIMARY_KINDS = new Set(["conversation", "development"]);
 
 function normalizedPrimaryKinds(value) {

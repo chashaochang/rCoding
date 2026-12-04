@@ -5,7 +5,7 @@ import 'package:remote_vibecoding_mobile/services/android_session_overlay_servic
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('rcodex/session_overlay');
+  const channel = MethodChannel('rcoding/session_overlay');
 
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

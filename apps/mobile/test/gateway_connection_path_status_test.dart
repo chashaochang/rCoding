@@ -186,7 +186,7 @@ void main() {
       find.text('https://relay.rcodex.org/gw-1234567890abcdef'),
       findsOneWidget,
     );
-    expect(find.text('当前通过 rCodex 中继服务器连接 Gateway。'), findsOneWidget);
+    expect(find.text('当前通过 rCoding 中继服务器连接 Gateway。'), findsOneWidget);
 
     await tester.tap(find.text('连接诊断'));
     await tester.pumpAndSettle();

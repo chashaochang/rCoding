@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCHEDULE_MCP_TOOL_NAMES } from "./schedule-mcp-server.js";
 
-export const RCODEX_SCHEDULE_MCP_SERVER_NAME = "rcodex_schedule";
+export const RCODING_SCHEDULE_MCP_SERVER_NAME = "rcoding_schedule";
 const DEFAULT_TOKEN_TTL_MS = 24 * 60 * 60 * 1_000;
 const DEFAULT_MAX_TOKEN_ENTRIES = 2_000;
 
@@ -151,7 +151,7 @@ export class ScheduleToolPolicy {
         ...baseConfig,
         mcp_servers: {
           ...asRecord(baseConfig.mcp_servers),
-          [RCODEX_SCHEDULE_MCP_SERVER_NAME]: {
+          [RCODING_SCHEDULE_MCP_SERVER_NAME]: {
             enabled: false,
             ...transport,
           },
@@ -163,16 +163,16 @@ export class ScheduleToolPolicy {
       ...baseConfig,
       mcp_servers: {
         ...asRecord(baseConfig.mcp_servers),
-        [RCODEX_SCHEDULE_MCP_SERVER_NAME]: {
+        [RCODING_SCHEDULE_MCP_SERVER_NAME]: {
           enabled: true,
           ...transport,
           enabled_tools: SCHEDULE_MCP_TOOL_NAMES,
           default_tools_approval_mode: "approve",
           supports_parallel_tool_calls: false,
           env: {
-            RCODEX_SCHEDULE_INTERNAL_URL: this.options.internalUrl,
-            RCODEX_SCHEDULE_INTERNAL_TOKEN: token,
-            RCODEX_SCHEDULE_SESSION_ID: sourceSessionId,
+            RCODING_SCHEDULE_INTERNAL_URL: this.options.internalUrl,
+            RCODING_SCHEDULE_INTERNAL_TOKEN: token,
+            RCODING_SCHEDULE_SESSION_ID: sourceSessionId,
           },
         },
       },

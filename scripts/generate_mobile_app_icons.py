@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ICON = ROOT / "apps/website/assets/rcodex-logo.png"
+SOURCE_ICON = ROOT / "apps/website/assets/rcoding-logo.png"
 ANDROID_RES = ROOT / "apps/mobile/android/app/src/main/res"
 IOS_ICON_DIR = ROOT / "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset"
 OUTER_BG = (238, 243, 249, 255)

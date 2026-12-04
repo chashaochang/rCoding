@@ -24,7 +24,7 @@ export type ScheduleMcpOperation =
 
 const scheduleInputSchema = {
   type: "object" as const,
-  description: "完整的 rCodex 定时任务定义。省略可选限制字段时由 Gateway 使用安全默认值。",
+  description: "完整的 rCoding 定时任务定义。省略可选限制字段时由 Gateway 使用安全默认值。",
   properties: {
     name: {
       type: "string" as const,
@@ -350,15 +350,15 @@ export function loadScheduleMcpEnvironment(
 ): ScheduleMcpEnvironment {
   return {
     internalUrl: parseLoopbackUrl(requiredEnvironmentValue(
-      env.RCODEX_SCHEDULE_INTERNAL_URL,
+      env.RCODING_SCHEDULE_INTERNAL_URL,
       "schedule_mcp_url_required",
     )),
     token: requiredEnvironmentValue(
-      env.RCODEX_SCHEDULE_INTERNAL_TOKEN,
+      env.RCODING_SCHEDULE_INTERNAL_TOKEN,
       "schedule_mcp_token_required",
     ),
     sourceSessionId: requiredEnvironmentValue(
-      env.RCODEX_SCHEDULE_SESSION_ID,
+      env.RCODING_SCHEDULE_SESSION_ID,
       "schedule_mcp_session_required",
     ),
   };
@@ -406,7 +406,7 @@ function isScheduleMcpOperation(value: string): value is ScheduleMcpOperation {
 
 export function createScheduleMcpServer(client: ScheduleInternalClient): Server {
   const server = new Server(
-    { name: "rcodex-schedule", version: "1.0.0" },
+    { name: "rcoding-schedule", version: "1.0.0" },
     { capabilities: { tools: {} } },
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({

@@ -2894,7 +2894,7 @@ void main() {
   });
 
   testWidgets('服务器确认无待处理后撤销当前会话授权通知', (tester) async {
-    const soundCueChannel = MethodChannel('rcodex/sound_cue');
+    const soundCueChannel = MethodChannel('rcoding/sound_cue');
     final calls = <MethodCall>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(soundCueChannel, (call) async {

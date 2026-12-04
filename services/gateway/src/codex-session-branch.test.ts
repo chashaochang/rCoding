@@ -155,7 +155,7 @@ test("用户首次续问只在分支原生线程启动，模型强度和 Fast �
 });
 
 test("助手分支保留独立附件和原生权限，删除源目录后可继续", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-branch-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-branch-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const runtime = new AssistantSessionRuntime(root);
   const sourceDir = await runtime.ensureAttachmentDirectory("source");
@@ -172,7 +172,7 @@ test("助手分支保留独立附件和原生权限，删除源目录后可继�
   assert.equal(branch.workspacePath, "");
   const fork = f.calls[0]!.input as CodexThreadOptions;
   assert.equal(fork.cwd, runtime.workspacePath(branch.id));
-  assert.equal(fork.permissions, "rcodex-assistant-web");
+  assert.equal(fork.permissions, "rcoding-assistant-web");
   assert.deepEqual(fork.environments, []);
   const copiedInput = f.history.listRecentEntries(branch.id, 100).find((entry) => entry.message.type === "session-user-input")!;
   const copiedPath = (copiedInput.message.payload as { attachments: Array<{ absolutePath: string }> }).attachments[0]!.absolutePath;

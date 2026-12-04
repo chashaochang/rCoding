@@ -6,7 +6,7 @@ import { MIN_WINDOW_WIDTH } from "./window-state.js";
 const TITLEBAR_HTML_PATH = fileURLToPath(new URL("./titlebar/index.html", import.meta.url));
 const TITLEBAR_PRELOAD_PATH = fileURLToPath(new URL("./titlebar-preload.cjs", import.meta.url));
 const CONSOLE_THEME_PRELOAD_PATH = fileURLToPath(new URL("./console-theme-preload.cjs", import.meta.url));
-const ICON_PATH = fileURLToPath(new URL("../assets/rcodex.ico", import.meta.url));
+const ICON_PATH = fileURLToPath(new URL("../assets/rcoding.ico", import.meta.url));
 
 export const TITLEBAR_HEIGHT = 40;
 
@@ -22,7 +22,7 @@ export function buildConsoleWindowOptions(options = {}) {
   const bounds = options.bounds || {};
   const platform = options.platform || process.platform;
   const windowOptions = {
-    title: "rCodex",
+    title: "rCoding",
     x: bounds.x,
     y: bounds.y,
     width: bounds.width || 1440,

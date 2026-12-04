@@ -1,6 +1,6 @@
-# rCodex 协作者研发约定（Development Guidelines）
+# rCoding 协作者研发约定（Development Guidelines）
 
-本文档面向 rCodex 的开源协作者与 AI 编程助手，统一约定各端架构红线、代码规范、性能边界与本地校验要求。
+本文档面向 rCoding 的开源协作者与 AI 编程助手，统一约定各端架构红线、代码规范、性能边界与本地校验要求。
 
 > 参与协作前，请一并阅读 [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md) 与开源协议 [LICENSE](LICENSE)（`AGPL-3.0-only`）。
 
@@ -44,7 +44,7 @@
 
 ### 4.1 Gateway & Web Console (`services/gateway`)
 
-- **运行环境与分发格式**：基于 Node.js `>= 22.13.0` 与 TypeScript ESM；`@rcodex-lab/gateway` npm 包仅允许分发 `dist/`、`package.json`、`README.md`、`LICENSE`，**严禁**包含 `src/`、`*.ts`、测试文件、`.env` 或 `.git`。
+- **运行环境与分发格式**：基于 Node.js `>= 22.13.0` 与 TypeScript ESM；`@rcoding-lab/gateway` npm 包仅允许分发 `dist/`、`package.json`、`README.md`、`LICENSE`，**严禁**包含 `src/`、`*.ts`、测试文件、`.env` 或 `.git`。
 - **Console 静态资源本地化**：Web Console 必须离线自洽，**禁止**回源加载外部 CDN 字体、样式或脚本。
 - **动效与动画协议边界**：Console 动效仅使用原生 Web Animations API，且只动画化合成层属性（`transform`、`opacity`），禁止动画化 `width`/`height`/`top`/`left` 等触发布局重排的属性；遵守 `prefers-reduced-motion: reduce`。禁止引入非自由或与 `AGPL-3.0-only` 冲突的前端库。
 - **目录与认证边界**：通过 `GATEWAY_ALLOWED_PATHS` 严格限制工作区访问，不绕过认证或暴露内部调试接口到未授权路由。

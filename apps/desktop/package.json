@@ -1,19 +1,19 @@
 {
-  "name": "@rcodex-lab/desktop",
+  "name": "@rcoding-lab/desktop",
   "version": "0.3.7",
   "license": "AGPL-3.0-only",
   "private": true,
-  "homepage": "https://rcodex.org/",
+  "homepage": "https://github.com/chashaochang/rCoding",
   "repository": {
     "type": "git",
-    "url": "https://github.com/liu-x-x-lab/rcodex.git",
+    "url": "https://github.com/chashaochang/rCoding.git",
     "directory": "apps/desktop"
   },
   "bugs": {
-    "url": "https://github.com/liu-x-x-lab/rcodex/issues"
+    "url": "https://github.com/chashaochang/rCoding/issues"
   },
   "type": "module",
-  "description": "rCodex desktop client for connecting to an existing Gateway Console.",
+  "description": "rCoding desktop client for connecting to an existing Gateway Console.",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
@@ -41,7 +41,7 @@
   },
   "build": {
     "appId": "org.rcodex.desktop",
-    "productName": "rCodex",
+    "productName": "rCoding",
     "asar": true,
     "directories": {
       "output": "dist"
@@ -53,12 +53,12 @@
     ],
     "publish": {
       "provider": "generic",
-      "url": "https://dl.rcodex.org/rcodex/desktop/",
+      "url": "https://github.com/chashaochang/rCoding/releases/latest/download/",
       "channel": "latest"
     },
     "win": {
-      "icon": "assets/rcodex.png",
-      "artifactName": "rCodex-${version}-windows-${arch}-setup.${ext}",
+      "icon": "assets/rcoding.png",
+      "artifactName": "rCoding-${version}-windows-${arch}-setup.${ext}",
       "target": [
         {
           "target": "nsis",
@@ -69,9 +69,9 @@
       ]
     },
     "mac": {
-      "icon": "assets/rcodex-macos.png",
+      "icon": "assets/rcoding-macos.png",
       "category": "public.app-category.developer-tools",
-      "artifactName": "rCodex-${version}-macos-${arch}.${ext}",
+      "artifactName": "rCoding-${version}-macos-${arch}.${ext}",
       "hardenedRuntime": true,
       "notarize": false,
       "target": [
@@ -96,7 +96,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "rCodex"
+      "shortcutName": "rCoding"
     }
   },
   "dependencies": {

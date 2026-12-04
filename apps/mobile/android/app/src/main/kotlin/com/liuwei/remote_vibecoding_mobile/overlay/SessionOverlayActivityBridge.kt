@@ -132,7 +132,7 @@ internal class SessionOverlayActivityBridge(
         val running = enabled && BackgroundGuardService.isServiceRunning()
         val message = when {
             !supported -> "当前 Android 版本不支持系统会话悬浮。"
-            permissionPending -> "请在系统设置中允许 rCodex 显示悬浮窗。"
+            permissionPending -> "请在系统设置中允许 rCoding 显示悬浮窗。"
             !permissionGranted -> "开启后可在其他应用上快速切换近期会话。"
             enabled && running -> "系统会话悬浮已开启。"
             enabled -> "系统会话悬浮已开启，离开 App 后显示。"
@@ -180,6 +180,6 @@ internal class SessionOverlayActivityBridge(
     }
 
     private companion object {
-        const val CHANNEL_NAME = "rcodex/session_overlay"
+        const val CHANNEL_NAME = "rcoding/session_overlay"
     }
 }

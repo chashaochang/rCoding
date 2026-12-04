@@ -21,7 +21,7 @@ class WidgetSummaryJsonParserTest {
         }
         val summary = WidgetSummaryJsonParser.parse(
             JSONObject()
-                .put("gatewayName", "rCodex")
+                .put("gatewayName", "rCoding")
                 .put("timestamp", "2026-07-28T12:00:00Z")
                 .put("counts", JSONObject())
                 .put("overlaySessions", sessions)
@@ -38,7 +38,7 @@ class WidgetSummaryJsonParserTest {
             JSONObject(
                 """
                 {
-                  "gatewayName":"rCodex",
+                  "gatewayName":"rCoding",
                   "timestamp":"2026-07-28T12:00:00Z",
                   "counts":{},
                   "overlaySessions":[
@@ -70,7 +70,7 @@ class WidgetSummaryJsonParserTest {
             JSONObject(
                 """
                 {
-                  "gatewayName":"rCodex",
+                  "gatewayName":"rCoding",
                   "timestamp":"2026-07-28T12:00:00Z",
                   "counts":{},
                   "primarySession":{

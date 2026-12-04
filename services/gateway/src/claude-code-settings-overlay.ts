@@ -29,7 +29,7 @@ export async function createClaudeSettingsOverlay(
   const settings = buildClaudeCodeFlagSettings(runtime);
   if (!settings) return { options, dispose: async () => {} };
 
-  const directory = await mkdtemp(path.join(os.tmpdir(), "rcodex-claude-settings-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "rcoding-claude-settings-"));
   const settingsPath = path.join(directory, "settings.json");
   let disposal: Promise<void> | undefined;
   const dispose = () => disposal ??= rm(directory, { recursive: true, force: true }).catch((error: NodeJS.ErrnoException) => {

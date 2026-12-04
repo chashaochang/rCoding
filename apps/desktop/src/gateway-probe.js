@@ -13,7 +13,7 @@ const ERROR_MESSAGES = {
   certificate_error: "Gateway 的 HTTPS 证书无效，请检查证书配置。",
   connection_refused: "无法连接 Gateway，请确认服务已经启动。",
   dns_error: "无法解析 Gateway 地址，请检查域名或网络。",
-  invalid_gateway: "目标地址不是可用的 rCodex Gateway。",
+  invalid_gateway: "目标地址不是可用的 rCoding Gateway。",
   network_error: "连接 Gateway 失败，请检查网络后重试。",
   timeout: "连接 Gateway 超时，请检查地址和网络。",
 };

@@ -95,7 +95,7 @@ export function renderSessionTurnFiles({
   if (!document || view.totalCount <= 0) return null;
 
   const section = element(document, "section", "session-turn-files");
-  section.rcodexTurnFileRenderSignature = turnFileListRenderSignature(summary, expanded);
+  section.rcodingTurnFileRenderSignature = turnFileListRenderSignature(summary, expanded);
   const heading = element(document, "div", "session-turn-files-heading");
   const mark = element(document, "span", "session-turn-files-mark");
   mark.setAttribute("aria-hidden", "true");

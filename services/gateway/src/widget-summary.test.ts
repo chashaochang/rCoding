@@ -202,7 +202,7 @@ test("widget summary 优先展示待授权会话，并统计待处理数量", ()
   });
 
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.1.28",
     now: new Date("2026-05-22T02:00:00.000Z"),
     sessions: [running, waiting],
@@ -232,7 +232,7 @@ test("widget summary 会把 token usage 聚合为最近 12 小时趋势", () => 
   });
 
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.1.28",
     now: new Date("2026-05-22T03:00:00.000Z"),
     sessions: [active],
@@ -263,7 +263,7 @@ test("widget summary 活动摘要优先展示最新流式回复和命令状态",
   });
 
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.2.17",
     now: new Date("2026-05-22T03:00:00.000Z"),
     sessions: [active],
@@ -289,7 +289,7 @@ test("widget summary 流式事件缺少 chunk 时仍能读取 delta 摘要", () 
   });
 
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.2.17",
     now: new Date("2026-05-22T03:00:00.000Z"),
     sessions: [active],
@@ -312,7 +312,7 @@ test("widget summary 当前会话本轮用量使用原始 token 而不是扣缓�
   });
 
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.1.49",
     now: new Date("2026-05-22T03:00:00.000Z"),
     sessions: [active],
@@ -345,7 +345,7 @@ test("widget summary 优先使用 usage ledger 作为小组件全局累计", () 
   });
 
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.1.31",
     now: new Date("2026-05-22T03:00:00.000Z"),
     sessions: [active],
@@ -380,7 +380,7 @@ test("widget summary 标题优先展示最近需求文案", () => {
   });
 
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.1.41",
     now: new Date("2026-05-22T03:00:00.000Z"),
     sessions: [active],
@@ -408,7 +408,7 @@ test("widget summary 只读取主会话最近动态，不扫描所有会话历�
   const calls: string[] = [];
 
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.2.40",
     now: new Date("2026-05-22T03:00:00.000Z"),
     sessions: [completed, waiting],
@@ -437,7 +437,7 @@ test("widget summary 只读取主会话最近动态，不扫描所有会话历�
 
 test("widget summary 返回看板时钟和天气字段", () => {
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.3.9",
     now: new Date("2026-06-24T01:30:00.000Z"),
     sessions: [],
@@ -470,7 +470,7 @@ test("widget summary 返回看板时钟和天气字段", () => {
 test("widget summary 返回最多十二个活跃和两小时内近期会话", () => {
   const now = new Date("2026-07-28T12:00:00.000Z");
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.4.22",
     now,
     sessions: [
@@ -500,7 +500,7 @@ test("widget summary 返回最多十二个活跃和两小时内近期会话", ()
 
 test("widget summary 只为完成和失败会话生成单调结果标识", () => {
   const summary = buildWidgetSummary({
-    gatewayName: "rCodex",
+    gatewayName: "rCoding",
     gatewayVersion: "1.4.22",
     now: new Date("2026-07-28T12:00:00.000Z"),
     sessions: [

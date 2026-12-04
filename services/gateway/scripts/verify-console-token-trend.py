@@ -66,7 +66,7 @@ async def main():
             await expect(chart.locator('.trend-bar')).to_have_count(7)
             await chart.scroll_into_view_if_needed()
             await expect(chart.locator('.trend-point-detail')).to_contain_text('14,000')
-            for width, theme, mode in [(1440, 'professional', 'light'), (390, 'professional', 'dark'), (320, 'rcodex', 'light')]:
+            for width, theme, mode in [(1440, 'professional', 'light'), (390, 'professional', 'dark'), (320, 'rcoding', 'light')]:
                 await page.set_viewport_size({'width': width, 'height': 950})
                 await page.evaluate('([theme,mode]) => {document.documentElement.dataset.theme=theme;document.documentElement.dataset.themeMode=mode}', [theme, mode])
                 await page.wait_for_timeout(150)

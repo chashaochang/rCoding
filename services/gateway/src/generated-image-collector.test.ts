@@ -6,8 +6,8 @@ import test from "node:test";
 import { FileSystemGeneratedImageCollector } from "./generated-image-collector.js";
 
 test("collectNewImages 会复制本轮新增图片并返回工作区相对路径", async () => {
-  const generatedRoot = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-generated-root-"));
-  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-generated-workspace-"));
+  const generatedRoot = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-generated-root-"));
+  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-generated-workspace-"));
   const oldDirectory = path.join(generatedRoot, "old");
   const newDirectory = path.join(generatedRoot, "new");
   await fs.mkdir(oldDirectory);
@@ -33,8 +33,8 @@ test("collectNewImages 会复制本轮新增图片并返回工作区相对路径
 });
 
 test("collectNewImages 不会重复返回 baseline 里已有的图片", async () => {
-  const generatedRoot = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-generated-root-"));
-  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-generated-workspace-"));
+  const generatedRoot = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-generated-root-"));
+  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-generated-workspace-"));
   await fs.writeFile(path.join(generatedRoot, "before.png"), Buffer.from([1, 2, 3]));
 
   const collector = new FileSystemGeneratedImageCollector(generatedRoot);

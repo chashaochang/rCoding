@@ -10,7 +10,7 @@ import { resolveSessionImageFile } from "./session-image.js";
 import { workspaceGitEnvironment } from "./workspace-git-command.js";
 
 async function fixture(t: test.TestContext) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-file-worktree-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-file-worktree-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const main = path.join(root, "main");
   const worktree = path.join(root, "review 空格");

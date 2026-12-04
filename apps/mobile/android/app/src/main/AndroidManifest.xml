@@ -50,7 +50,7 @@
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/rcodex_file_paths" />
+                android:resource="@xml/rcoding_file_paths" />
         </provider>
         <receiver
             android:name=".widget.RcodexWidgetProvider"
@@ -60,7 +60,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/rcodex_widget_info" />
+                android:resource="@xml/rcoding_widget_info" />
         </receiver>
         <receiver
             android:name=".background.BackgroundGuardRestartReceiver"

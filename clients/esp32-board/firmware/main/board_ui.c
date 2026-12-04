@@ -618,7 +618,7 @@ static void show_config_confirmation_locked(config_action_t action)
     } else {
         lv_label_set_text(s_confirm_title, "切换 Gateway？");
         lv_label_set_text(s_confirm_body,
-                          "需要使用 rCodex App 重新扫码绑定。\n完成绑定前会保留当前 Gateway 配置。");
+                          "需要使用 rCoding App 重新扫码绑定。\n完成绑定前会保留当前 Gateway 配置。");
     }
     lv_obj_clear_flag(s_confirm_layer, LV_OBJ_FLAG_HIDDEN);
     lv_obj_move_foreground(s_confirm_layer);
@@ -985,7 +985,7 @@ static void render_config_locked(const board_ui_snapshot_t *snapshot)
     char gateway_name[48];
 
     lv_obj_clean(s_content);
-    copy_ascii_compact(gateway_name, sizeof(gateway_name), snapshot->gateway_name, "rCodex Gateway");
+    copy_ascii_compact(gateway_name, sizeof(gateway_name), snapshot->gateway_name, "rCoding Gateway");
     snprintf(gateway, sizeof(gateway), "%s %s",
              gateway_name,
              snapshot->gateway_version[0] ? snapshot->gateway_version : "");
@@ -1341,7 +1341,7 @@ static void create_pair_layer_locked(void)
 
     s_pair_face = make_label(s_pair_layer, "@_@", metric_font(), lv_color_hex(0x8B5CF6), 0, 32, 720, LV_TEXT_ALIGN_CENTER);
     s_pair_title = make_label(s_pair_layer, "扫码带我回家", title_font(), lv_color_hex(0x172033), 36, 96, 648, LV_TEXT_ALIGN_CENTER);
-    s_pair_subtitle = make_label(s_pair_layer, "用 rCodex App 绑定这个小看板", text_font(), lv_color_hex(0x526174), 42, 152, 636, LV_TEXT_ALIGN_CENTER);
+    s_pair_subtitle = make_label(s_pair_layer, "用 rCoding App 绑定这个小看板", text_font(), lv_color_hex(0x526174), 42, 152, 636, LV_TEXT_ALIGN_CENTER);
 
 #if LV_USE_QRCODE
     s_qr = lv_qrcode_create(s_pair_layer);
@@ -1478,7 +1478,7 @@ void board_ui_show_wifi_setup_mode(const char *setup_ssid,
     lv_label_set_text(s_pair_title, "先给我连网");
     snprintf(text, sizeof(text),
              "手机连接热点 %s\n再打开 %s",
-             setup_ssid && setup_ssid[0] ? setup_ssid : "rCodex-Board",
+             setup_ssid && setup_ssid[0] ? setup_ssid : "rCoding-Board",
              setup_url && setup_url[0] ? setup_url : "http://192.168.4.1:9876");
     lv_label_set_text(s_pair_subtitle, text);
 #if LV_USE_QRCODE
@@ -1544,7 +1544,7 @@ void board_ui_show_pairing_mode(const char *pairing_uri,
     lv_label_set_text(s_pair_face, "@_@");
     lv_obj_set_style_text_color(s_pair_face, state_color(BOARD_UI_STATE_PAIRING), 0);
     lv_label_set_text(s_pair_title, "扫码带我回家");
-    lv_label_set_text(s_pair_subtitle, "用 rCodex App 绑定这个小看板");
+    lv_label_set_text(s_pair_subtitle, "用 rCoding App 绑定这个小看板");
 
 #if LV_USE_QRCODE
     if (s_qr && pairing_uri) {
@@ -1601,7 +1601,7 @@ void board_ui_show_status(board_ui_state_t state,
     board_ui_snapshot_t snapshot = {0};
     snapshot.state = state;
     snapshot.energy_percent = clamp_percent(energy_percent);
-    snprintf(snapshot.title, sizeof(snapshot.title), "%s", title && title[0] ? title : "rCodex Pet");
+    snprintf(snapshot.title, sizeof(snapshot.title), "%s", title && title[0] ? title : "rCoding Pet");
     snprintf(snapshot.subtitle, sizeof(snapshot.subtitle), "%s", subtitle && subtitle[0] ? subtitle : "idle");
     snprintf(snapshot.activity, sizeof(snapshot.activity), "%s", "waiting for gateway");
     board_ui_show_snapshot(&snapshot);

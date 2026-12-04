@@ -6,7 +6,7 @@
 #include <stdio.h>
 
 static const char *TAG = "board_config";
-static const char *NVS_NAMESPACE = "rcodex_board";
+static const char *NVS_NAMESPACE = "rcoding_board";
 
 static board_config_t s_config;
 
@@ -14,7 +14,7 @@ esp_err_t board_config_init(void)
 {
     nvs_handle_t handle;
     memset(&s_config, 0, sizeof(s_config));
-    strncpy(s_config.device_name, "rCodex Board", sizeof(s_config.device_name) - 1);
+    strncpy(s_config.device_name, "rCoding Board", sizeof(s_config.device_name) - 1);
 
     esp_err_t ret = nvs_open(NVS_NAMESPACE, NVS_READONLY, &handle);
     if (ret != ESP_OK) {
@@ -56,7 +56,7 @@ esp_err_t board_config_save_gateway(const char *gateway_url,
     strncpy(s_config.gateway_url, gateway_url, sizeof(s_config.gateway_url) - 1);
     strncpy(s_config.gateway_token, token, sizeof(s_config.gateway_token) - 1);
     strncpy(s_config.device_name,
-            (device_name && device_name[0]) ? device_name : "rCodex Board",
+            (device_name && device_name[0]) ? device_name : "rCoding Board",
             sizeof(s_config.device_name) - 1);
 
     ret = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &handle);

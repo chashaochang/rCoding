@@ -9,7 +9,7 @@ void main() {
   late Directory root;
 
   setUp(() async {
-    root = await Directory.systemTemp.createTemp('rcodex-image-cache-test-');
+    root = await Directory.systemTemp.createTemp('rcoding-image-cache-test-');
   });
 
   tearDown(() async {

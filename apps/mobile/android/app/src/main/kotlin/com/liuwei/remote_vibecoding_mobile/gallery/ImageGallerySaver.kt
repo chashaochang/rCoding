@@ -117,7 +117,7 @@ class ImageGallerySaver(private val activity: Activity) {
             put(MediaStore.Images.Media.MIME_TYPE, mimeType)
             put(
                 MediaStore.Images.Media.RELATIVE_PATH,
-                Environment.DIRECTORY_PICTURES + File.separator + "rCodex",
+                Environment.DIRECTORY_PICTURES + File.separator + "rCoding",
             )
             put(MediaStore.Images.Media.IS_PENDING, 1)
         }
@@ -140,7 +140,7 @@ class ImageGallerySaver(private val activity: Activity) {
     @Suppress("DEPRECATION")
     private fun saveLegacy(source: File, mimeType: String, fileName: String) {
         val pictures = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
-        val directory = File(pictures, "rCodex")
+        val directory = File(pictures, "rCoding")
         if (!directory.exists() && !directory.mkdirs()) {
             throw IllegalStateException("Unable to create gallery directory.")
         }
@@ -226,7 +226,7 @@ class ImageGallerySaver(private val activity: Activity) {
         val raw = value?.trim().orEmpty()
         var safe = raw.replace(Regex("[\\\\/:*?\"<>|\\p{Cc}]"), "_")
         safe = File(safe).name
-        if (safe.isBlank() || safe == "." || safe == "..") safe = "rCodex-image"
+        if (safe.isBlank() || safe == "." || safe == "..") safe = "rCoding-image"
         if (!safe.lowercase().endsWith(extension)) {
             safe = safe.substringBeforeLast('.', safe) + extension
         }

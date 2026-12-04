@@ -23,7 +23,7 @@
 ## Security Architecture & Known Boundaries / 安全边界说明
 
 1. **Self-Hosted Execution Model / 自托管执行模型**:
-   - rCodex Gateway 默认在宿主机的当前系统用户权限下托管并运行 Agent 运行时。请通过 `GATEWAY_ALLOWED_PATHS` 严格限制可访问的工作区根目录，仅向可信设备开放访问。
+   - rCoding Gateway 默认在宿主机的当前系统用户权限下托管并运行 Agent 运行时。请通过 `GATEWAY_ALLOWED_PATHS` 严格限制可访问的工作区根目录，仅向可信设备开放访问。
 2. **Transport Security / 传输安全**:
    - 局域网外访问 Gateway **必须**通过 HTTPS/WSS 反向代理暴露，切勿直接将明文 HTTP 端口暴露到公网。
 3. **Relay Service (`services/relay`) / 中继服务边界**:
@@ -33,4 +33,4 @@
 4. **Desktop Client (`apps/desktop`) / 桌面客户端**:
    - Desktop 默认拒绝无效 HTTPS 证书，对本地标题栏与远程 Console 启用 `contextIsolation: true`、`sandbox: true` 与 `nodeIntegration: false`。
 5. **Credentials / 凭据安全**:
-   - `rcodex-gateway setup` 生成的随机账号密码与 Token 仅存于本机配置文件中，请确保配置目录权限仅当前用户可读。
+   - `rcoding-gateway setup` 生成的随机账号密码与 Token 仅存于本机配置文件中，请确保配置目录权限仅当前用户可读。

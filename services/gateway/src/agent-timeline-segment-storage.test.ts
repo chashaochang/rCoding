@@ -30,7 +30,7 @@ function item(text: string, sequence: number): TimelineItem {
 }
 
 test("分段扫描忽略异常尾部并按 offset 恢复物化条目", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-segment-storage-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-segment-storage-"));
   try {
     const first = item("开头", 1);
     const second = item("开头继续", 2);
@@ -55,7 +55,7 @@ test("分段扫描忽略异常尾部并按 offset 恢复物化条目", async () 
 });
 
 test("每个分段第一条 mutation 必须有同段 snapshot", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-segment-base-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-segment-base-"));
   try {
     const previous = item("开头", 1);
     const mutation = createTimelineSegmentRecord(previous, item("开头继续", 2), 2, 1, false);

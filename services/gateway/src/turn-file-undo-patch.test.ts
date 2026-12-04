@@ -7,7 +7,7 @@ import test from "node:test";
 import { parseTurnPatch, reconstructBefore } from "./turn-file-undo-patch.js";
 
 test("原生 Git 多文件 diff 可以逐字节重建原态，包括 CRLF、中文和无末尾换行", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-undo-patch-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-undo-patch-"));
   const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
   try {
     git("init", "-q");

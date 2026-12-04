@@ -108,7 +108,7 @@ export async function createRelayRuntime(
     if (request.method === "GET" && url.pathname === "/healthz") {
       writeJson(response, 200, {
         ok: true,
-        service: "rcodex-relay",
+        service: "rcoding-relay",
         database: "ok",
         analytics: analytics.health.ok ? "ok" : "degraded",
         onlineGateways: connections.size,

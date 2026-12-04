@@ -193,7 +193,7 @@ async function extractOfficeAttachmentText(
   const header = [
     `# ${attachment.originalName} 抽取文本`,
     "",
-    "该文件由 rCodex Gateway 从 Office 附件自动抽取，供 agent 快速读取。原始文件路径仍保留在同一轮附件列表中。",
+    "该文件由 rCoding Gateway 从 Office 附件自动抽取，供 agent 快速读取。原始文件路径仍保留在同一轮附件列表中。",
     "",
   ].join("\n");
 

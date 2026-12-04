@@ -92,7 +92,7 @@ test("上游速度字段、目录模板和型号前缀不能给未知型号开�
 });
 
 test("速度保存同源生效、缓存不再请求、只改变Codex revision且不自动选Fast", async (t) => {
-  const root = mkdtempSync(path.join(tmpdir(), "rcodex-speed-policy-"));
+  const root = mkdtempSync(path.join(tmpdir(), "rcoding-speed-policy-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const store = await ModelReasoningPolicyStore.open({ filePath: path.join(root, "policy.json"), builtin: data([
     { ...fastRule, model: "gpt-6.1-sol", efforts: ["low"] },
@@ -119,7 +119,7 @@ test("速度保存同源生效、缓存不再请求、只改变Codex revision且
 });
 
 test("已有无速度字段的有效基础升级获得可选Fast，人工标准选择保留", async (t) => {
-  const root = mkdtempSync(path.join(tmpdir(), "rcodex-speed-upgrade-"));
+  const root = mkdtempSync(path.join(tmpdir(), "rcoding-speed-upgrade-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const older = data([{ protocol: "codex", model: "speed-exact", efforts: [] }]);
   const filePath = path.join(root, "policy.json");

@@ -38,7 +38,7 @@ test("install_gateway.sh 使用 POSIX sh 并固定 Node.js 22 官方版本", asy
 
     const publishPlanSource = await readFile(publishPlanPath, "utf8");
     assert.match(publishPlanSource, /gatewayInstaller/);
-    assert.match(publishPlanSource, /"rcodex\/install\.sh"/);
+    assert.match(publishPlanSource, /"rcoding\/install\.sh"/);
   }
 });
 
@@ -48,7 +48,7 @@ test("install_gateway.sh 规范化支持的平台、架构和 Node 主版本", a
     [
       "-c",
       [
-        'RCODEX_INSTALLER_SOURCE_ONLY=1 . "$1"',
+        'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"',
         'printf "%s\\n" "$(normalize_platform Linux)"',
         'printf "%s\\n" "$(normalize_platform Darwin)"',
         'printf "%s\\n" "$(normalize_arch x86_64)"',
@@ -75,7 +75,7 @@ test("install_gateway.sh 严格检查官方 Node.js 所需的 glibc 版本", asy
     [
       "-c",
       [
-        'RCODEX_INSTALLER_SOURCE_ONLY=1 . "$1"',
+        'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"',
         'version_at_least "2.28" "2.28"',
         'version_at_least "2.31" "2.28"',
         'if version_at_least "2.17" "2.28"; then exit 9; fi',
@@ -93,7 +93,7 @@ test("install_gateway.sh 严格检查官方 Node.js 所需的 glibc 版本", asy
 });
 
 test("install_gateway.sh 在安装前检查 Linux systemd 用户服务", async () => {
-  const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcodex-installer-systemd-"));
+  const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcoding-installer-systemd-"));
   const fakeBin = path.join(tempHome, "fake-bin");
 
   try {
@@ -106,7 +106,7 @@ test("install_gateway.sh 在安装前检查 Linux systemd 用户服务", async (
           "sh",
           [
             "-c",
-            'RCODEX_INSTALLER_SOURCE_ONLY=1 . "$1"; ensure_service_manager linux',
+            'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"; ensure_service_manager linux',
             "sh",
             installerPath,
           ],
@@ -125,7 +125,7 @@ test("install_gateway.sh 在安装前检查 Linux systemd 用户服务", async (
 });
 
 test("install_gateway.sh PATH 配置重复执行保持单个标记块", async () => {
-  const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcodex-installer-profile-"));
+  const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcoding-installer-profile-"));
   const profilePath = path.join(tempHome, ".profile");
 
   try {
@@ -134,7 +134,7 @@ test("install_gateway.sh PATH 配置重复执行保持单个标记块", async ()
       [
         "-c",
         [
-          'RCODEX_INSTALLER_SOURCE_ONLY=1 . "$1"',
+          'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"',
           'ensure_profile_path "$2"',
           'ensure_profile_path "$2"',
         ].join("; "),
@@ -146,15 +146,15 @@ test("install_gateway.sh PATH 配置重复执行保持单个标记块", async ()
     );
 
     const profile = await readFile(profilePath, "utf8");
-    assert.equal((profile.match(/# >>> rCodex PATH >>>/g) ?? []).length, 1);
-    assert.equal((profile.match(/# <<< rCodex PATH <<</g) ?? []).length, 1);
+    assert.equal((profile.match(/# >>> rCoding PATH >>>/g) ?? []).length, 1);
+    assert.equal((profile.match(/# <<< rCoding PATH <<</g) ?? []).length, 1);
   } finally {
     await rm(tempHome, { recursive: true, force: true });
   }
 });
 
 test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装", async () => {
-  const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcodex-installer-flow-"));
+  const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcoding-installer-flow-"));
   const fakeBin = path.join(tempHome, "fake-bin");
   const commandLog = path.join(tempHome, "commands.log");
   const npmLog = path.join(tempHome, "npm.log");
@@ -190,20 +190,20 @@ test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装",
       [
         "#!/bin/sh",
         '[ "${1:-}" = "--version" ] && { echo 10.9.4; exit 0; }',
-        'printf "%s\\n" "$*" >> "$RCODEX_TEST_NPM_LOG"',
+        'printf "%s\\n" "$*" >> "$RCODING_TEST_NPM_LOG"',
         'prefix=""',
         'while [ "$#" -gt 0 ]; do',
         '  if [ "$1" = "--prefix" ]; then prefix="$2"; shift 2; continue; fi',
         '  shift',
         'done',
         'mkdir -p "$prefix/bin"',
-        'cat > "$prefix/bin/rcodex-gateway" <<\'GATEWAY\'',
+        'cat > "$prefix/bin/rcoding-gateway" <<\'GATEWAY\'',
         "#!/bin/sh",
-        'printf "%s\\n" "$*" >> "$RCODEX_TEST_COMMAND_LOG"',
+        'printf "%s\\n" "$*" >> "$RCODING_TEST_COMMAND_LOG"',
         '[ "${1:-}" = "--version" ] && echo 1.4.6',
         "exit 0",
         "GATEWAY",
-        'chmod +x "$prefix/bin/rcodex-gateway"',
+        'chmod +x "$prefix/bin/rcoding-gateway"',
         "",
       ].join("\n"),
     );
@@ -214,18 +214,18 @@ test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装",
       HOME: tempHome,
       SHELL: "/bin/sh",
       PATH: `${fakeBin}:/usr/bin:/bin`,
-      RCODEX_TEST_COMMAND_LOG: commandLog,
-      RCODEX_TEST_NPM_LOG: npmLog,
+      RCODING_TEST_COMMAND_LOG: commandLog,
+      RCODING_TEST_NPM_LOG: npmLog,
     };
     const firstRun = await execFileAsync("sh", [installerPath], { env });
     await execFileAsync("sh", [installerPath], { env });
 
-    assert.match(firstRun.stdout, /rCodex Gateway/);
+    assert.match(firstRun.stdout, /rCoding Gateway/);
     assert.match(firstRun.stdout, /Install \| Setup \| Start/);
     assert.match(firstRun.stdout, /\[1\/7\] 检查系统与架构/);
     assert.match(firstRun.stdout, /\[4\/7\] 安装 Gateway npm 包/);
     assert.match(firstRun.stdout, /\[7\/7\] 启动并检查 Gateway/);
-    assert.match(firstRun.stdout, /rCodex Gateway 安装完成/);
+    assert.match(firstRun.stdout, /rCoding Gateway 安装完成/);
     assert.match(firstRun.stdout, /版本：1\.4\.6/);
     assert.match(firstRun.stdout, /服务：运行正常/);
     assert.match(firstRun.stdout, /管理员账号：operator-test/);
@@ -249,20 +249,20 @@ test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装",
     assert.match(
       npmCommands,
       new RegExp(
-        `install --global --prefix ${escapeRegExp(path.join(tempHome, ".local", "share", "rcodex", "npm"))} @rcodex-lab/gateway@latest`,
+        `install --global --prefix ${escapeRegExp(path.join(tempHome, ".local", "share", "rcoding", "npm"))} @rcoding-lab/gateway@latest`,
       ),
     );
     const profile = await readFile(path.join(tempHome, ".profile"), "utf8");
-    assert.equal((profile.match(/# >>> rCodex PATH >>>/g) ?? []).length, 1);
+    assert.equal((profile.match(/# >>> rCoding PATH >>>/g) ?? []).length, 1);
   } finally {
     await rm(tempHome, { recursive: true, force: true });
   }
 });
 
 test("install_gateway.sh 服务失败时显示阶段、systemd 状态和 journal", async () => {
-  const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcodex-installer-diagnostics-"));
+  const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcoding-installer-diagnostics-"));
   const fakeBin = path.join(tempHome, "fake-bin");
-  const fakeGateway = path.join(fakeBin, "rcodex-gateway");
+  const fakeGateway = path.join(fakeBin, "rcoding-gateway");
 
   try {
     await mkdir(fakeBin, { recursive: true });
@@ -286,7 +286,7 @@ test("install_gateway.sh 服务失败时显示阶段、systemd 状态和 journal
           [
             "-c",
             [
-              'RCODEX_INSTALLER_SOURCE_ONLY=1 . "$1"',
+              'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"',
               'run_gateway_service_step linux "$2" 7 "启动并检查 Gateway" start',
             ].join("; "),
             "sh",

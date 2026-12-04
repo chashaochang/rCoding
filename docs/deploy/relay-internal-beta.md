@@ -39,8 +39,8 @@
 建议为内测创建独立数据库：
 
 ```sql
-CREATE USER rcodex_relay WITH PASSWORD 'replace-with-a-strong-password';
-CREATE DATABASE rcodex_relay OWNER rcodex_relay;
+CREATE USER rcoding_relay WITH PASSWORD 'replace-with-a-strong-password';
+CREATE DATABASE rcoding_relay OWNER rcoding_relay;
 ```
 
 资源受限的单机内测环境可以复用同一 PostgreSQL 实例，但必须继续使用独立账号和独立数据库，不能把 Relay 表写入其他业务数据库或 schema。切换前先做可恢复备份并核对表数、行数；既有 PostgreSQL 容器不应为 Relay 重建或重启。若 Relay 运行在宿主机、PostgreSQL 只存在于 Docker 网络，可用只监听宿主机 loopback 的轻量 TCP 桥连接 Docker 服务名，不能把 PostgreSQL 端口暴露到公网，也不能据此放宽远程数据库 TLS 规则。
@@ -55,7 +55,7 @@ RELAY_PORT=8790
 RELAY_PUBLIC_BASE_DOMAIN=relay.rcodex.org
 RELAY_PUBLIC_GATEWAY_URL=wss://relay.rcodex.org/relay/gateway
 RELAY_ADMIN_TOKEN=replace-with-a-long-random-token
-RELAY_DATABASE_URL=postgresql://rcodex_relay:password@127.0.0.1:5432/rcodex_relay
+RELAY_DATABASE_URL=postgresql://rcoding_relay:password@127.0.0.1:5432/rcoding_relay
 RELAY_DATABASE_POOL_MAX=10
 RELAY_REQUIRE_E2EE=true
 ```

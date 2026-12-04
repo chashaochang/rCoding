@@ -63,7 +63,7 @@ command -v node >/dev/null 2>&1 || {
   exit 1
 }
 
-TEMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/rcodex-codex-protocol.XXXXXX")"
+TEMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/rcoding-codex-protocol.XXXXXX")"
 cleanup() {
   rm -rf "$TEMP_ROOT"
 }

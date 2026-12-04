@@ -13,7 +13,7 @@ async function withWorkspace(
   callback: (workspacePath: string) => Promise<void>,
 ): Promise<void> {
   const workspacePath = await fs.mkdtemp(
-    path.join(os.tmpdir(), "rcodex-inline-vis-"),
+    path.join(os.tmpdir(), "rcoding-inline-vis-"),
   );
   try {
     await callback(workspacePath);

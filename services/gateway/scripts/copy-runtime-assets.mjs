@@ -21,7 +21,7 @@ for (const architecture of ["windows-x64", "windows-arm64"]) {
     gatewayDirectory,
     "runtime",
     architecture,
-    "rcodex-windows-launcher.exe",
+    "rcoding-windows-launcher.exe",
   );
   const targetDirectory = path.join(
     gatewayDirectory,
@@ -32,7 +32,7 @@ for (const architecture of ["windows-x64", "windows-arm64"]) {
   await mkdir(targetDirectory, { recursive: true });
   await copyFile(
     sourcePath,
-    path.join(targetDirectory, "rcodex-windows-launcher.exe"),
+    path.join(targetDirectory, "rcoding-windows-launcher.exe"),
   );
 }
 

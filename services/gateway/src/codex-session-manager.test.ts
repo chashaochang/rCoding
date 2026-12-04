@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { ApprovalStore } from "./approval-store.js";
 import {
-  RCODEX_WEB_SEARCH_MCP_SERVER_NAME,
+  RCODING_WEB_SEARCH_MCP_SERVER_NAME,
   AssistantSessionPolicyService,
 } from "./assistant-session-policy.js";
 import { AssistantSessionRuntime } from "./assistant-session-runtime.js";
@@ -210,7 +210,7 @@ function createAssistantManager(rootPath: string, options: {
 }
 
 test("创建会话持久化具体 Provider 配置绑定", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-provider-binding-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-provider-binding-"));
   try {
     const providerResolver = {
       resolveForStart: () => ({
@@ -254,7 +254,7 @@ test("创建会话持久化具体 Provider 配置绑定", async () => {
 });
 
 test("Codex 类 Provider 无可用模型时拒绝创建", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-provider-model-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-provider-model-"));
   try {
     const providerResolver = {
       resolveForStart: () => ({
@@ -293,12 +293,12 @@ test("Codex 类 Provider 无可用模型时拒绝创建", async () => {
 });
 
 test("Codex 会话创建、继续和分叉始终使用绑定的 modelProvider", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-provider-thread-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-provider-thread-"));
   try {
     const config = {
       id: "provider-openrouter",
       type: "openai-compatible" as const,
-      providerName: "openrouter_rcodex",
+      providerName: "openrouter_rcoding",
       displayName: "OpenRouter",
       baseUrl: "https://openrouter.example.com/v1",
       apiKey: "secret",
@@ -332,7 +332,7 @@ test("Codex 会话创建、继续和分叉始终使用绑定的 modelProvider", 
       providerConfigId: config.id,
     });
     assert.equal(threadMethods[0], "thread/start");
-    assert.equal(threadCalls[0]?.modelProvider, "openrouter_rcodex");
+    assert.equal(threadCalls[0]?.modelProvider, "openrouter_rcoding");
     sessionStore.updateSession(created.id, (session) => ({
       ...session,
       status: "completed",
@@ -341,7 +341,7 @@ test("Codex 会话创建、继续和分叉始终使用绑定的 modelProvider", 
 
     await manager.continueSession({ sessionId: created.id, prompt: "继续" });
     assert.equal(threadMethods[1], "thread/resume");
-    assert.equal(threadCalls[1]?.modelProvider, "openrouter_rcodex");
+    assert.equal(threadCalls[1]?.modelProvider, "openrouter_rcoding");
     sessionStore.updateSession(created.id, (session) => ({
       ...session,
       status: "completed",
@@ -350,14 +350,14 @@ test("Codex 会话创建、继续和分叉始终使用绑定的 modelProvider", 
 
     await manager.forkSession({ sessionId: created.id, prompt: "分叉" });
     assert.equal(threadMethods[2], "thread/fork");
-    assert.equal(threadCalls[2]?.modelProvider, "openrouter_rcodex");
+    assert.equal(threadCalls[2]?.modelProvider, "openrouter_rcoding");
   } finally {
     await fs.rm(root, { recursive: true, force: true });
   }
 });
 
 test("Gateway 恢复时批量补全历史会话 Provider 绑定且保留排序时间", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-provider-restore-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-provider-restore-"));
   try {
     const originalUpdatedAt = "2026-08-01T00:00:00.000Z";
     const fallbackConfig = {
@@ -456,7 +456,7 @@ test("Gateway 恢复时批量补全历史会话 Provider 绑定且保留排序�
 });
 
 test("大量历史会话 Provider 补全单次成批且保持恢复状态语义", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-provider-bulk-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-provider-bulk-"));
   try {
     const fallbackConfig = {
       id: "provider-compatible-default",
@@ -531,7 +531,7 @@ test("大量历史会话 Provider 补全单次成批且保持恢复状态语义"
 });
 
 test("继续孤儿 Provider 绑定报错且不向其他服务发送请求", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-provider-orphan-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-provider-orphan-"));
   try {
     const config = {
       id: "provider-replacement",
@@ -588,13 +588,13 @@ test("继续孤儿 Provider 绑定报错且不向其他服务发送请求", asyn
 });
 
 test("日常助手和研发会话注入内建定时工具、路由 Skill 且保留原权限", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-schedule-tool-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-schedule-tool-"));
   try {
     const scheduleToolPolicy = new ScheduleToolPolicy({
       internalUrl: "http://127.0.0.1:8787/internal/schedule-tools",
       tokenIssuer: { issue: (sessionId) => `token-${sessionId}` },
       command: "/usr/bin/node",
-      entrypointPath: "/opt/rcodex/schedule-mcp-server.js",
+      entrypointPath: "/opt/rcoding/schedule-mcp-server.js",
     });
     const { manager, threadCalls, turnCalls } = createAssistantManager(root, {
       scheduleToolPolicy,
@@ -618,33 +618,33 @@ test("日常助手和研发会话注入内建定时工具、路由 Skill 且保�
     };
     assert.deepEqual(assistantConfig.mcp_servers?.docs, { enabled: false });
     assert.equal(
-      (assistantConfig.mcp_servers?.rcodex_schedule?.env as Record<string, string>)
-        .RCODEX_SCHEDULE_SESSION_ID,
+      (assistantConfig.mcp_servers?.rcoding_schedule?.env as Record<string, string>)
+        .RCODING_SCHEDULE_SESSION_ID,
       assistant.id,
     );
-    assert.equal(threadCalls[0]?.permissions, "rcodex-assistant-web");
+    assert.equal(threadCalls[0]?.permissions, "rcoding-assistant-web");
     assert.deepEqual(threadCalls[0]?.environments, []);
     assert.equal(
       (turnCalls[0]?.skill as { name?: string } | undefined)?.name,
-      "rcodex-schedule",
+      "rcoding-schedule",
     );
     assert.match(
       String((turnCalls[0]?.skill as { path?: string } | undefined)?.path),
-      /runtime-skills[\\/]rcodex-schedule[\\/]SKILL\.md$/,
+      /runtime-skills[\\/]rcoding-schedule[\\/]SKILL\.md$/,
     );
 
     const development = await manager.startSession({
       sessionType: "development",
       workspacePath: root,
-      prompt: "通过我的 rCodex 定时任务每天检查一次项目",
+      prompt: "通过我的 rCoding 定时任务每天检查一次项目",
       runtimeConfig: { permissionMode: "auto" },
     });
     const developmentConfig = threadCalls[1]?.config as {
       mcp_servers?: Record<string, Record<string, unknown>>;
     };
     assert.equal(
-      (developmentConfig.mcp_servers?.rcodex_schedule?.env as Record<string, string>)
-        .RCODEX_SCHEDULE_SESSION_ID,
+      (developmentConfig.mcp_servers?.rcoding_schedule?.env as Record<string, string>)
+        .RCODING_SCHEDULE_SESSION_ID,
       development.id,
     );
     assert.equal(threadCalls[1]?.approvalPolicy, "on-request");
@@ -658,7 +658,7 @@ test("日常助手和研发会话注入内建定时工具、路由 Skill 且保�
     );
     assert.equal(
       (turnCalls[1]?.skill as { name?: string } | undefined)?.name,
-      "rcodex-schedule",
+      "rcoding-schedule",
     );
 
     await manager.startSession({
@@ -679,17 +679,17 @@ test("日常助手和研发会话注入内建定时工具、路由 Skill 且保�
     assert.equal(turnCalls[3]?.skill, undefined);
     assert.deepEqual(
       ((threadCalls[3]?.config as { mcp_servers?: Record<string, unknown> })
-        .mcp_servers)?.rcodex_schedule,
+        .mcp_servers)?.rcoding_schedule,
       {
         enabled: false,
         command: "/usr/bin/node",
-        args: ["/opt/rcodex/schedule-mcp-server.js"],
+        args: ["/opt/rcoding/schedule-mcp-server.js"],
       },
     );
     assert.deepEqual(
       ((threadCalls[3]?.config as {
         mcp_servers?: Record<string, Record<string, unknown>>;
-      }).mcp_servers)?.[RCODEX_WEB_SEARCH_MCP_SERVER_NAME],
+      }).mcp_servers)?.[RCODING_WEB_SEARCH_MCP_SERVER_NAME],
       {
         enabled: true,
         url: "https://mcp.exa.ai/mcp",
@@ -704,7 +704,7 @@ test("日常助手和研发会话注入内建定时工具、路由 Skill 且保�
 });
 
 test("等待会话终态由实时事件唤醒并在超时后结束", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-session-wait-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-session-wait-"));
   try {
     const { manager, emitNotification } = createAssistantManager(root);
     const session = await manager.startSession({
@@ -739,7 +739,7 @@ test("等待会话终态由实时事件唤醒并在超时后结束", async () =>
 });
 
 test("日常助手创建使用隐藏目录和命名权限且不公开路径", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-manager-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-manager-"));
   try {
     const { manager, threadCalls, turnCalls } = createAssistantManager(root);
     const session = await manager.startSession({
@@ -753,7 +753,7 @@ test("日常助手创建使用隐藏目录和命名权限且不公开路径", as
     assert.equal(session.provider, "codex");
     assert.equal(session.memoryMode, "enabled");
     assert.equal(session.permissionMode, undefined);
-    assert.equal(threadCalls[0]?.permissions, "rcodex-assistant-web");
+    assert.equal(threadCalls[0]?.permissions, "rcoding-assistant-web");
     assert.deepEqual(threadCalls[0]?.environments, []);
     assert.equal("sandbox" in (threadCalls[0] ?? {}), false);
     assert.deepEqual(threadCalls[0]?.runtimeWorkspaceRoots, [
@@ -774,7 +774,7 @@ test("日常助手创建使用隐藏目录和命名权限且不公开路径", as
 });
 
 test("日常助手 turn/start 继承线程命名权限以兼容 Codex 0.147", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-manager-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-manager-"));
   try {
     const { manager, threadCalls, turnCalls } = createAssistantManager(root, {
       rejectNamedPermissionsOnTurn: true,
@@ -785,7 +785,7 @@ test("日常助手 turn/start 继承线程命名权限以兼容 Codex 0.147", as
     });
 
     assert.equal(session.status, "running");
-    assert.equal(threadCalls[0]?.permissions, "rcodex-assistant-web");
+    assert.equal(threadCalls[0]?.permissions, "rcoding-assistant-web");
     assert.equal(turnCalls[0]?.permissions, undefined);
   } finally {
     await fs.rm(root, { recursive: true, force: true });
@@ -793,7 +793,7 @@ test("日常助手 turn/start 继承线程命名权限以兼容 Codex 0.147", as
 });
 
 test("日常助手继续和分叉继承类型并按提示选择记忆权限", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-manager-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-manager-"));
   try {
     const {
       manager,
@@ -803,7 +803,7 @@ test("日常助手继续和分叉继承类型并按提示选择记忆权限", as
       turnCalls,
     } = createAssistantManager(root, {
       // Codex 0.147 恢复线程时保留原活动权限，Gateway 需要在档位变化时分叉。
-      resumeActivePermissionProfile: "rcodex-assistant-web",
+      resumeActivePermissionProfile: "rcoding-assistant-web",
     });
     const created = await manager.startSession({
       sessionType: "assistant",
@@ -845,7 +845,7 @@ test("日常助手继续和分叉继承类型并按提示选择记忆权限", as
     assert.equal(continued?.workspacePath, "");
     assert.equal(
       threadCalls.at(-1)?.permissions,
-      "rcodex-assistant-memory-write",
+      "rcoding-assistant-memory-write",
     );
     assert.deepEqual(threadMethods.slice(-2), ["thread/resume", "thread/fork"]);
     assert.notEqual(continued?.providerSessionId, created.providerSessionId);
@@ -867,7 +867,7 @@ test("日常助手继续和分叉继承类型并按提示选择记忆权限", as
 });
 
 test("日常助手拒绝研发能力并自动拒绝越权授权", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-manager-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-manager-"));
   try {
     const {
       manager,
@@ -933,7 +933,7 @@ test("日常助手拒绝研发能力并自动拒绝越权授权", async () => {
 });
 
 test("日常助手首次 turn 失败时不保留会话和隐藏目录", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-manager-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-manager-"));
   try {
     const { manager, sessionStore } = createAssistantManager(root, {
       startTurnError: new Error("turn failed"),
@@ -2017,7 +2017,7 @@ test("助手长回复会完整写入实时事件和历史且命令输出仍保�
 });
 
 test("助手会话的生成图片写入私有运行目录，与图片代理读取目录一致", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-image-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-image-"));
   try {
     const { manager, emitNotification } = createAssistantManager(root);
     const png = Buffer.from([
@@ -2066,7 +2066,7 @@ test("imageGeneration 会实时直传图片且历史仅保存轻量元数据", a
   let notificationListener: (message: { method: string; params?: Record<string, unknown> }) => void = () => {};
   const emittedEvents: ServerMessage[] = [];
   const historyStore = new SessionHistoryStore();
-  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-live-image-"));
+  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-live-image-"));
   const png = Buffer.from([
     0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
     0x00, 0x00, 0x00, 0x0d,
@@ -2171,7 +2171,7 @@ test("app-server 缺少图片通知时从原始归档回退直传", async () => 
   let archiveReadFinished = false;
   const emittedEvents: ServerMessage[] = [];
   const historyStore = new SessionHistoryStore();
-  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-archive-image-"));
+  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-archive-image-"));
   const png = Buffer.from([
     0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
     0x00, 0x00, 0x00, 0x0d,
@@ -5077,8 +5077,8 @@ test("创建 Claude Code 会话按能力目录校验并传递模型与档位", a
 });
 
 test("创建 Claude Code 会话只在允许根目录内异步准备工作目录", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-claude-workspace-"));
-  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-claude-outside-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-claude-workspace-"));
+  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-claude-outside-"));
   let capturedWorkspacePath = "";
   let startTurnCalls = 0;
   const claudeCodeClient = {
@@ -7379,7 +7379,7 @@ function createPiAgentSession(
 }
 
 test("PI Agent 缺少绑定拒绝继续且插话不会落入 Codex app-server", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-pi-actions-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-pi-actions-"));
   try {
     const fake = createFakePiAgentClient();
     const { manager, sessionStore, appServerActions, turnCalls } = createAssistantManager(root, {
@@ -7433,7 +7433,7 @@ test("PI Agent 缺少绑定拒绝继续且插话不会落入 Codex app-server", 
 });
 
 test("PI Agent 绑定续聊、审批过期、终态和重启恢复独立于 Codex", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-pi-lifecycle-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-pi-lifecycle-"));
   try {
     const fake = createFakePiAgentClient();
     let resumable = true;
@@ -7473,7 +7473,7 @@ test("PI Agent 绑定续聊、审批过期、终态和重启恢复独立于 Code
 });
 
 test("PI 未绑定Provider的旧事件仍仅复用相同完整作用域", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-pi-scope-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-pi-scope-"));
   try {
     const fake = createFakePiAgentClient();
     const { manager, approvalStore } = createAssistantManager(root, { piClient: fake.client,
@@ -7493,7 +7493,7 @@ test("PI 未绑定Provider的旧事件仍仅复用相同完整作用域", async 
 });
 
 test("PI 绑定Provider的总是允许复用不同参数，并保留自动审批记录与范围隔离", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-pi-rule-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-pi-rule-"));
   try {
     const fake = createFakePiAgentClient();
     const resolved: unknown[] = [];
@@ -7534,7 +7534,7 @@ test("PI 绑定Provider的总是允许复用不同参数，并保留自动审批
 });
 
 test("PI Agent 中断调用自身运行时", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-pi-interrupt-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-pi-interrupt-"));
   try {
     const fake = createFakePiAgentClient();
     const { manager, appServerActions } = createAssistantManager(root, {
@@ -7553,7 +7553,7 @@ test("PI Agent 中断调用自身运行时", async () => {
 });
 
 test("PI Agent 重建不先尝试 Codex 原生分叉", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-pi-rebuild-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-pi-rebuild-"));
   try {
     const fake = createFakePiAgentClient();
     const { manager, threadMethods } = createAssistantManager(root, {
@@ -7654,7 +7654,7 @@ test("Pi 首次使用继承Provider默认并交由执行SDK校验，目录未安
 });
 
 test("PI Agent 拒绝无效的会话运行配置和 Codex 记忆", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-pi-config-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-pi-config-"));
   try {
     const fake = createFakePiAgentClient();
     const { manager, appServerActions } = createAssistantManager(root, {
@@ -7813,7 +7813,7 @@ function createDeepSeekSession(
 }
 
 test("DSH 明确不支持推理时，新建与续聊清除旧客户端和历史档位", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-dsh-no-reasoning-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-dsh-no-reasoning-"));
   try {
     const fake = createFakeDeepSeekHarnessClient();
     const { manager, sessionStore } = createAssistantManager(root, {
@@ -7840,7 +7840,7 @@ test("DSH 明确不支持推理时，新建与续聊清除旧客户端和历史�
 });
 
 test("非 DeepSeek Harness Provider 拒绝 Agent 模式", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-preset-provider-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-preset-provider-"));
   try {
     const { manager } = createAssistantManager(root);
     await assert.rejects(
@@ -7858,7 +7858,7 @@ test("非 DeepSeek Harness Provider 拒绝 Agent 模式", async () => {
 });
 
 test("新建 DeepSeek Harness 会话贯通 Agent 模式、权限和 Skill", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-deepseek-create-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-deepseek-create-"));
   try {
     const provider = createDeepSeekRemoteProvider();
     const fake = createFakeDeepSeekHarnessClient();
@@ -7898,7 +7898,7 @@ test("新建 DeepSeek Harness 会话贯通 Agent 模式、权限和 Skill", asyn
 });
 
 test("DeepSeek Harness 没有固定默认时明确拒绝，手选型号可以创建", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-deepseek-default-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-deepseek-default-"));
   try {
     const provider = createDeepSeekRemoteProvider();
     provider.defaultModel = "";
@@ -7927,7 +7927,7 @@ test("DeepSeek Harness 没有固定默认时明确拒绝，手选型号可以创
 });
 
 test("DeepSeek Harness 远程会话续问复用远端 session，不调用 Codex app-server", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-deepseek-continue-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-deepseek-continue-"));
   try {
     const provider = createDeepSeekRemoteProvider();
     const fake = createFakeDeepSeekHarnessClient();
@@ -7971,7 +7971,7 @@ test("DeepSeek Harness 远程会话续问复用远端 session，不调用 Codex 
 });
 
 test("DeepSeek Harness 中断走远端 cancel，不调用 Codex app-server", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-deepseek-interrupt-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-deepseek-interrupt-"));
   try {
     const provider = createDeepSeekRemoteProvider();
     const fake = createFakeDeepSeekHarnessClient();
@@ -7993,7 +7993,7 @@ test("DeepSeek Harness 中断走远端 cancel，不调用 Codex app-server", asy
 });
 
 test("DeepSeek Harness 审批事件进入 ApprovalStore 并通过远端响应恢复会话", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-deepseek-approval-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-deepseek-approval-"));
   try {
     const provider = createDeepSeekRemoteProvider();
     const fake = createFakeDeepSeekHarnessClient();
@@ -8044,7 +8044,7 @@ test("DeepSeek Harness 审批事件进入 ApprovalStore 并通过远端响应恢
 });
 
 test("网关重启后远程 DeepSeek Harness 会话保留续问能力", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-deepseek-restore-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-deepseek-restore-"));
   try {
     const provider = createDeepSeekRemoteProvider();
     const fake = createFakeDeepSeekHarnessClient();
@@ -8068,7 +8068,7 @@ test("网关重启后远程 DeepSeek Harness 会话保留续问能力", async ()
 });
 
 test("内部调度创建的隔离会话持久化来源标记并默认隐藏", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-schedule-session-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-schedule-session-"));
   try {
     const { manager } = createAssistantManager(root);
     const created = await manager.startSession({
@@ -8089,7 +8089,7 @@ test("内部调度创建的隔离会话持久化来源标记并默认隐藏", as
 });
 
 test("普通对话不指定推理、清空旧档位后续聊和恢复均省略上游 reasoning", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-unset-reasoning-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-unset-reasoning-"));
   try {
     const provider = { id: "grok-optional", type: "openai-compatible" as const, providerName: "grok", displayName: "Grok",
       enabled: true, baseUrl: "https://provider.invalid/v1", apiKey: "test", models: ["grok-4.7"], defaultModel: "grok-4.7",
@@ -8142,7 +8142,7 @@ test("普通对话不指定推理、清空旧档位后续聊和恢复均省略�
 });
 
 test("OpenAI 兼容普通对话直连且续聊、分支、配置和恢复不调用 Codex", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-direct-manager-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-direct-manager-"));
   try {
     const provider = { id: "grok-direct", type: "openai-compatible" as const, providerName: "grok", displayName: "Grok",
       enabled: true, baseUrl: "https://provider.invalid/v1", apiKey: "test", models: ["grok-4.7"], defaultModel: "grok-4.7",
@@ -8191,7 +8191,7 @@ test("OpenAI 兼容普通对话直连且续聊、分支、配置和恢复不调�
 });
 
 test("CLI 不可用仍能创建和迁移旧普通对话；停止、插话和迟到通知不触发 CLI", { timeout: 5000 }, async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-direct-migration-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-direct-migration-"));
   try {
     const provider = { id: "direct-migration", type: "openai-compatible" as const, providerName: "grok", displayName: "Grok",
       enabled: true, baseUrl: "https://provider.invalid/v1", apiKey: "test", models: ["grok-4.7"], defaultModel: "grok-4.7",
@@ -8329,7 +8329,7 @@ test('Pi 重启补齐排队输入、工具、重试和压缩的终态且重复�
 });
 
 test('统一记忆在 Codex 新建续聊插话保留原文，分叉历史不作为新观察', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcodex-memory-runtime-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcoding-memory-runtime-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const contexts: import('./gateway-memory-types.js').MemoryTurnContext[] = [];
   const delivered: import('./gateway-memory-types.js').MemoryTurnContext[] = [];
@@ -8386,7 +8386,7 @@ test('统一记忆在 Codex 新建续聊插话保留原文，分叉历史不作�
 });
 
 test('统一记忆允许原生记忆关闭的新会话召回，显式关闭在续聊和助手分叉仍有效', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcodex-memory-default-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcoding-memory-default-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const providers: Array<string | undefined> = [];
   let reads = 0;
@@ -8418,7 +8418,7 @@ test('统一记忆允许原生记忆关闭的新会话召回，显式关闭在�
 });
 
 test('统一记忆关闭或不可用时保留原生默认', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcodex-memory-fallback-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcoding-memory-fallback-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   for (const native of [false, true]) {
     for (const throws of [false, true]) {
@@ -8433,7 +8433,7 @@ test('统一记忆关闭或不可用时保留原生默认', async (t) => {
 });
 
 test('统一记忆在 Codex turn/start 被拒绝时不登记使用或学习', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcodex-memory-rejected-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcoding-memory-rejected-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   let reads = 0, writes = 0;
   const memory = { prepare: async () => { reads++; return { available: true, referenceText: '', entries: [], estimatedTokens: 0, projectId: null, policyRevision: 1 }; },
@@ -8444,7 +8444,7 @@ test('统一记忆在 Codex turn/start 被拒绝时不登记使用或学习', as
 });
 
 test('统一记忆登记期间收到终态，不再发布旧运行态或复活会话', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcodex-memory-terminal-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rcoding-memory-terminal-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const memory = { prepare: async () => ({ available: true, referenceText: '', entries: [], estimatedTokens: 0, projectId: null, policyRevision: 1 }),
     delivered: async (context: import('./gateway-memory-types.js').MemoryTurnContext) => {
@@ -8460,7 +8460,7 @@ test('统一记忆登记期间收到终态，不再发布旧运行态或复活�
 
 for (const runtime of ["claude-code", "pi-agent", "deepseek-harness"] as const) {
   test(`统一记忆在 ${runtime} 的新建续聊保留原文，登记期间终态不会复活，拒绝后不学习`, async t => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-memory-engines-"));
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-memory-engines-"));
     t.after(() => fs.rm(root, { recursive: true, force: true }));
     let emit: (event: any) => void = () => undefined;
     let reject = false;

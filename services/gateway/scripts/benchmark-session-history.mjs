@@ -5,7 +5,7 @@ import { performance } from "node:perf_hooks";
 import { SegmentedEventHistoryStore } from "../dist/segmented-event-history.js";
 
 const dataDir = fs.mkdtempSync(
-  path.join(os.tmpdir(), "rcodex-session-history-benchmark-"),
+  path.join(os.tmpdir(), "rcoding-session-history-benchmark-"),
 );
 const sessionId = "benchmark-session";
 const eventCount = 12_000;

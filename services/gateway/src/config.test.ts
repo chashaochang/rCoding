@@ -35,9 +35,9 @@ test("loadGatewayConfig 未安装 Codex 时回落到占位命令且不阻断启�
   // 显式传入隔离的 HOME 与托管目录，避免宿主机已安装的托管 Codex 污染单测结果。
   const config = loadGatewayConfig(
     {
-      HOME: "/nonexistent-rcodex-test-home",
-      USERPROFILE: "/nonexistent-rcodex-test-home",
-      GATEWAY_CODEX_RUNTIME_DIR: "/nonexistent-rcodex-test-codex-runtime",
+      HOME: "/nonexistent-rcoding-test-home",
+      USERPROFILE: "/nonexistent-rcoding-test-home",
+      GATEWAY_CODEX_RUNTIME_DIR: "/nonexistent-rcoding-test-codex-runtime",
     },
     { platform: "linux" },
   );
@@ -55,9 +55,9 @@ test("loadGatewayConfig 将旧默认 codex 命令按未配置处理", () => {
   const config = loadGatewayConfig(
     {
       CODEX_COMMAND: "codex",
-      HOME: "/nonexistent-rcodex-test-home",
-      USERPROFILE: "/nonexistent-rcodex-test-home",
-      GATEWAY_CODEX_RUNTIME_DIR: "/nonexistent-rcodex-test-codex-runtime",
+      HOME: "/nonexistent-rcoding-test-home",
+      USERPROFILE: "/nonexistent-rcoding-test-home",
+      GATEWAY_CODEX_RUNTIME_DIR: "/nonexistent-rcoding-test-codex-runtime",
     },
     { platform: "linux" },
   );
@@ -246,14 +246,14 @@ test("PI Agent 运行时目录支持用户级显式配置", () => {
   const config = loadGatewayConfig(
     {
       USERPROFILE: "C:\\Users\\alice",
-      GATEWAY_PI_AGENT_RUNTIME_DIR: "D:\\rCodex\\pi-agent-runtime",
+      GATEWAY_PI_AGENT_RUNTIME_DIR: "D:\\rCoding\\pi-agent-runtime",
     },
     { platform: "win32" },
   );
 
   assert.equal(
     config.piAgentRuntimeDir,
-    "D:\\rCodex\\pi-agent-runtime",
+    "D:\\rCoding\\pi-agent-runtime",
   );
 });
 
@@ -269,12 +269,12 @@ test("loadGatewayConfig 缺少认证环境变量时生成临时随机凭据", ()
   const config = loadGatewayConfig(
     {},
     {
-      randomUsername: () => "rcodex-generated",
+      randomUsername: () => "rcoding-generated",
       randomCredential: () => generated.shift() ?? "unexpected",
     },
   );
 
-  assert.equal(config.authUsername, "rcodex-generated");
+  assert.equal(config.authUsername, "rcoding-generated");
   assert.equal(config.authPassword, "generated-password");
   assert.equal(config.authToken, "generated-token");
   assert.equal(config.authPasswordGenerated, true);

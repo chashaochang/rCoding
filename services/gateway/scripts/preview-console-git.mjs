@@ -65,6 +65,6 @@ server.on("upgrade", (req, socket, head) => {
   proxy.on("response", () => socket.destroy()); proxy.on("error", () => socket.destroy()); proxy.end();
 });
 server.listen(port, "0.0.0.0", async () => {
-  await fs.writeFile("/tmp/rcodex-git-preview.pid", String(process.pid));
+  await fs.writeFile("/tmp/rcoding-git-preview.pid", String(process.pid));
   console.info(`Git 预览已启动：${port}，原 Gateway：${upstream}`);
 });

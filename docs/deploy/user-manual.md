@@ -1,4 +1,4 @@
-# rCodex 用户使用手册
+# rCoding 用户使用手册
 
 这份手册面向普通用户，只保留最简单的使用路径：安装 App，并通过一键脚本或 npm 安装 Gateway。
 
@@ -29,32 +29,32 @@ wget -qO- https://dl.rcodex.org/rcodex/install.sh | sh
 Windows 或手工管理环境时，先准备 Node.js 22+ 与 npm，再执行：
 
 ```bash
-npm install -g @rcodex-lab/gateway
+npm install -g @rcoding-lab/gateway
 ```
 
 初始化配置：
 
 ```bash
-rcodex-gateway setup
+rcoding-gateway setup
 ```
 
 启动 Gateway：
 
 ```bash
-rcodex-gateway service install
-rcodex-gateway service start
+rcoding-gateway service install
+rcoding-gateway service start
 ```
 
-`rcodex-gateway start` 只适合临时前台调试，关闭终端后 Gateway 会停止。
+`rcoding-gateway start` 只适合临时前台调试，关闭终端后 Gateway 会停止。
 
 常用服务命令：
 
 ```bash
-rcodex-gateway service status
-rcodex-gateway service update
-rcodex-gateway service restart
-rcodex-gateway service stop
-rcodex-gateway service uninstall
+rcoding-gateway service status
+rcoding-gateway service update
+rcoding-gateway service restart
+rcoding-gateway service stop
+rcoding-gateway service uninstall
 ```
 
 其中 `service install` 只需要执行一次。Windows 会使用当前用户登录计划任务，关闭 CMD 或 PowerShell 后 Gateway 仍会继续运行；macOS 会使用 LaunchAgent，Linux 会使用 user-level systemd。
@@ -71,15 +71,15 @@ http://<电脑IP>:8787
 
 默认配置路径：
 
-- Windows 新安装：`%LOCALAPPDATA%\rCodex\Gateway\gateway.env`
+- Windows 新安装：`%LOCALAPPDATA%\rCoding\Gateway\gateway.env`
 - macOS / Linux：`~/.rcodex/gateway/gateway.env`
 
-已有 Windows 安装如果存在 `C:\ProgramData\rCodex\Gateway\gateway.env`，升级后会继续使用原配置和数据，不需要手工迁移。
+已有 Windows 安装如果存在 `C:\ProgramData\rCoding\Gateway\gateway.env`，升级后会继续使用原配置和数据，不需要手工迁移。
 
 需要调整端口、账号、密码、工作区白名单时，修改 `gateway.env` 后重新执行：
 
 ```bash
-rcodex-gateway service restart
+rcoding-gateway service restart
 ```
 
 常用配置：
@@ -107,10 +107,10 @@ GATEWAY_AUTH_TOKEN=一串很长的随机字符串
 升级 Gateway：
 
 ```bash
-rcodex-gateway service update
+rcoding-gateway service update
 ```
 
-如果你没有安装后台服务，而是临时用 `rcodex-gateway start` 前台运行，升级后先停止当前终端里的 Gateway，再重新执行 `rcodex-gateway start`。
+如果你没有安装后台服务，而是临时用 `rcoding-gateway start` 前台运行，升级后先停止当前终端里的 Gateway，再重新执行 `rcoding-gateway start`。
 
 升级 App：
 

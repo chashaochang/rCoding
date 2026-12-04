@@ -60,9 +60,9 @@ export function createAgentContentViewController(options) {
     document.querySelectorAll("[data-agent-content-ref]").forEach((node) => {
       if (
         node.dataset.agentContentRef === contentRef
-        && typeof node.rcodexRenderAgentContent === "function"
+        && typeof node.rcodingRenderAgentContent === "function"
       ) {
-        node.rcodexRenderAgentContent();
+        node.rcodingRenderAgentContent();
       }
     });
   }
@@ -235,7 +235,7 @@ export function createAgentContentViewController(options) {
         ));
       }
     };
-    panel.rcodexRenderAgentContent = render;
+    panel.rcodingRenderAgentContent = render;
     render();
     return panel;
   }

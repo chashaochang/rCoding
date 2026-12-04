@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'rCodex';
+  String get appTitle => 'rCoding';
 
   @override
   String get localePresetSystem => 'Follow system';

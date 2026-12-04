@@ -6,7 +6,7 @@ import test from "node:test";
 import { GatewayRelayPreferenceStore } from "./relay-preference-store.js";
 
 test("Relay 用户偏好文件缺失时默认关闭", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-relay-pref-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-relay-pref-"));
   try {
     const store = new GatewayRelayPreferenceStore(
       path.join(directory, "relay-preference.json"),
@@ -18,7 +18,7 @@ test("Relay 用户偏好文件缺失时默认关闭", async () => {
 });
 
 test("Relay 用户偏好使用原子私有文件持久化", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-relay-pref-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-relay-pref-"));
   const filePath = path.join(directory, "relay-preference.json");
   try {
     const store = new GatewayRelayPreferenceStore(filePath);
@@ -36,7 +36,7 @@ test("Relay 用户偏好使用原子私有文件持久化", async () => {
 });
 
 test("Relay 用户偏好损坏时拒绝当作已授权开启", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-relay-pref-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-relay-pref-"));
   const filePath = path.join(directory, "relay-preference.json");
   try {
     await fs.writeFile(filePath, '{"version":1,"enabled":"yes"}', "utf8");

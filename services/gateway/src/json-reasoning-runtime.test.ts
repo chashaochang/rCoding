@@ -34,7 +34,7 @@ test("执行目录的模板能力不能覆盖 JSON，未知精确型号仍三档
 });
 
 test("官方和兼容私有目录、发现、校验及默认一致，首次启动不依赖上游档位", async (t) => {
-  const root = mkdtempSync(path.join(tmpdir(), "rcodex-json-runtime-"));
+  const root = mkdtempSync(path.join(tmpdir(), "rcoding-json-runtime-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const compatible = provider("compatible");
   const official: CodexProviderConfig = { ...compatible, id: "official", type: "codex",
@@ -59,7 +59,7 @@ test("官方和兼容私有目录、发现、校验及默认一致，首次启�
     for (const discovered of [false, true]) {
       if (discovered) await discovery.getModels(config);
       const prepared = await runtime.prepare(config);
-      const catalog = JSON.parse(readFileSync(path.join(prepared.homePath, "rcodex-model-catalog.json"), "utf8"));
+      const catalog = JSON.parse(readFileSync(path.join(prepared.homePath, "rcoding-model-catalog.json"), "utf8"));
       assert.deepEqual(catalog.models.map((model: { slug: string }) => model.slug), config.models);
       assert.deepEqual(efforts(catalog.models[0]), knownEfforts);
       assert.equal(catalog.models[0].default_reasoning_level, "low");

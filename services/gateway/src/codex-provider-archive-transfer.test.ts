@@ -7,7 +7,7 @@ import { CodexProviderArchiveTransfer } from "./codex-provider-archive-transfer.
 import { CodexSessionImportService } from "./codex-session-import.js";
 
 test("旧归档按绑定单飞迁移，保留原件且多根索引优先独立目录", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-archive-transfer-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-archive-transfer-"));
   try {
     const legacy = path.join(root, "legacy", "sessions");
     const target = path.join(root, "private");
@@ -46,7 +46,7 @@ test("旧归档按绑定单飞迁移，保留原件且多根索引优先独立�
 });
 
 test("归档 ID 或规模不符合时拒绝迁移，不以错误历史创建新线程", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-archive-limit-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-archive-limit-"));
   try {
     const legacy = path.join(root, "sessions"); const target = path.join(root, "private");
     await fs.mkdir(legacy); await fs.mkdir(target);

@@ -38,7 +38,7 @@ async function runSourcedGatewayService(
   env: Record<string, string> = {},
 ): Promise<{ stdout: string; stderr: string }> {
   const runtimeRoot = await mkdtemp(
-    path.join(os.tmpdir(), "rcodex-gateway-service-test-"),
+    path.join(os.tmpdir(), "rcoding-gateway-service-test-"),
   );
 
   try {
@@ -56,14 +56,14 @@ async function runSourcedGatewayService(
           ...process.env,
           // source 脚本也会初始化运行文件，测试必须与正式 Gateway 状态完全隔离。
           HOME: runtimeRoot,
-          RCODEX_GATEWAY_ENV: path.join(runtimeRoot, "gateway.env"),
+          RCODING_GATEWAY_ENV: path.join(runtimeRoot, "gateway.env"),
           GATEWAY_PID_FILE: path.join(runtimeRoot, "gateway.pid"),
           GATEWAY_LOG_FILE: path.join(runtimeRoot, "gateway.log"),
           GATEWAY_RESTART_LOG_FILE: path.join(runtimeRoot, "restart.log"),
           GATEWAY_RESTART_LOCK_DIR: path.join(runtimeRoot, "restart.lock"),
-          RCODEX_RESTART_STATUS_FILE: path.join(runtimeRoot, "restart.status"),
+          RCODING_RESTART_STATUS_FILE: path.join(runtimeRoot, "restart.status"),
           CLAUDE_HOME: path.join(runtimeRoot, ".claude"),
-          RCODEX_GATEWAY_SERVICE_LIBRARY_ONLY: "true",
+          RCODING_GATEWAY_SERVICE_LIBRARY_ONLY: "true",
           ...env,
         },
         // 假进程或状态替身出错时应尽快失败，不能让回归本身无限等待。
@@ -139,7 +139,7 @@ async function runRestartWorkerScenario(
   lockExists: boolean;
   exitCode: number;
 }> {
-  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcodex-restart-worker-"));
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-restart-worker-"));
   const eventsFile = path.join(tempRoot, "events.log");
   const statusFile = path.join(tempRoot, "status.txt");
   const ackFile = path.join(tempRoot, "ack.txt");
@@ -166,8 +166,8 @@ async function runRestartWorkerScenario(
         {
           TEST_EVENTS_FILE: eventsFile,
           GATEWAY_RESTART_LOCK_DIR: lockDir,
-          RCODEX_RESTART_STATUS_FILE: statusFile,
-          RCODEX_RESTART_ACK_FILE: ackFile,
+          RCODING_RESTART_STATUS_FILE: statusFile,
+          RCODING_RESTART_ACK_FILE: ackFile,
           GATEWAY_AUTH_TOKEN: "",
         },
       );
@@ -278,7 +278,7 @@ test("完成超时即使旧 Gateway 健康也不报告重启成功", async () =>
 });
 
 test("Gateway 超过旧 5 秒窗口后就绪仍判定启动成功", async () => {
-  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcodex-start-wait-"));
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-start-wait-"));
   const probeCountFile = path.join(tempRoot, "probe-count.txt");
 
   try {
@@ -313,7 +313,7 @@ test("Gateway 超过旧 5 秒窗口后就绪仍判定启动成功", async () => 
 
 test("Gateway 异常恢复再次启动失败时仍会释放重启锁", async () => {
   const tempRoot = await mkdtemp(
-    path.join(os.tmpdir(), "rcodex-gateway-restart-"),
+    path.join(os.tmpdir(), "rcoding-gateway-restart-"),
   );
   const fakeBin = path.join(tempRoot, "fake-bin");
   const gatewayDir = path.join(tempRoot, "services", "gateway");
@@ -358,14 +358,14 @@ test("Gateway 异常恢复再次启动失败时仍会释放重启锁", async () 
           ...process.env,
           HOME: tempRoot,
           PATH: `${fakeBin}:${process.env.PATH ?? "/usr/bin:/bin"}`,
-          RCODEX_ROOT_DIR: tempRoot,
-          RCODEX_GATEWAY_ENV: path.join(configDir, "gateway.env"),
+          RCODING_ROOT_DIR: tempRoot,
+          RCODING_GATEWAY_ENV: path.join(configDir, "gateway.env"),
           GATEWAY_PID_FILE: path.join(tempRoot, "gateway.pid"),
           GATEWAY_LOG_FILE: path.join(tempRoot, "gateway.log"),
           GATEWAY_RESTART_LOG_FILE: path.join(tempRoot, "restart.log"),
           GATEWAY_RESTART_LOCK_DIR: lockDir,
-          RCODEX_RESTART_STATUS_FILE: statusFile,
-          RCODEX_GATEWAY_SERVICE_LIBRARY_ONLY: "false",
+          RCODING_RESTART_STATUS_FILE: statusFile,
+          RCODING_GATEWAY_SERVICE_LIBRARY_ONLY: "false",
           GATEWAY_PORT: "18787",
           CODEX_APP_SERVER_PORT: "18899",
         },

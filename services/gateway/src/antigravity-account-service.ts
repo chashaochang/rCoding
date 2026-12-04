@@ -486,7 +486,7 @@ export class AntigravityAccountService {
   private resolveExecutable(installedExecutable?: string): string {
     const env = this.options.env ?? process.env;
     return this.options.command
-      ?? (env.RCODEX_ANTIGRAVITY_COMMAND?.trim() || installedExecutable || "agy");
+      ?? (env.RCODING_ANTIGRAVITY_COMMAND?.trim() || installedExecutable || "agy");
   }
 
   private buildLoginEnv(): NodeJS.ProcessEnv {

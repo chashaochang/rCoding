@@ -156,7 +156,7 @@ test("parseAntigravityElicitation 支持布尔/数值/纯文本并拦截非法�
 });
 
 test("Antigravity 会话支持 ACP elicitation/create 选择提问、回传答案与取消", async (t) => {
-  const dir = realpathSync(mkdtempSync(path.join(tmpdir(), "rcodex-agy-elic-")));
+  const dir = realpathSync(mkdtempSync(path.join(tmpdir(), "rcoding-agy-elic-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const workspace = path.join(dir, "workspace");
   mkdirSync(workspace, { recursive: true });

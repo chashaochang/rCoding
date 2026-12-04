@@ -2844,12 +2844,12 @@ function createSessionTabNode() {
   close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
   activate.append(statusSlot, label, unread);
   wrapper.append(activate, close);
-  wrapper.rcodexSessionTabParts = { activate, statusSlot, label, unread, close };
+  wrapper.rcodingSessionTabParts = { activate, statusSlot, label, unread, close };
   return wrapper;
 }
 
 function updateSessionTabNode(wrapper, view) {
-  const parts = wrapper.rcodexSessionTabParts;
+  const parts = wrapper.rcodingSessionTabParts;
   if (!parts) return;
   wrapper.classList.toggle("active", view.active);
   parts.activate.setAttribute("aria-selected", view.active ? "true" : "false");
@@ -2916,9 +2916,9 @@ function resetSessionPlanState() {
   state.sessionPlanSnapshot = null;
   state.sessionPlanCollapsed = true;
   if (elements.sessionPlanPanel) {
-    elements.sessionPlanPanel.rcodexPlanSnapshot = null;
-    elements.sessionPlanPanel.rcodexPlanCollapsed = null;
-    elements.sessionPlanPanel.rcodexPlanHidden = null;
+    elements.sessionPlanPanel.rcodingPlanSnapshot = null;
+    elements.sessionPlanPanel.rcodingPlanCollapsed = null;
+    elements.sessionPlanPanel.rcodingPlanHidden = null;
   }
 }
 
@@ -4818,16 +4818,16 @@ function renderSessionPlanPanel() {
     || snapshot.isCompleted
     || terminal;
   if (
-    elements.sessionPlanPanel.rcodexPlanSnapshot === snapshot
-    && elements.sessionPlanPanel.rcodexPlanCollapsed === state.sessionPlanCollapsed
-    && elements.sessionPlanPanel.rcodexPlanHidden === hidden
+    elements.sessionPlanPanel.rcodingPlanSnapshot === snapshot
+    && elements.sessionPlanPanel.rcodingPlanCollapsed === state.sessionPlanCollapsed
+    && elements.sessionPlanPanel.rcodingPlanHidden === hidden
   ) {
     return;
   }
 
-  elements.sessionPlanPanel.rcodexPlanSnapshot = snapshot;
-  elements.sessionPlanPanel.rcodexPlanCollapsed = state.sessionPlanCollapsed;
-  elements.sessionPlanPanel.rcodexPlanHidden = hidden;
+  elements.sessionPlanPanel.rcodingPlanSnapshot = snapshot;
+  elements.sessionPlanPanel.rcodingPlanCollapsed = state.sessionPlanCollapsed;
+  elements.sessionPlanPanel.rcodingPlanHidden = hidden;
   elements.sessionPlanPanel.classList.toggle("hidden", hidden);
   if (hidden) {
     return;
@@ -5908,7 +5908,7 @@ function renderSessionTurnFileList(view) {
         } else {
           tab.expandedTurnFileLists.add(expansionKey);
         }
-        const replacement = createList(list?.rcodexTurnFileView || currentView);
+        const replacement = createList(list?.rcodingTurnFileView || currentView);
         if (replacement && list?.isConnected) {
           list.replaceWith(replacement);
         }
@@ -5918,7 +5918,7 @@ function renderSessionTurnFileList(view) {
     });
     if (list) {
       // DOM 复用时仍保留最新摘要，避免随后展开隐藏文件读取旧数据。
-      list.rcodexTurnFileView = currentView;
+      list.rcodingTurnFileView = currentView;
     }
     return list;
   };
@@ -5939,8 +5939,8 @@ function syncSessionStageTurnFiles(stage, view) {
   const nextSignature = view?.turnFileChanges
     ? turnFileListRenderSignature(view.turnFileChanges, expanded)
     : "";
-  if (currentList?.rcodexTurnFileRenderSignature === nextSignature) {
-    currentList.rcodexTurnFileView = view;
+  if (currentList?.rcodingTurnFileRenderSignature === nextSignature) {
+    currentList.rcodingTurnFileView = view;
     count?.remove();
     return;
   }
@@ -6200,7 +6200,7 @@ function renderSessionStageView(view, options = {}) {
 function createSessionMessageRow(view, key, options = {}) {
   const row = el("article", `session-message ${view.kind}`);
   row.dataset.messageId = key;
-  row.rcodexMessageView = view;
+  row.rcodingMessageView = view;
   if (view.kind === "input-request") {
     row.append(renderInputRequest(view.request));
     return row;
@@ -6341,13 +6341,13 @@ function reconcileSessionMessageRows(list, views, options = {}) {
       ? `${options.messageKeyPrefix}-${messageKey}`
       : messageKey;
     let row = existingRows.get(key) || null;
-    if (row && !sessionMessageViewsEqual(row.rcodexMessageView, view)) {
+    if (row && !sessionMessageViewsEqual(row.rcodingMessageView, view)) {
       // 对于 is-current stage，原地更新事件列表而不是替换整行，避免展开状态闪烁。
-      if (view.kind === "input-request" && row.rcodexMessageView?.kind === "input-request") {
+      if (view.kind === "input-request" && row.rcodingMessageView?.kind === "input-request") {
         // 原地更新状态，不移走正在编辑的表单或焦点。
         renderInputRequest(view.request);
-        row.rcodexMessageView = view;
-      } else if (view.kind === "stage" && row.rcodexMessageView?.kind === "stage") {
+        row.rcodingMessageView = view;
+      } else if (view.kind === "stage" && row.rcodingMessageView?.kind === "stage") {
         const toggle = row.querySelector(".session-stage-toggle");
         const events = row.querySelector(".session-stage-events");
         const wasExpanded = toggle?.getAttribute("aria-expanded") === "true";
@@ -6376,13 +6376,13 @@ function reconcileSessionMessageRows(list, views, options = {}) {
         if (stage) {
           stage.classList.toggle("is-current", Boolean(view.isCurrent));
           syncSessionStageTurnFiles(stage, view);
-          syncSessionStageAssistant(stage, row.rcodexMessageView?.assistant, view.assistant, options);
+          syncSessionStageAssistant(stage, row.rcodingMessageView?.assistant, view.assistant, options);
         }
         // 展开时刷新事件内容
         if (wasExpanded && events) {
           renderSessionStageEvents(view, events, options);
         }
-        row.rcodexMessageView = view;
+        row.rcodingMessageView = view;
       } else {
         const replacement = createSessionMessageRow(view, key, options);
         // 流式输出时只有末尾段落在变：沿用未变化的 Markdown 块，已加载的图片和高亮代码不再重建。

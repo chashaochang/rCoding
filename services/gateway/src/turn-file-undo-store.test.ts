@@ -8,7 +8,7 @@ import { undoHash } from "./turn-file-undo-files.js";
 import type { UndoRecord } from "./turn-file-undo-types.js";
 
 async function fixture(t: test.TestContext, records = 2) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-undo-store-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-undo-store-"));
   const limits = { bytes: 10_000, records, retentionMs: 60_000 };
   const store = new TurnFileUndoStore(root, limits);
   await store.flush();

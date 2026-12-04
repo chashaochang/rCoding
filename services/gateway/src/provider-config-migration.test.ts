@@ -9,7 +9,7 @@ import { UnifiedProviderConfigService } from "./unified-provider-config-service.
 import { resolveCodexArchiveProviderId } from "./provider-config.js";
 
 test("旧 Codex 自定义配置迁移为 OpenAI Compatible 并保留密钥", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-migration-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-migration-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveCodexProviderConfig({
@@ -53,7 +53,7 @@ test("旧 Codex 自定义配置迁移为 OpenAI Compatible 并保留密钥", () 
 });
 
 test("已存在空统一配置文件时仍从有效旧配置自愈", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-existing-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-existing-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveProviderConfigs([]);
@@ -77,7 +77,7 @@ test("已存在空统一配置文件时仍从有效旧配置自愈", () => {
 });
 
 test("统一配置中的旧 Codex 自定义项原地改型并保留绑定 ID", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-normalize-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-normalize-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveProviderConfigs([{
@@ -116,7 +116,7 @@ test("统一配置中的旧 Codex 自定义项原地改型并保留绑定 ID", (
 });
 
 test("已存在可用兼容配置时不重复导入旧配置且重复启动不写入", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-idempotent-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-idempotent-"));
   try {
     const persistence = new GatewayPersistence(directory);
     const stored = [{
@@ -162,7 +162,7 @@ test("已存在可用兼容配置时不重复导入旧配置且重复启动不�
 });
 
 test("统一配置为旧 Provider 补齐持久化启停状态", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-enabled-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-enabled-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveProviderConfigs([{
@@ -189,13 +189,13 @@ test("统一配置为旧 Provider 补齐持久化启停状态", () => {
 });
 
 test("空官方占位配置不会生成虚假的兼容 Provider", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-placeholder-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-placeholder-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveProviderConfigs([]);
     persistence.saveCodexProviderConfig({
       providerName: "rcodex_app",
-      displayName: "rCodex App Provider",
+      displayName: "rCoding App Provider",
       baseUrl: "",
       models: ["gpt-5.6"],
       modelsSource: "manual",
@@ -209,7 +209,7 @@ test("空官方占位配置不会生成虚假的兼容 Provider", () => {
 });
 
 test("统一配置迁移会清除 DeepSeek Harness 历史密钥", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-dsh-auth-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-dsh-auth-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveProviderConfigs([{
@@ -237,7 +237,7 @@ test("统一配置迁移会清除 DeepSeek Harness 历史密钥", () => {
 });
 
 test("旧兼容保留名称原地迁移且官方归档歧义不自动改绑", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-reserved-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-reserved-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveProviderConfigs([{
@@ -260,7 +260,7 @@ test("旧兼容保留名称原地迁移且官方归档歧义不自动改绑", ()
 });
 
 test("旧空地址官方项补齐启用状态并清除第三方密钥", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-official-normalize-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-official-normalize-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveProviderConfigs([{

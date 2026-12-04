@@ -33,7 +33,7 @@ function methodSchema(methods: string[]): string {
 }
 
 test("Codex app-server 协议审计输出新增、删除和变化文件", async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-protocol-audit-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-protocol-audit-"));
   const baseline = path.join(root, "baseline");
   const target = path.join(root, "target");
   const report = path.join(root, "report.md");
@@ -77,7 +77,7 @@ test("Codex app-server 协议审计输出新增、删除和变化文件", async 
 });
 
 test("Codex app-server 协议审计对相同 Schema 报告无差异", async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-protocol-same-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-protocol-same-"));
   const baseline = path.join(root, "baseline");
   const target = path.join(root, "target");
   const report = path.join(root, "report.md");

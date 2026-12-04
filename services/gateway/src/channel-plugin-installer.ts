@@ -293,7 +293,7 @@ export class ChannelPluginInstaller {
       fs.mkdirSync(stagingRoot, { recursive: true, mode: 0o700 });
       fs.writeFileSync(
         path.join(stagingRoot, "package.json"),
-        JSON.stringify({ private: true, name: `rcodex-${pluginId}-plugin-runtime` }),
+        JSON.stringify({ private: true, name: `rcoding-${pluginId}-plugin-runtime` }),
         { encoding: "utf8", mode: 0o600 },
       );
 

@@ -11,7 +11,7 @@ import type { UndoAction } from "./turn-file-undo-types.js";
 
 const patch = (name: string, old = "old", next = "new") => `diff --git a/${name} b/${name}\n--- a/${name}\n+++ b/${name}\n@@ -1 +1 @@\n-${old}\n+${next}\n`;
 async function fixture(t: test.TestContext) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-turn-undo-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-turn-undo-"));
   const work = path.join(root, "work"), storage = path.join(root, "records");
   await fs.mkdir(work);
   const session = { id: "s1", provider: "codex", workspacePath: work, status: "completed" } as RemoteSession;

@@ -16,22 +16,22 @@ export function releaseFileNames(version) {
   }
   return {
     windows: {
-      versioned: `rCodex-${version}-windows-x64-setup.exe`,
-      stable: "rCodex-windows-x64-setup.exe",
+      versioned: `rCoding-${version}-windows-x64-setup.exe`,
+      stable: "rCoding-windows-x64-setup.exe",
     },
     macos: {
-      versioned: `rCodex-${version}-macos-arm64.dmg`,
-      stable: "rCodex-macos-arm64.dmg",
+      versioned: `rCoding-${version}-macos-arm64.dmg`,
+      stable: "rCoding-macos-arm64.dmg",
     },
     updates: {
       windows: {
-        artifact: `rCodex-${version}-windows-x64-setup.exe`,
-        blockmap: `rCodex-${version}-windows-x64-setup.exe.blockmap`,
+        artifact: `rCoding-${version}-windows-x64-setup.exe`,
+        blockmap: `rCoding-${version}-windows-x64-setup.exe.blockmap`,
         metadata: "latest.yml",
       },
       macos: {
-        artifact: `rCodex-${version}-macos-arm64.zip`,
-        blockmap: `rCodex-${version}-macos-arm64.zip.blockmap`,
+        artifact: `rCoding-${version}-macos-arm64.zip`,
+        blockmap: `rCoding-${version}-macos-arm64.zip.blockmap`,
         metadata: "latest-mac.yml",
       },
     },

@@ -2,7 +2,7 @@ import Flutter
 import Photos
 
 final class ImageGallerySaver {
-  private static let channelName = "rcodex/image_gallery"
+  private static let channelName = "rcoding/image_gallery"
   private static let maxImageBytes: UInt64 = 25 * 1024 * 1024
 
   private let channel: FlutterMethodChannel

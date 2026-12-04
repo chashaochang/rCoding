@@ -17,13 +17,13 @@ function sha512(value) {
 }
 
 async function createFixture(platform, version = "0.3.3") {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-update-metadata-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-update-metadata-"));
   const dist = path.join(root, "dist");
   await mkdir(dist);
   await writeFile(path.join(root, "package.json"), JSON.stringify({ version }));
   const artifactName = platform === "windows"
-    ? `rCodex-${version}-windows-x64-setup.exe`
-    : `rCodex-${version}-macos-arm64.zip`;
+    ? `rCoding-${version}-windows-x64-setup.exe`
+    : `rCoding-${version}-macos-arm64.zip`;
   const metadataName = platform === "windows" ? "latest.yml" : "latest-mac.yml";
   const contents = Buffer.from(`${platform}-artifact`);
   const artifactPath = path.join(dist, artifactName);

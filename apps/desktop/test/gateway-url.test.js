@@ -150,7 +150,7 @@ test("Relay 导航只允许当前 Gateway 路径范围", () => {
     false,
   );
   assert.equal(
-    isUrlWithinGatewayScope("https://gateway.example.com/rcodex/file.zip", direct),
+    isUrlWithinGatewayScope("https://gateway.example.com/rcoding/file.zip", direct),
     true,
   );
 });

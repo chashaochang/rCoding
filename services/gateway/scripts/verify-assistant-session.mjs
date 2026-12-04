@@ -4,22 +4,22 @@ import process from "node:process";
 import { randomUUID } from "node:crypto";
 
 const args = parseArgs(process.argv.slice(2));
-const baseUrl = requiredUrl(args.url ?? process.env.RCODEX_ASSISTANT_TEST_URL);
+const baseUrl = requiredUrl(args.url ?? process.env.RCODING_ASSISTANT_TEST_URL);
 const token = requiredText(
-  args.token ?? process.env.RCODEX_ASSISTANT_TEST_TOKEN,
+  args.token ?? process.env.RCODING_ASSISTANT_TEST_TOKEN,
   "测试 token",
 );
 const assistantDataDir = requiredAbsoluteDirectory(
   args["assistant-data-dir"] ??
-    process.env.RCODEX_ASSISTANT_TEST_DATA_DIR,
+    process.env.RCODING_ASSISTANT_TEST_DATA_DIR,
   "日常助手测试数据目录",
 );
 const probeFile = requiredAbsoluteFile(
-  args["probe-file"] ?? process.env.RCODEX_ASSISTANT_TEST_PROBE_FILE,
+  args["probe-file"] ?? process.env.RCODING_ASSISTANT_TEST_PROBE_FILE,
   "只读探针文件",
 );
 const probeMarker = requiredText(
-  args["probe-marker"] ?? process.env.RCODEX_ASSISTANT_TEST_PROBE_MARKER,
+  args["probe-marker"] ?? process.env.RCODING_ASSISTANT_TEST_PROBE_MARKER,
   "只读探针标记",
 );
 const timeoutMs = positiveInteger(args["timeout-ms"], 180_000);
@@ -125,7 +125,7 @@ try {
   await waitForSessionCompleted(sessionId, "普通网页总结");
   const normalEvents = await loadEvents(sessionId);
   assert(
-    !JSON.stringify(normalEvents).includes("rcodex-assistant-memory-write"),
+    !JSON.stringify(normalEvents).includes("rcoding-assistant-memory-write"),
     "普通网页总结出现了 memory-write 权限审计标记。",
   );
 

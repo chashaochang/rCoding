@@ -5,7 +5,7 @@ import 'package:remote_vibecoding_mobile/services/background_guard_service.dart'
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('rcodex/background_guard');
+  const channel = MethodChannel('rcoding/background_guard');
 
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

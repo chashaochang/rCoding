@@ -50,7 +50,7 @@ class _GatewayConnectionQrScanScreenState
       }
       setState(() {
         _handlingScan = false;
-        _error = context.tr('这不是 rCodex Gateway 登录二维码');
+        _error = context.tr('这不是 rCoding Gateway 登录二维码');
       });
     }
   }
@@ -160,7 +160,7 @@ class _GatewayConnectionQrScanScreenState
 String _scannerErrorMessage(Object error) {
   final text = error.toString();
   if (text.contains('permission') || text.contains('Permission')) {
-    return AppText.current('相机权限未开启。请在系统设置里允许 rCodex 使用相机。');
+    return AppText.current('相机权限未开启。请在系统设置里允许 rCoding 使用相机。');
   }
   return AppText.current('扫码暂不可用。请手动填写 Gateway 地址。');
 }

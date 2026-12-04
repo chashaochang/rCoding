@@ -1,1 +1,1 @@
-{"private":true,"name":"rcodex-feishu-plugin-runtime","dependencies":{"@rcodex-lab/channel-feishu":"0.1.0"}}
+{"private":true,"name":"rcoding-feishu-plugin-runtime","dependencies":{"@rcodex-lab/channel-feishu":"0.1.0"}}

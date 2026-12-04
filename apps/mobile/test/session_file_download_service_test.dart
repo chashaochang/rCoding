@@ -23,7 +23,7 @@ void main() {
   setUp(() async {
     requests.clear();
     size = 24 * 1024 * 1024 + 13;
-    cache = await Directory.systemTemp.createTemp('rcodex-download-test-');
+    cache = await Directory.systemTemp.createTemp('rcoding-download-test-');
     downloader = SessionFileDownloadService(temporaryDirectory: cache);
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     uri = Uri.parse(

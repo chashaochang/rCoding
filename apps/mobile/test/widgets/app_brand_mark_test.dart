@@ -16,7 +16,7 @@ void main() {
         ),
       );
 
-      expect(find.bySemanticsLabel('rCodex'), findsOneWidget);
+      expect(find.bySemanticsLabel('rCoding'), findsOneWidget);
       expect(find.byType(CustomPaint), findsWidgets);
       expect(tester.takeException(), isNull);
     },
@@ -48,10 +48,10 @@ void main() {
 
     expect(find.byType(SvgPicture), findsOneWidget);
     expect(
-      find.byKey(const ValueKey('rcodex-brand-orbit-artwork')),
+      find.byKey(const ValueKey('rcoding-brand-orbit-artwork')),
       findsOneWidget,
     );
-    expect(find.bySemanticsLabel('rCodex'), findsNothing);
+    expect(find.bySemanticsLabel('rCoding'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

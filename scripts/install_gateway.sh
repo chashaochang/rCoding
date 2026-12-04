@@ -9,7 +9,7 @@ CURRENT_STEP_LABEL=""
 
 show_banner() {
   printf '%s\n' '================================================'
-  printf '%s\n' '                 rCodex Gateway'
+  printf '%s\n' '                 rCoding Gateway'
   printf '%s\n' '            Install | Setup | Start'
   printf '%s\n' '================================================'
 }
@@ -36,12 +36,12 @@ step_error() {
 }
 
 log() {
-  printf '[rcodex-install] %s\n' "$*"
+  printf '[rcoding-install] %s\n' "$*"
 }
 
 fail() {
   step_error
-  printf '[rcodex-install] ERROR: %s\n' "$*" >&2
+  printf '[rcoding-install] ERROR: %s\n' "$*" >&2
   exit 1
 }
 
@@ -82,11 +82,11 @@ run_gateway_service_step() {
 }
 
 gateway_env_path() {
-  if [ -n "${RCODEX_GATEWAY_ENV:-}" ]; then
-    printf '%s\n' "$RCODEX_GATEWAY_ENV"
+  if [ -n "${RCODING_GATEWAY_ENV:-}" ]; then
+    printf '%s\n' "$RCODING_GATEWAY_ENV"
     return
   fi
-  config_dir="${RCODEX_GATEWAY_CONFIG_DIR:-$HOME/.rcodex/gateway}"
+  config_dir="${RCODING_GATEWAY_CONFIG_DIR:-$HOME/.rcodex/gateway}"
   printf '%s\n' "$config_dir/gateway.env"
 }
 
@@ -202,20 +202,20 @@ sha256_file() {
 
 ensure_profile_path() {
   profile_path="$1"
-  marker="# >>> rCodex PATH >>>"
+  marker="# >>> rCoding PATH >>>"
   if [ -f "$profile_path" ] && grep -F "$marker" "$profile_path" >/dev/null 2>&1; then
     return
   fi
   mkdir -p "$(dirname "$profile_path")"
   cat >>"$profile_path" <<'EOF'
 
-# >>> rCodex PATH >>>
+# >>> rCoding PATH >>>
 case ":$PATH:" in
   *":$HOME/.local/bin:"*) ;;
   *) PATH="$HOME/.local/bin:$PATH" ;;
 esac
 export PATH
-# <<< rCodex PATH <<<
+# <<< rCoding PATH <<<
 EOF
 }
 
@@ -230,7 +230,7 @@ install_node_runtime() {
   architecture="$2"
   node_base="$3"
   bin_dir="$4"
-  node_version="${RCODEX_NODE_VERSION:-$DEFAULT_NODE_VERSION}"
+  node_version="${RCODING_NODE_VERSION:-$DEFAULT_NODE_VERSION}"
   node_version="${node_version#v}"
   target_dir="$node_base/$node_version-$platform-$architecture"
 
@@ -314,10 +314,10 @@ main() {
     step_ok "macOS LaunchAgent 可用"
   fi
 
-  install_root="${RCODEX_INSTALL_ROOT:-$HOME/.local/share/rcodex}"
+  install_root="${RCODING_INSTALL_ROOT:-$HOME/.local/share/rcoding}"
   node_base="$install_root/node"
-  npm_prefix="${RCODEX_NPM_PREFIX:-$install_root/npm}"
-  bin_dir="${RCODEX_BIN_DIR:-$HOME/.local/bin}"
+  npm_prefix="${RCODING_NPM_PREFIX:-$install_root/npm}"
+  bin_dir="${RCODING_BIN_DIR:-$HOME/.local/bin}"
 
   mkdir -p "$install_root" "$npm_prefix" "$bin_dir"
   configure_shell_path
@@ -349,15 +349,15 @@ main() {
   step_ok "Node.js ${node_version:-22+}"
 
   step_start 4 "安装 Gateway npm 包"
-  log "Installing @rcodex-lab/gateway into $npm_prefix"
-  "$npm_bin" install --global --prefix "$npm_prefix" @rcodex-lab/gateway@latest --no-fund --no-audit
+  log "Installing @rcoding-lab/gateway into $npm_prefix"
+  "$npm_bin" install --global --prefix "$npm_prefix" @rcoding-lab/gateway@latest --no-fund --no-audit
 
-  gateway_source="$npm_prefix/bin/rcodex-gateway"
-  [ -x "$gateway_source" ] || fail "npm did not install rcodex-gateway"
-  ln -sfn "$gateway_source" "$bin_dir/rcodex-gateway"
-  gateway_bin="$bin_dir/rcodex-gateway"
+  gateway_source="$npm_prefix/bin/rcoding-gateway"
+  [ -x "$gateway_source" ] || fail "npm did not install rcoding-gateway"
+  ln -sfn "$gateway_source" "$bin_dir/rcoding-gateway"
+  gateway_bin="$bin_dir/rcoding-gateway"
   gateway_version="$($gateway_bin --version)"
-  step_ok "@rcodex-lab/gateway $gateway_version"
+  step_ok "@rcoding-lab/gateway $gateway_version"
 
   step_start 5 "生成 Gateway 配置"
   log "Preparing Gateway configuration"
@@ -376,17 +376,17 @@ main() {
   run_gateway_service_action "$platform" "$gateway_bin" status
   step_ok "后台服务已启动并通过状态检查"
 
-  printf '\n%s\n' 'rCodex Gateway 安装完成'
+  printf '\n%s\n' 'rCoding Gateway 安装完成'
   printf '版本：%s\n' "$gateway_version"
   printf '%s\n' '服务：运行正常'
   printf '配置：%s\n' "$gateway_env_file"
   printf '管理员账号：%s\n' "$admin_username"
   printf '管理员密码：%s\n' "$admin_password"
   printf '%s\n' '请妥善保存登录凭据，不要把安装日志发送给他人。'
-  printf '%s\n' '命令：rcodex-gateway service status'
-  log "如果当前终端还找不到 rcodex-gateway，请重新打开终端"
+  printf '%s\n' '命令：rcoding-gateway service status'
+  log "如果当前终端还找不到 rcoding-gateway，请重新打开终端"
 }
 
-if [ "${RCODEX_INSTALLER_SOURCE_ONLY:-0}" != "1" ]; then
+if [ "${RCODING_INSTALLER_SOURCE_ONLY:-0}" != "1" ]; then
   main "$@"
 fi

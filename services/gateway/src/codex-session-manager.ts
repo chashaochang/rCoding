@@ -148,12 +148,12 @@ import {
 } from "./provider-capabilities.js";
 import { resolveProviderModelForStart } from "./provider-model-resolution.js";
 import {
-  RCODEX_SCHEDULE_MCP_SERVER_NAME,
+  RCODING_SCHEDULE_MCP_SERVER_NAME,
   ScheduleToolPolicy,
 } from "./schedule-tool-policy.js";
 import {
-  rcodexScheduleDeveloperInstructions,
-  resolveRcodexScheduleSkill,
+  rcodingScheduleDeveloperInstructions,
+  resolveRcodingScheduleSkill,
 } from "./schedule-skill-policy.js";
 import {
   SESSION_REASONING_EFFORTS,
@@ -2105,7 +2105,7 @@ export class CodexSessionManager {
           "memories",
         ),
         allowedMcpServerNames: this.scheduleToolPolicy
-          ? [RCODEX_SCHEDULE_MCP_SERVER_NAME]
+          ? [RCODING_SCHEDULE_MCP_SERVER_NAME]
           : [],
       });
     this.assistantSessionCapability = options.capability
@@ -3262,7 +3262,7 @@ export class CodexSessionManager {
     const scheduleToolsEnabled = Boolean(this.scheduleToolPolicy)
       && input.scheduleToolsEnabled !== false;
     const scheduleDeveloperInstructions = scheduleToolsEnabled
-      ? rcodexScheduleDeveloperInstructions(input.sessionType, input.prompt)
+      ? rcodingScheduleDeveloperInstructions(input.sessionType, input.prompt)
       : undefined;
     if (input.sessionType === "assistant") {
       this.assertAssistantSessionSupported();
@@ -3560,7 +3560,7 @@ export class CodexSessionManager {
         : undefined;
       const skill = explicitSkill ?? (
         this.scheduleToolPolicy && input.scheduleToolsEnabled !== false
-          ? resolveRcodexScheduleSkill(sessionType, input.prompt)
+          ? resolveRcodingScheduleSkill(sessionType, input.prompt)
           : undefined
       );
       runtimeConfig.reasoningEffort = await resolveSupportedReasoningEffort(
@@ -4302,7 +4302,7 @@ export class CodexSessionManager {
       && input.scheduleToolsEnabled !== false;
     const skill = explicitSkill ?? (
       scheduleToolsEnabled
-        ? resolveRcodexScheduleSkill(sessionType, input.prompt)
+        ? resolveRcodingScheduleSkill(sessionType, input.prompt)
         : undefined
     );
     await assertServiceTierSupported(

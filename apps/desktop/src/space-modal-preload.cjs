@@ -12,7 +12,7 @@ const IPC_EVENTS = Object.freeze({
   BEGIN_NEW_GATEWAY: "desktop:begin-new-gateway",
 });
 
-contextBridge.exposeInMainWorld("rcodexDesktop", Object.freeze({
+contextBridge.exposeInMainWorld("rcodingDesktop", Object.freeze({
   getGatewayState: () => ipc.invoke(IPC_CHANNELS.GET_GATEWAY_STATE),
   saveGateway: (value) => ipc.invoke(IPC_CHANNELS.SAVE_GATEWAY, value),
   activateGateway: (id) => ipc.invoke(IPC_CHANNELS.ACTIVATE_GATEWAY, id),

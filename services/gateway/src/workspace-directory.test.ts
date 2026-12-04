@@ -6,7 +6,7 @@ import test from "node:test";
 import { prepareWorkspaceDirectory } from "./workspace-directory.js";
 
 test("允许根目录内的缺失工作目录会被异步创建", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-workspace-root-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-workspace-root-"));
   try {
     const target = path.join(root, "nested", "project");
     const prepared = await prepareWorkspaceDirectory(target, [root]);
@@ -19,8 +19,8 @@ test("允许根目录内的缺失工作目录会被异步创建", async () => {
 });
 
 test("允许根目录外的工作目录不会产生文件系统副作用", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-workspace-root-"));
-  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-workspace-outside-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-workspace-root-"));
+  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-workspace-outside-"));
   const target = path.join(outside, "should-not-exist");
   try {
     await assert.rejects(
@@ -35,7 +35,7 @@ test("允许根目录外的工作目录不会产生文件系统副作用", async
 });
 
 test("工作目录指向普通文件时返回稳定错误", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-workspace-file-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-workspace-file-"));
   const target = path.join(root, "project.txt");
   try {
     await fs.writeFile(target, "not a directory");
@@ -49,8 +49,8 @@ test("工作目录指向普通文件时返回稳定错误", async () => {
 });
 
 test("缺失目录不能通过根目录内的符号链接创建到允许范围外", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-workspace-root-"));
-  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-workspace-outside-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-workspace-root-"));
+  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-workspace-outside-"));
   const link = path.join(root, "outside-link");
   const target = path.join(link, "should-not-exist");
   try {

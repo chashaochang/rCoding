@@ -83,7 +83,7 @@ export function buildWindowsUpdateTaskXml(input: {
 <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
     <Author>${xmlEscape(input.userName)}</Author>
-    <Description>rCodex Gateway update handoff</Description>
+    <Description>rCoding Gateway update handoff</Description>
   </RegistrationInfo>
   <Triggers />
   <Principals>

@@ -32,7 +32,7 @@ interface ImageFile {
 }
 
 function defaultGeneratedImagesDirectory(env: NodeJS.ProcessEnv = process.env): string {
-  const explicit = env.RCODEX_GENERATED_IMAGES_DIR ?? env.CODEX_GENERATED_IMAGES_DIR;
+  const explicit = env.RCODING_GENERATED_IMAGES_DIR ?? env.CODEX_GENERATED_IMAGES_DIR;
   if (explicit?.trim()) {
     return path.resolve(explicit.trim());
   }

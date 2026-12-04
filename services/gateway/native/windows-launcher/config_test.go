@@ -14,10 +14,10 @@ func TestLoadConfigAcceptsAbsoluteWindowsPaths(t *testing.T) {
 	payload := `{
   "version": 1,
   "nodePath": "C:\\Program Files\\nodejs\\node.exe",
-  "cliPath": "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcodex-lab\\gateway\\dist\\cli.js",
+  "cliPath": "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcoding-lab\\gateway\\dist\\cli.js",
   "workingDirectory": "C:\\Users\\alice",
-  "outputLogPath": "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\data\\logs\\service.log",
-  "errorLogPath": "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\data\\logs\\service-error.log"
+  "outputLogPath": "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data\\logs\\service.log",
+  "errorLogPath": "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data\\logs\\service-error.log"
 }`
 	if err := os.WriteFile(configPath, []byte(payload), 0o600); err != nil {
 		t.Fatal(err)
@@ -149,7 +149,7 @@ func TestFallbackErrorLogPath(t *testing.T) {
 		"alice",
 		"AppData",
 		"Local",
-		"rCodex",
+		"rCoding",
 		"Gateway",
 		"windows-launcher.json",
 	)

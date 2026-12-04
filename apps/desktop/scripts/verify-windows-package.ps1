@@ -4,8 +4,8 @@ $scriptDirectory = Split-Path -Parent $MyInvocation.MyCommand.Path
 $desktopRoot = Split-Path -Parent $scriptDirectory
 $packageJson = Get-Content (Join-Path $desktopRoot "package.json") -Raw | ConvertFrom-Json
 $version = [string]$packageJson.version
-$installerRelative = "dist/rCodex-$version-windows-x64-setup.exe"
-$unpackedRelative = "dist/win-unpacked/rCodex.exe"
+$installerRelative = "dist/rCoding-$version-windows-x64-setup.exe"
+$unpackedRelative = "dist/win-unpacked/rCoding.exe"
 $installerPath = Join-Path $desktopRoot $installerRelative
 $unpackedPath = Join-Path $desktopRoot $unpackedRelative
 
@@ -29,12 +29,12 @@ Assert-Condition ($unpacked.Length -gt 0) "Windows unpacked 主程序为空。"
 $installerHash = (Get-FileHash $installerPath -Algorithm SHA256).Hash.ToLowerInvariant()
 
 $runId = [Guid]::NewGuid().ToString("N")
-$mockAOutput = Join-Path $env:TEMP "rcodex-mock-a-$runId.out"
-$mockAError = Join-Path $env:TEMP "rcodex-mock-a-$runId.err"
-$mockBOutput = Join-Path $env:TEMP "rcodex-mock-b-$runId.out"
-$mockBError = Join-Path $env:TEMP "rcodex-mock-b-$runId.err"
-$smokeOutput = Join-Path $env:TEMP "rcodex-smoke-$runId.out"
-$smokeError = Join-Path $env:TEMP "rcodex-smoke-$runId.err"
+$mockAOutput = Join-Path $env:TEMP "rcoding-mock-a-$runId.out"
+$mockAError = Join-Path $env:TEMP "rcoding-mock-a-$runId.err"
+$mockBOutput = Join-Path $env:TEMP "rcoding-mock-b-$runId.out"
+$mockBError = Join-Path $env:TEMP "rcoding-mock-b-$runId.err"
+$smokeOutput = Join-Path $env:TEMP "rcoding-smoke-$runId.out"
+$smokeError = Join-Path $env:TEMP "rcoding-smoke-$runId.err"
 $mockAProcess = $null
 $mockBProcess = $null
 $appProcess = $null
@@ -132,7 +132,7 @@ try {
   Assert-Condition ($report.spaceModal.returnedToConsole -eq $true) "Windows 空间模态关闭后未返回 Console。"
 
   Start-Sleep -Milliseconds 500
-  $residualProcesses = @(Get-Process -Name "rCodex" -ErrorAction SilentlyContinue)
+  $residualProcesses = @(Get-Process -Name "rCoding" -ErrorAction SilentlyContinue)
   Assert-Condition ($residualProcesses.Count -eq 0) "Windows smoke 退出后仍有残留进程。"
 
   [ordered]@{

@@ -6,7 +6,7 @@ import 'package:remote_vibecoding_mobile/models/session_open_request.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('rcodex/session_overlay_open_test');
+  const channel = MethodChannel('rcoding/session_overlay_open_test');
 
   test('应用内定时任务入口发送明确的空间和执行会话', () async {
     final service = SessionOpenRequestService(channel: channel);

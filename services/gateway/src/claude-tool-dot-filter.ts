@@ -204,7 +204,7 @@ export class ClaudeToolDotFilter {
         state.suppressed = true;
         // 保留数组位置但不留下 text/content；adapter 与 legacy 都会忽略占位块。
         output.push({ ...raw, message: { ...message, content: content.map((value, index) =>
-          assistantDots.has(index) ? { type: "rcodex_suppressed_text" } : value) } });
+          assistantDots.has(index) ? { type: "rcoding_suppressed_text" } : value) } });
       } else {
         if (state && (completeDot || assistantDots)) state.visibleText = true;
         if (candidate && !block.complete) {

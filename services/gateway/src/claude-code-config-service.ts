@@ -114,7 +114,7 @@ export function buildClaudeCodeProcessEnv(
 
   processEnv.CLAUDE_CONFIG_DIR = config.homePath;
   processEnv.CLAUDE_AGENT_SDK_CLIENT_APP =
-    "rcodex-gateway/claude-code-provider";
+    "rcoding-gateway/claude-code-provider";
 
   const apiKey = config.apiKey?.trim();
   if (apiKey) {

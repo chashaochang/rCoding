@@ -123,7 +123,7 @@ try {
     await createLoopbackGateway());
   const gatewayPort = listeningPort(loopbackServer);
   gatewayDataDirectory = await fs.mkdtemp(
-    path.join(os.tmpdir(), "rcodex-relay-smoke-"),
+    path.join(os.tmpdir(), "rcoding-relay-smoke-"),
   );
   const identityStore = new GatewayRelayIdentityStore(
     path.join(gatewayDataDirectory, "relay-identity.json"),
@@ -193,7 +193,7 @@ try {
     path: "/healthz",
   });
   assert.equal(relayHealth.statusCode, 200);
-  assert.equal(relayHealth.body.service, "rcodex-relay");
+  assert.equal(relayHealth.body.service, "rcoding-relay");
 
   const gatewayHealth = await requestJson({
     port: relayPort,

@@ -77,7 +77,7 @@ enum AppTextScalePreset {
   String get description {
     return switch (this) {
       AppTextScalePreset.small => AppText.current('更紧凑，适合小屏或信息密度优先。'),
-      AppTextScalePreset.standard => AppText.current('使用 rCodex 默认字号。'),
+      AppTextScalePreset.standard => AppText.current('使用 rCoding 默认字号。'),
       AppTextScalePreset.large => AppText.current('提高会话正文和设置页阅读舒适度。'),
       AppTextScalePreset.extraLarge => AppText.current('适合长文本阅读，界面会保留换行空间。'),
     };

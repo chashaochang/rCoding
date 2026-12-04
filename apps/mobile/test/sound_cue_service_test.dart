@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('rcodex/sound_cue');
+  const channel = MethodChannel('rcoding/sound_cue');
 
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -43,7 +43,7 @@ void main() {
     expect(calls, hasLength(1));
     expect(calls.single.method, 'showCueNotification');
     expect(calls.single.arguments, containsPair('type', 'sessionCompleted'));
-    expect(calls.single.arguments, containsPair('title', 'rCodex 已完成'));
+    expect(calls.single.arguments, containsPair('title', 'rCoding 已完成'));
     expect(calls.single.arguments, containsPair('island', true));
   });
 
@@ -266,7 +266,7 @@ void main() {
     expect(calls, hasLength(1));
     expect(calls.single.method, 'showCueNotification');
     expect(calls.single.arguments, containsPair('type', 'approvalRequested'));
-    expect(calls.single.arguments, containsPair('title', 'rCodex 需要回复'));
+    expect(calls.single.arguments, containsPair('title', 'rCoding 需要回复'));
     expect(calls.single.arguments, containsPair('body', '请选择部署方式'));
     expect(calls.single.arguments, containsPair('island', true));
     expect(

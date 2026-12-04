@@ -1,15 +1,8 @@
-# rCodex Docker 新手部署手册
+# rCoding Docker 新手部署手册
 
-这份手册面向第一次部署 rCodex 的用户。目标是：在一台自己的电脑或服务器上运行 Gateway，然后用 Android App 连接它。
+这份手册面向第一次部署 rCoding 的用户。目标是：在一台自己的电脑或服务器上运行 Gateway，然后用 Android App 连接它。
 
-普通用户建议优先使用 npm 安装 Gateway：
-
-```bash
-npm install -g @rcodex-lab/gateway
-rcodex-gateway setup
-rcodex-gateway service install
-rcodex-gateway service start
-```
+普通用户可按照[快速开始](../../README.md#快速开始)安装 Gateway。
 
 Docker 仅保留给 NAS、隔离运行、企业镜像和离线容器交付场景。
 
@@ -21,20 +14,20 @@ Docker 仅保留给 NAS、隔离运行、企业镜像和离线容器交付场景
 
 ## 关于 Docker 镜像 tag
 
-推荐新手使用固定版本：
+在仓库根目录构建镜像，使用与部署配置中 `RCODING_GATEWAY_IMAGE` 一致的 tag：
 
 ```bash
-rcodexlab/rcodex-gateway:1.2.5
+./scripts/package_gateway_image.sh 1.2.58
 ```
 
 不要写成 `lastest`，这是拼写错误，Docker 不会自动识别。
 
 `latest` 是可以用的，但必须满足两个条件：
 
-- Docker Hub 上确实推送了 `rcodexlab/rcodex-gateway:latest` 这个 tag。
+- Docker Hub 上确实推送了 `rcodinglab/rcoding-gateway:latest` 这个 tag。
 - 你接受它每次 `docker compose pull` 可能拉到不同版本。
 
-rCodex 默认建议固定版本号，例如 `1.2.5`。这样出问题时能明确知道当前运行的是哪个版本，也方便回滚。
+rCoding 默认建议固定版本号，例如 `1.2.5`。这样出问题时能明确知道当前运行的是哪个版本，也方便回滚。
 
 ## 部署前准备
 
@@ -62,8 +55,8 @@ sudo chown -R "$USER:$USER" /data
 ## 创建部署目录
 
 ```bash
-mkdir -p ~/rcodex-deploy
-cd ~/rcodex-deploy
+mkdir -p ~/rcoding-deploy
+cd ~/rcoding-deploy
 mkdir -p gateway-data
 ```
 
@@ -84,40 +77,40 @@ cp /data/remote_vibecoding_app/deploy/docker/.env.example ./.env
 如果你没有拿到现成文件，也可以直接创建下面这个目录结构，然后复制后文的完整文件内容：
 
 ```text
-rcodex-deploy/
+rcoding-deploy/
 ├── .env
 ├── docker-compose.yml
 └── gateway-data/
 ```
 
 ```bash
-mkdir -p ~/rcodex-deploy/gateway-data
-cd ~/rcodex-deploy
+mkdir -p ~/rcoding-deploy/gateway-data
+cd ~/rcoding-deploy
 touch .env docker-compose.yml
 ```
 
 ## 完整 `.env` 文件
 
-把下面内容保存为 `~/rcodex-deploy/.env`。至少要把用户名、工作区路径、登录账号、登录密码和 `GATEWAY_AUTH_TOKEN` 改成自己的值。
+把下面内容保存为 `~/rcoding-deploy/.env`。至少要把用户名、工作区路径、登录账号、登录密码和 `GATEWAY_AUTH_TOKEN` 改成自己的值。
 
 ```bash
 # 镜像版本。建议固定版本，便于排查和回滚。
-RCODEX_GATEWAY_IMAGE=rcodexlab/rcodex-gateway:1.2.5
-RCODEX_CONTAINER_NAME=rcodex-gateway
+RCODING_GATEWAY_IMAGE=rcodinglab/rcoding-gateway:1.2.5
+RCODING_CONTAINER_NAME=rcoding-gateway
 
 # 宿主机 Codex 资料目录。必须换成你机器上真实存在的绝对路径。
 # Compose 会用 Docker volume 承载容器内 /root/.codex，只单独挂入登录态和 sessions。
-RCODEX_CODEX_HOME_HOST_PATH=/home/你的用户名/.codex
-RCODEX_CLAUDE_HOME_HOST_PATH=/home/你的用户名/.claude
+RCODING_CODEX_HOME_HOST_PATH=/home/你的用户名/.codex
+RCODING_CLAUDE_HOME_HOST_PATH=/home/你的用户名/.claude
 
 # 宿主机工作区和容器内工作区。Linux 新手建议先保持 `/data`。
-RCODEX_WORKSPACE_HOST_PATH=/data
-RCODEX_WORKSPACE_CONTAINER_PATH=/data
-RCODEX_GATEWAY_DATA_HOST_PATH=./gateway-data
+RCODING_WORKSPACE_HOST_PATH=/data
+RCODING_WORKSPACE_CONTAINER_PATH=/data
+RCODING_GATEWAY_DATA_HOST_PATH=./gateway-data
 
 # Gateway 基础配置。
 GATEWAY_PORT=8787
-GATEWAY_NAME=rcodex-gateway
+GATEWAY_NAME=rcoding-gateway
 GATEWAY_VERSION=1.2.5
 GATEWAY_ALLOWED_PATHS=/data
 GATEWAY_UPDATE_MANIFEST_URL=http://code.rcodex.org/rcodex/version.json
@@ -143,9 +136,9 @@ GATEWAY_AUTH_TOKEN=换成一串很长的随机字符串
 
 注意：
 
-- `RCODEX_CODEX_HOME_HOST_PATH` 必须指向宿主机真实的 Codex 资料目录。
+- `RCODING_CODEX_HOME_HOST_PATH` 必须指向宿主机真实的 Codex 资料目录。
 - Compose 会让 `/root/.codex` 使用 named volume，并把宿主机 `sessions`、`auth.json`、`config.toml` 等单独挂进来；Windows 下不要改回整目录挂载 `/root/.codex`。
-- `RCODEX_WORKSPACE_HOST_PATH` 是 Gateway 能操作的代码目录。
+- `RCODING_WORKSPACE_HOST_PATH` 是 Gateway 能操作的代码目录。
 - `GATEWAY_ALLOWED_PATHS` 要和容器内工作区路径一致，默认 `/data`。
 - `GATEWAY_AUTH_TOKEN` 不要用示例值。
 
@@ -157,13 +150,13 @@ GATEWAY_ENABLE_CLAUDE_CODE=false
 
 ## 完整 `docker-compose.yml` 文件
 
-把下面内容保存为 `~/rcodex-deploy/docker-compose.yml`。
+把下面内容保存为 `~/rcoding-deploy/docker-compose.yml`。
 
 ```yaml
 services:
   gateway:
-    image: ${RCODEX_GATEWAY_IMAGE}
-    container_name: ${RCODEX_CONTAINER_NAME}
+    image: ${RCODING_GATEWAY_IMAGE}
+    container_name: ${RCODING_CONTAINER_NAME}
     restart: unless-stopped
     ports:
       - "${GATEWAY_PORT}:${GATEWAY_PORT}"
@@ -190,16 +183,16 @@ services:
       CLAUDE_PERMISSION_MODE: ${CLAUDE_PERMISSION_MODE}
       CLAUDE_AUTO_APPROVE: ${CLAUDE_AUTO_APPROVE}
     volumes:
-      - ${RCODEX_GATEWAY_DATA_HOST_PATH}:/app/data
-      - rcodex-codex-home:/root/.codex
-      - ${RCODEX_CODEX_HOME_HOST_PATH}/sessions:/root/.codex/sessions
-      - ${RCODEX_CODEX_HOME_HOST_PATH}/auth.json:/root/.codex/auth.json
-      - ${RCODEX_CODEX_HOME_HOST_PATH}/config.toml:/root/.codex/config.toml
-      - ${RCODEX_CODEX_HOME_HOST_PATH}/version.json:/root/.codex/version.json
-      - ${RCODEX_CODEX_HOME_HOST_PATH}/installation_id:/root/.codex/installation_id
-      - ${RCODEX_CODEX_HOME_HOST_PATH}/.codex-global-state.json:/root/.codex/.codex-global-state.json
-      - ${RCODEX_CLAUDE_HOME_HOST_PATH}:/root/.claude
-      - ${RCODEX_WORKSPACE_HOST_PATH}:${RCODEX_WORKSPACE_CONTAINER_PATH}
+      - ${RCODING_GATEWAY_DATA_HOST_PATH}:/app/data
+      - rcoding-codex-home:/root/.codex
+      - ${RCODING_CODEX_HOME_HOST_PATH}/sessions:/root/.codex/sessions
+      - ${RCODING_CODEX_HOME_HOST_PATH}/auth.json:/root/.codex/auth.json
+      - ${RCODING_CODEX_HOME_HOST_PATH}/config.toml:/root/.codex/config.toml
+      - ${RCODING_CODEX_HOME_HOST_PATH}/version.json:/root/.codex/version.json
+      - ${RCODING_CODEX_HOME_HOST_PATH}/installation_id:/root/.codex/installation_id
+      - ${RCODING_CODEX_HOME_HOST_PATH}/.codex-global-state.json:/root/.codex/.codex-global-state.json
+      - ${RCODING_CLAUDE_HOME_HOST_PATH}:/root/.claude
+      - ${RCODING_WORKSPACE_HOST_PATH}:${RCODING_WORKSPACE_CONTAINER_PATH}
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:${GATEWAY_PORT}/healthz"]
       interval: 15s
@@ -207,7 +200,7 @@ services:
       retries: 5
 
 volumes:
-  rcodex-codex-home:
+  rcoding-codex-home:
 ```
 
 ## 启动 Gateway
@@ -251,7 +244,7 @@ curl http://127.0.0.1:8787/rcodex/version.json
 升级到新版本时，编辑 `.env`：
 
 ```bash
-RCODEX_GATEWAY_IMAGE=rcodexlab/rcodex-gateway:<新版本>
+RCODING_GATEWAY_IMAGE=rcodinglab/rcoding-gateway:<新版本>
 GATEWAY_VERSION=<新版本>
 ```
 
@@ -301,16 +294,16 @@ docker compose up -d
 检查这三项是否匹配：
 
 ```bash
-RCODEX_WORKSPACE_HOST_PATH=/data
-RCODEX_WORKSPACE_CONTAINER_PATH=/data
+RCODING_WORKSPACE_HOST_PATH=/data
+RCODING_WORKSPACE_CONTAINER_PATH=/data
 GATEWAY_ALLOWED_PATHS=/data
 ```
 
 如果你的代码在 `/home/me/projects`，可以改成：
 
 ```bash
-RCODEX_WORKSPACE_HOST_PATH=/home/me/projects
-RCODEX_WORKSPACE_CONTAINER_PATH=/workspace
+RCODING_WORKSPACE_HOST_PATH=/home/me/projects
+RCODING_WORKSPACE_CONTAINER_PATH=/workspace
 GATEWAY_ALLOWED_PATHS=/workspace
 ```
 
@@ -331,7 +324,7 @@ ls ~/.codex
 可以，但不建议新手默认使用。正确拼写是：
 
 ```bash
-RCODEX_GATEWAY_IMAGE=rcodexlab/rcodex-gateway:latest
+RCODING_GATEWAY_IMAGE=rcodinglab/rcoding-gateway:latest
 ```
 
 前提是维护者已经推送了 `latest` tag。否则 `docker compose pull` 会提示找不到镜像。
@@ -339,5 +332,5 @@ RCODEX_GATEWAY_IMAGE=rcodexlab/rcodex-gateway:latest
 固定版本更稳：
 
 ```bash
-RCODEX_GATEWAY_IMAGE=rcodexlab/rcodex-gateway:1.2.5
+RCODING_GATEWAY_IMAGE=rcodinglab/rcoding-gateway:1.2.5
 ```

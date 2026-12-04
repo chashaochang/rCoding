@@ -263,7 +263,7 @@ void main() {
         home: Scaffold(
           body: MarkdownMessageContent(
             text:
-                '[下载 **rCodex 测试 APK**](https://dl.rcodex.org/rcodex/test.apk)',
+                '[下载 **rCoding 测试 APK**](https://dl.rcodex.org/rcodex/test.apk)',
             foregroundColor: Colors.black,
             codeBackgroundColor: Colors.grey,
             quoteAccentColor: Colors.blue,
@@ -274,7 +274,7 @@ void main() {
     );
 
     expect(find.byType(MarkdownExternalLinkChip), findsOneWidget);
-    expect(find.text('下载 rCodex 测试 APK'), findsOneWidget);
+    expect(find.text('下载 rCoding 测试 APK'), findsOneWidget);
     final renderedOccurrences = <String>[
       ...tester
           .widgetList<RichText>(find.byType(RichText))
@@ -282,7 +282,7 @@ void main() {
       ...tester
           .widgetList<SelectableText>(find.byType(SelectableText))
           .map((widget) => widget.data ?? widget.textSpan?.toPlainText() ?? ''),
-    ].where((value) => value.contains('rCodex 测试 APK'));
+    ].where((value) => value.contains('rCoding 测试 APK'));
     expect(renderedOccurrences, hasLength(1));
   });
 

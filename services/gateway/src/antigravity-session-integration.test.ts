@@ -26,7 +26,7 @@ import { extractSessionChangeUpdates } from "./session-changes.js";
 const fixture = fileURLToPath(new URL("../test-fixtures/antigravity-acp.mjs", import.meta.url));
 
 async function harness(t: TestContext) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-antigravity-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-antigravity-"));
   const cwd = await fs.realpath(await fs.mkdtemp(path.join(root, "workspace-")));
   const dataDir = path.join(root, "data");
   const config = { ...loadGatewayConfig({}), dataDir, allowedFilesystemRoots: [path.dirname(cwd)] };
@@ -380,7 +380,7 @@ test("Antigravity 运行中插话：取消旧轮次不提前结束会话，复�
 });
 
 test("Antigravity 插话遇 cancel 超时时自动恢复原生会话继续执行，且拒绝并发插话", { timeout: 10_000 }, async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-antigravity-steer-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-antigravity-steer-"));
   const cwd = await fs.realpath(await fs.mkdtemp(path.join(root, "workspace-")));
   const dataDir = path.join(root, "data");
   const config = { ...loadGatewayConfig({}), dataDir, allowedFilesystemRoots: [path.dirname(cwd)] };

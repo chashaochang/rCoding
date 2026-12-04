@@ -12,8 +12,8 @@ BUILD_NUMBER=""
 FLAVOR="prod"
 RUN_CLEAN=1
 
-JAVA_TOOL_OPTIONS_VALUE="${RCODEX_ANDROID_JAVA_TOOL_OPTIONS:--XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=256m}"
-GRADLE_OPTS_VALUE="${RCODEX_ANDROID_GRADLE_OPTS:--Dorg.gradle.workers.max=1 -Dorg.gradle.daemon=false}"
+JAVA_TOOL_OPTIONS_VALUE="${RCODING_ANDROID_JAVA_TOOL_OPTIONS:--XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=256m}"
+GRADLE_OPTS_VALUE="${RCODING_ANDROID_GRADLE_OPTS:--Dorg.gradle.workers.max=1 -Dorg.gradle.daemon=false}"
 
 usage() {
   cat <<'EOF'
@@ -30,8 +30,8 @@ usage() {
 
 环境变量:
   PUB_CACHE                         Flutter Pub Cache 路径
-  RCODEX_ANDROID_JAVA_TOOL_OPTIONS  覆盖构建 JVM 参数
-  RCODEX_ANDROID_GRADLE_OPTS        覆盖 Gradle 参数
+  RCODING_ANDROID_JAVA_TOOL_OPTIONS  覆盖构建 JVM 参数
+  RCODING_ANDROID_GRADLE_OPTS        覆盖 Gradle 参数
 EOF
 }
 
@@ -245,7 +245,7 @@ verify_arm64_apk() {
   local apk_entries apk_size
 
   if [ ! -f "$apk_file" ]; then
-    apk_file="$APP_DIR/build/app/outputs/apk/${FLAVOR}/release/rCodex-${VERSION}.apk"
+    apk_file="$APP_DIR/build/app/outputs/apk/${FLAVOR}/release/rCoding-${VERSION}.apk"
   fi
   if [ ! -f "$apk_file" ]; then
     fail "构建完成但未找到 APK 产物"
@@ -286,8 +286,8 @@ if [ "$prebuild_status" -ne 0 ] && [ "$prebuild_status" -ne 2 ]; then
   exit "$prebuild_status"
 fi
 
-first_build_log="$(mktemp "${TMPDIR:-/tmp}/rcodex-android-build.XXXXXX.log")"
-second_build_log="$(mktemp "${TMPDIR:-/tmp}/rcodex-android-build-retry.XXXXXX.log")"
+first_build_log="$(mktemp "${TMPDIR:-/tmp}/rcoding-android-build.XXXXXX.log")"
+second_build_log="$(mktemp "${TMPDIR:-/tmp}/rcoding-android-build-retry.XXXXXX.log")"
 cleanup() {
   rm -f "$first_build_log" "$second_build_log"
 }

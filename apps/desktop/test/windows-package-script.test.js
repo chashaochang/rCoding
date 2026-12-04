@@ -7,8 +7,8 @@ test("Windows 包验证脚本覆盖文件、哈希、smoke 和残留进程", asy
     new URL("../scripts/verify-windows-package.ps1", import.meta.url),
     "utf8",
   );
-  assert.match(script, /rCodex-\$version-windows-x64-setup\.exe/i);
-  assert.match(script, /win-unpacked[\\/]rCodex\.exe/i);
+  assert.match(script, /rCoding-\$version-windows-x64-setup\.exe/i);
+  assert.match(script, /win-unpacked[\\/]rCoding\.exe/i);
   assert.match(script, /Get-FileHash[\s\S]*SHA256/i);
   assert.match(script, /--smoke/);
   assert.match(script, /nodeIntegration/);
@@ -21,7 +21,7 @@ test("Windows 包验证脚本覆盖文件、哈希、smoke 和残留进程", asy
   assert.match(script, /spaceModal/);
   assert.match(script, /desktopApiAvailable/);
   assert.match(script, /horizontalOverflow/);
-  assert.match(script, /Get-Process -Name "rCodex"/i);
+  assert.match(script, /Get-Process -Name "rCoding"/i);
 });
 
 test("package.json 暴露 Windows 验证命令", async () => {
@@ -30,5 +30,5 @@ test("package.json 暴露 Windows 验证命令", async () => {
     pkg.scripts["verify:windows"],
     "pwsh -ExecutionPolicy Bypass -File ./scripts/verify-windows-package.ps1",
   );
-  assert.equal(pkg.build.win.icon, "assets/rcodex.png");
+  assert.equal(pkg.build.win.icon, "assets/rcoding.png");
 });

@@ -90,7 +90,7 @@ test("testCodexProviderConfig fetches only models endpoint", async () => {
 });
 
 test("CodexProviderConfigService saves config, toml and private api key", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
@@ -129,7 +129,7 @@ test("CodexProviderConfigService saves config, toml and private api key", async 
 });
 
 test("CodexProviderConfigService 将统一 Provider 同步到运行时和旧配置", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-unified-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-unified-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
@@ -186,7 +186,7 @@ test("CodexProviderConfigService 将统一 Provider 同步到运行时和旧配�
 });
 
 test("CodexProviderConfigService 同步多个 Provider 并隔离额外密钥环境变量", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-multi-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-multi-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     mkdirSync(path.dirname(configPath), { recursive: true });
@@ -278,7 +278,7 @@ test("CodexProviderConfigService 同步多个 Provider 并隔离额外密钥环�
 });
 
 test("CodexProviderConfigService writes GPT-5.6 model catalog metadata", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
@@ -317,7 +317,7 @@ test("CodexProviderConfigService writes GPT-5.6 model catalog metadata", async (
     });
 
     assert.equal(catalogLoads, 1);
-    const catalogPath = path.join(dir, "codex", "rcodex-model-catalog.json");
+    const catalogPath = path.join(dir, "codex", "rcoding-model-catalog.json");
     const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
     assert.deepEqual(
       catalog.models.map((model: { slug: string }) => model.slug),
@@ -338,14 +338,14 @@ test("CodexProviderConfigService writes GPT-5.6 model catalog metadata", async (
 
     const toml = readFileSync(configPath, "utf8");
     assert.match(toml, /model_catalog_json = /);
-    assert.match(toml, /rcodex-model-catalog\.json/);
+    assert.match(toml, /rcoding-model-catalog\.json/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 });
 
 test("CodexProviderConfigService writes third-party model catalog metadata", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
@@ -374,7 +374,7 @@ test("CodexProviderConfigService writes third-party model catalog metadata", asy
       models: ["deepseek-v4-pro", "glm-5.2", "grok-4.5"],
     });
 
-    const catalogPath = path.join(dir, "codex", "rcodex-model-catalog.json");
+    const catalogPath = path.join(dir, "codex", "rcoding-model-catalog.json");
     const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
     assert.deepEqual(
       catalog.models.map((model: { slug: string }) => model.slug),
@@ -414,7 +414,7 @@ test("CodexProviderConfigService writes third-party model catalog metadata", asy
 });
 
 test("CodexProviderConfigService 读取 JSON 档位、复用模板缓存且不受上游覆盖", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-sol-reasoning-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-sol-reasoning-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
@@ -472,7 +472,7 @@ test("CodexProviderConfigService 读取 JSON 档位、复用模板缓存且不�
     assert.equal(await service.supportsModelServiceTier("gpt-6.1-sol", "fast"), true);
     assert.equal(await service.supportsModelServiceTier("gpt-6.1-sol-preview", "fast"), false);
 
-    const catalogPath = path.join(dir, "codex", "rcodex-model-catalog.json");
+    const catalogPath = path.join(dir, "codex", "rcoding-model-catalog.json");
     const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
     assert.deepEqual(
       catalog.models[0].supported_reasoning_levels.map((level: { effort: string }) => level.effort),
@@ -508,13 +508,13 @@ test("CodexProviderConfigService 读取 JSON 档位、复用模板缓存且不�
 });
 
 test("CodexProviderConfigService syncs stored catalog metadata on startup", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
     persistence.saveCodexProviderConfig({
       providerName: "rcodex_app",
-      displayName: "rCodex App Provider",
+      displayName: "rCoding App Provider",
       baseUrl: "https://example.com/v1",
       models: ["gpt-5.6-sol", "gpt-5.6-terra"],
       modelsSource: "manual",
@@ -554,7 +554,7 @@ test("CodexProviderConfigService syncs stored catalog metadata on startup", asyn
     const options = await service.getConfiguredModelOptions();
     const catalog = JSON.parse(
       readFileSync(
-        path.join(dir, "codex", "rcodex-model-catalog.json"),
+        path.join(dir, "codex", "rcoding-model-catalog.json"),
         "utf8",
       ),
     );
@@ -595,7 +595,7 @@ test("CodexProviderConfigService syncs stored catalog metadata on startup", asyn
 });
 
 test("CodexProviderConfigService removes its model catalog key after models are cleared", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
@@ -634,7 +634,7 @@ test("CodexProviderConfigService removes its model catalog key after models are 
 });
 
 test("CodexProviderConfigService enables update_plan for built-in Codex login", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const dataDir = path.join(dir, "data");
     const persistence = new GatewayPersistence(dataDir);
@@ -648,7 +648,7 @@ test("CodexProviderConfigService enables update_plan for built-in Codex login", 
 
     assert.deepEqual(service.getSummary(), {
       providerName: "rcodex_app",
-      displayName: "rCodex App Provider",
+      displayName: "rCoding App Provider",
       baseUrl: "",
       hasApiKey: false,
       models: ["gpt-5.5", "gpt-5.4-mini"],
@@ -676,7 +676,7 @@ test("CodexProviderConfigService enables update_plan for built-in Codex login", 
 });
 
 test("CodexProviderConfigService corrects disabled update_plan once on startup", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     mkdirSync(path.dirname(configPath), { recursive: true });
@@ -717,7 +717,7 @@ trust_level = "trusted"
 });
 
 test("CodexProviderConfigService keeps existing initialized config", () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const persistence = new GatewayPersistence(path.join(dir, "data"));
     persistence.saveCodexProviderConfig({
@@ -742,7 +742,7 @@ test("CodexProviderConfigService keeps existing initialized config", () => {
 });
 
 test("CodexProviderConfigService preserves existing api key when draft omits it", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const persistence = new GatewayPersistence(path.join(dir, "data"));
     const service = new CodexProviderConfigService(
@@ -773,7 +773,7 @@ test("CodexProviderConfigService preserves existing api key when draft omits it"
 });
 
 test("CodexProviderConfigService clears api key from codex auth json", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const authPath = path.join(dir, "auth.json");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
@@ -817,7 +817,7 @@ test("CodexProviderConfigService clears api key from codex auth json", async () 
 });
 
 test("CodexProviderConfigService refreshModels updates models only on success", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const persistence = new GatewayPersistence(path.join(dir, "data"));
     const service = new CodexProviderConfigService(
@@ -848,7 +848,7 @@ test("CodexProviderConfigService refreshModels updates models only on success", 
 });
 
 test("CodexProviderConfigService merges concurrent model refreshes", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const persistence = new GatewayPersistence(path.join(dir, "data"));
     let fetchCalls = 0;
@@ -894,7 +894,7 @@ test("CodexProviderConfigService merges concurrent model refreshes", async () =>
 });
 
 test("CodexProviderConfigService does not apply stale refresh to a newly saved provider", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const persistence = new GatewayPersistence(path.join(dir, "data"));
     let releaseOldFetch: (() => void) | undefined;
@@ -960,12 +960,12 @@ test("CodexProviderConfigService does not apply stale refresh to a newly saved p
 });
 
 test("CodexProviderConfigService preserves updatedAt when remote models are unchanged", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const persistence = new GatewayPersistence(path.join(dir, "data"));
     persistence.saveCodexProviderConfig({
       providerName: "rcodex_app",
-      displayName: "rCodex App Provider",
+      displayName: "rCoding App Provider",
       baseUrl: "https://example.com/v1",
       apiKey: "secret",
       models: ["remote-model"],
@@ -997,7 +997,7 @@ test("CodexProviderConfigService preserves updatedAt when remote models are unch
 });
 
 test("CodexProviderConfigService caches and avoids rewriting unchanged model catalog", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-service-"));
   try {
     const configPath = path.join(dir, "codex", "config.toml");
     const persistence = new GatewayPersistence(path.join(dir, "data"));
@@ -1043,7 +1043,7 @@ test("CodexProviderConfigService caches and avoids rewriting unchanged model cat
     await service.getConfiguredModelOptions();
     await service.getConfiguredModelOptions();
     await service.supportsModelServiceTier("gpt-5.6-sol", "fast");
-    const catalogPath = path.join(dir, "codex", "rcodex-model-catalog.json");
+    const catalogPath = path.join(dir, "codex", "rcoding-model-catalog.json");
     const unchangedTimestamp = new Date(1_000);
     utimesSync(catalogPath, unchangedTimestamp, unchangedTimestamp);
 

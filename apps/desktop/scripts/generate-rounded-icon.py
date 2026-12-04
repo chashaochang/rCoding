@@ -10,10 +10,10 @@ from PIL import Image, ImageChops, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE_ICON = ROOT / "apps" / "website" / "assets" / "rcodex-logo.png"
-PNG_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcodex.png"
-MACOS_PNG_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcodex-macos.png"
-ICO_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcodex.ico"
+SOURCE_ICON = ROOT / "apps" / "website" / "assets" / "rcoding-logo.png"
+PNG_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcoding.png"
+MACOS_PNG_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcoding-macos.png"
+ICO_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcoding.ico"
 ROUNDING_RATIO = 0.18
 MACOS_ICON_SIZE = 824
 ICON_SIZES = (16, 24, 32, 48, 64, 128, 256)

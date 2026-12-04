@@ -8,7 +8,7 @@ import { UnifiedProviderConfigService } from "./unified-provider-config-service.
 import { cloneStoredProviderConfig, type ProviderType } from "./provider-config.js";
 
 function fixture(options = {}) {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-fixed-default-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-fixed-default-"));
   const persistence = new GatewayPersistence(directory);
   const service = new UnifiedProviderConfigService(persistence, options);
   return { persistence, service, close: () => rmSync(directory, { recursive: true, force: true }) };

@@ -9,7 +9,7 @@ import 'support/namespace_management_fixture.dart';
 import 'support/settings_review.dart';
 
 void main() {
-  const channel = MethodChannel('rcodex/widget');
+  const channel = MethodChannel('rcoding/widget');
   setUpAll(loadSettingsReviewFonts);
   setUp(() {
     SharedPreferences.setMockInitialValues({});

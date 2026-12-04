@@ -17,7 +17,7 @@ const STATE: InstalledChannelPluginState = {
 };
 
 test("插件状态使用 0600 保存且损坏时降级为空", () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-plugin-state-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-plugin-state-"));
   try {
     const persistence = new GatewayPersistence(directory);
     persistence.saveChannelPluginStates([STATE]);
@@ -34,7 +34,7 @@ test("插件状态使用 0600 保存且损坏时降级为空", () => {
 });
 
 test("加载插件状态时丢弃未知插件和不完整记录", () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-plugin-state-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-plugin-state-"));
   try {
     fs.writeFileSync(path.join(directory, "channel-plugins.json"), JSON.stringify([
       STATE,

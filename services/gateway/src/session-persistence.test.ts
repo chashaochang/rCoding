@@ -23,7 +23,7 @@ function session(revision: number): RemoteSession {
 }
 
 test("GatewayPersistence 合并保存 sessions.json 并保持原数组格式", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-session-persistence-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-session-persistence-"));
   try {
     const persistence = new GatewayPersistence(tempDir);
     for (let revision = 1; revision <= 100; revision += 1) {
@@ -48,7 +48,7 @@ test("GatewayPersistence 合并保存 sessions.json 并保持原数组格式", a
 });
 
 test("GatewayPersistence 保留 DeepSeek Harness Agent 模式元数据", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-session-preset-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-session-preset-"));
   try {
     const persistence = new GatewayPersistence(tempDir);
     persistence.saveSessions([{
@@ -68,7 +68,7 @@ test("GatewayPersistence 保留 DeepSeek Harness Agent 模式元数据", async (
 });
 
 test("GatewayPersistence 按会话持久化驾驶舱、索引和独立 diff", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-session-insight-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-session-insight-"));
   try {
     const persistence = new GatewayPersistence(tempDir);
     const cockpit: SessionCockpitSnapshot = {

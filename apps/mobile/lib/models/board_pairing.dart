@@ -29,8 +29,10 @@ class BoardPairingPayload {
     }
 
     final uri = Uri.tryParse(text);
-    if (uri == null || uri.scheme != 'rcodex-board' || uri.host != 'pair') {
-      throw FormatException(AppText.current('这不是 rCodex 桌面看板配对二维码。'));
+    if (uri == null ||
+        (uri.scheme != 'rcoding-board' && uri.scheme != 'rcodex-board') ||
+        uri.host != 'pair') {
+      throw FormatException(AppText.current('这不是 rCoding 桌面看板配对二维码。'));
     }
 
     return BoardPairingPayload(
@@ -121,7 +123,7 @@ class BoardPairingResult {
     final device = (json['device'] as Map?)?.cast<String, dynamic>() ?? {};
     return BoardPairingResult(
       boardId: device['id']?.toString() ?? '',
-      name: device['name']?.toString() ?? 'rCodex Board',
+      name: device['name']?.toString() ?? 'rCoding Board',
       boardUrl: device['boardUrl']?.toString(),
       token: json['token']?.toString() ?? '',
       tokenPreview: device['tokenPreview']?.toString() ?? '',

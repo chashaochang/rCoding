@@ -6,7 +6,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-ROOT_DIR="${RCODEX_ROOT_DIR:-$DEFAULT_ROOT_DIR}"
+ROOT_DIR="${RCODING_ROOT_DIR:-${RCODEX_ROOT_DIR:-$DEFAULT_ROOT_DIR}}"
 GATEWAY_DIR="$ROOT_DIR/services/gateway"
 GATEWAY_SERVICE_SCRIPT="${GATEWAY_WATCHDOG_GATEWAY_SERVICE_SCRIPT:-$SCRIPT_DIR/gateway_service.sh}"
 GATEWAY_PID_FILE="${GATEWAY_WATCHDOG_GATEWAY_PID_FILE:-/tmp/remote_vibecoding_gateway.pid}"
@@ -291,7 +291,7 @@ render_systemd_unit() {
 
   cat <<EOF
 [Unit]
-Description=rCodex Gateway watchdog
+Description=rCoding Gateway watchdog
 Wants=network-online.target
 After=network-online.target
 

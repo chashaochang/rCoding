@@ -16,7 +16,7 @@ test("Gateway 启动上下文使用显式加载的真实配置路径", () => {
     resolveGatewayStartupEnvPath({
       USERPROFILE: "C:\\Users\\alice",
       LOCALAPPDATA: "C:\\Users\\alice\\AppData\\Local",
-      RCODEX_GATEWAY_ENV: "C:\\Users\\alice\\custom\\gateway.env",
+      RCODING_GATEWAY_ENV: "C:\\Users\\alice\\custom\\gateway.env",
     }, {
       platform: "win32",
       homedir: () => "C:\\Users\\alice",

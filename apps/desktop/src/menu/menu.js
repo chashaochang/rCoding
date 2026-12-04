@@ -43,7 +43,7 @@ async function runAction(action, gatewayId) {
   if (busy) return;
   busy = true;
   try {
-    await window.rcodexMenu.runAction(action, gatewayId);
+    await window.rcodingMenu.runAction(action, gatewayId);
   } finally {
     busy = false;
   }
@@ -56,12 +56,12 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") window.rcodexMenu.dismiss();
+  if (event.key === "Escape") window.rcodingMenu.dismiss();
 });
 
-window.rcodexMenu.getState().then((state) => {
+window.rcodingMenu.getState().then((state) => {
   render(state);
   document.querySelector("[data-action]")?.focus();
 }).catch(() => {
-  window.rcodexMenu.dismiss();
+  window.rcodingMenu.dismiss();
 });

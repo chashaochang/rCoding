@@ -1211,7 +1211,7 @@ class AppText {
     '更紧凑，适合小屏或信息密度优先。':
         'More compact, suitable for small screens or dense information.',
     '标准': 'Standard',
-    '使用 rCodex 默认字号。': 'Use the default rCodex text size.',
+    '使用 rCoding 默认字号。': 'Use the default rCoding text size.',
     '大': 'Large',
     '提高会话正文和设置页阅读舒适度。': 'Improve readability for conversations and settings.',
     '特大': 'Extra large',
@@ -1253,8 +1253,8 @@ class AppText {
     '正在更新系统悬浮状态...': 'Updating system overlay status...',
     '开启后通知栏会常驻任务状态，锁屏后继续同步 Gateway。':
         'When enabled, task status stays in notifications and keeps syncing with the Gateway after lock.',
-    '离开 rCodex 后也能快速查看和打开近期会话。':
-        'Quickly view and open recent sessions while rCodex is in the background.',
+    '离开 rCoding 后也能快速查看和打开近期会话。':
+        'Quickly view and open recent sessions while rCoding is in the background.',
     '无法读取体验偏好': 'Unable to read experience preferences',
     '重新加载': 'Reload',
     '展开目录': 'Expand folder',
@@ -1322,8 +1322,8 @@ class AppText {
     '扫码登录响应缺少认证信息。': 'The QR sign-in response is missing authentication data.',
     '扫码登录超时，请检查网络或重新刷新二维码。':
         'QR sign-in timed out. Check the network or refresh the QR code.',
-    '这不是 rCodex Gateway 登录二维码':
-        'This is not an rCodex Gateway sign-in QR code.',
+    '这不是 rCoding Gateway 登录二维码':
+        'This is not an rCoding Gateway sign-in QR code.',
     '检查中...': 'Checking...',
     '检测中...': 'Testing...',
     '连接自检': 'Self-test',
@@ -1354,8 +1354,8 @@ class AppText {
     'APK 下载超时，请检查网络后重试。':
         'APK download timed out. Check the network and try again.',
     '连接详情': 'Connection details',
-    '当前通过 rCodex 中继服务器连接 Gateway。':
-        'Connected to Gateway through the rCodex relay server.',
+    '当前通过 rCoding 中继服务器连接 Gateway。':
+        'Connected to Gateway through the rCoding relay server.',
     '当前连接': 'Current connection',
     '实际地址': 'Actual address',
     '本次连接时间': 'Connected at',
@@ -2709,8 +2709,8 @@ class AppText {
         'No desktop board was found. Make sure the phone, Gateway, and board are on the same LAN, and the board is connected to Wi-Fi.',
     '扫码组件初始化失败。请点“查找看板”，App 会在局域网内自动找到小看板并完成绑定。':
         'The scanner failed to initialize. Tap "Find board" so the App can discover and pair the board on the LAN.',
-    '相机权限未开启。请在系统设置里允许 rCodex 使用相机，或使用“查找看板”完成绑定。':
-        'Camera permission is off. Allow rCodex to use the camera in system settings, or use "Find board" to pair.',
+    '相机权限未开启。请在系统设置里允许 rCoding 使用相机，或使用“查找看板”完成绑定。':
+        'Camera permission is off. Allow rCoding to use the camera in system settings, or use "Find board" to pair.',
     '扫码暂不可用。请使用“查找看板”完成绑定。':
         'Scanning is unavailable for now. Use "Find board" to pair.',
     '文档说明': 'Document',
@@ -2727,8 +2727,8 @@ class AppText {
     '会命中当前项目里后续同类型的授权请求。':
         'Matches future authorization requests of the same type in the current project.',
     '二维码内容为空。': 'QR code content is empty.',
-    '这不是 rCodex 桌面看板配对二维码。':
-        'This is not an rCodex desktop board pairing QR code.',
+    '这不是 rCoding 桌面看板配对二维码。':
+        'This is not an rCoding desktop board pairing QR code.',
     '看板设备 ID 为空。': 'Board device ID is empty.',
     '看板地址格式不正确。': 'Board address format is invalid.',
     '版本清单不是合法 JSON。': 'The version manifest is not valid JSON.',
@@ -2736,9 +2736,9 @@ class AppText {
     '当前平台暂不支持后台守候。': 'Background guard is not supported on this platform.',
     '后台守候启动失败，请稍后重试。': 'Failed to start background guard. Try again later.',
     '当前会话': 'Current session',
-    'rCodex 需要授权': 'rCodex needs authorization',
-    'rCodex 已完成': 'rCodex completed',
-    'rCodex 执行失败': 'rCodex failed',
+    'rCoding 需要授权': 'rCoding needs authorization',
+    'rCoding 已完成': 'rCoding completed',
+    'rCoding 执行失败': 'rCoding failed',
     '没有可用于查找看板的局域网地址。请先在连接设置里配置 Gateway 局域网地址。':
         'No LAN address is available for board discovery. Configure the Gateway LAN address in connection settings first.',
     '看板地址为空。': 'Board address is empty.',
@@ -2784,8 +2784,8 @@ class AppText {
     '只影响移动端 App。选择后立即生效。':
         'Only affects the mobile app. Changes apply immediately.',
     '无法识别': 'Not recognized',
-    '相机权限未开启。请在系统设置里允许 rCodex 使用相机。':
-        'Camera permission is off. Allow rCodex to use the camera in system settings.',
+    '相机权限未开启。请在系统设置里允许 rCoding 使用相机。':
+        'Camera permission is off. Allow rCoding to use the camera in system settings.',
     '扫码暂不可用。请手动填写 Gateway 地址。':
         'Scanning is unavailable. Enter the Gateway address manually.',
     '重命名任务': 'Rename task',
@@ -2823,7 +2823,7 @@ class AppText {
     '完成': 'Done',
     '子智能体': 'Subagents',
     '系统异常事件': 'System error event',
-    'rCodex 需要回复': 'rCodex needs a response',
+    'rCoding 需要回复': 'rCoding needs a response',
     '有新的问题等待你处理': 'A new question needs your response',
     '网关响应超时，请稍后重试；如果持续出现，请重启网关服务。':
         'The Gateway timed out. Try again later. Restart the Gateway service if the issue continues.',

@@ -19,21 +19,21 @@ test("assertExactGatewayVersion 只接受精确语义版本", () => {
 test("resolveGatewayNpmPrefix 解析 POSIX 和 Windows 全局 npm 前缀", () => {
   assert.equal(
     resolveGatewayNpmPrefix(
-      "/home/alice/.local/share/rcodex/npm/lib/node_modules/@rcodex-lab/gateway",
+      "/home/alice/.local/share/rcoding/npm/lib/node_modules/@rcoding-lab/gateway",
       "linux",
     ),
-    "/home/alice/.local/share/rcodex/npm",
+    "/home/alice/.local/share/rcoding/npm",
   );
   assert.equal(
     resolveGatewayNpmPrefix(
-      "/Users/Alice Smith/.npm-global/lib/node_modules/@rcodex-lab/gateway",
+      "/Users/Alice Smith/.npm-global/lib/node_modules/@rcoding-lab/gateway",
       "darwin",
     ),
     "/Users/Alice Smith/.npm-global",
   );
   assert.equal(
     resolveGatewayNpmPrefix(
-      "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcodex-lab\\gateway",
+      "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcoding-lab\\gateway",
       "win32",
     ),
     "C:\\Users\\alice\\AppData\\Roaming\\npm",
@@ -61,7 +61,7 @@ test("updateGatewayService 更新同一前缀的精确版本并使用新版 CLI 
   const result = await updateGatewayService(
     {
       packageRoot:
-        "/home/alice/.local/share/rcodex/npm/lib/node_modules/@rcodex-lab/gateway",
+        "/home/alice/.local/share/rcoding/npm/lib/node_modules/@rcoding-lab/gateway",
       nodePath: "/home/alice/.local/bin/node",
       platform: "linux",
       targetVersion: "1.4.7",
@@ -80,9 +80,9 @@ test("updateGatewayService 更新同一前缀的精确版本并使用新版 CLI 
   assert.deepEqual(result, {
     previousVersion: "1.4.6",
     currentVersion: "1.4.7",
-    npmPrefix: "/home/alice/.local/share/rcodex/npm",
+    npmPrefix: "/home/alice/.local/share/rcoding/npm",
     updatedCliPath:
-      "/home/alice/.local/share/rcodex/npm/lib/node_modules/@rcodex-lab/gateway/dist/cli.js",
+      "/home/alice/.local/share/rcoding/npm/lib/node_modules/@rcoding-lab/gateway/dist/cli.js",
   });
   assert.deepEqual(calls, [
     {
@@ -91,8 +91,8 @@ test("updateGatewayService 更新同一前缀的精确版本并使用新版 CLI 
         "install",
         "--global",
         "--prefix",
-        "/home/alice/.local/share/rcodex/npm",
-        "@rcodex-lab/gateway@1.4.7",
+        "/home/alice/.local/share/rcoding/npm",
+        "@rcoding-lab/gateway@1.4.7",
         "--no-fund",
         "--no-audit",
       ],
@@ -100,7 +100,7 @@ test("updateGatewayService 更新同一前缀的精确版本并使用新版 CLI 
     {
       command: "/home/alice/.local/bin/node",
       args: [
-        "/home/alice/.local/share/rcodex/npm/lib/node_modules/@rcodex-lab/gateway/dist/cli.js",
+        "/home/alice/.local/share/rcoding/npm/lib/node_modules/@rcoding-lab/gateway/dist/cli.js",
         "service",
         "install",
       ],
@@ -108,7 +108,7 @@ test("updateGatewayService 更新同一前缀的精确版本并使用新版 CLI 
     {
       command: "/home/alice/.local/bin/node",
       args: [
-        "/home/alice/.local/share/rcodex/npm/lib/node_modules/@rcodex-lab/gateway/dist/cli.js",
+        "/home/alice/.local/share/rcoding/npm/lib/node_modules/@rcoding-lab/gateway/dist/cli.js",
         "service",
         "restart",
       ],
@@ -116,7 +116,7 @@ test("updateGatewayService 更新同一前缀的精确版本并使用新版 CLI 
     {
       command: "/home/alice/.local/bin/node",
       args: [
-        "/home/alice/.local/share/rcodex/npm/lib/node_modules/@rcodex-lab/gateway/dist/cli.js",
+        "/home/alice/.local/share/rcoding/npm/lib/node_modules/@rcoding-lab/gateway/dist/cli.js",
         "service",
         "status",
       ],
@@ -131,7 +131,7 @@ test("updateGatewayService npm 更新失败时不操作后台服务", async () =
     () =>
       updateGatewayService(
         {
-          packageRoot: "/usr/local/lib/node_modules/@rcodex-lab/gateway",
+          packageRoot: "/usr/local/lib/node_modules/@rcoding-lab/gateway",
           nodePath: "/usr/local/bin/node",
           platform: "linux",
           targetVersion: "1.4.7",
@@ -159,7 +159,7 @@ test("updateGatewayService 更新后缺少新版 CLI 时停止服务刷新", asy
     () =>
       updateGatewayService(
         {
-          packageRoot: "/usr/local/lib/node_modules/@rcodex-lab/gateway",
+          packageRoot: "/usr/local/lib/node_modules/@rcoding-lab/gateway",
           nodePath: "/usr/local/bin/node",
           platform: "linux",
           targetVersion: "1.4.7",
@@ -185,7 +185,7 @@ test("installGatewayVersion 安装结果与目标版本不一致时拒绝激活"
   await assert.rejects(
     () => installGatewayVersion(
       {
-        packageRoot: "/usr/local/lib/node_modules/@rcodex-lab/gateway",
+        packageRoot: "/usr/local/lib/node_modules/@rcoding-lab/gateway",
         nodePath: "/usr/local/bin/node",
         platform: "linux",
         targetVersion: "1.4.7",
@@ -206,7 +206,7 @@ test("安装器在 npm 完成后才报告校验，安装期间不重启服务", 
   const events: string[] = [];
   const versions = ["1.5.1", "1.5.2"];
   await installGatewayVersion({
-    packageRoot: "/usr/local/lib/node_modules/@rcodex-lab/gateway",
+    packageRoot: "/usr/local/lib/node_modules/@rcoding-lab/gateway",
     nodePath: process.execPath, platform: "linux", targetVersion: "1.5.2",
   }, {
     onStage: (stage) => events.push(stage),

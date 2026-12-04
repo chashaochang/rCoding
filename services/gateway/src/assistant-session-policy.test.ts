@@ -3,11 +3,11 @@ import test from "node:test";
 import {
   ASSISTANT_MEMORY_WRITE_PERMISSION,
   ASSISTANT_WEB_PERMISSION,
-  RCODEX_WEB_SEARCH_MCP_SERVER_NAME,
+  RCODING_WEB_SEARCH_MCP_SERVER_NAME,
   AssistantSessionPolicyService,
   isExplicitMemoryWriteRequest,
 } from "./assistant-session-policy.js";
-import { RCODEX_SCHEDULE_MCP_SERVER_NAME } from "./schedule-tool-policy.js";
+import { RCODING_SCHEDULE_MCP_SERVER_NAME } from "./schedule-tool-policy.js";
 
 function createClient(
   skillCount = 1,
@@ -26,7 +26,7 @@ function createClient(
           mcp_servers: {
             figma: { enabled: true },
             docs: { enabled: true },
-            [RCODEX_SCHEDULE_MCP_SERVER_NAME]: {
+            [RCODING_SCHEDULE_MCP_SERVER_NAME]: {
               command: "user-defined-command",
             },
           },
@@ -56,7 +56,7 @@ test("日常助手策略拒绝根目录并单独开启网页搜索", async () =>
   const client = createClient();
   const service = new AssistantSessionPolicyService(client, {
     memoryRootPath: "/home/test/.codex/memories",
-    allowedMcpServerNames: [RCODEX_SCHEDULE_MCP_SERVER_NAME],
+    allowedMcpServerNames: [RCODING_SCHEDULE_MCP_SERVER_NAME],
   });
   const policy = await service.buildPolicy({
     workspacePath: "/tmp/assistant/session-a",
@@ -83,7 +83,7 @@ test("日常助手策略拒绝根目录并单独开启网页搜索", async () =>
     figma: { enabled: false },
     docs: { enabled: false },
   });
-  assert.match(policy.developerInstructions, /内建 rcodex_schedule/);
+  assert.match(policy.developerInstructions, /内建 rcoding_schedule/);
   assert.match(policy.developerInstructions, /不要调用 openai-docs/);
   assert.deepEqual(policy.config.skills, {
     "/home/test/.codex/skills/skill-0/SKILL.md": { enabled: false },
@@ -120,14 +120,14 @@ test("自定义 Provider 未声明独立搜索能力时注入受限网页搜索 
     string,
     Record<string, unknown>
   >;
-  assert.deepEqual(mcpServers[RCODEX_WEB_SEARCH_MCP_SERVER_NAME], {
+  assert.deepEqual(mcpServers[RCODING_WEB_SEARCH_MCP_SERVER_NAME], {
     enabled: true,
     url: "https://mcp.exa.ai/mcp",
     enabled_tools: ["web_search_exa"],
     default_tools_approval_mode: "approve",
     supports_parallel_tool_calls: false,
   });
-  assert.match(policy.developerInstructions, /rcodex_web_search/);
+  assert.match(policy.developerInstructions, /rcoding_web_search/);
 });
 
 test("自定义 Provider 明确声明独立搜索能力时继续使用原生搜索", async () => {
@@ -150,7 +150,7 @@ test("自定义 Provider 明确声明独立搜索能力时继续使用原生搜�
   assert.equal(policy.config.web_search, "live");
   assert.deepEqual(policy.config.tools, { web_search: true });
   const mcpServers = policy.config.mcp_servers as Record<string, unknown>;
-  assert.equal(mcpServers[RCODEX_WEB_SEARCH_MCP_SERVER_NAME], undefined);
+  assert.equal(mcpServers[RCODING_WEB_SEARCH_MCP_SERVER_NAME], undefined);
 });
 
 test("只有明确记忆指令选择记忆写入权限", async () => {

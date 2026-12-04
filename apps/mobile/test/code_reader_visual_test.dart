@@ -98,7 +98,7 @@ void main() {
           await settleCodeReader(tester);
         }
         expect(tester.takeException(), isNull);
-        final previewDir = Platform.environment['RCODEX_CODE_REVIEW_DIR'];
+        final previewDir = Platform.environment['RCODING_CODE_REVIEW_DIR'];
         if (previewDir != null) {
           final boundary = tester.renderObject<RenderRepaintBoundary>(
             find.byKey(key),

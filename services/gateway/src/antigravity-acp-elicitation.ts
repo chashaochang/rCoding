@@ -84,7 +84,7 @@ function parseEnumOptions(rawOptions: unknown): { options: InputRequestOption[];
 }
 
 /**
- * 将 ACP `elicitation/create`（mode="form"）表单 schema 转换为 rCodex 统一结构化提问：
+ * 将 ACP `elicitation/create`（mode="form"）表单 schema 转换为 rCoding 统一结构化提问：
  * - 自动合并 Antigravity CLI 成对下发的 `<key>` 与 `<key>_other` 自由输入字段，避免拆成重复题目；
  * - 支持单选（oneOf / enum）、多选（array + anyOf / enum）、纯文本、布尔与数值字段；
  * - 严格限制字节数、题目数与选项数，超限直接返回 undefined 走取消回退。

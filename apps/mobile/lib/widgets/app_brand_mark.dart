@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme_tokens.dart';
 
-/// rCodex 的代码绘制品牌标志，避免为不同分辨率维护额外位图资源。
+/// rCoding 的代码绘制品牌标志，避免为不同分辨率维护额外位图资源。
 class AppBrandMark extends StatelessWidget {
   const AppBrandMark({
     super.key,
     this.size = 48,
     this.showSurface = true,
-    this.semanticLabel = 'rCodex',
+    this.semanticLabel = 'rCoding',
   });
 
   final double size;

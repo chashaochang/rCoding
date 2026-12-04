@@ -5,11 +5,11 @@ import path from "node:path";
 import test from "node:test";
 import {
   buildClaudeCodeSystemPrompt,
-  CLAUDE_CODE_RCODEX_APPEND,
+  CLAUDE_CODE_RCODING_APPEND,
 } from "./claude-code-system-prompt.js";
 
 async function tempDir(): Promise<string> {
-  return fs.mkdtemp(path.join(os.tmpdir(), "rcodex-claude-prompt-"));
+  return fs.mkdtemp(path.join(os.tmpdir(), "rcoding-claude-prompt-"));
 }
 
 test("Claude Code 系统提示词使用预设并追加中文协作约定", async () => {
@@ -18,7 +18,7 @@ test("Claude Code 系统提示词使用预设并追加中文协作约定", async
   assert.equal(prompt.type, "preset");
   assert.equal(prompt.preset, "claude_code");
   assert.equal(prompt.snapshot, true);
-  assert.equal(prompt.append, CLAUDE_CODE_RCODEX_APPEND);
+  assert.equal(prompt.append, CLAUDE_CODE_RCODING_APPEND);
 });
 
 test("Claude Code 系统提示词从 git 根到工作区补充 AGENTS.md，CLAUDE.md 交给 CLI 加载", async () => {
@@ -47,7 +47,7 @@ test("Claude Code 系统提示词跳过被 CLAUDE.md 软链接指向的 AGENTS.m
   const prompt = await buildClaudeCodeSystemPrompt(root);
 
   // CLI 已通过 CLAUDE.md 读到同一份内容，Gateway 不再重复注入。
-  assert.equal(prompt.append, CLAUDE_CODE_RCODEX_APPEND);
+  assert.equal(prompt.append, CLAUDE_CODE_RCODING_APPEND);
 });
 
 test("Claude Code 系统提示词截断过长的项目说明", async () => {

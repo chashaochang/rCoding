@@ -21,7 +21,7 @@ build_launcher() {
       go build \
       -trimpath \
       -ldflags="-s -w -H=windowsgui" \
-      -o "$output_directory/rcodex-windows-launcher.exe" \
+      -o "$output_directory/rcoding-windows-launcher.exe" \
       .
   )
 }

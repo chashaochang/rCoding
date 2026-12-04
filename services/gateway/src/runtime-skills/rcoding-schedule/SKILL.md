@@ -1,15 +1,15 @@
 ---
-name: rcodex-schedule
-description: Manage schedules and outbound iLink, Feishu, or Telegram notifications owned by rCodex Gateway. Use for explicit requests to create, list, update, pause, resume, delete, or run rCodex schedules; do not use for OpenAI, ChatGPT, or Codex official Scheduled Tasks.
+name: rcoding-schedule
+description: Manage schedules and outbound iLink, Feishu, or Telegram notifications owned by rCoding Gateway. Use for explicit requests to create, list, update, pause, resume, delete, or run rCoding schedules; do not use for OpenAI, ChatGPT, or Codex official Scheduled Tasks.
 ---
 
-# rCodex 定时任务
+# rCoding 定时任务
 
-这是 rCodex Gateway 自有调度能力，不是 OpenAI 官方 Scheduled Tasks。
+这是 rCoding Gateway 自有调度能力，不是 OpenAI 官方 Scheduled Tasks。
 
 ## 工具边界
 
-- 只使用 `rcodex_schedule` MCP。不要调用 `openai-docs`、shell、系统 cron 或正文 JSON 解析来管理任务。
+- 只使用 `rcoding_schedule` MCP。不要调用 `openai-docs`、shell、系统 cron 或正文 JSON 解析来管理任务。
 - `list_schedules`、`get_schedule` 和 `list_notification_channels` 可以直接查询。
 - 其他工具只生成待确认草稿。用户在 App 或 Console 确认前，不得声称任务已经创建、修改、删除或执行。
 - 不要把通知 token、收件人 ID 或其他凭据写入任务提示词。

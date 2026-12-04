@@ -128,13 +128,13 @@ function assertNonRootUser(commandName: string): void {
     process.platform !== "win32" &&
     typeof getuid === "function" &&
     getuid() === 0 &&
-    process.env.RCODEX_GATEWAY_ALLOW_ROOT !== "true"
+    (process.env.RCODING_GATEWAY_ALLOW_ROOT ?? process.env.RCODEX_GATEWAY_ALLOW_ROOT) !== "true"
   ) {
     throw new Error(
       [
         `Refusing to run '${commandName}' as root.`,
-        "Run rCodex Gateway as your normal login user so it can read that user's Codex credentials.",
-        "If this is intentional, set RCODEX_GATEWAY_ALLOW_ROOT=true and run the command again.",
+        "Run rCoding Gateway as your normal login user so it can read that user's Codex credentials.",
+        "If this is intentional, set RCODING_GATEWAY_ALLOW_ROOT=true and run the command again.",
       ].join(" "),
     );
   }
@@ -213,7 +213,7 @@ function formatEffectiveConfig(
   source: { envPath: string; exists: boolean },
 ): string {
   return [
-    `rCodex Gateway ${config.gatewayVersion}`,
+    `rCoding Gateway ${config.gatewayVersion}`,
     "",
     "Effective configuration",
     "",
@@ -288,7 +288,7 @@ async function setup(): Promise<void> {
     const content = [
       "GATEWAY_HOST=0.0.0.0",
       "GATEWAY_PORT=8787",
-      "GATEWAY_NAME=rcodex-gateway",
+      "GATEWAY_NAME=rcoding-gateway",
       `GATEWAY_DATA_DIR=${dataDir}`,
       `GATEWAY_APP_RELEASE_DIR=${releaseDir}`,
       `GATEWAY_UPDATE_MANIFEST_FILE=${manifestFilePath}`,
@@ -334,11 +334,11 @@ async function setup(): Promise<void> {
   await fs.promises.mkdir(effectiveCodexHome, { recursive: true });
   await fs.promises.mkdir(effectiveClaudeHome, { recursive: true });
 
-  console.log(`rCodex Gateway config is ready: ${envPath}`);
+  console.log(`rCoding Gateway config is ready: ${envPath}`);
   console.log(`Data directory: ${dataDir}`);
   console.log(`Release directory: ${releaseDir}`);
-  console.log("Start in foreground: rcodex-gateway start");
-  console.log("Install background service: rcodex-gateway service install");
+  console.log("Start in foreground: rcoding-gateway start");
+  console.log("Install background service: rcoding-gateway service install");
 }
 
 async function start(): Promise<void> {
@@ -450,7 +450,7 @@ function buildLinuxSystemdUnit(input: {
   gatewayEnvPath: string;
 }): string {
   return `[Unit]
-Description=rCodex Gateway
+Description=rCoding Gateway
 After=network-online.target
 
 [Service]
@@ -460,7 +460,7 @@ Restart=always
 RestartSec=3
 WorkingDirectory=${systemdWorkingDirectory(input.workingDirectory)}
 Environment=${systemdQuote(`PATH=${input.pathEnvironment}`)}
-Environment=${systemdQuote(`RCODEX_GATEWAY_ENV=${input.gatewayEnvPath}`)}
+Environment=${systemdQuote(`RCODING_GATEWAY_ENV=${input.gatewayEnvPath}`)}
 
 [Install]
 WantedBy=default.target
@@ -561,7 +561,7 @@ async function installWindowsService(): Promise<void> {
   console.log(`Windows startup task installed: ${serviceName}`);
   console.log(`Task definition: ${taskXmlPath}`);
   console.log(`Windows native launcher: ${launcherPath}`);
-  console.log("Start the service: rcodex-gateway service start");
+  console.log("Start the service: rcoding-gateway service start");
 }
 
 async function startWindowsService(): Promise<void> {
@@ -832,7 +832,7 @@ async function service(action: ServiceAction): Promise<void> {
       throw new Error("The Gateway update manifest does not contain an exact target version.");
     }
     if (!updateSnapshot.gatewayUpdate?.hasUpdate) {
-      console.log(`rCodex Gateway is already current: ${packageJson.version}`);
+      console.log(`rCoding Gateway is already current: ${packageJson.version}`);
       return;
     }
     const result = await updateGatewayService({
@@ -842,7 +842,7 @@ async function service(action: ServiceAction): Promise<void> {
       targetVersion,
     });
     console.log(
-      `rCodex Gateway updated: ${result.previousVersion} -> ${result.currentVersion}`,
+      `rCoding Gateway updated: ${result.previousVersion} -> ${result.currentVersion}`,
     );
     return;
   }
@@ -891,30 +891,30 @@ async function service(action: ServiceAction): Promise<void> {
 }
 
 function printHelp(): void {
-  console.log(`rCodex Gateway ${packageJson.version}
+  console.log(`rCoding Gateway ${packageJson.version}
 
 Usage:
-  rcodex-gateway setup              Create local config
-  rcodex-gateway config             Show effective config (secrets hidden)
-  rcodex-gateway start              Start Gateway in the foreground
-  rcodex-gateway service install    Install the background service
-  rcodex-gateway service start      Start the background service
-  rcodex-gateway service stop       Stop the background service
-  rcodex-gateway service restart    Restart the background service
-  rcodex-gateway service update     Update Gateway and refresh the background service
-  rcodex-gateway service status     Show background service status
-  rcodex-gateway service uninstall  Remove the background service
-  rcodex-gateway runtime status     Show optional runtime status & versions
-  rcodex-gateway runtime install <codex|claude-code|pi-agent|antigravity> [--version <ver>]
+  rcoding-gateway setup              Create local config
+  rcoding-gateway config             Show effective config (secrets hidden)
+  rcoding-gateway start              Start Gateway in the foreground
+  rcoding-gateway service install    Install the background service
+  rcoding-gateway service start      Start the background service
+  rcoding-gateway service stop       Stop the background service
+  rcoding-gateway service restart    Restart the background service
+  rcoding-gateway service update     Update Gateway and refresh the background service
+  rcoding-gateway service status     Show background service status
+  rcoding-gateway service uninstall  Remove the background service
+  rcoding-gateway runtime status     Show optional runtime status & versions
+  rcoding-gateway runtime install <codex|claude-code|pi-agent|antigravity> [--version <ver>]
                                     Install an optional runtime on demand
-  rcodex-gateway runtime update <codex|claude-code|pi-agent|antigravity>
+  rcoding-gateway runtime update <codex|claude-code|pi-agent|antigravity>
                                     Update an installed runtime to latest
-  rcodex-gateway runtime remove <codex|claude-code>
+  rcoding-gateway runtime remove <codex|claude-code>
                                     Remove a managed runtime to free disk space
-  rcodex-gateway --version          Print version
+  rcoding-gateway --version          Print version
 
 Install:
-  npm install -g @rcodex-lab/gateway
+  npm install -g @rcoding-lab/gateway
 `);
 }
 

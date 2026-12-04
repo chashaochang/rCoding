@@ -216,7 +216,7 @@ test("新增 Codex 以最新列表为准，旧官方项删除后可以重新创�
 });
 
 test("新增 Codex 并发冲突只刷新一次并打开另一端已创建的配置", async (t) => {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-console-codex-add-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-console-codex-add-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const service = new UnifiedProviderConfigService(new GatewayPersistence(directory));
   let official: ReturnType<typeof service.create>;

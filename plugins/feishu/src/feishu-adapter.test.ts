@@ -12,7 +12,7 @@ import {
 import type { PluginEvent } from "./protocol.js";
 
 class FakeChannel implements FeishuChannelLike {
-  botIdentity = { openId: "ou-bot", name: "rCodex" };
+  botIdentity = { openId: "ou-bot", name: "rCoding" };
   connected = false;
   disconnected = false;
   readonly sent: Array<{ to: string; input: unknown }> = [];
@@ -83,7 +83,7 @@ test("连接后转发归一化消息和卡片动作", async () => {
 
   assert.equal(channel.connected, true);
   assert.equal(options?.includeRawEvent, false);
-  assert.deepEqual(identity, { botOpenId: "ou-bot", botName: "rCodex" });
+  assert.deepEqual(identity, { botOpenId: "ou-bot", botName: "rCoding" });
   assert.ok(events.some((event) => event.type === "inbound-message"));
   assert.ok(events.some((event) => event.type === "card-action"));
   assert.equal(JSON.stringify(events).includes("secret"), false);

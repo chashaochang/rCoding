@@ -157,9 +157,9 @@ class RcodexWidgetProvider : AppWidgetProvider() {
             val maxHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
             // 2 行桌面小组件的可用高度很低，完整布局会把 token / 计数裁掉；低高度优先展示核心状态。
             return if ((minHeight in 1..140) || (maxHeight in 1..150)) {
-                R.layout.rcodex_widget_compact
+                R.layout.rcoding_widget_compact
             } else {
-                R.layout.rcodex_widget
+                R.layout.rcoding_widget
             }
         }
 
@@ -180,7 +180,7 @@ class RcodexWidgetProvider : AppWidgetProvider() {
         private fun loadingViews(context: Context, layoutId: Int): RemoteViews {
             return baseViews(context, layoutId).apply {
                 setTextViewText(R.id.widget_status, "刷新中")
-                setTextViewText(R.id.widget_title, "正在同步 rCodex")
+                setTextViewText(R.id.widget_title, "正在同步 rCoding")
                 setTextViewText(R.id.widget_subtitle, "读取网关状态...")
                 setTextViewText(R.id.widget_meta, "请稍候")
                 setTextViewText(R.id.widget_counts, "")
@@ -195,7 +195,7 @@ class RcodexWidgetProvider : AppWidgetProvider() {
                 setTextColor(R.id.widget_status, Color.rgb(180, 35, 24))
                 setTextViewText(R.id.widget_title, "需要登录")
                 setTextViewText(R.id.widget_subtitle, "打开 App 连接你的 Gateway")
-                setTextViewText(R.id.widget_meta, "点按进入 rCodex")
+                setTextViewText(R.id.widget_meta, "点按进入 rCoding")
                 setTextViewText(R.id.widget_counts, "授权 0 · 执行 0")
                 setImageViewBitmap(R.id.widget_mascot, mascotBitmap("blocked"))
                 setImageViewBitmap(R.id.widget_chart, chartBitmap(emptyList(), "blocked"))

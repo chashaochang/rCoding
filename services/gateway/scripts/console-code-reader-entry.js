@@ -370,16 +370,16 @@ export function createReadOnlySplitDiffReader({
   });
   const document = parent.ownerDocument;
   const wrapper = document.createElement("div");
-  wrapper.className = "rcodex-split-diff";
+  wrapper.className = "rcoding-split-diff";
 
   function pane(label) {
     const container = document.createElement("section");
-    container.className = "rcodex-split-diff-pane";
+    container.className = "rcoding-split-diff-pane";
     const heading = document.createElement("span");
-    heading.className = "rcodex-split-diff-label";
+    heading.className = "rcoding-split-diff-label";
     heading.textContent = label;
     const editor = document.createElement("div");
-    editor.className = "rcodex-split-diff-editor";
+    editor.className = "rcoding-split-diff-editor";
     container.append(heading, editor);
     wrapper.append(container);
     return editor;

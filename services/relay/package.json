@@ -1,19 +1,19 @@
 {
-  "name": "@rcodex-lab/relay",
+  "name": "@rcoding-lab/relay",
   "version": "0.1.0-internal.1",
   "license": "AGPL-3.0-only",
   "private": true,
-  "homepage": "https://rcodex.org/",
+  "homepage": "https://github.com/chashaochang/rCoding",
   "repository": {
     "type": "git",
-    "url": "https://github.com/liu-x-x-lab/rcodex.git",
+    "url": "https://github.com/chashaochang/rCoding.git",
     "directory": "services/relay"
   },
   "bugs": {
-    "url": "https://github.com/liu-x-x-lab/rcodex/issues"
+    "url": "https://github.com/chashaochang/rCoding/issues"
   },
   "type": "module",
-  "description": "Internal beta relay service for rCodex Gateway connectivity.",
+  "description": "Internal beta relay service for rCoding Gateway connectivity.",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",

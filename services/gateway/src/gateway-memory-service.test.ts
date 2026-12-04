@@ -15,7 +15,7 @@ const context = (overrides: Partial<MemoryTurnContext> = {}): MemoryTurnContext 
   providerId: provider.id, prompt: "服务器", runtime: "codex", ...overrides });
 const entry = (subject: string, text = subject) => ({ kind: "resource", scope: "personal", subject, text, aliases: [subject] });
 async function fixture(run: (service: GatewayMemoryService, store: GatewayMemoryStore) => Promise<void>) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-memory-service-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-memory-service-"));
   const store = new GatewayMemoryStore(path.join(directory, "memory.sqlite"));
   const service = new GatewayMemoryService(store, { list: () => [provider], get: id => id === provider.id ? provider : undefined }, { delayMs: 600000 });
   try { await service.initialize(); await run(service, store); }

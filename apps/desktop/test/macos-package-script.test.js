@@ -8,12 +8,12 @@ test("macOS 包验证脚本覆盖 DMG、更新 ZIP、ARM64、ASAR 和 Developer 
     "utf8",
   );
 
-  assert.match(script, /rCodex-\$\{version\}-macos-arm64\.dmg/);
-  assert.match(script, /rCodex-\$\{version\}-macos-arm64\.zip/);
+  assert.match(script, /rCoding-\$\{version\}-macos-arm64\.dmg/);
+  assert.match(script, /rCoding-\$\{version\}-macos-arm64\.zip/);
   assert.match(script, /latest-mac\.yml/);
-  assert.match(script, /mac-arm64[\/]rCodex\.app/);
+  assert.match(script, /mac-arm64[\/]rCoding\.app/);
   assert.match(script, /hdiutil verify/);
-  assert.match(script, /executable_path=.*Contents[\/]MacOS[\/]rCodex/);
+  assert.match(script, /executable_path=.*Contents[\/]MacOS[\/]rCoding/);
   assert.match(script, /file "\$executable_path"/);
   assert.match(script, /@electron[\/]asar[\/]bin[\/]asar\.js[\s\S]*list/);
   assert.match(script, /codesign --verify --deep --strict/);

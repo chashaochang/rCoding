@@ -32,7 +32,7 @@ test("server health snapshot exposes safe runtime data", async () => {
 test("server health snapshot degrades when a disk path cannot be read", async () => {
   const snapshot = await buildServerHealthSnapshot({
     gateway: baseGateway,
-    diskPaths: ["/rcodex-missing-disk"],
+    diskPaths: ["/rcoding-missing-disk"],
     system: {
       cpus: () => [
         {

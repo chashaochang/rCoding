@@ -8,4 +8,4 @@ set(SDKCONFIG_DEFAULTS
     "sdkconfig.defaults.esp32p4")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-project(rcodex_cute_board)
+project(rcoding_cute_board)

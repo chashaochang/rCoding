@@ -29,7 +29,7 @@ export function getPublishedAppFileContentType(extension: PublishedAppFileExtens
 }
 
 export function getPublishedAppFileCacheControl(fileName: string): string {
-  return fileName.startsWith("rCodex-latest.")
+  return fileName.startsWith("rCoding-latest.")
     ? "no-store"
     : "public, max-age=300";
 }

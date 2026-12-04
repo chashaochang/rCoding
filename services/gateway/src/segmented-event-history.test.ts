@@ -48,7 +48,7 @@ function listJsonl(directoryPath: string): string[] {
 }
 
 test("分段写入保留最新活动段并异步移动最旧段", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-segments-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-segments-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir, {
     segmentMaxBytes: 260,
@@ -78,7 +78,7 @@ test("分段写入保留最新活动段并异步移动最旧段", async (t) => {
 });
 
 test("超过段上限的单条事件保持完整并独占分段", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-large-event-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-large-event-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir, {
     segmentMaxBytes: 256,
@@ -106,7 +106,7 @@ test("超过段上限的单条事件保持完整并独占分段", async (t) => {
 });
 
 test("latest 和 after 保持活动窗口，before 可继续分页到备份段", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-page-segments-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-page-segments-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir, {
     segmentMaxBytes: 210,
@@ -150,7 +150,7 @@ test("latest 和 after 保持活动窗口，before 可继续分页到备份段",
 
 test("before 分页不会在条数边界拆开同一毫秒事件组", async (t) => {
   const dataDir = fs.mkdtempSync(
-    path.join(os.tmpdir(), "rcodex-page-timestamp-boundary-"),
+    path.join(os.tmpdir(), "rcoding-page-timestamp-boundary-"),
   );
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir, {
@@ -195,7 +195,7 @@ test("before 分页不会在条数边界拆开同一毫秒事件组", async (t) 
 
 test("latest 与 after 同样保留最老入选时间戳的完整事件组", async (t) => {
   const dataDir = fs.mkdtempSync(
-    path.join(os.tmpdir(), "rcodex-page-active-timestamp-boundary-"),
+    path.join(os.tmpdir(), "rcoding-page-active-timestamp-boundary-"),
   );
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir, {
@@ -240,7 +240,7 @@ test("latest 与 after 同样保留最老入选时间戳的完整事件组", asy
 });
 
 test("备份历史探测只接受可分页的合法文件", (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-archive-probe-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-archive-probe-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir);
   const backupDir = path.join(
@@ -258,7 +258,7 @@ test("备份历史探测只接受可分页的合法文件", (t) => {
 });
 
 test("before 可继续分页到迁移归档的旧单文件", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-page-legacy-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-page-legacy-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir, {
     segmentMaxBytes: 260,
@@ -310,7 +310,7 @@ test("before 可继续分页到迁移归档的旧单文件", async (t) => {
 });
 
 test("旧单文件分页按块倒序读取而不是整文件载入", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-page-chunked-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-page-chunked-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir);
   store.append("session/1", entry(100));
@@ -355,7 +355,7 @@ test("旧单文件分页按块倒序读取而不是整文件载入", async (t) =
 });
 
 test("清单损坏时仍可从合法分段恢复读取", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-manifest-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-manifest-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir);
   store.append("session/1", entry(1));
@@ -374,7 +374,7 @@ test("清单损坏时仍可从合法分段恢复读取", async (t) => {
 });
 
 test("备份移动失败不会阻塞追加且后续可重试恢复", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-backup-fail-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-backup-fail-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const errors = <String>[];
   const store = new SegmentedEventHistoryStore(dataDir, {

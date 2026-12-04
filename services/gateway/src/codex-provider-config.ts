@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
-const MANAGED_BLOCK_START = "# >>> rcodex managed provider";
-const MANAGED_BLOCK_END = "# <<< rcodex managed provider";
+const MANAGED_BLOCK_START = "# >>> rcoding managed provider";
+const MANAGED_BLOCK_END = "# <<< rcoding managed provider";
 const MODEL_PROVIDER_KEY_PATTERN = /^\s*model_provider\s*=/;
 const MODEL_CATALOG_KEY_PATTERN = /^\s*model_catalog_json\s*=/;
 const UPDATE_PLAN_TOOL_SECTION = "tools.update_plan";
@@ -61,7 +61,7 @@ export function codexProviderApiKeyEnvName(providerId: string): string {
     .digest("hex")
     .slice(0, 16)
     .toUpperCase();
-  return `RCODEX_CODEX_PROVIDER_${digest}_API_KEY`;
+  return `RCODING_CODEX_PROVIDER_${digest}_API_KEY`;
 }
 
 export function buildCodexProviderConfigSummary(
@@ -550,7 +550,7 @@ function normalizeBaseUrl(value: unknown): string {
 
 function normalizeDisplayName(value: unknown): string {
   if (typeof value !== "string" || value.trim().length === 0) {
-    return "rCodex App Provider";
+    return "rCoding App Provider";
   }
 
   return value.trim().slice(0, 80);

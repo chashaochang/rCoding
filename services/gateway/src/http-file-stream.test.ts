@@ -9,7 +9,7 @@ import test from "node:test";
 import { pipeFileToResponse } from "./http-file-stream.js";
 
 test("pipeFileToResponse 完整传输文件内容", async () => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "rcodex-file-stream-"));
+  const dir = await mkdtemp(path.join(os.tmpdir(), "rcoding-file-stream-"));
   const filePath = path.join(dir, "a.txt");
   await writeFile(filePath, "hello stream");
   const server = http.createServer((_req, res) => {
@@ -28,7 +28,7 @@ test("pipeFileToResponse 完整传输文件内容", async () => {
 });
 
 test("客户端中途断开时视为正常结束", async () => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "rcodex-file-stream-"));
+  const dir = await mkdtemp(path.join(os.tmpdir(), "rcoding-file-stream-"));
   const filePath = path.join(dir, "big.bin");
   await writeFile(filePath, Buffer.alloc(32 * 1024 * 1024));
   let settled: Promise<unknown> | undefined;
@@ -58,7 +58,7 @@ test("客户端中途断开时视为正常结束", async () => {
 test("文件不存在时向上抛出读取错误", async () => {
   let settled: Promise<unknown> | undefined;
   const server = http.createServer((_req, res) => {
-    settled = pipeFileToResponse(path.join(os.tmpdir(), "rcodex-missing-file-xyz"), res)
+    settled = pipeFileToResponse(path.join(os.tmpdir(), "rcoding-missing-file-xyz"), res)
       .then(() => "ok", (error: NodeJS.ErrnoException) => error.code);
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));

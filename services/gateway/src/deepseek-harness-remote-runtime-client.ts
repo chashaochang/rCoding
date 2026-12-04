@@ -140,7 +140,7 @@ type RuntimeEventListener = (event: DeepSeekHarnessRuntimeEvent) => void;
  * DeepSeek Harness 的远程 RPC 运行时。
  *
  * Harness 的 unary 请求和 mux 事件分别使用 HTTP POST 与 WebSocket；连接按 Provider
- * 配置复用，避免每个 rCodex 会话都建立一条长连接。所有映射表都以远端 sessionId
+ * 配置复用，避免每个 rCoding 会话都建立一条长连接。所有映射表都以远端 sessionId
  * 为边界，防止多个 Provider 或会话互相消费事件。
  */
 export class DeepSeekHarnessRemoteRuntimeClient {
@@ -597,7 +597,7 @@ export class DeepSeekHarnessRemoteRuntimeClient {
     reasoningEffort?: string,
   ): Promise<void> {
     // Harness 的模型选择需要 provider + model 两个字段；先从当前服务的模型分组
-    // 解析 provider，避免把 rCodex 的 Provider 配置 ID 错当成 Harness provider。
+    // 解析 provider，避免把 rCoding 的 Provider 配置 ID 错当成 Harness provider。
     const value = await this.modelCatalog(providerConfig);
     const selection = findHarnessModelSelection(value, model);
     if (!selection) {

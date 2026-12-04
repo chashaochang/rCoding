@@ -8,7 +8,7 @@ import { removeRetiredBundledCodexSkills } from "./retired-codex-skills.js";
 const linkType = process.platform === "win32" ? "junction" : "dir";
 
 async function fixture(t: test.TestContext) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-retired-skill-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-retired-skill-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const homePath = path.join(root, "provider");
   const skillsPath = path.join(homePath, "skills");

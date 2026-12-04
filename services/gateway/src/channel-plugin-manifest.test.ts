@@ -8,7 +8,7 @@ import { validateOfficialChannelPluginManifest } from "./channel-plugin-manifest
 function withPluginFixture(
   callback: (fixture: { installRoot: string; outsideRoot: string }) => void,
 ): void {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-plugin-manifest-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-plugin-manifest-"));
   const installRoot = path.join(root, "plugin");
   const outsideRoot = path.join(root, "outside");
   fs.mkdirSync(path.join(installRoot, "dist"), { recursive: true });

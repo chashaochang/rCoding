@@ -105,7 +105,7 @@ test("Claude 内置规则只补能力，不扩展当前四型号白名单或更�
 });
 
 function policyFile(t: test.TestContext) {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-builtin-reasoning-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-builtin-reasoning-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   return path.join(directory, "model-reasoning-policy.json");
 }

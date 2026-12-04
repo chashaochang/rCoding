@@ -68,7 +68,7 @@ void main() {
       'http',
       'https',
       'Gateway',
-      'rCodex',
+      'rCoding',
       'Skill',
       'Codex',
       'Claude Code',

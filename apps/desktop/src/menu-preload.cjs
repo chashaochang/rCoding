@@ -6,7 +6,7 @@ const IPC_CHANNELS = Object.freeze({
   RUN_TITLEBAR_MENU_ACTION: "desktop:run-titlebar-menu-action",
 });
 
-contextBridge.exposeInMainWorld("rcodexMenu", Object.freeze({
+contextBridge.exposeInMainWorld("rcodingMenu", Object.freeze({
   getState: () => ipc.invoke(IPC_CHANNELS.GET_TITLEBAR_MENU_STATE),
   runAction: (action, gatewayId) => (
     ipc.invoke(IPC_CHANNELS.RUN_TITLEBAR_MENU_ACTION, action, gatewayId)

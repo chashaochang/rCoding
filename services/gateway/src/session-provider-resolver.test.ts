@@ -11,7 +11,7 @@ import {
 import { UnifiedProviderConfigService } from "./unified-provider-config-service.js";
 
 function createContext() {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-provider-resolver-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-provider-resolver-"));
   const service = new UnifiedProviderConfigService(
     new GatewayPersistence(directory),
   );

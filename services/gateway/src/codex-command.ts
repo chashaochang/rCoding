@@ -42,7 +42,7 @@ export class CodexNotInstalledError extends Error {
   readonly code = "codex_not_installed";
 
   constructor(
-    message = "未启用 Codex 运行时。请在 Console 的 Provider 页面一键安装，或运行 `rcodex-gateway runtime install codex`（也可手动安装全局 `@openai/codex`）。",
+    message = "未启用 Codex 运行时。请在 Console 的 Provider 页面一键安装，或运行 `rcoding-gateway runtime install codex`（也可手动安装全局 `@openai/codex`）。",
   ) {
     super(message);
     this.name = "CodexNotInstalledError";

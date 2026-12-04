@@ -155,7 +155,7 @@ Future<void> showGatewayConnectionPathDetails({
       return SettingsBottomSheetFrame(
         title: sheetContext.tr('连接详情'),
         subtitle: snapshot.kind == GatewayConnectionPathKind.relay
-            ? sheetContext.tr('当前通过 rCodex 中继服务器连接 Gateway。')
+            ? sheetContext.tr('当前通过 rCoding 中继服务器连接 Gateway。')
             : null,
         child: SettingsPanel(
           children: [

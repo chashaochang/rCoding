@@ -98,10 +98,10 @@ class ResolvedChatImage {
 String _suggestedChatImageFileName(ChatImageSourceModel source) {
   final hash = source.sha256?.trim() ?? '';
   if (hash.length >= 12) {
-    return 'rCodex-${hash.substring(0, 12)}';
+    return 'rCoding-${hash.substring(0, 12)}';
   }
   final label = source.displayLabel.trim();
-  return label.isEmpty ? 'rCodex-image' : label;
+  return label.isEmpty ? 'rCoding-image' : label;
 }
 
 String _chatImageMimeType(

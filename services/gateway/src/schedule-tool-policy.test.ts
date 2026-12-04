@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  RCODEX_SCHEDULE_MCP_SERVER_NAME,
+  RCODING_SCHEDULE_MCP_SERVER_NAME,
   ScheduleToolPolicy,
   ScheduleToolTokenRegistry,
 } from "./schedule-tool-policy.js";
@@ -16,7 +16,7 @@ test("线程配置注入会话绑定的私有 MCP 且保留原配置", () => {
     internalUrl: "http://127.0.0.1:8787/internal/schedule-tools",
     tokenIssuer: tokens,
     command: "/usr/bin/node",
-    entrypointPath: "/opt/rcodex/schedule-mcp-server.js",
+    entrypointPath: "/opt/rcoding/schedule-mcp-server.js",
   });
 
   const config = policy.mergeThreadConfig("session-a", {
@@ -35,13 +35,13 @@ test("线程配置注入会话绑定的私有 MCP 且保留原配置", () => {
 
   assert.equal(config.web_search, "live");
   assert.deepEqual(servers.docs, { enabled: false });
-  assert.equal(servers[RCODEX_SCHEDULE_MCP_SERVER_NAME]?.command, "/usr/bin/node");
+  assert.equal(servers[RCODING_SCHEDULE_MCP_SERVER_NAME]?.command, "/usr/bin/node");
   assert.deepEqual(
-    servers[RCODEX_SCHEDULE_MCP_SERVER_NAME]?.args,
-    ["/opt/rcodex/schedule-mcp-server.js"],
+    servers[RCODING_SCHEDULE_MCP_SERVER_NAME]?.args,
+    ["/opt/rcoding/schedule-mcp-server.js"],
   );
   assert.equal(
-    servers[RCODEX_SCHEDULE_MCP_SERVER_NAME]?.env.RCODEX_SCHEDULE_SESSION_ID,
+    servers[RCODING_SCHEDULE_MCP_SERVER_NAME]?.env.RCODING_SCHEDULE_SESSION_ID,
     "session-a",
   );
   assert.equal(
@@ -50,15 +50,15 @@ test("线程配置注入会话绑定的私有 MCP 且保留原配置", () => {
   );
   assert.equal(tokens.validate("token-1", "session-b"), false);
   assert.equal(
-    servers[RCODEX_SCHEDULE_MCP_SERVER_NAME]?.default_tools_approval_mode,
+    servers[RCODING_SCHEDULE_MCP_SERVER_NAME]?.default_tools_approval_mode,
     "approve",
   );
   assert.equal(
-    servers[RCODEX_SCHEDULE_MCP_SERVER_NAME]?.supports_parallel_tool_calls,
+    servers[RCODING_SCHEDULE_MCP_SERVER_NAME]?.supports_parallel_tool_calls,
     false,
   );
   assert.deepEqual(
-    servers[RCODEX_SCHEDULE_MCP_SERVER_NAME]?.enabled_tools,
+    servers[RCODING_SCHEDULE_MCP_SERVER_NAME]?.enabled_tools,
     [
       "create_schedule_draft",
       "update_schedule_draft",
@@ -76,13 +76,13 @@ test("线程配置注入会话绑定的私有 MCP 且保留原配置", () => {
   const disabled = policy.mergeThreadConfig("session-b", config, false);
   const disabledServer =
     (disabled.mcp_servers as Record<string, Record<string, unknown>>)
-      [RCODEX_SCHEDULE_MCP_SERVER_NAME];
+      [RCODING_SCHEDULE_MCP_SERVER_NAME];
   assert.deepEqual(
     disabledServer,
     {
       enabled: false,
       command: "/usr/bin/node",
-      args: ["/opt/rcodex/schedule-mcp-server.js"],
+      args: ["/opt/rcoding/schedule-mcp-server.js"],
     },
   );
   assert.equal(disabledServer?.env, undefined);

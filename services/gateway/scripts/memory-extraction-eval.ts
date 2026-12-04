@@ -231,7 +231,7 @@ async function main() {
   const baseline: CuratorModule | null = baselinePath ? await import(pathToFileURL(baselinePath).href) : null;
   const plannedCalls = fixtures.length + (baseline ? fixtures.filter(fixture => MEMORY_EXTRACTION_BASELINE_IDS.has(fixture.id)).length : 0);
   if (plannedCalls > MAX_CALLS) throw new Error('计划调用次数超过 32 次上限');
-  const directory = await mkdtemp(path.join(tmpdir(), 'rcodex-memory-extraction-eval-'));
+  const directory = await mkdtemp(path.join(tmpdir(), 'rcoding-memory-extraction-eval-'));
   const results: Evaluation[] = [];
   const report = async () => {
     const current = results.filter(result => result.phase === 'current'), old = results.filter(result => result.phase === 'baseline');

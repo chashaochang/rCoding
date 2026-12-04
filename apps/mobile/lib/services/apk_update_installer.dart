@@ -32,7 +32,7 @@ class ApkInstallException extends ApkUpdateException {
 class ApkUpdateInstaller {
   ApkUpdateInstaller({http.Client? client}) : _client = client ?? http.Client();
 
-  static const MethodChannel _channel = MethodChannel('rcodex/app_update');
+  static const MethodChannel _channel = MethodChannel('rcoding/app_update');
   final http.Client _client;
 
   Future<void> downloadAndInstall(
@@ -164,10 +164,10 @@ class ApkUpdateInstaller {
   String _apkFileName(Uri uri) {
     final lastSegment = uri.pathSegments.isEmpty ? '' : uri.pathSegments.last;
     final normalized = lastSegment.trim().isEmpty
-        ? 'rCodex-update.apk'
+        ? 'rCoding-update.apk'
         : lastSegment;
     final safe = normalized.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
-    return safe.toLowerCase().endsWith('.apk') ? safe : 'rCodex-update.apk';
+    return safe.toLowerCase().endsWith('.apk') ? safe : 'rCoding-update.apk';
   }
 
   void close() {

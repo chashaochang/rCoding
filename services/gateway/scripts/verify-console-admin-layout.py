@@ -31,14 +31,14 @@ async def main(output):
     output.mkdir(parents=True, exist_ok=True)
     checks, errors = [], []
     qr_svg = subprocess.check_output(['node', '--input-type=module', '-e',
-        'import QRCode from "qrcode"; const value="rcodex://connect?url=http://gateway.example:8787"; '
+        'import QRCode from "qrcode"; const value="rcoding://connect?url=http://gateway.example:8787"; '
         'const width=(QRCode.create(value,{errorCorrectionLevel:"M"}).modules.size+8)*6; '
         'process.stdout.write(await QRCode.toString(value, {type:"svg",errorCorrectionLevel:"M",margin:4,width}));'], cwd=ROOT, text=True)
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True, args=['--no-sandbox'])
         for width, theme, mode in [(1440, 'openclaw', 'light'), (1024, 'openclaw', 'light'),
                 (390, 'openclaw', 'light'), (320, 'openclaw', 'light'), (1440, 'openclaw', 'dark'),
-                (390, 'openclaw', 'dark'), (320, 'rcodex', 'dark')]:
+                (390, 'openclaw', 'dark'), (320, 'rcoding', 'dark')]:
             context = await browser.new_context(viewport={'width': width, 'height': 1000},
                 has_touch=width <= 390, reduced_motion='reduce')
             context.set_default_timeout(10000)
@@ -67,7 +67,7 @@ async def main(output):
                 'trigger': {'type': 'cron', 'expression': '0 9 * * 1-5', 'timezone': 'Asia/Shanghai'},
                 'nextRunAt': '2026-11-05T01:00:00Z'} for i in range(23)]
             summary = {'gateway': {'version': '1.5.35', 'timestamp': STAMP},
-                'workspaces': [{'id': '/workspace/project', 'label': 'rCodex', 'sessionCount': 3},
+                'workspaces': [{'id': '/workspace/project', 'label': 'rCoding', 'sessionCount': 3},
                                {'id': '/workspace/tools', 'label': '开发工具', 'sessionCount': 0}],
                 'models': {'providers': []}, 'usage': {}, 'diagnostics': [
                     {'id': 'gateway', 'label': 'Gateway', 'status': 'ok', 'message': '服务运行正常'},
@@ -157,12 +157,12 @@ async def main(output):
                     payload = {'policy': {'models': []}, 'protocols': [{'id': 'codex'}], 'customModels': []}
                 elif path == '/notification-channels':
                     payload = {'channels': [{'id': 'feishu', 'name': '研发通知', 'type': 'feishu', 'enabled': True,
-                        'status': 'connected', 'feishu': {'botName': 'rCodex', 'appId': 'cli_test_fixture'}, 'lastConnectedAt': STAMP}]}
+                        'status': 'connected', 'feishu': {'botName': 'rCoding', 'appId': 'cli_test_fixture'}, 'lastConnectedAt': STAMP}]}
                 elif path == '/console-api/connection':
-                    payload = {'gateway': {'name': 'rCodex', 'version': '1.5.35', 'host': '0.0.0.0', 'port': 8787},
+                    payload = {'gateway': {'name': 'rCoding', 'version': '1.5.35', 'host': '0.0.0.0', 'port': 8787},
                         'sampledAt': STAMP, 'urls': {'primary': 'http://gateway.example:8787', 'current': 'http://gateway.example:8787',
                         'local': 'http://127.0.0.1:8787', 'lan': ['http://gateway.lan:8787']},
-                        'qr': {'gatewayConnectUri': 'rcodex://connect?url=http://gateway.example:8787',
+                        'qr': {'gatewayConnectUri': 'rcoding://connect?url=http://gateway.example:8787',
                                'gatewayConnectSvg': qr_svg, 'expiresAt': (datetime.now(timezone.utc) + timedelta(minutes=30)).isoformat()}}
                 elif path == '/console-api/relay':
                     payload = {'configured': True, 'enabled': True, 'connectionState': 'connected',
@@ -303,7 +303,7 @@ async def main(output):
                 await expect(primary).to_have_attribute('aria-disabled', 'false')
                 assert extension_requests[-1][1].get('cwd') == ['/workspace/tools'], extension_requests[-1]
                 await page.locator('#extensionWorkspaceField .themed-select-trigger').click()
-                await page.get_by_role('option', name='rCodex', exact=True).click()
+                await page.get_by_role('option', name='rCoding', exact=True).click()
                 await expect(primary).to_have_attribute('aria-disabled', 'false')
                 await check_fields('#view-extensions')
                 await capture('extensions', '#extensionList')

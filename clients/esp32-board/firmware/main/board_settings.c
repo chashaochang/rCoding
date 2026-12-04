@@ -1,5 +1,5 @@
 /**
- * rCodex 看板本地设置
+ * rCoding 看板本地设置
  *
  * 使用独立 NVS namespace，避免和 Gateway 配对 token 互相影响。
  */
@@ -14,7 +14,7 @@
 #include <string.h>
 
 static const char *TAG = "board_settings";
-static const char *NVS_NAMESPACE = "rcodex_set";
+static const char *NVS_NAMESPACE = "rcoding_set";
 
 static const uint16_t SCREEN_OFF_OPTIONS[] = {0, 60, 300, 600, 1800};
 static const uint8_t BRIGHTNESS_OPTIONS[] = {40, 60, 80, 100};

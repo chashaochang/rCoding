@@ -7,7 +7,7 @@ import { ModelReasoningPolicyStore } from "./model-reasoning-policy-store.js";
 import { handleModelReasoningPolicyRoute } from "./model-reasoning-policy-route.js";
 
 test("全局维护接口认证、完整 JSON 保存、冲突与严格输入校验", async (t) => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-reasoning-route-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-reasoning-route-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const store = await ModelReasoningPolicyStore.open({ filePath: path.join(dir, "policy.json"),
     builtin: { schemaVersion: 1, fallback: { efforts: ["low", "medium", "high"] }, models: [] } });
@@ -31,7 +31,7 @@ test("全局维护接口认证、完整 JSON 保存、冲突与严格输入校�
 });
 
 test("请求体超限和无效 JSON 返回产品错误，IO 失败不暴露磁盘路径或凭据", async (t) => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-reasoning-route-error-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-reasoning-route-error-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   let fail = false;
   const { writeModelReasoningPolicyState } = await import("./model-reasoning-policy-store.js");

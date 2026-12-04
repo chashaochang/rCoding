@@ -28,13 +28,13 @@ void main() {
       'boardId': 'board-3',
       'boardUrl': 'http://192.168.1.42:9876',
       'pairingUri':
-          'rcodex-board://pair?boardId=board-3&boardUrl=http%3A%2F%2F192.168.1.42%3A9876&name=rCodex%20Board',
+          'rcodex-board://pair?boardId=board-3&boardUrl=http%3A%2F%2F192.168.1.42%3A9876&name=rCoding%20Board',
       'paired': false,
     });
 
     expect(payload.boardId, 'board-3');
     expect(payload.boardUrl, 'http://192.168.1.42:9876');
-    expect(payload.name, 'rCodex Board');
+    expect(payload.name, 'rCoding Board');
   });
 
   test('BoardPreferencesModel parses weather preference', () {

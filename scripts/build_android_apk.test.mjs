@@ -28,7 +28,7 @@ async function writeExecutable(filePath, source) {
 }
 
 async function createFixture(options = {}) {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-android-build-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-android-build-"));
   const appDir = path.join(root, "apps", "mobile");
   const androidDir = path.join(appDir, "android");
   const fakeBin = path.join(root, "bin");

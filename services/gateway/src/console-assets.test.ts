@@ -501,7 +501,7 @@ test("Console 功能模块仅在重试时追加缓存隔离参数", () => {
   assert.equal(consoleFeatureModuleUrl(baseUrl, 0), baseUrl);
   assert.equal(
     consoleFeatureModuleUrl(baseUrl, 2),
-    `${baseUrl}&rcodexRetry=2`,
+    `${baseUrl}&rcodingRetry=2`,
   );
 });
 
@@ -7467,7 +7467,7 @@ test("Console 会话详情提供不遮挡消息的可折叠计划面板", () => 
   assert.match(source, /function renderSessionPlanPanel\(\)/);
   assert.match(source, /snapshot\.isCompleted/);
   assert.match(source, /\["completed", "failed", "cancelled"\]\.includes\(session\?\.status\)/);
-  assert.match(source, /rcodexPlanSnapshot === snapshot/);
+  assert.match(source, /rcodingPlanSnapshot === snapshot/);
   assert.match(source, /renderSessionPlanStep/);
   assert.match(source, /renderSessionPlanPanel\(\);/);
   assert.match(source, /elements\.sessionPlanToggle\.addEventListener\("click"/);
@@ -7790,10 +7790,10 @@ test("Console Overview 文件元数据刷新保留可视消息锚点并复用相
   assert.match(refreshCockpitBlock, /renderSessionMessages\(viewport\)/);
   assert.match(
     syncTurnFilesBlock,
-    /currentList\?\.rcodexTurnFileRenderSignature\s*===\s*nextSignature[\s\S]*return/,
+    /currentList\?\.rcodingTurnFileRenderSignature\s*===\s*nextSignature[\s\S]*return/,
   );
-  assert.match(syncTurnFilesBlock, /currentList\.rcodexTurnFileView\s*=\s*view/);
-  assert.match(turnFilesSource, /section\.rcodexTurnFileRenderSignature\s*=/);
+  assert.match(syncTurnFilesBlock, /currentList\.rcodingTurnFileView\s*=\s*view/);
+  assert.match(turnFilesSource, /section\.rcodingTurnFileRenderSignature\s*=/);
 });
 
 test("Console 项目图标、悬停阴影与阅读列只作用于会话区域", () => {
@@ -8678,7 +8678,7 @@ test("Console 高频信息区使用可读字号并仅保留明确的微型信息
   assertFontSize(diffCss, "\\.session-diff-file-heading strong", 13);
   assertFontSize(diffCss, "\\.session-diff-toolbar-actions \\.ghost-button", 13);
   assertFontSize(diffCss, "\\.session-change-status", 12);
-  assertFontSize(diffCss, "\\.rcodex-split-diff-label", 12);
+  assertFontSize(diffCss, "\\.rcoding-split-diff-label", 12);
 
   assertFontSize(cockpitCss, "\\.session-facts dt", 12);
   assertFontSize(cockpitCss, "\\.session-facts > div", 13);

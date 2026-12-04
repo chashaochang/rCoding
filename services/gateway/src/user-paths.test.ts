@@ -121,9 +121,9 @@ test("Windows 显式 Gateway 目录覆盖默认目录", () => {
   const directories = resolveGatewayUserDirectories(
     {
       USERPROFILE: "C:\\Users\\alice",
-      RCODEX_GATEWAY_CONFIG_DIR: "D:\\rCodex\\config",
-      RCODEX_GATEWAY_DATA_DIR: "D:\\rCodex\\data",
-      GATEWAY_APP_RELEASE_DIR: "D:\\rCodex\\releases",
+      RCODING_GATEWAY_CONFIG_DIR: "D:\\rCoding\\config",
+      RCODING_GATEWAY_DATA_DIR: "D:\\rCoding\\data",
+      GATEWAY_APP_RELEASE_DIR: "D:\\rCoding\\releases",
     },
     {
       platform: "win32",
@@ -132,7 +132,7 @@ test("Windows 显式 Gateway 目录覆盖默认目录", () => {
     },
   );
 
-  assert.equal(directories.configDirectory, "D:\\rCodex\\config");
-  assert.equal(directories.dataDirectory, "D:\\rCodex\\data");
-  assert.equal(directories.releaseDirectory, "D:\\rCodex\\releases");
+  assert.equal(directories.configDirectory, "D:\\rCoding\\config");
+  assert.equal(directories.dataDirectory, "D:\\rCoding\\data");
+  assert.equal(directories.releaseDirectory, "D:\\rCoding\\releases");
 });

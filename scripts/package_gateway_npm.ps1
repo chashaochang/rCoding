@@ -47,7 +47,7 @@ function Test-NpmPackage {
 
   $unexpectedExecutables = $entries | Where-Object {
     $_ -match '\.exe$' -and
-    $_ -notmatch '^package/dist/windows-launcher/windows-(x64|arm64)/rcodex-windows-launcher\.exe$'
+    $_ -notmatch '^package/dist/windows-launcher/windows-(x64|arm64)/rcoding-windows-launcher\.exe$'
   }
   if ($unexpectedExecutables) {
     throw "npm 包包含未授权的 Windows 可执行文件：$($unexpectedExecutables -join ', ')"
@@ -73,8 +73,8 @@ function Test-NpmPackage {
     '^package/dist/console-assets/console-reply-preview-shell\.js$',
     '^package/dist/console-assets/vendor/code-reader-6\.0\.0\.mjs\.br$',
     '^package/dist/console-assets/vendor/code-reader-6\.0\.0\.mjs\.gz$',
-    '^package/dist/windows-launcher/windows-x64/rcodex-windows-launcher\.exe$',
-    '^package/dist/windows-launcher/windows-arm64/rcodex-windows-launcher\.exe$',
+    '^package/dist/windows-launcher/windows-x64/rcoding-windows-launcher\.exe$',
+    '^package/dist/windows-launcher/windows-arm64/rcoding-windows-launcher\.exe$',
     '^package/package\.json$',
     '^package/README\.md$',
     '^package/LICENSE$'
@@ -100,7 +100,7 @@ function Invoke-NpmPublish {
     return
   }
 
-  $temporaryNpmrc = Join-Path ([System.IO.Path]::GetTempPath()) ("rcodex-npm-" + [guid]::NewGuid().ToString() + ".npmrc")
+  $temporaryNpmrc = Join-Path ([System.IO.Path]::GetTempPath()) ("rcoding-npm-" + [guid]::NewGuid().ToString() + ".npmrc")
   try {
     Set-Content -LiteralPath $temporaryNpmrc -Encoding ASCII -Value @(
       "registry=https://registry.npmjs.org/",

@@ -131,7 +131,7 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(api.historyCalls, hasLength(1));
         expect(api.offsets, [0]);
-        final previewDir = Platform.environment['RCODEX_GIT_PREVIEW_DIR'];
+        final previewDir = Platform.environment['RCODING_GIT_PREVIEW_DIR'];
         if (previewDir != null) {
           final boundary = tester.renderObject<RenderRepaintBoundary>(
             find.byKey(boundaryKey),

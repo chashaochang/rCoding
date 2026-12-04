@@ -37,7 +37,7 @@ async function settled(sessions: SessionStore, id: string): Promise<RemoteSessio
 }
 
 test("真实SQLite贯通用户原文整理、跨会话请求召回、ACK计量与遗忘", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-memory-integration-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-memory-integration-"));
   const store = new GatewayMemoryStore(path.join(directory, "memory.sqlite"));
   const chatProvider = provider("chat-fixture"), curatorProvider = provider("curator-fixture");
   const providers = [chatProvider, curatorProvider];

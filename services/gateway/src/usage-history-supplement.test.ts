@@ -96,7 +96,7 @@ test("normalizeUsageHistorySupplement 拒绝超过会话和日期上限的快照
 });
 
 test("GatewayPersistence 安全加载补充快照并在异常时回退", () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-usage-supplement-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-usage-supplement-"));
   const filePath = path.join(directory, "usage-history-supplement.json");
   const originalWarn = console.warn;
   const warnings: string[] = [];

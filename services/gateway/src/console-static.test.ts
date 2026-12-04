@@ -147,7 +147,7 @@ test("Console 代码阅读器 ESM bundle 使用 JavaScript MIME", async () => {
 });
 
 test("Console 静态资源协商 Brotli、gzip 与 identity 实体", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-console-static-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-console-static-"));
   const content = Buffer.from("console static payload\n".repeat(1_000));
   const assetPath = path.join(tempDir, "app.js");
   await fs.writeFile(assetPath, content);
@@ -186,7 +186,7 @@ test("Console 静态资源协商 Brotli、gzip 与 identity 实体", async () =>
 });
 
 test("Console 条件请求返回 304，HEAD 只返回实体元数据", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-console-cache-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-console-cache-"));
   const content = Buffer.from("cacheable payload\n".repeat(1_000));
   const assetPath = path.join(tempDir, "app.css");
   await fs.writeFile(assetPath, content);
@@ -226,7 +226,7 @@ test("Console 条件请求返回 304，HEAD 只返回实体元数据", async () 
 });
 
 test("Console 压缩旁路文件不能通过 URL 直接访问", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-console-sidecar-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-console-sidecar-"));
   const assetPath = path.join(tempDir, "app.js");
   await fs.writeFile(assetPath, "export const ready = true;\n");
   await fs.writeFile(`${assetPath}.br`, "private-sidecar");

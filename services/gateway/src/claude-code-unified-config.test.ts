@@ -40,7 +40,7 @@ function gatewayConfig(): GatewayConfig {
 }
 
 function createContext() {
-  const directory = mkdtempSync(path.join(tmpdir(), "rcodex-claude-unified-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "rcoding-claude-unified-"));
   const persistence = new GatewayPersistence(directory);
   const legacy = new ClaudeCodeConfigService(gatewayConfig(), persistence);
   const unified = new UnifiedProviderConfigService(persistence);

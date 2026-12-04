@@ -125,7 +125,7 @@ export function resolveWindowsLauncherAssetPath(
     path.win32.dirname(cliPath),
     "windows-launcher",
     assetDirectory,
-    "rcodex-windows-launcher.exe",
+    "rcoding-windows-launcher.exe",
   );
 }
 
@@ -148,7 +148,7 @@ export function buildVersionedWindowsLauncherName(
   payload: Buffer,
 ): string {
   const digest = createHash("sha256").update(payload).digest("hex");
-  return `rcodex-windows-launcher-${digest.slice(0, 16)}.exe`;
+  return `rcoding-windows-launcher-${digest.slice(0, 16)}.exe`;
 }
 
 export function verifyWindowsLauncherPayload(
@@ -262,7 +262,7 @@ export async function cleanupWindowsLauncherFiles(
       .filter(
         (entry) =>
           entry.isFile() &&
-          /^rcodex-windows-launcher-[0-9a-f]{16}\.exe$/i.test(
+          /^rcod(?:ing|ex)-windows-launcher-[0-9a-f]{16}\.exe$/i.test(
             entry.name,
           ),
       )
@@ -331,7 +331,7 @@ export async function removeWindowsLauncherArtifacts(
     if (
       !entry.isFile() ||
       (!exactNames.has(entry.name) &&
-        !/^rcodex-windows-launcher-[0-9a-f]{16}\.exe$/i.test(
+        !/^rcod(?:ing|ex)-windows-launcher-[0-9a-f]{16}\.exe$/i.test(
           entry.name,
         ))
     ) {
@@ -356,7 +356,7 @@ export function buildWindowsServiceTaskXml(
 <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
     <Author>${author}</Author>
-    <Description>rCodex Gateway current-user background service</Description>
+    <Description>rCoding Gateway current-user background service</Description>
   </RegistrationInfo>
   <Triggers>
     <LogonTrigger>

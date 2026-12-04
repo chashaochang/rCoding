@@ -131,7 +131,7 @@ async function runAction(action) {
 
 async function requestClose() {
   if (busy || !state.dismissible) return;
-  const result = await window.rcodexDesktop.closeSpaceModal();
+  const result = await window.rcodingDesktop.closeSpaceModal();
   if (result?.ok === false) {
     showError(result?.error?.message || "暂时无法关闭空间管理。");
   }
@@ -139,7 +139,7 @@ async function requestClose() {
 
 async function initialize() {
   try {
-    const initialState = await window.rcodexDesktop.getGatewayState();
+    const initialState = await window.rcodingDesktop.getGatewayState();
     updateState(initialState);
     selectedGatewayId = state.activeGatewayId || state.gateways[0]?.id || null;
     elements.version.textContent = initialState.appVersion ? `v${initialState.appVersion}` : "";
@@ -174,7 +174,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-window.rcodexDesktop.onBeginNewGateway(() => {
+window.rcodingDesktop.onBeginNewGateway(() => {
   if (busy) return;
   selectGateway(null);
   elements.name.focus();
@@ -182,7 +182,7 @@ window.rcodexDesktop.onBeginNewGateway(() => {
 
 elements.form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const result = await runAction(() => window.rcodexDesktop.saveGateway({
+  const result = await runAction(() => window.rcodingDesktop.saveGateway({
     id: selectedGatewayId,
     name: elements.name.value,
     origin: elements.origin.value,
@@ -195,7 +195,7 @@ elements.form.addEventListener("submit", async (event) => {
 elements.switchButton.addEventListener("click", async () => {
   if (!selectedGatewayId) return;
   const result = await runAction(() => (
-    window.rcodexDesktop.activateGateway(selectedGatewayId)
+    window.rcodingDesktop.activateGateway(selectedGatewayId)
   ));
   if (result) render();
 });
@@ -203,7 +203,7 @@ elements.switchButton.addEventListener("click", async () => {
 elements.removeButton.addEventListener("click", async () => {
   const gateway = selectedGateway();
   if (!gateway || !window.confirm(`删除“${gateway.name}”？`)) return;
-  const result = await runAction(() => window.rcodexDesktop.removeGateway(gateway.id));
+  const result = await runAction(() => window.rcodingDesktop.removeGateway(gateway.id));
   if (!result) return;
   selectedGatewayId = result.activeGateway?.id || state.gateways[0]?.id || null;
   render();

@@ -232,7 +232,7 @@ export interface GatewayConfigLoadOptions extends UserPathOptions {
 }
 
 export function createRandomAdminUsername(): string {
-  return `rcodex-${randomBytes(5).toString("hex")}`;
+  return `rcoding-${randomBytes(5).toString("hex")}`;
 }
 
 export function loadGatewayConfig(

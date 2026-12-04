@@ -1,6 +1,6 @@
 // 在样式加载前同步解析主题，避免深色模式首帧闪白；与 Console 一样支持 系统 / 浅色 / 深色。
 (function () {
-  var KEY = 'rcodexRelayTheme';
+  var KEY = 'rcodingRelayTheme';
   var root = document.documentElement;
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 

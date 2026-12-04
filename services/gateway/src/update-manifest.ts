@@ -87,7 +87,7 @@ function parseVersionParts(version: string): number[] {
   return normalized.split(".").map((item) => Number.parseInt(item, 10) || 0);
 }
 
-// 这里只做三段式语义版本比较，足够覆盖当前 rCodex 的发布命名规则。
+// 这里只做三段式语义版本比较，足够覆盖当前 rCoding 的发布命名规则。
 export function compareVersions(left: string, right: string): number {
   const leftParts = parseVersionParts(left);
   const rightParts = parseVersionParts(right);

@@ -41,7 +41,7 @@ export async function loadGatewayEnvFile(
     }
   }
   // 后续启动横幅、子进程和诊断命令都使用同一个真实来源，禁止重新猜默认路径。
-  targetEnv.RCODEX_GATEWAY_ENV = envPath;
+  targetEnv.RCODING_GATEWAY_ENV = envPath;
 }
 
 function isNodeErrorWithCode(

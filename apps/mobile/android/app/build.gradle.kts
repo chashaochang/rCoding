@@ -35,7 +35,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        manifestPlaceholders["appLabel"] = "rCodex"
+        manifestPlaceholders["appLabel"] = "rCoding"
     }
 
     flavorDimensions += "channel"
@@ -43,7 +43,7 @@ android {
     productFlavors {
         create("prod") {
             dimension = "channel"
-            manifestPlaceholders["appLabel"] = "rCodex"
+            manifestPlaceholders["appLabel"] = "rCoding"
             // 正式分发只面向现代 Android 真机；扫码等原生依赖仍保留，但只编译 arm64 产物。
             ndk {
                 abiFilters += setOf("arm64-v8a")
@@ -54,7 +54,7 @@ android {
             dimension = "channel"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            manifestPlaceholders["appLabel"] = "rCodex Dev"
+            manifestPlaceholders["appLabel"] = "rCoding Dev"
         }
     }
 
@@ -95,7 +95,7 @@ android {
     applicationVariants.all {
         outputs.all {
             val version = versionName ?: defaultConfig.versionName ?: "0.0.0"
-            val flavorPrefix = if (flavorName == "dev") "rCodex-Dev" else "rCodex"
+            val flavorPrefix = if (flavorName == "dev") "rCoding-Dev" else "rCoding"
             (this as BaseVariantOutputImpl).outputFileName = "$flavorPrefix-$version.apk"
         }
     }

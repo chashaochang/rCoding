@@ -153,7 +153,7 @@ static void fill_local_info(board_ui_snapshot_t *snapshot)
      */
     if (!snapshot->gateway_name[0]) {
         copy_text(snapshot->gateway_name, sizeof(snapshot->gateway_name),
-                  config->device_name[0] ? config->device_name : "rCodex Board");
+                  config->device_name[0] ? config->device_name : "rCoding Board");
     }
 }
 
@@ -352,7 +352,7 @@ static void build_pairing_uri(char *buf, size_t buf_len)
 
     board_config_get_device_id(board_id, sizeof(board_id));
     snprintf(buf, buf_len,
-             "rcodex-board://pair?boardId=%s&boardUrl=http%%3A%%2F%%2F%s%%3A9876&name=rCodex%%20Cute%%20Board",
+             "rcodex-board://pair?boardId=%s&boardUrl=http%%3A%%2F%%2F%s%%3A9876&name=rCoding%%20Cute%%20Board",
              board_id, wifi_comm_get_ip());
 }
 

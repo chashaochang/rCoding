@@ -6,7 +6,7 @@ import test from "node:test";
 import { clearCodexMcpOauthCallbackOverrides } from "./codex-mcp-oauth-migration.js";
 
 test("启动迁移清理旧 MCP OAuth 公网回调配置", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-mcp-oauth-migration-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-mcp-oauth-migration-"));
   try {
     const configPath = path.join(dir, "config.toml");
     writeFileSync(
@@ -31,7 +31,7 @@ test("启动迁移清理旧 MCP OAuth 公网回调配置", async () => {
 });
 
 test("启动迁移在文件不存在或配置未变化时不写入", async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-mcp-oauth-migration-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-mcp-oauth-migration-"));
   try {
     const missingPath = path.join(dir, "missing.toml");
     assert.equal(await clearCodexMcpOauthCallbackOverrides(missingPath), false);

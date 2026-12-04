@@ -1,11 +1,11 @@
-# rCodex ESP32 Cute Board
+# rCoding ESP32 Cute Board
 
-这是 rCodex 专用的 ESP32-P4 桌面小看板固件。它不再兼容旧 VibeCoding Keyboard 的 CLI 审批、USB HID、PTY launcher 或多项目终端业务，只保留旧项目里已经验证过的硬件经验：MIPI DSI 屏幕、LVGL、中文字体、WiFi、HTTP 和音频提示。
+这是 rCoding 专用的 ESP32-P4 桌面小看板固件。它不再兼容旧 VibeCoding Keyboard 的 CLI 审批、USB HID、PTY launcher 或多项目终端业务，只保留旧项目里已经验证过的硬件经验：MIPI DSI 屏幕、LVGL、中文字体、WiFi、HTTP 和音频提示。
 
 ## 功能
 
 - 首次联网后显示配对二维码。
-- rCodex App 扫码后，Gateway 生成 Board 专用只读 token。
+- rCoding App 扫码后，Gateway 生成 Board 专用只读 token。
 - App 把 Gateway 地址和 token 写入 Board。
 - Board 自己轮询 `GET /widget/summary`，显示可爱的运行状态、待处理提醒和 token 能量。
 

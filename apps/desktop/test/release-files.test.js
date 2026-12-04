@@ -13,22 +13,22 @@ import {
 test("正式分发文件名使用固定平台、架构和稳定入口", () => {
   assert.deepEqual(releaseFileNames("0.3.0"), {
     windows: {
-      versioned: "rCodex-0.3.0-windows-x64-setup.exe",
-      stable: "rCodex-windows-x64-setup.exe",
+      versioned: "rCoding-0.3.0-windows-x64-setup.exe",
+      stable: "rCoding-windows-x64-setup.exe",
     },
     macos: {
-      versioned: "rCodex-0.3.0-macos-arm64.dmg",
-      stable: "rCodex-macos-arm64.dmg",
+      versioned: "rCoding-0.3.0-macos-arm64.dmg",
+      stable: "rCoding-macos-arm64.dmg",
     },
     updates: {
       windows: {
-        artifact: "rCodex-0.3.0-windows-x64-setup.exe",
-        blockmap: "rCodex-0.3.0-windows-x64-setup.exe.blockmap",
+        artifact: "rCoding-0.3.0-windows-x64-setup.exe",
+        blockmap: "rCoding-0.3.0-windows-x64-setup.exe.blockmap",
         metadata: "latest.yml",
       },
       macos: {
-        artifact: "rCodex-0.3.0-macos-arm64.zip",
-        blockmap: "rCodex-0.3.0-macos-arm64.zip.blockmap",
+        artifact: "rCoding-0.3.0-macos-arm64.zip",
+        blockmap: "rCoding-0.3.0-macos-arm64.zip.blockmap",
         metadata: "latest-mac.yml",
       },
     },
@@ -37,35 +37,35 @@ test("正式分发文件名使用固定平台、架构和稳定入口", () => {
 });
 
 test("稳定文件与版本化产物保持逐字节一致", async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-desktop-release-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-desktop-release-"));
   const dist = path.join(root, "dist");
   await mkdir(dist);
   await writeFile(path.join(root, "package.json"), JSON.stringify({ version: "0.3.0" }));
-  await writeFile(path.join(dist, "rCodex-0.3.0-windows-x64-setup.exe"), "windows");
-  await writeFile(path.join(dist, "rCodex-0.3.0-macos-arm64.dmg"), "macos");
+  await writeFile(path.join(dist, "rCoding-0.3.0-windows-x64-setup.exe"), "windows");
+  await writeFile(path.join(dist, "rCoding-0.3.0-macos-arm64.dmg"), "macos");
   const macosZip = Buffer.from("macos-zip");
-  await writeFile(path.join(dist, "rCodex-0.3.0-windows-x64-setup.exe.blockmap"), "windows-blockmap");
-  await writeFile(path.join(dist, "rCodex-0.3.0-macos-arm64.zip"), macosZip);
-  await writeFile(path.join(dist, "rCodex-0.3.0-macos-arm64.zip.blockmap"), "macos-blockmap");
+  await writeFile(path.join(dist, "rCoding-0.3.0-windows-x64-setup.exe.blockmap"), "windows-blockmap");
+  await writeFile(path.join(dist, "rCoding-0.3.0-macos-arm64.zip"), macosZip);
+  await writeFile(path.join(dist, "rCoding-0.3.0-macos-arm64.zip.blockmap"), "macos-blockmap");
   const windowsSha512 = createHash("sha512").update("windows").digest("base64");
   const macosSha512 = createHash("sha512").update(macosZip).digest("base64");
   await writeFile(path.join(dist, "latest.yml"), [
     "version: 0.3.0",
     "files:",
-    "  - url: rCodex-0.3.0-windows-x64-setup.exe",
+    "  - url: rCoding-0.3.0-windows-x64-setup.exe",
     `    sha512: ${windowsSha512}`,
     "    size: 7",
-    "path: rCodex-0.3.0-windows-x64-setup.exe",
+    "path: rCoding-0.3.0-windows-x64-setup.exe",
     `sha512: ${windowsSha512}`,
     "",
   ].join("\n"));
   await writeFile(path.join(dist, "latest-mac.yml"), [
     "version: 0.3.0",
     "files:",
-    "  - url: rCodex-0.3.0-macos-arm64.zip",
+    "  - url: rCoding-0.3.0-macos-arm64.zip",
     `    sha512: ${macosSha512}`,
     `    size: ${macosZip.length}`,
-    "path: rCodex-0.3.0-macos-arm64.zip",
+    "path: rCoding-0.3.0-macos-arm64.zip",
     `sha512: ${macosSha512}`,
     "",
   ].join("\n"));
@@ -76,11 +76,11 @@ test("稳定文件与版本化产物保持逐字节一致", async () => {
   assert.equal(result.files.length, 2);
   assert.equal(result.updates.length, 2);
   assert.equal(
-    await readFile(path.join(dist, "rCodex-windows-x64-setup.exe"), "utf8"),
+    await readFile(path.join(dist, "rCoding-windows-x64-setup.exe"), "utf8"),
     "windows",
   );
   assert.equal(
-    await readFile(path.join(dist, "rCodex-macos-arm64.dmg"), "utf8"),
+    await readFile(path.join(dist, "rCoding-macos-arm64.dmg"), "utf8"),
     "macos",
   );
   for (const item of result.files) {
@@ -90,7 +90,7 @@ test("稳定文件与版本化产物保持逐字节一致", async () => {
 });
 
 test("缺少任一版本化产物时拒绝生成稳定入口", async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-desktop-missing-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-desktop-missing-"));
   await mkdir(path.join(root, "dist"));
   await writeFile(path.join(root, "package.json"), JSON.stringify({ version: "0.3.0" }));
 

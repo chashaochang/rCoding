@@ -9,7 +9,7 @@ import type { RemoteSession } from "./session.js";
 async function withWorkspace(
   callback: (workspacePath: string) => Promise<void>,
 ): Promise<void> {
-  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-image-"));
+  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-image-"));
   try {
     await callback(workspacePath);
   } finally {

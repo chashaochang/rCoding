@@ -335,7 +335,7 @@ test("Console 用户可见静态产品文案不能绕过国际化标记", () => 
     new URL("./console-assets/index.html", import.meta.url),
     "utf8",
   );
-  const allowedVisibleText = /^(?:rCodex(?: Console)?|Console|Gateway(?: --)?|CPU --|Provider|Agent|App|API|Codex|Claude Code|OpenAI Compatible|PI Agent|DeepSeek Harness|Antigravity CLI|DevEco Code|CX|CC|PI|DH|AG|DC|A|M|D|R|Heartbeat|Cron|Skill|Feishu|App ID|App Secret|Lark|Max|Ultra)$/;
+  const allowedVisibleText = /^(?:rCoding(?: Console)?|Console|Gateway(?: --)?|CPU --|Provider|Agent|App|API|Codex|Claude Code|OpenAI Compatible|PI Agent|DeepSeek Harness|Antigravity CLI|DevEco Code|CX|CC|PI|DH|AG|DC|A|M|D|R|Heartbeat|Cron|Skill|Feishu|App ID|App Secret|Lark|Max|Ultra)$/;
   const visibleTagPattern = /<(p|span|strong|h[1-6]|button|small|option|summary)\b([^>]*)>([^<>]+)<\/\1>/g;
   const missing: string[] = [];
 

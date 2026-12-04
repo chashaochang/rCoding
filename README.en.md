@@ -1,20 +1,21 @@
 <p align="center">
-  <img src="docs/assets/rcodex-logo-mark.svg" width="80" alt="rCodex logo" />
+  <img src="docs/assets/rcoding-logo-mark.svg" width="80" alt="rCoding logo" />
 </p>
 
-# rCodex
+# rCoding
 
 **Continue the same AI coding task from your phone, desktop, or browser.**
 
 [简体中文](README.md) · **English**
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
-[![CI](https://github.com/liu-x-x-lab/rcodex/actions/workflows/ci.yml/badge.svg)](https://github.com/liu-x-x-lab/rcodex/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@rcodex-lab/gateway?label=%40rcodex-lab%2Fgateway)](https://www.npmjs.com/package/@rcodex-lab/gateway)
+[![CI](https://github.com/chashaochang/rCoding/actions/workflows/ci.yml/badge.svg)](https://github.com/chashaochang/rCoding/actions/workflows/ci.yml)
 
-[Website](https://rcodex.org/) · [Quick start](#quick-start) · [Downloads](#downloads) · [Release notes](https://dl.rcodex.org/rcodex/releases/latest.html)
+[Upstream website](https://rcodex.org/) · [Quick start](#quick-start) · [Downloads](#downloads) · [Upstream release notes](https://dl.rcodex.org/rcodex/releases/latest.html)
 
-rCodex is a self-hosted console for AI development. Install the Gateway on your computer or server, then start tasks, follow execution, respond to approvals, and resume conversations from your other devices.
+rCoding is a customized fork of [rCodex](https://github.com/liu-x-x-lab/rcodex). Build this version from this repository. The `@rcoding-lab/*` names identify the customized packages. Download links and online installation scripts below belong to the upstream releases.
+
+rCoding is a self-hosted console for AI development. Install the Gateway on your computer or server, then start tasks, follow execution, respond to approvals, and resume conversations from your other devices.
 
 By default, tasks run on the Gateway host using its project directories and toolchain. Remote runtimes use their own execution environments. Clients provide the interface; model requests go to the provider you configure.
 
@@ -47,11 +48,16 @@ Session actions, extensions, reasoning levels, and speed options depend on the s
 On a Windows, macOS, or Linux computer with **Node.js 22 or later** and npm, run these commands as your regular system user:
 
 ```bash
-npm install -g @rcodex-lab/gateway
-rcodex-gateway setup
-rcodex-gateway service install
-rcodex-gateway service start
-rcodex-gateway service status
+git clone https://github.com/chashaochang/rCoding.git
+cd rCoding/services/gateway
+npm ci
+npm run build
+npm pack
+npm install -g ./rcoding-lab-gateway-*.tgz
+rcoding-gateway setup
+rcoding-gateway service install
+rcoding-gateway service start
+rcoding-gateway service status
 ```
 
 The Gateway package installs the Codex runtime. A separate global Codex CLI installation is unnecessary, but model requests still require a valid account login or provider credentials. Using the distributed clients does not require Flutter, the Android SDK, or a source build environment.
@@ -75,7 +81,7 @@ Default configuration paths for new installations:
 | Windows | `%LOCALAPPDATA%\rCodex\Gateway\gateway.env` |
 | macOS / Linux | `~/.rcodex/gateway/gateway.env` |
 
-Existing installations may retain an earlier location. Use the path shown by `setup` or `rcodex-gateway config`.
+Existing installations may retain an earlier location. Use the path shown by `setup` or `rcoding-gateway config`.
 
 ### 3. Configure a provider and start a session
 
@@ -115,7 +121,7 @@ Manage providers in the Console. Model availability, reasoning levels, and Fast 
 
 ```mermaid
 flowchart LR
-  Mobile["Android / iOS App"] --> Gateway["rCodex Gateway"]
+  Mobile["Android / iOS App"] --> Gateway["rCoding Gateway"]
   Desktop["Windows / macOS Desktop"] --> Gateway
   Web["Browser Console"] --> Gateway
   Gateway --> Runtime["Agent runtime"]
@@ -135,28 +141,29 @@ The Gateway manages authentication, session state, history, approvals, and real-
 
 ## Updates and management
 
-If you installed the background service, wait for active tasks to finish, then run:
+Wait for active tasks to finish, rebuild and install the Gateway from the updated checkout, then refresh the background service:
 
 ```bash
-rcodex-gateway service update
-rcodex-gateway service status
+rcoding-gateway service install
+rcoding-gateway service restart
+rcoding-gateway service status
 ```
 
-The update command updates the Gateway, refreshes its service definition, and restarts the service while preserving configuration and session data.
+The upgrade preserves configuration and session data.
 
 | Command | Purpose |
 | --- | --- |
-| `rcodex-gateway config` | Inspect effective configuration and its source, with credentials hidden |
-| `rcodex-gateway service restart` | Restart after configuration changes |
-| `rcodex-gateway service stop` | Stop the background service |
-| `rcodex-gateway --version` | Show the installed Gateway version |
-| `rcodex-gateway start` | Run in the foreground; closing the terminal stops it |
+| `rcoding-gateway config` | Inspect effective configuration and its source, with credentials hidden |
+| `rcoding-gateway service restart` | Restart after configuration changes |
+| `rcoding-gateway service stop` | Stop the background service |
+| `rcoding-gateway --version` | Show the installed Gateway version |
+| `rcoding-gateway start` | Run in the foreground; closing the terminal stops it |
 
 App downloads use the stable URLs above. [App release notes](https://dl.rcodex.org/rcodex/releases/latest.html) and the [Gateway upgrade guide](https://dl.rcodex.org/rcodex/deploy.html) are updated with each release.
 
 ## Development
 
-These commands are for developers with a source checkout. Start each command group at the repository root. To use rCodex, follow the quick start instead.
+These commands are for developers with a source checkout. Start each command group at the repository root. To use rCoding, follow the quick start instead.
 
 ### Gateway · Node.js / TypeScript
 

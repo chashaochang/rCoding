@@ -81,7 +81,7 @@ test("Mock Gateway 只提供健康检查和最小 Console", async (t) => {
   t.after(() => gateway.close());
 
   const health = await fetch(`${gateway.origin}/healthz`).then((response) => response.json());
-  assert.deepEqual(health, { ok: true, gatewayName: "Mock rCodex" });
+  assert.deepEqual(health, { ok: true, gatewayName: "Mock rCoding" });
 
   const consoleResponse = await fetch(`${gateway.origin}/console`);
   assert.equal(consoleResponse.status, 200);

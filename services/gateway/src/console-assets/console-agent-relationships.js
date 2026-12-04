@@ -151,7 +151,7 @@ export function createAgentRelationships({ document, list, t, avatar, statusIcon
     const calls = new Set(currentAgents.map((a) => launchKey(a.parentTurnId, a.originToolCallId)).filter(Boolean));
     unplaced = [];
     for (const row of list.children) {
-      const view = row.rcodexMessageView;
+      const view = row.rcodingMessageView;
       if (!view) continue;
       if (view.agentLaunch) {
         const key = launchKey(view.turnId, view.callId);
@@ -245,11 +245,11 @@ export function createAgentRelationships({ document, list, t, avatar, statusIcon
   }
   // 摘要目录复用节点，进度刷新不丢键盘焦点；不复制长结果或增加逐项请求。
   function navigation(container) {
-    if (container.rcodexAgentNavigation?.sessionId !== sessionId) {
+    if (container.rcodingAgentNavigation?.sessionId !== sessionId) {
       container.replaceChildren();
-      container.rcodexAgentNavigation = { sessionId, entries: new Map() };
+      container.rcodingAgentNavigation = { sessionId, entries: new Map() };
     }
-    const entries = container.rcodexAgentNavigation.entries;
+    const entries = container.rcodingAgentNavigation.entries;
     const retained = new Set();
     for (const [index, agent] of sortAgentRelationships(currentAgents).entries()) {
       retained.add(agent.id);

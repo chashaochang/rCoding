@@ -54,7 +54,7 @@ export function findAntigravityExecutable(
   env: NodeJS.ProcessEnv = process.env,
   platform: NodeJS.Platform = process.platform,
 ): { executable: string; source: "env" | "system" } | undefined {
-  const configured = env.RCODEX_ANTIGRAVITY_COMMAND?.trim();
+  const configured = env.RCODING_ANTIGRAVITY_COMMAND?.trim();
   if (configured && configured.toLowerCase() !== "agy") {
     return { executable: configured, source: "env" };
   }

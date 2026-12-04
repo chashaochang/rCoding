@@ -12,7 +12,7 @@ class AppBrandOrbitArtwork extends StatelessWidget {
     this.opacity = 0.32,
   });
 
-  static const assetName = 'assets/branding/rcodex-orbit.svg';
+  static const assetName = 'assets/branding/rcoding-orbit.svg';
 
   final double width;
   final double height;
@@ -27,7 +27,7 @@ class AppBrandOrbitArtwork extends StatelessWidget {
           opacity: opacity,
           child: SvgPicture.asset(
             assetName,
-            key: const ValueKey('rcodex-brand-orbit-artwork'),
+            key: const ValueKey('rcoding-brand-orbit-artwork'),
             width: width,
             height: height,
             fit: BoxFit.contain,

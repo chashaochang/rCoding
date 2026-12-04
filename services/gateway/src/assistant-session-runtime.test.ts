@@ -6,7 +6,7 @@ import test from "node:test";
 import { AssistantSessionRuntime } from "./assistant-session-runtime.js";
 
 test("日常助手运行目录只由安全会话 id 生成", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-test-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-test-"));
   const runtime = new AssistantSessionRuntime(root);
 
   assert.equal(runtime.workspacePath("session-a"), path.join(root, "session-a"));
@@ -24,8 +24,8 @@ test("日常助手运行目录只由安全会话 id 生成", async () => {
 });
 
 test("附件路径不能通过符号链接或相对路径逃逸", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-test-"));
-  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-assistant-outside-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-test-"));
+  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-outside-"));
   const runtime = new AssistantSessionRuntime(root);
   const attachmentDirectory = await runtime.ensureAttachmentDirectory("session-a");
 

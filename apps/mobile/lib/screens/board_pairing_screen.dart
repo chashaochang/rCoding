@@ -230,7 +230,7 @@ class _BoardPairingScreenState extends State<BoardPairingScreen> {
                     icon: result.paired
                         ? Icons.link_rounded
                         : Icons.developer_board_rounded,
-                    title: result.payload.name ?? 'rCodex Board',
+                    title: result.payload.name ?? 'rCoding Board',
                     subtitle:
                         '${result.payload.boardId}\n${result.payload.boardUrl}',
                     onTap: () {
@@ -496,7 +496,7 @@ String _scannerErrorMessage(Object error) {
     return AppText.current('扫码组件初始化失败。请点“查找看板”，App 会在局域网内自动找到小看板并完成绑定。');
   }
   if (text.contains('permission') || text.contains('Permission')) {
-    return AppText.current('相机权限未开启。请在系统设置里允许 rCodex 使用相机，或使用“查找看板”完成绑定。');
+    return AppText.current('相机权限未开启。请在系统设置里允许 rCoding 使用相机，或使用“查找看板”完成绑定。');
   }
   return AppText.current('扫码暂不可用。请使用“查找看板”完成绑定。');
 }

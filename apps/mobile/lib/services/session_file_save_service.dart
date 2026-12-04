@@ -9,7 +9,7 @@ class SessionFileSaveService {
   SessionFileSaveService({SessionFileNativeInvoker? nativeInvoker})
     : _invoke = nativeInvoker ?? _invokeNative;
 
-  static const _channel = MethodChannel('rcodex/session_file');
+  static const _channel = MethodChannel('rcoding/session_file');
   final SessionFileNativeInvoker _invoke;
 
   static Future<Object?> _invokeNative(

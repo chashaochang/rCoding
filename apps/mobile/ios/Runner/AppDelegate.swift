@@ -5,7 +5,7 @@ import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
-  private let soundChannelName = "rcodex/sound_cue"
+  private let soundChannelName = "rcoding/sound_cue"
   private let notificationCenter = UNUserNotificationCenter.current()
   private var soundChannel: FlutterMethodChannel?
   private var imageGallerySaver: ImageGallerySaver?
@@ -251,11 +251,11 @@ import UserNotifications
   private func defaultNotificationTitle(cueType: String) -> String {
     switch cueType {
     case "sessionCompleted":
-      return "rCodex 已完成"
+      return "rCoding 已完成"
     case "sessionFailed":
-      return "rCodex 执行失败"
+      return "rCoding 执行失败"
     default:
-      return "rCodex 需要授权"
+      return "rCoding 需要授权"
     }
   }
 
@@ -275,7 +275,7 @@ import UserNotifications
     willPresent notification: UNNotification,
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
-    // 前台收到 rCodex 本地通知时也播放系统通知音，避免 iOS 默认静默展示。
+    // 前台收到 rCoding 本地通知时也播放系统通知音，避免 iOS 默认静默展示。
     if notification.request.identifier.hasPrefix("rcodex.status.") {
       let cueType = notification.request.content.userInfo["cueType"] as? String ?? "approvalRequested"
       playHaptic(cueType: cueType)

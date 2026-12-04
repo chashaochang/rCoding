@@ -5,7 +5,7 @@ import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 import { AgentTimelineStore, resolveAgentTimelineSessionPaths } from "../src/agent-timeline-store.ts";
 
 // 合成数据只写入 mkdtemp 目录，不读取或改写真实会话。
-const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-benchmark-"));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-benchmark-"));
 const total = Math.min(100_000, Math.max(1, Number(process.argv[2]) || 100_000));
 const delay = monitorEventLoopDelay({ resolution: 10 });
 const store = new AgentTimelineStore(root, {

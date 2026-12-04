@@ -10,7 +10,7 @@ import { sessionFileETag, type SessionDownloadFile } from "./session-file-access
 import { parseSessionDownloadRange, streamSessionFileDownload } from "./session-file-download.js";
 
 async function fixture(run: (input: { url: string; port: number; file: SessionDownloadFile; errors: Error[]; waitForDownloads: () => Promise<void> }) => Promise<void>) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-download-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-download-"));
   const absolutePath = path.join(directory, "你好 archive.bin");
   await fs.writeFile(absolutePath, Buffer.from("0123456789"));
   const stats = await fs.stat(absolutePath);

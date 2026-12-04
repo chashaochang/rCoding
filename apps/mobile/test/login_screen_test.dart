@@ -15,7 +15,7 @@ void main() {
 
     expect(find.byKey(const ValueKey('login-hero')), findsOneWidget);
     expect(find.byKey(const ValueKey('login-surface')), findsOneWidget);
-    expect(find.text('rCodex'), findsOneWidget);
+    expect(find.text('rCoding'), findsOneWidget);
     expect(find.text('连接网关'), findsOneWidget);
   });
 

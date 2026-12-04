@@ -48,13 +48,13 @@ test("打包资源使用空间模态 preload 且不保留旧管理页", async ()
   await assert.rejects(() => access(new URL("../src/setup/index.html", import.meta.url)));
 });
 
-test("Windows 安装后统一使用 rCodex 且允许自定义安装目录", async () => {
+test("Windows 安装后统一使用 rCoding 且允许自定义安装目录", async () => {
   const pkg = JSON.parse(await readFile(packageUrl, "utf8"));
 
   assert.equal(pkg.build.appId, "org.rcodex.desktop");
-  assert.equal(pkg.build.productName, "rCodex");
-  assert.equal(pkg.build.win.artifactName, "rCodex-${version}-windows-${arch}-setup.${ext}");
-  assert.equal(pkg.build.nsis.shortcutName, "rCodex");
+  assert.equal(pkg.build.productName, "rCoding");
+  assert.equal(pkg.build.win.artifactName, "rCoding-${version}-windows-${arch}-setup.${ext}");
+  assert.equal(pkg.build.nsis.shortcutName, "rCoding");
   assert.equal(pkg.build.nsis.perMachine, false);
   assert.equal(pkg.build.nsis.allowElevation, false);
   assert.equal(pkg.build.nsis.allowToChangeInstallationDirectory, true);
@@ -68,13 +68,13 @@ test("双平台构建自动更新元数据但不直接发布", async () => {
   assert.equal(pkg.scripts["verify:macos"], "bash ./scripts/verify-macos-package.sh");
   assert.deepEqual(pkg.build.publish, {
     provider: "generic",
-    url: "https://dl.rcodex.org/rcodex/desktop/",
+    url: "https://github.com/chashaochang/rCoding/releases/latest/download/",
     channel: "latest",
   });
-  assert.equal(pkg.build.win.icon, "assets/rcodex.png");
-  assert.equal(pkg.build.mac.icon, "assets/rcodex-macos.png");
+  assert.equal(pkg.build.win.icon, "assets/rcoding.png");
+  assert.equal(pkg.build.mac.icon, "assets/rcoding-macos.png");
   assert.equal(pkg.build.mac.category, "public.app-category.developer-tools");
-  assert.equal(pkg.build.mac.artifactName, "rCodex-${version}-macos-${arch}.${ext}");
+  assert.equal(pkg.build.mac.artifactName, "rCoding-${version}-macos-${arch}.${ext}");
   assert.equal(pkg.build.mac.hardenedRuntime, true);
   assert.equal(pkg.build.mac.notarize, false);
   assert.deepEqual(pkg.build.mac.target, [

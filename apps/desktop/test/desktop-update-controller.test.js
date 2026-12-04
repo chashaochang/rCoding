@@ -197,7 +197,7 @@ test("自动错误静默，手动错误可打开稳定下载地址", async () =>
 
   assert.match(manual.messages[0].message, /检查更新失败/);
   assert.deepEqual(manual.opened, [
-    "https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe",
+    "https://github.com/chashaochang/rCoding/releases",
   ]);
 });
 

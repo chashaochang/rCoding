@@ -7,7 +7,7 @@ import type { GatewayRelayConfig } from "./config.js";
 import { GatewayRelayIdentityStore } from "./relay-identity-store.js";
 
 test("Relay 身份首次创建后原子保存并在重启时复用", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-relay-id-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-relay-id-"));
   const filePath = path.join(directory, "relay-identity.json");
   try {
     const store = new GatewayRelayIdentityStore(filePath);
@@ -29,7 +29,7 @@ test("Relay 身份首次创建后原子保存并在重启时复用", async () =>
 });
 
 test("老版本 Relay 身份缺少 E2EE 密钥时自动补齐并保持原 gatewayId 不变", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-relay-id-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-relay-id-"));
   const filePath = path.join(directory, "relay-identity.json");
   try {
     const legacyIdentity = {
@@ -55,7 +55,7 @@ test("老版本 Relay 身份缺少 E2EE 密钥时自动补齐并保持原 gatewa
 });
 
 test("Relay 身份可迁移旧配置并保存自动注册结果", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-relay-id-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-relay-id-"));
   const filePath = path.join(directory, "relay-identity.json");
   const legacy: GatewayRelayConfig = {
     url: "wss://relay.example.com/relay/gateway",
@@ -88,7 +88,7 @@ test("Relay 身份可迁移旧配置并保存自动注册结果", async () => {
 });
 
 test("Relay 身份损坏或注册响应不安全时拒绝使用", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-relay-id-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-relay-id-"));
   const filePath = path.join(directory, "relay-identity.json");
   try {
     await fs.writeFile(filePath, '{"version":1,"gatewayToken":"secret"}', "utf8");

@@ -40,7 +40,7 @@ import type {
 
 const PROVIDER_MODELS_TIMEOUT_MS = 5000;
 const MODEL_CATALOG_COMMAND_TIMEOUT_MS = 5000;
-const MANAGED_MODEL_CATALOG_FILE = "rcodex-model-catalog.json";
+const MANAGED_MODEL_CATALOG_FILE = "rcoding-model-catalog.json";
 const execFileAsync = promisify(execFile);
 
 export interface CodexProviderConfigTestResult {
@@ -621,7 +621,7 @@ function createInitialCodexProviderConfig(
 ): StoredCodexProviderConfig {
   return {
     providerName: "rcodex_app",
-    displayName: "rCodex App Provider",
+    displayName: "rCoding App Provider",
     baseUrl: "",
     models: [...config.codexAvailableModels],
     modelsSource: "manual",

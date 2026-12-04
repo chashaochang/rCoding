@@ -2,15 +2,15 @@
   "name": "@rcodex-lab/channel-feishu",
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
-  "description": "Official rCodex Feishu notification and conversation channel plugin.",
-  "homepage": "https://rcodex.org/",
+  "description": "rCoding Feishu notification and conversation channel plugin.",
+  "homepage": "https://github.com/chashaochang/rCoding",
   "repository": {
     "type": "git",
-    "url": "https://github.com/liu-x-x-lab/rcodex.git",
+    "url": "https://github.com/chashaochang/rCoding.git",
     "directory": "plugins/feishu"
   },
   "bugs": {
-    "url": "https://github.com/liu-x-x-lab/rcodex/issues"
+    "url": "https://github.com/chashaochang/rCoding/issues"
   },
   "type": "module",
   "main": "dist/worker.js",

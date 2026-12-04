@@ -72,7 +72,7 @@ test("Claude 加载用户级扩展，Provider 凭据不被覆盖且不进入 arg
   const captured: CapturedRequest[] = [];
   const userEndpoint = await listen("user-settings", captured);
   const providerEndpoint = await listen("provider", captured);
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-claude-user-settings-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-claude-user-settings-"));
   t.after(async () => {
     // close()/interrupt() 只发起退出；等真正的 child close 后再删临时 home，避免 ENOTEMPTY。
     for (const child of children) {

@@ -1,6 +1,6 @@
 {
   "@@locale": "zh",
-  "appTitle": "rCodex",
+  "appTitle": "rCoding",
   "localePresetSystem": "跟随系统",
   "localePresetSystemDescription": "自动使用手机系统语言，暂不支持时回退中文。",
   "localePresetChinese": "中文",

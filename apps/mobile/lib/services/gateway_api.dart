@@ -519,7 +519,7 @@ class GatewayApi {
           body: jsonEncode({
             'gatewayUrl': gatewayUrl,
             'token': boardToken,
-            'deviceName': payload.name ?? 'rCodex Board',
+            'deviceName': payload.name ?? 'rCoding Board',
           }),
         )
         .timeout(requestTimeout);

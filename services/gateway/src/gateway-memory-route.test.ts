@@ -9,7 +9,7 @@ import { handleGatewayMemoryRoute } from "./gateway-memory-route.js";
 import { JsonBodyReadError } from "./http-json-body.js";
 
 async function fixture(run: (service: GatewayMemoryService) => Promise<void>) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-memory-route-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-memory-route-"));
   const service = new GatewayMemoryService(new GatewayMemoryStore(path.join(directory, "memory.sqlite")), { list: () => [], get: () => undefined }, { delayMs: 600000 });
   try { await service.initialize(); await run(service); }
   finally { await service.close(); await fs.rm(directory, { recursive: true, force: true }); }

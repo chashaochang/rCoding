@@ -15,7 +15,7 @@ import {
 } from "./session-file-access.js";
 
 async function withWorkspace(callback: (workspacePath: string) => Promise<void>): Promise<void> {
-  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-session-files-"));
+  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-session-files-"));
   try {
     await callback(workspacePath);
   } finally {

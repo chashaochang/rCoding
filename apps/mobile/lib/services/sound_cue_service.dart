@@ -53,7 +53,7 @@ class SoundCueService {
   SoundCueService._();
 
   static final SoundCueService instance = SoundCueService._();
-  static const MethodChannel _nativeChannel = MethodChannel('rcodex/sound_cue');
+  static const MethodChannel _nativeChannel = MethodChannel('rcoding/sound_cue');
 
   final SoundCueSettingsService _settingsService =
       SoundCueSettingsService.instance;
@@ -341,7 +341,7 @@ class SoundCueService {
               ?.cast<String, dynamic>();
           final summary = requestJson?['summary']?.toString().trim();
           return _SoundCuePresentation(
-            title: AppText.current('rCodex 需要回复'),
+            title: AppText.current('rCoding 需要回复'),
             body: summary != null && summary.isNotEmpty
                 ? summary
                 : AppText.current('有新的问题等待你处理'),
@@ -353,17 +353,17 @@ class SoundCueService {
         final command = approvalJson?['command']?.toString().trim();
         final body = AppText.soundApprovalBody(displayTitle, command);
         return _SoundCuePresentation(
-          title: AppText.current('rCodex 需要授权'),
+          title: AppText.current('rCoding 需要授权'),
           body: body,
         );
       case SoundCueType.sessionCompleted:
         return _SoundCuePresentation(
-          title: AppText.current('rCodex 已完成'),
+          title: AppText.current('rCoding 已完成'),
           body: AppText.soundCompletedBody(displayTitle),
         );
       case SoundCueType.sessionFailed:
         return _SoundCuePresentation(
-          title: AppText.current('rCodex 执行失败'),
+          title: AppText.current('rCoding 执行失败'),
           body: AppText.soundFailedBody(displayTitle),
         );
     }

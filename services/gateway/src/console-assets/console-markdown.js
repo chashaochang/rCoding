@@ -87,7 +87,7 @@ export function adoptUnchangedMarkdownBlocks(previous, next) {
     for (let index = 0; index < blockCount; index += 1) {
       const oldBlock = oldBlocks[index];
       const newBlock = newBlocks[index];
-      if (!oldBlock.rcodexMarkdownSource || oldBlock.rcodexMarkdownSource !== newBlock.rcodexMarkdownSource) {
+      if (!oldBlock.rcodingMarkdownSource || oldBlock.rcodingMarkdownSource !== newBlock.rcodingMarkdownSource) {
         continue;
       }
       newBlock.replaceWith(oldBlock);
@@ -377,7 +377,7 @@ export function createMarkdownController({
         return fragment;
       },
     });
-    for (const block of Array.from(root.children || [])) block.rcodexMarkdownSource = block.outerHTML;
+    for (const block of Array.from(root.children || [])) block.rcodingMarkdownSource = block.outerHTML;
     queueMicrotask(() => { void resolveSessionMarkdownImages(root, renderedSessionId); });
     return root;
   }
@@ -483,7 +483,7 @@ export function createMarkdownController({
       const block = placeholder.closest(".markdown-content > *");
       placeholder.replaceWith(image);
       // 绝对路径图片的块源码里是 href 占位，下一次渲染才会命中缓存输出 <img>，此时不刷新源码以免误判相同。
-      if (block?.rcodexMarkdownSource && directPath) block.rcodexMarkdownSource = block.outerHTML;
+      if (block?.rcodingMarkdownSource && directPath) block.rcodingMarkdownSource = block.outerHTML;
     } catch {
       delete placeholder.dataset.hydrating;
       if (!placeholder.isConnected || state.selectedSessionId !== sessionId) return;

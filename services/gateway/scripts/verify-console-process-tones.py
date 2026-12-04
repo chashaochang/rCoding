@@ -47,7 +47,7 @@ async def main():
     checks, errors = [], []
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True, args=['--no-sandbox'])
-        for width, theme, mode in [(1440, 'professional', 'light'), (1440, 'professional', 'dark'), (390, 'professional', 'dark'), (320, 'rcodex', 'light')]:
+        for width, theme, mode in [(1440, 'professional', 'light'), (1440, 'professional', 'dark'), (390, 'professional', 'dark'), (320, 'rcoding', 'light')]:
             context = await browser.new_context(viewport={'width': width, 'height': 1000}, reduced_motion='reduce')
             await context.add_init_script("""localStorage.setItem('rcodexConsoleToken:'+location.origin,'test-only');
                 sessionStorage.setItem('rcodexConsoleView','sessions');

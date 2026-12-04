@@ -17,7 +17,7 @@ import { modelOptionsFromMetadata } from "./provider-model-discovery-adapters.js
 const efforts = ["low", "medium", "high", "xhigh", "max", "ultra"] as const;
 
 function harness(defaultEffort?: string) {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-session-sol-reasoning-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-session-sol-reasoning-"));
   const config = loadGatewayConfig({
     CODEX_CONFIG_FILE: path.join(dir, "codex", "config.toml"),
   });

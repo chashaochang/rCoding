@@ -6,7 +6,7 @@ import path from "node:path";
 import { readDirectContentPage } from "./agent-content-page.js";
 
 test("大正文分页只读取页范围且 UTF-8 不产生乱码", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-content-page-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-content-page-"));
   try {
     const file = path.join(root, "content.bin");
     const text = "中文🙂".repeat(100000);

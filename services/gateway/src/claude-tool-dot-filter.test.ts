@@ -52,7 +52,7 @@ test("完整 assistant 仅过滤精确点块，保留索引、工具、元数据
   const output = run([raw]);
   assert.deepEqual(visible(output), ["正常句子。", "..."]);
   assert.equal(content(output[0]!).length, 5);
-  assert.deepEqual(content(output[0]!)[0], { type: "rcodex_suppressed_text" });
+  assert.deepEqual(content(output[0]!)[0], { type: "rcoding_suppressed_text" });
   assert.equal(content(output[0]!)[1], content(raw)[1]);
   assert.equal(output[0]!.uuid, raw.uuid);
   assert.deepEqual(raw, before);

@@ -12,13 +12,13 @@ const MAX_METADATA_BYTES = 128 * 1024;
 function expectedNames(version, platform) {
   if (platform === "windows") {
     return {
-      artifactName: `rCodex-${version}-windows-x64-setup.exe`,
+      artifactName: `rCoding-${version}-windows-x64-setup.exe`,
       metadataName: "latest.yml",
     };
   }
   if (platform === "macos") {
     return {
-      artifactName: `rCodex-${version}-macos-arm64.zip`,
+      artifactName: `rCoding-${version}-macos-arm64.zip`,
       metadataName: "latest-mac.yml",
     };
   }

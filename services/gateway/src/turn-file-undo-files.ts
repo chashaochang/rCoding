@@ -123,7 +123,7 @@ export class UndoWorkspaceAccess {
       if (expected) { await fs.unlink(target); await syncUndoDirectory(path.dirname(target)); }
       return;
     }
-    const temporary = path.join(path.dirname(target), `.rcodex-undo-${randomUUID()}.tmp`);
+    const temporary = path.join(path.dirname(target), `.rcoding-undo-${randomUUID()}.tmp`);
     try {
       const handle = await fs.open(temporary, "wx", 0o600);
       try { await handle.writeFile(content!); await handle.chmod(desired.mode); await handle.sync(); }

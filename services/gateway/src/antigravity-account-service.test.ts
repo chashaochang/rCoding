@@ -180,7 +180,7 @@ test("AntigravityAccountService 拒绝多行注入输入与未安装状态", asy
 });
 
 test("AntigravityRuntimeClient.probeAuthStatus/logout 与 AntigravityRuntimeInstaller.clearQuotaCache 协同工作", async (t) => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-agy-auth-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-agy-auth-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const stateFile = path.join(dir, "state.json");
   writeFileSync(stateFile, JSON.stringify({ loggedIn: true, logouts: 0 }), "utf8");
@@ -251,7 +251,7 @@ rl.on("line", (line) => {
   // 账号备注支持持久化并在登出后清空，同时在额度汇总中零阻塞读取。
   const metadataFilePath = path.join(dir, "account-meta.json");
   const installer = new AntigravityRuntimeInstaller({
-    env: { RCODEX_ANTIGRAVITY_COMMAND: scriptPath },
+    env: { RCODING_ANTIGRAVITY_COMMAND: scriptPath },
     probeQuota: async () => {
       quotaCalls += 1;
       return { groups: [], fetchedAt: "2026-11-30T08:00:00.000Z" };

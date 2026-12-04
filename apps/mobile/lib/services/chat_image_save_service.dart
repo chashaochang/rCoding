@@ -80,7 +80,7 @@ class ChatImageSaveService implements ChatImageSaver {
            supportedPlatform ?? (Platform.isAndroid || Platform.isIOS);
 
   static const int defaultMaxBytes = 25 * 1024 * 1024;
-  static const MethodChannel _channel = MethodChannel('rcodex/image_gallery');
+  static const MethodChannel _channel = MethodChannel('rcoding/image_gallery');
 
   final ChatImageNativeInvoker _nativeInvoker;
   final ChatImageTemporaryDirectoryProvider? temporaryDirectoryProvider;
@@ -142,7 +142,7 @@ class ChatImageSaveService implements ChatImageSaver {
       temporaryFile = File(
         path.join(
           directory.path,
-          '.rcodex-save-$pid-${DateTime.now().microsecondsSinceEpoch}'
+          '.rcoding-save-$pid-${DateTime.now().microsecondsSinceEpoch}'
           '${_extensionForMimeType(mimeType)}',
         ),
       );
@@ -219,7 +219,7 @@ class ChatImageSaveService implements ChatImageSaver {
     );
     safe = path.basename(safe);
     if (safe.isEmpty || safe == '.' || safe == '..') {
-      safe = 'rCodex-image';
+      safe = 'rCoding-image';
     }
     final extension = _extensionForMimeType(mimeType);
     if (!safe.toLowerCase().endsWith(extension)) {

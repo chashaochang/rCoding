@@ -9,7 +9,7 @@ export function applyMacDockIcon(app, options = {}) {
   const iconPath = path.join(
     app.getAppPath(),
     "assets",
-    "rcodex-macos.png",
+    "rcoding-macos.png",
   );
   try {
     // macOS 可能继续使用同一 Bundle ID 的旧 Dock 缓存，启动后显式刷新当前资源。

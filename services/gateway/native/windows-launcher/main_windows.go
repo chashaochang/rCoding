@@ -26,7 +26,7 @@ func runLauncher(arguments []string) int {
 		logLauncherError(
 			filepath.Join(
 				os.TempDir(),
-				"rcodex-windows-launcher-error.log",
+				"rcoding-windows-launcher-error.log",
 			),
 			fmt.Errorf("expected exactly one launcher config path"),
 		)

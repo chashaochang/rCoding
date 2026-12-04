@@ -16,7 +16,7 @@ const NOW = "2026-08-23T00:00:00.000Z";
 function withTemporaryDirectory(
   callback: (directory: string) => void,
 ): void {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-schedule-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-schedule-"));
   try {
     callback(directory);
   } finally {

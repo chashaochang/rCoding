@@ -9,7 +9,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-ROOT_DIR="${RCODEX_ROOT_DIR:-$DEFAULT_ROOT_DIR}"
+ROOT_DIR="${RCODING_ROOT_DIR:-${RCODEX_ROOT_DIR:-$DEFAULT_ROOT_DIR}}"
 GATEWAY_DIR="$ROOT_DIR/services/gateway"
 PID_FILE="${GATEWAY_PID_FILE:-/tmp/remote_vibecoding_gateway.pid}"
 LOG_FILE="${GATEWAY_LOG_FILE:-/tmp/remote_vibecoding_gateway.log}"
@@ -26,7 +26,7 @@ fi
 export HOME="${HOME:-$USER_HOME}"
 
 # 源码目录启动也必须复用持久配置，否则每次重启都会生成新的临时密码和 Token。
-GATEWAY_ENV_FILE="${RCODEX_GATEWAY_ENV:-$USER_HOME/.rcodex/gateway/gateway.env}"
+GATEWAY_ENV_FILE="${RCODING_GATEWAY_ENV:-${RCODEX_GATEWAY_ENV:-$USER_HOME/.rcodex/gateway/gateway.env}}"
 if [ -f "$GATEWAY_ENV_FILE" ]; then
   set -a
   # shellcheck disable=SC1090
@@ -372,7 +372,7 @@ stop_gateway() {
 }
 
 write_restart_status() {
-  local status_file="${RCODEX_RESTART_STATUS_FILE:-}"
+  local status_file="${RCODING_RESTART_STATUS_FILE:-}"
   local status="$1"
 
   if [ -n "$status_file" ]; then
@@ -381,7 +381,7 @@ write_restart_status() {
 }
 
 write_restart_ack() {
-  local ack_file="${RCODEX_RESTART_ACK_FILE:-}"
+  local ack_file="${RCODING_RESTART_ACK_FILE:-}"
   local status="$1"
 
   if [ -n "$ack_file" ]; then
@@ -470,15 +470,15 @@ launch_restart_worker() {
   local status_file="$2"
 
   setsid -f env \
-    RCODEX_ROOT_DIR="$ROOT_DIR" \
+    RCODING_ROOT_DIR="$ROOT_DIR" \
     GATEWAY_PID_FILE="$PID_FILE" \
     GATEWAY_LOG_FILE="$LOG_FILE" \
     GATEWAY_RESTART_LOG_FILE="$RESTART_LOG_FILE" \
     GATEWAY_RESTART_LOCK_DIR="$RESTART_LOCK_DIR" \
     GATEWAY_PORT="$PORT" \
     CODEX_APP_SERVER_PORT="$CODEX_APP_SERVER_PORT" \
-    RCODEX_RESTART_ACK_FILE="$ack_file" \
-    RCODEX_RESTART_STATUS_FILE="$status_file" \
+    RCODING_RESTART_ACK_FILE="$ack_file" \
+    RCODING_RESTART_STATUS_FILE="$status_file" \
     bash "$0" restart-worker >>"$RESTART_LOG_FILE" 2>&1
 }
 
@@ -496,7 +496,7 @@ restart_gateway() {
     printf '\n[gateway-service] ===== restart-worker %s =====\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   } >>"$RESTART_LOG_FILE"
 
-  # rCodex/Codex 执行前台 restart 时可能在停旧进程后中断命令。
+  # rCoding/Codex 执行前台 restart 时可能在停旧进程后中断命令。
   # 先用 setsid 派生独立 worker，确保真正的停旧启新不受当前会话生命周期影响。
   launch_restart_worker "$ack_file" "$status_file"
 
@@ -601,6 +601,6 @@ main() {
   esac
 }
 
-if [ "${RCODEX_GATEWAY_SERVICE_LIBRARY_ONLY:-false}" != true ]; then
+if [ "${RCODING_GATEWAY_SERVICE_LIBRARY_ONLY:-false}" != true ]; then
   main "$@"
 fi

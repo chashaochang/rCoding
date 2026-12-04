@@ -56,7 +56,7 @@ function diffEntry(turnId = "turn-1"): SessionTimelineEntry {
 }
 
 test("会话洞察从有界历史单飞恢复并持久化", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-insight-service-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-insight-service-"));
   try {
     const persistence = new GatewayPersistence(tempDir);
     const current = session();
@@ -105,7 +105,7 @@ test("会话洞察从有界历史单飞恢复并持久化", async () => {
 });
 
 test("已有持久化逐轮索引时查询不会重新扫描历史", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-insight-restored-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-insight-restored-"));
   try {
     const persistence = new GatewayPersistence(tempDir);
     const current = session();
@@ -145,7 +145,7 @@ test("已有持久化逐轮索引时查询不会重新扫描历史", async () =>
 });
 
 test("存在更早归档时标记为有界恢复", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-insight-bounded-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-insight-bounded-"));
   try {
     const persistence = new GatewayPersistence(tempDir);
     const current = session();
@@ -165,7 +165,7 @@ test("存在更早归档时标记为有界恢复", async () => {
 });
 
 test("实时事件在 250ms 窗口内合并元数据写入", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-insight-live-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-insight-live-"));
   try {
     const persistence = new GatewayPersistence(tempDir);
     const current = session();

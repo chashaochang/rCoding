@@ -21,19 +21,19 @@ class GatewayConnectionQrPayload {
   static GatewayConnectionQrPayload parse(String rawValue) {
     final value = rawValue.trim();
     if (value.isEmpty) {
-      throw FormatException(AppText.current('这不是 rCodex Gateway 登录二维码'));
+      throw FormatException(AppText.current('这不是 rCoding Gateway 登录二维码'));
     }
 
     final uri = Uri.tryParse(value);
     if (uri == null) {
-      throw FormatException(AppText.current('这不是 rCodex Gateway 登录二维码'));
+      throw FormatException(AppText.current('这不是 rCoding Gateway 登录二维码'));
     }
 
     final isGatewayConnect =
-        uri.scheme == 'rcodex-gateway' &&
+        (uri.scheme == 'rcoding-gateway' || uri.scheme == 'rcodex-gateway') &&
         (uri.host == 'login' || uri.path.replaceAll('/', '') == 'login');
     if (!isGatewayConnect) {
-      throw FormatException(AppText.current('这不是 rCodex Gateway 登录二维码'));
+      throw FormatException(AppText.current('这不是 rCoding Gateway 登录二维码'));
     }
 
     final baseUrl = uri.queryParameters['baseUrl']?.trim();
@@ -42,7 +42,7 @@ class GatewayConnectionQrPayload {
         baseUrl.isEmpty ||
         pairingToken == null ||
         pairingToken.isEmpty) {
-      throw FormatException(AppText.current('这不是 rCodex Gateway 登录二维码'));
+      throw FormatException(AppText.current('这不是 rCoding Gateway 登录二维码'));
     }
     final lanBaseUrl = uri.queryParameters['lanBaseUrl']?.trim();
     final e2eePk = uri.queryParameters['e2eePk']?.trim();

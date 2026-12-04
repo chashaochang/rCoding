@@ -345,7 +345,7 @@ class _ExperiencePreferencesScreenState
     }
     final status = _sessionOverlayStatus;
     if (status == null) {
-      return context.tr('离开 rCodex 后也能快速查看和打开近期会话。');
+      return context.tr('离开 rCoding 后也能快速查看和打开近期会话。');
     }
     return status.message;
   }

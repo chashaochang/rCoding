@@ -12,7 +12,7 @@ import { UndoWorkspaceAccess } from "./turn-file-undo-files.js";
 import type { RemoteSession } from "./session.js";
 
 test("隔离 HTTP 预览、鉴权、整轮撤销、幂等与恢复完整走通", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-undo-http-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-undo-http-"));
   const work = path.join(root, "work"); await fs.mkdir(work);
   const session = { id: "s1", provider: "codex", workspacePath: work, status: "completed" } as RemoteSession;
   const store = new TurnFileUndoStore(path.join(root, "records"));

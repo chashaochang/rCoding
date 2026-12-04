@@ -65,7 +65,7 @@ class SessionFileDownloadService {
     final token = cancellation ?? SessionFileDownloadCancellation();
     token._check();
     final directory = await (temporaryDirectory ?? Directory.systemTemp)
-        .createTemp('rcodex-download-');
+        .createTemp('rcoding-download-');
     var safeName = path.basename(fileName.replaceAll('\\', '/'));
     safeName = safeName.replaceAll(RegExp(r'[\\/:*?"<>|\u0000-\u001F]'), '_');
     if (safeName.isEmpty || safeName == '.' || safeName == '..') {

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "rCodex",
+  "appTitle": "rCoding",
   "localePresetSystem": "Follow system",
   "localePresetSystemDescription": "Use your device language automatically and fall back to Chinese when unsupported.",
   "localePresetChinese": "Chinese",

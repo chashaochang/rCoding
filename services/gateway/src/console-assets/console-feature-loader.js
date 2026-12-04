@@ -3,7 +3,7 @@ import { tf } from "./console-i18n.js?v=console-model-capabilities-20261006-prov
 export function consoleFeatureModuleUrl(baseUrl, requestVersion = 0) {
   const normalizedVersion = Math.max(0, Math.floor(Number(requestVersion) || 0));
   if (!normalizedVersion) return baseUrl;
-  return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}rcodexRetry=${normalizedVersion}`;
+  return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}rcodingRetry=${normalizedVersion}`;
 }
 
 export function createConsoleFeatureLoader({

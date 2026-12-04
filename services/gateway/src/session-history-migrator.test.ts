@@ -24,7 +24,7 @@ function entry(index: number): SessionTimelineEntry {
 }
 
 test("旧单文件只提取末尾活动窗口并整体移动到备份", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-migrate-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-migrate-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const eventsDir = path.join(dataDir, "events");
   fs.mkdirSync(eventsDir, { recursive: true });
@@ -60,7 +60,7 @@ test("旧单文件只提取末尾活动窗口并整体移动到备份", async (t
 });
 
 test("活动分段已经完整时只归档遗留单文件，不重复导入", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-recover-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-recover-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const store = new SegmentedEventHistoryStore(dataDir);
   store.append("s1", entry(9));
@@ -81,7 +81,7 @@ test("活动分段已经完整时只归档遗留单文件，不重复导入", as
 });
 
 test("迁移启动时会清理上次中断留下的临时目录", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-resume-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-resume-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const eventsDir = path.join(dataDir, "events");
   fs.mkdirSync(path.join(eventsDir, ".s1.migrating"), { recursive: true });

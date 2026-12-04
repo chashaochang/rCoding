@@ -1,5 +1,5 @@
 /**
- * rCodex ESP32 Cute Board 固件入口
+ * rCoding ESP32 Cute Board 固件入口
  *
  * 这是从旧 VibeCoding Keyboard 重设后的专用桌面看板固件。
  * 保留旧项目验证过的显示、触摸、WiFi、音频和字体链路，
@@ -24,7 +24,7 @@ static const char *TAG = "main";
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "rCodex Cute Board starting...");
+    ESP_LOGI(TAG, "rCoding Cute Board starting...");
 
     esp_err_t ret = nvs_flash_init();
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {

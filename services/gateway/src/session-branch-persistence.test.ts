@@ -16,7 +16,7 @@ function entry(index: number): SessionTimelineEntry {
 }
 
 test("千轮万条历史按独立分段快照承接，缓存有界，分页与来源删除后读取正确", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-branch-history-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-branch-history-"));
   const disk = new SegmentedEventHistoryStore(root, { segmentMaxBytes: 64 * 1024, activeSegmentLimit: 2 });
   t.after(async () => { await disk.close(); await fs.rm(root, { recursive: true, force: true }); });
   const history = new SessionHistoryStore({ maxCachedEntries: 50,
@@ -45,7 +45,7 @@ test("千轮万条历史按独立分段快照承接，缓存有界，分页与�
 });
 
 test("迁移留下的完整旧归档与尾部分段不会重复复制", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-branch-legacy-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-branch-legacy-"));
   const disk = new SegmentedEventHistoryStore(root);
   t.after(async () => { await disk.close(); await fs.rm(root, { recursive: true, force: true }); });
   const backup = path.join(root, "events-backup", "source");
@@ -60,7 +60,7 @@ test("迁移留下的完整旧归档与尾部分段不会重复复制", async (t
 });
 
 test("助手分支资源独立复制，源资源修改删除不影响分支，并拒绝外部链接", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-branch-files-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-branch-files-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const source = path.join(root, "source");
   const target = path.join(root, "target");

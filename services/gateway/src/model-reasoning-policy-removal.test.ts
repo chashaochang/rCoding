@@ -8,7 +8,7 @@ import { UnifiedProviderConfigService } from "./unified-provider-config-service.
 import type { ProviderConfigInput } from "./provider-config.js";
 
 test("新版 Provider 快照、摘要、保存与重载均不含旧策略，接入字段不变", (t) => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-policy-removal-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-policy-removal-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const persistence = new GatewayPersistence(dir);
   const service = new UnifiedProviderConfigService(persistence);
@@ -32,7 +32,7 @@ test("新版 Provider 快照、摘要、保存与重载均不含旧策略，接�
 });
 
 test("旧请求字段不适配，拒绝未知输入且不改变现有配置", (t) => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-policy-input-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-policy-input-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const service = new UnifiedProviderConfigService(new GatewayPersistence(dir));
   const input = { type: "openai-compatible", displayName: "one", baseUrl: "https://one.invalid" };

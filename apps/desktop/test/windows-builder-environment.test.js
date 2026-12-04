@@ -25,7 +25,7 @@ test("Windows Builder 固定基础镜像和无交互 Wine 环境", async () => {
   assert.match(entrypoint, /Xvfb :99/);
   assert.match(entrypoint, /\/tmp\/\.X11-unix\/X99/);
   assert.match(entrypoint, /wineboot --init/);
-  assert.match(entrypoint, /RCODEX_WINEBOOT_TIMEOUT_SECONDS:-240/);
+  assert.match(entrypoint, /RCODING_WINEBOOT_TIMEOUT_SECONDS:-240/);
   assert.match(entrypoint, /wineserver -w/);
   assert.match(entrypoint, /exec "\$@"/);
 });
@@ -33,9 +33,9 @@ test("Windows Builder 固定基础镜像和无交互 Wine 环境", async () => {
 test("Windows 构建使用一次性 HOME、当前用户和独立缓存", async () => {
   const source = await readFile(buildScriptUrl, "utf8");
 
-  assert.match(source, /RCODEX_DESKTOP_BUILDER_CACHE/);
+  assert.match(source, /RCODING_DESKTOP_BUILDER_CACHE/);
   assert.match(source, /HOME\/\.cache/);
-  assert.match(source, /\/rcodex-desktop-builder/);
+  assert.match(source, /\/rcoding-desktop-builder/);
   assert.match(source, /--user/);
   assert.match(source, /--tmpfs/);
   assert.match(source, /\/builder-home:uid=/);

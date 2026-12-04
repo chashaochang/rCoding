@@ -12,7 +12,7 @@ void main() {
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    root = await Directory.systemTemp.createTemp('rcodex-app-cache-test-');
+    root = await Directory.systemTemp.createTemp('rcoding-app-cache-test-');
     imageCache = GeneratedImageCacheService(
       rootDirectoryProvider: () async => root,
     );

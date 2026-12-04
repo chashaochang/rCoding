@@ -92,7 +92,7 @@ test("renders codex provider toml with official keys only", () => {
   assert.match(toml, /requires_openai_auth = true/);
   assert.doesNotMatch(toml, /^\s*env_key\s*=/m);
   assert.doesNotMatch(toml, /secret/);
-  assert.doesNotMatch(toml, /rcodex managed provider/);
+  assert.doesNotMatch(toml, /rcoding managed provider/);
 });
 
 test("omits auth fields when provider has no api key", () => {
@@ -134,19 +134,19 @@ model_catalog_json = "/tmp/duplicate.json"
 [model_providers.openclaw]
 base_url = "https://new.rcodex.org/v1"
 `,
-    "/home/user/.codex/rcodex-model-catalog.json",
+    "/home/user/.codex/rcoding-model-catalog.json",
   );
 
   assert.equal(toml.match(/^\s*model_catalog_json\s*=/gm)?.length, 1);
   assert.match(
     toml,
-    /model_catalog_json = "\/home\/user\/\.codex\/rcodex-model-catalog\.json"/,
+    /model_catalog_json = "\/home\/user\/\.codex\/rcoding-model-catalog\.json"/,
   );
   assert.match(toml, /\[model_providers\.openclaw\]/);
 });
 
-test("removes only the rCodex managed model catalog root key", () => {
-  const managedPath = "/home/user/.codex/rcodex-model-catalog.json";
+test("removes only the rCoding managed model catalog root key", () => {
+  const managedPath = "/home/user/.codex/rcoding-model-catalog.json";
   const managedToml = removeManagedCodexModelCatalogPathFromToml(
     `
 model_provider = "openclaw"
@@ -264,7 +264,7 @@ trust_level = "trusted"
   assert.match(toml, /\[projects\."\/data\/remote_vibecoding_app"\]/);
 });
 
-test("批量渲染多个 rCodex Provider 且保留无关手工配置", () => {
+test("批量渲染多个 rCoding Provider 且保留无关手工配置", () => {
   const secondEnvKey = codexProviderApiKeyEnvName("provider-b");
   const toml = applyCodexProviderConfigsToToml(
     `
@@ -344,7 +344,7 @@ base_url = "https://other.example/v1"
 });
 
 test("GatewayPersistence saves and loads codex provider config", () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-config-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-config-"));
   try {
     const persistence = new GatewayPersistence(dir);
     persistence.saveCodexProviderConfig(storedConfig);
@@ -362,7 +362,7 @@ test("GatewayPersistence saves and loads codex provider config", () => {
 });
 
 test("GatewayPersistence initializes codex provider config once", () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-provider-config-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-provider-config-"));
   try {
     const persistence = new GatewayPersistence(dir);
     persistence.ensureCodexProviderConfig(storedConfig);
@@ -383,7 +383,7 @@ test("重写受管 Provider 块时保留 Codex 追加到块内的 MCP 与项目�
   const initial = applyCodexProviderConfigsToToml('model = "gpt-5.6"\n', binding, storedConfig.providerName);
   // Codex 写入 MCP、项目信任时追加到文件末尾，落在受管块内。
   const appended = initial.replace(
-    "# <<< rcodex managed provider",
+    "# <<< rcoding managed provider",
     [
       '[mcp_servers.figma]',
       'url = "https://mcp.figma.com/mcp"',
@@ -391,7 +391,7 @@ test("重写受管 Provider 块时保留 Codex 追加到块内的 MCP 与项目�
       '[projects."/workspace"]',
       'trust_level = "trusted"',
       '',
-      '# <<< rcodex managed provider',
+      '# <<< rcoding managed provider',
     ].join("\n"),
   );
 
@@ -405,8 +405,8 @@ test("重写受管 Provider 块时保留 Codex 追加到块内的 MCP 与项目�
   assert.match(restarted, /url = "https:\/\/mcp\.figma\.com\/mcp"/);
   assert.equal(restarted.match(/\[projects\."\/workspace"\]/g)?.length, 1);
   assert.equal(restarted.match(/\[model_providers\.rcodex_app\]/g)?.length, 1);
-  assert.equal(restarted.match(/# >>> rcodex managed provider/g)?.length, 1);
+  assert.equal(restarted.match(/# >>> rcoding managed provider/g)?.length, 1);
   // 用户段移出受管块，之后的重写不再碰它们。
-  const blockStart = restarted.indexOf("# >>> rcodex managed provider");
+  const blockStart = restarted.indexOf("# >>> rcoding managed provider");
   assert.ok(restarted.indexOf("[mcp_servers.figma]") < blockStart);
 });

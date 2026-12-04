@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'rCodex';
+  String get appTitle => 'rCoding';
 
   @override
   String get localePresetSystem => '跟随系统';

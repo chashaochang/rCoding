@@ -96,7 +96,7 @@ export class FeishuApprovalService {
         await this.options.sender.sendApprovalCard({
           channelId,
           chatId: admin.chatId,
-          title: "rCodex 需要授权",
+          title: "rCoding 需要授权",
           sessionName: session.displayName ?? session.title,
           ...(projectName ? { projectName } : {}),
           summary: truncate(approval.summary || approval.reason, 500)

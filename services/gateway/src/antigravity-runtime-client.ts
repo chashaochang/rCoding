@@ -690,7 +690,7 @@ export class AntigravityRuntimeClient {
   }
 
   private get command(): string {
-    return this.options.command ?? (process.env.RCODEX_ANTIGRAVITY_COMMAND?.trim() || "agy");
+    return this.options.command ?? (process.env.RCODING_ANTIGRAVITY_COMMAND?.trim() || "agy");
   }
 
   private get totalProcesses(): number {
@@ -1326,7 +1326,7 @@ async function buildAntigravityPromptContent(
     }
     content.push({ type: "resource_link", name: attachment.originalName, uri,
       mimeType: attachment.mimeType, size: attachment.size,
-      description: "rCodex 上传的附件，请按需读取。" });
+      description: "rCoding 上传的附件，请按需读取。" });
     if (attachment.extractedTextAbsolutePath) {
       content.push({ type: "resource_link", name: `${attachment.originalName}.extracted.txt`,
         uri: pathToFileURL(attachment.extractedTextAbsolutePath).href,

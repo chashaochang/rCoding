@@ -8,9 +8,9 @@ function testConfig(overrides: Partial<GatewayConfig> = {}): GatewayConfig {
   return {
     host: "0.0.0.0",
     port: 8787,
-    gatewayName: "rcodex-gateway",
+    gatewayName: "rcoding-gateway",
     gatewayVersion: "1.3.21",
-    dataDir: "/data/rcodex",
+    dataDir: "/data/rcoding",
     updateManifestFilePath: "/data/version.json",
     appReleaseDirectory: "/data/releases",
     allowedFilesystemRoots: ["/data"],
@@ -80,7 +80,7 @@ test("Console 连接接口生成当前地址、本机地址和局域网地址", 
     },
   });
 
-  assert.equal(snapshot.gateway.name, "rcodex-gateway");
+  assert.equal(snapshot.gateway.name, "rcoding-gateway");
   assert.equal(snapshot.gateway.version, "1.3.21");
   assert.equal(snapshot.urls.current, "http://192.168.1.10:8787");
   assert.equal(snapshot.urls.primary, "http://192.168.1.10:8787");

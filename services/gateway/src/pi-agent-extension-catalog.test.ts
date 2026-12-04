@@ -17,7 +17,7 @@ import {
 async function withTempDirectory<T>(
   callback: (directory: string) => Promise<T>,
 ): Promise<T> {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "rcodex-pi-extensions-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "rcoding-pi-extensions-"));
   try {
     return await callback(directory);
   } finally {

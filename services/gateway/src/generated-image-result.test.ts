@@ -58,7 +58,7 @@ test("parseGeneratedImageBase64 会拒绝非法、非图片和超限数据", () 
 });
 
 test("persistGeneratedImageResult 使用内容哈希写入会话工作区", async () => {
-  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-image-result-"));
+  const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-image-result-"));
   const result = parseGeneratedImageBase64(png.toString("base64"));
   assert.ok(result);
 

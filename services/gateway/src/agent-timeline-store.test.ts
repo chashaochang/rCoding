@@ -31,7 +31,7 @@ function item(
 }
 
 test("Agent 时间线存储追加日志并从物化索引恢复", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-timeline-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-timeline-"));
   try {
     const store = new AgentTimelineStore(root);
     store.append({ sessionId: "session-1", sequence: 1, item: item("message-1", 1, "初稿") });
@@ -53,7 +53,7 @@ test("Agent 时间线存储追加日志并从物化索引恢复", async () => {
 });
 
 test("Agent 时间线存储忽略异常尾部并允许后续继续追加", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-recover-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-recover-"));
   try {
     const paths = resolveAgentTimelineSessionPaths(root, "session-1");
     await fs.mkdir(paths.directoryPath, { recursive: true });
@@ -81,7 +81,7 @@ test("Agent 时间线存储忽略异常尾部并允许后续继续追加", async
 });
 
 test("Agent 时间线存储按首次 sequence 稳定分页", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-page-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-page-"));
   try {
     const store = new AgentTimelineStore(root);
     for (let sequence = 1; sequence <= 5; sequence += 1) {
@@ -105,7 +105,7 @@ test("Agent 时间线存储按首次 sequence 稳定分页", async () => {
 });
 
 test("时间线分页缓存淘汰后仍可读取完整历史和更新旧条目", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-bound-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-bound-"));
   try {
     const store = new AgentTimelineStore(root, { maxCacheBytes: 16 * 1024 });
     for (let n = 1; n <= 1024; n++) {
@@ -136,7 +136,7 @@ test("时间线分页缓存淘汰后仍可读取完整历史和更新旧条目",
 });
 
 test("同条目一千次更新只落盘一个页且旧 sequence 不会覆盖", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-coalesce-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-coalesce-"));
   try {
     const store = new AgentTimelineStore(root);
     for (let n = 1; n <= 1000; n++) store.append({ sessionId: "session-1", sequence: n,
@@ -149,7 +149,7 @@ test("同条目一千次更新只落盘一个页且旧 sequence 不会覆盖", a
 });
 
 test("慢磁盘期间待写入量有界，超限拒绝不推进保存水位", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-pressure-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-pressure-"));
   let release!: () => void;
   const gate = new Promise<void>((resolve) => { release = resolve; });
   try {
@@ -172,7 +172,7 @@ test("慢磁盘期间待写入量有界，超限拒绝不推进保存水位", as
 });
 
 test("append 已写入但返回失败时可从完整日志行恢复终态", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-journal-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-journal-"));
   try {
     const store = new AgentTimelineStore(root, { appendFile: async (file, data, encoding) => {
       await fs.appendFile(file, data, encoding);
@@ -188,7 +188,7 @@ test("append 已写入但返回失败时可从完整日志行恢复终态", asyn
 });
 
 test("旧索引流式迁移保留源文件和全部条目", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-migrate-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-migrate-"));
   try {
     const paths = resolveAgentTimelineSessionPaths(root, "session-1");
     await fs.mkdir(paths.directoryPath, { recursive: true });
@@ -205,7 +205,7 @@ test("旧索引流式迁移保留源文件和全部条目", async () => {
 });
 
 test("v2 页面与 journal 懒迁移到 v3 后保留源文件", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-migrate-v2-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-migrate-v2-"));
   try {
     const paths = resolveAgentTimelineSessionPaths(root, "session-1");
     await fs.mkdir(path.join(paths.directoryPath, "pages"), { recursive: true });
@@ -223,7 +223,7 @@ test("v2 页面与 journal 懒迁移到 v3 后保留源文件", async () => {
 });
 
 test("多会话共享缓存上限，淘汰后序号与正文可恢复", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-multi-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-multi-"));
   try {
     const store = new AgentTimelineStore(root, { maxCachedSessions: 3, maxCacheBytes: 8 * 1024 });
     for (let n = 0; n < 20; n++) {
@@ -240,7 +240,7 @@ test("多会话共享缓存上限，淘汰后序号与正文可恢复", async ()
 });
 
 test("旧历史自动迁移在 worker 中完成，首次读取明确报告准备中", { timeout: 10000 }, async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-timeline-worker-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-timeline-worker-"));
   try {
     const paths = resolveAgentTimelineSessionPaths(root, "session-1");
     await fs.mkdir(paths.directoryPath, { recursive: true });
@@ -258,7 +258,7 @@ test("旧历史自动迁移在 worker 中完成，首次读取明确报告准备
 });
 
 test("Agent 时间线存储删除会话时移除索引和日志", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-delete-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-delete-"));
   try {
     const store = new AgentTimelineStore(root);
     store.append({ sessionId: "session-1", sequence: 1, item: item("message-1", 1) });
@@ -273,7 +273,7 @@ test("Agent 时间线存储删除会话时移除索引和日志", async () => {
 });
 
 test("分段达到阈值后轮转且默认只读取最近两个分段", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-segments-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-segments-"));
   try {
     const store = new AgentTimelineStore(root, { maxSegmentBytes: 1_024 });
     for (let sequence = 1; sequence <= 12; sequence++) {
@@ -304,7 +304,7 @@ test("分段达到阈值后轮转且默认只读取最近两个分段", async ()
 });
 
 test("持续增长正文的物理写入保持线性", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-linear-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-linear-"));
   try {
     const store = new AgentTimelineStore(root);
     let text = "";
@@ -324,7 +324,7 @@ test("持续增长正文的物理写入保持线性", async () => {
 });
 
 test("不同会话分别写入自己的活跃分段", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-session-files-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-session-files-"));
   try {
     const store = new AgentTimelineStore(root);
     for (const sessionId of ["session-a", "session-b"]) {
@@ -340,7 +340,7 @@ test("不同会话分别写入自己的活跃分段", async () => {
 });
 
 test("轮转索引已提交但 manifest 更新失败时仍能恢复", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-rotate-recover-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-rotate-recover-"));
   let manifestWrites = 0;
   try {
     const store = new AgentTimelineStore(root, { maxSegmentBytes: 1_024,
@@ -363,7 +363,7 @@ test("轮转索引已提交但 manifest 更新失败时仍能恢复", async () =
 });
 
 test("v3 活跃分段异常半行会在继续追加前截断", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-tail-truncate-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-tail-truncate-"));
   try {
     const first = new AgentTimelineStore(root);
     first.append({ sessionId: "session-1", sequence: 1, item: item("message-1", 1) }, { terminal: true });

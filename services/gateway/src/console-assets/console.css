@@ -68,7 +68,7 @@
 }
 
 /* 与 App 的 Paseo 浅色共用暖灰层次；旧主题存储值仅作兼容。 */
-:root[data-theme="rcodex"] {
+:root[data-theme="rcoding"] {
   --bg: #f7f7f5;
   --bg-accent: #f0f0ec;
   --canvas: #f0f0ec;
@@ -1993,7 +1993,7 @@ textarea::placeholder {
   display: grid;
   gap: 12px;
 }
-:root[data-theme="rcodex"] .token-trend { --trend-series: #20201e; }
+:root[data-theme="rcoding"] .token-trend { --trend-series: #20201e; }
 :root[data-theme-mode="dark"] .token-trend { --trend-series: #5c93dd; }
 @media (prefers-color-scheme: dark) {
   :root[data-theme-mode="system"] .token-trend { --trend-series: #5c93dd; }

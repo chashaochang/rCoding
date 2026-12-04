@@ -14,8 +14,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('rcodex/session_overlay_shell_test');
-  const widgetChannel = MethodChannel('rcodex/widget');
+  const channel = MethodChannel('rcoding/session_overlay_shell_test');
+  const widgetChannel = MethodChannel('rcoding/widget');
 
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

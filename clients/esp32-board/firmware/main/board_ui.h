@@ -1,5 +1,5 @@
 /**
- * rCodex 可爱看板 UI
+ * rCoding 可爱看板 UI
  */
 
 #pragma once

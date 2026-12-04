@@ -59,7 +59,7 @@ function populateInstalledProject(
 function withTemporaryDirectory(
   callback: (directory: string) => Promise<void>,
 ): Promise<void> {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-plugin-install-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-plugin-install-"));
   return callback(directory).finally(() => {
     fs.rmSync(directory, { recursive: true, force: true });
   });

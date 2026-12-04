@@ -12,7 +12,7 @@ const usage = { inputTokens: 10,outputTokens: 3,cachedInputTokens: 0 };
 const started = Date.parse("2026-11-19T08:00:00.000Z");
 
 function fixture(run: (repository: GatewayMemoryRepository,databasePath: string) => void): void {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(),"rcodex-memory-capture-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(),"rcoding-memory-capture-"));
   const databasePath = path.join(directory,"memory.sqlite");
   const repository = new GatewayMemoryRepository(databasePath);
   const initial = repository.getSettings();
@@ -274,7 +274,7 @@ test("正数月预算仍阻止超额批次，未领取任务不提前计入用�
 
 test("v4迁移保留历史任务幂等，缓冲窗口在重开恢复后仍按原时间领取",t => {
   t.mock.timers.enable({ apis: ["Date"],now: started });
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(),"rcodex-memory-capture-migration-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(),"rcoding-memory-capture-migration-"));
   const databasePath = path.join(directory,"memory.sqlite");
   let repository = new GatewayMemoryRepository(databasePath);
   try {

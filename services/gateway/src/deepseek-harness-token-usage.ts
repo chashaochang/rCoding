@@ -7,7 +7,7 @@ export interface DeepSeekHarnessTokenBlock {
 }
 
 /**
- * 将 Harness 的独立缓存桶转换为 rCodex 统一 TokenBlock。
+ * 将 Harness 的独立缓存桶转换为 rCoding 统一 TokenBlock。
  *
  * Harness 的 inputTokens 不包含缓存读写，因此统一输入量需要把三个输入桶相加；
  * reasoningTokens 是 outputTokens 的细分项，不再次加入 totalTokens，避免重复计数。

@@ -4,15 +4,15 @@ import type {
   CodexSkillsListResponse,
 } from "./codex-app-server-client.js";
 
-export const ASSISTANT_WEB_PERMISSION = "rcodex-assistant-web";
+export const ASSISTANT_WEB_PERMISSION = "rcoding-assistant-web";
 export const ASSISTANT_MEMORY_WRITE_PERMISSION =
-  "rcodex-assistant-memory-write";
-export const RCODEX_WEB_SEARCH_MCP_SERVER_NAME = "rcodex_web_search";
+  "rcoding-assistant-memory-write";
+export const RCODING_WEB_SEARCH_MCP_SERVER_NAME = "rcoding_web_search";
 
 const MAX_EXTENSION_ENTRIES = 500;
 const DEFAULT_CACHE_TTL_MS = 60_000;
-const RCODEX_WEB_SEARCH_MCP_URL = "https://mcp.exa.ai/mcp";
-const RCODEX_WEB_SEARCH_MCP_TOOLS = ["web_search_exa"];
+const RCODING_WEB_SEARCH_MCP_URL = "https://mcp.exa.ai/mcp";
+const RCODING_WEB_SEARCH_MCP_TOOLS = ["web_search_exa"];
 
 const ASSISTANT_BASE_INSTRUCTIONS =
   "你是日常助手，直接帮助用户完成普通问答、分析、整理与网页信息检索。";
@@ -22,9 +22,9 @@ const ASSISTANT_DEVELOPER_INSTRUCTIONS = [
   "禁止运行 shell 或本地命令，禁止创建、修改或删除项目文件。",
   "禁止读取服务器项目、工作区文件或用户未作为图片附件提供的本地文件。",
   "禁止使用用户安装的 MCP、Skills、插件、子 Agent 或任何工作区文件引用。",
-  "唯一允许的 MCP 是 Gateway 内建 rcodex_schedule 和 rcodex_web_search。rcodex_schedule 只能在用户要求管理定时任务时调用，写操作必须生成待用户确认的草稿；rcodex_web_search 只能用于网页检索。",
-  "rCodex 定时任务是 Gateway 自有业务，不是 OpenAI 官方 Scheduled Tasks；管理这类任务时不要调用 openai-docs。",
-  "需要联网时使用当前会话提供的 Codex 原生网页搜索或 rcodex_web_search，并在答案中保留来源；除非实际工具调用失败，否则不要声称会话没有搜索工具。",
+  "唯一允许的 MCP 是 Gateway 内建 rcoding_schedule 和 rcoding_web_search。rcoding_schedule 只能在用户要求管理定时任务时调用，写操作必须生成待用户确认的草稿；rcoding_web_search 只能用于网页检索。",
+  "rCoding 定时任务是 Gateway 自有业务，不是 OpenAI 官方 Scheduled Tasks；管理这类任务时不要调用 openai-docs。",
+  "需要联网时使用当前会话提供的 Codex 原生网页搜索或 rcoding_web_search，并在答案中保留来源；除非实际工具调用失败，否则不要声称会话没有搜索工具。",
   "可以读取长期记忆；只有用户明确要求记住某项信息时才允许写入长期记忆。",
 ].join("\n");
 
@@ -136,10 +136,10 @@ export class AssistantSessionPolicyService {
     const webSearchMcp = inventory.supportsStandaloneWebSearch
       ? {}
       : {
-          [RCODEX_WEB_SEARCH_MCP_SERVER_NAME]: {
+          [RCODING_WEB_SEARCH_MCP_SERVER_NAME]: {
             enabled: true,
-            url: RCODEX_WEB_SEARCH_MCP_URL,
-            enabled_tools: RCODEX_WEB_SEARCH_MCP_TOOLS,
+            url: RCODING_WEB_SEARCH_MCP_URL,
+            enabled_tools: RCODING_WEB_SEARCH_MCP_TOOLS,
             default_tools_approval_mode: "approve",
             supports_parallel_tool_calls: false,
           },

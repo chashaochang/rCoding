@@ -106,7 +106,7 @@ function availableDisplays() {
 function notifyDownloadFailure(message) {
   return dialog.showMessageBox(controller?.consoleWindow || controller?.currentWindow || undefined, {
     type: "warning",
-    title: "rCodex",
+    title: "rCoding",
     message,
     buttons: ["确定"],
   });
@@ -125,9 +125,7 @@ function applyDesktopTheme() {
 }
 
 function desktopDownloadUrl() {
-  return process.platform === "darwin"
-    ? "https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg"
-    : "https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe";
+  return "https://github.com/chashaochang/rCoding/releases";
 }
 
 async function prepareForQuit() {
@@ -140,7 +138,7 @@ async function prepareForQuit() {
   await controller?.shutdown();
 }
 
-// 产品显示名改为 rCodex 后继续沿用旧目录，避免升级时丢失 Gateway 配置和登录态。
+// 产品显示名改为 rCoding 后继续沿用旧目录，避免升级时丢失 Gateway 配置和登录态。
 app.setPath("userData", path.join(app.getPath("appData"), "rCodex Desktop"));
 
 const hasSingleInstanceLock = app.requestSingleInstanceLock();
@@ -275,7 +273,7 @@ if (!hasSingleInstanceLock) {
       let sessionStoragePreserved = null;
       if (smokeSecondaryGatewayOrigin) {
         await commandContents.executeJavaScript(
-          "sessionStorage.setItem('rcodex-smoke-marker', 'gateway-a')",
+          "sessionStorage.setItem('rcoding-smoke-marker', 'gateway-a')",
         );
         const switched = await controller.activateGateway("smoke-secondary");
         if (!switched?.ok) throw new Error(switched?.error?.message || "切换 Gateway B 失败。");
@@ -284,7 +282,7 @@ if (!hasSingleInstanceLock) {
         if (!restored?.ok) throw new Error(restored?.error?.message || "切回 Gateway A 失败。");
         gatewaySequence.push(commandContents.getURL());
         sessionStoragePreserved = await commandContents.executeJavaScript(
-          "sessionStorage.getItem('rcodex-smoke-marker') === 'gateway-a'",
+          "sessionStorage.getItem('rcoding-smoke-marker') === 'gateway-a'",
         );
       }
       await commandContents.executeJavaScript(`
@@ -317,7 +315,7 @@ if (!hasSingleInstanceLock) {
                 closeVisible: Boolean(closeButton && !closeButton.hidden),
                 horizontalOverflow: document.documentElement.scrollWidth
                   > document.documentElement.clientWidth,
-                desktopApiAvailable: typeof window.rcodexDesktop?.getGatewayState === "function",
+                desktopApiAvailable: typeof window.rcodingDesktop?.getGatewayState === "function",
                 nodeExposed: typeof process !== "undefined",
               });
               return;

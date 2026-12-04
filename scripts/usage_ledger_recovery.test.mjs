@@ -105,7 +105,7 @@ test("相同规范化事件产生稳定指纹，Token 变化会改变指纹", ()
 });
 
 test("独立账本跨来源去重并记录文件级异常", async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-usage-recovery-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-usage-recovery-"));
   const dataDir = path.join(root, "data");
   const databasePath = path.join(root, "usage-history.sqlite");
   const currentDir = path.join(dataDir, "events", "session-1");
@@ -154,7 +154,7 @@ test("独立账本跨来源去重并记录文件级异常", async () => {
 });
 
 test("恢复报告区分可归日用量和只有累计值的差额", async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-usage-analysis-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-usage-analysis-"));
   const dataDir = path.join(root, "data");
   const outputDir = path.join(root, "output");
   const databasePath = path.join(outputDir, "usage-history.sqlite");
@@ -251,7 +251,7 @@ test("恢复报告区分可归日用量和只有累计值的差额", async () =>
 });
 
 test("从 SQLite 导出受限的历史用量补充快照", async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-usage-supplement-export-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-usage-supplement-export-"));
   const dataDir = path.join(root, "data");
   const outputPath = path.join(root, "runtime", "usage-history-supplement.json");
   const databasePath = path.join(root, "usage-history.sqlite");

@@ -6,7 +6,7 @@ final class SessionFileSaver: NSObject, UIDocumentPickerDelegate, UIAdaptivePres
   private var pendingResult: FlutterResult?
 
   init(binaryMessenger: FlutterBinaryMessenger) {
-    channel = FlutterMethodChannel(name: "rcodex/session_file", binaryMessenger: binaryMessenger)
+    channel = FlutterMethodChannel(name: "rcoding/session_file", binaryMessenger: binaryMessenger)
     super.init()
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self = self, call.method == "saveFile" else {

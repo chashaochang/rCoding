@@ -99,7 +99,7 @@ class BackgroundGuardService : Service() {
             ),
         )
         if (active.compareAndSet(false, true)) {
-            worker = Thread({ runLoop() }, "rcodex-background-guard").apply {
+            worker = Thread({ runLoop() }, "rcoding-background-guard").apply {
                 isDaemon = true
                 start()
             }
@@ -151,7 +151,7 @@ class BackgroundGuardService : Service() {
                 stopSelf()
                 return IDLE_DELAY_MS
             }
-            updateOngoingNotification("rCodex 需要登录", "打开 App 连接你的 Gateway", "后台守候等待登录态")
+            updateOngoingNotification("rCoding 需要登录", "打开 App 连接你的 Gateway", "后台守候等待登录态")
             previousSnapshot = null
             activeConfigIdentity = null
             failurePolicy.reset()
@@ -170,7 +170,7 @@ class BackgroundGuardService : Service() {
             client.fetchSummary(config)
         } catch (error: WidgetSummaryException) {
             if (error.message == "unauthorized") {
-                updateOngoingNotification("rCodex 登录已失效", "打开 App 重新连接 Gateway", "后台守候暂停提醒")
+                updateOngoingNotification("rCoding 登录已失效", "打开 App 重新连接 Gateway", "后台守候暂停提醒")
                 previousSnapshot = null
                 sessionOverlayController.clear()
                 failurePolicy.reset()
@@ -201,9 +201,9 @@ class BackgroundGuardService : Service() {
         val backgroundGuardEnabled = isBackgroundGuardEnabled(applicationContext)
         updateOngoingNotification(
             title = if (backgroundGuardEnabled) {
-                "rCodex 连接不稳定"
+                "rCoding 连接不稳定"
             } else {
-                "rCodex 会话悬浮正在重试"
+                "rCoding 会话悬浮正在重试"
             },
             text = lastTitle,
             subText = if (backgroundGuardEnabled) {
@@ -228,7 +228,7 @@ class BackgroundGuardService : Service() {
             notifyAlert(
                 key = "pending:${current.primarySessionId}:${current.pendingTotal}",
                 cueType = "approvalRequested",
-                title = "rCodex 需要你确认",
+                title = "rCoding 需要你确认",
                 body = current.pendingSummary.ifBlank { "有新的授权或输入请求等待处理" },
             )
         }
@@ -240,7 +240,7 @@ class BackgroundGuardService : Service() {
             notifyAlert(
                 key = "completed:${current.primarySessionId}:${current.timestamp}",
                 cueType = "sessionCompleted",
-                title = "rCodex 已完成",
+                title = "rCoding 已完成",
                 body = current.primaryTitle.ifBlank { "当前任务已经处理完成" },
             )
         }
@@ -252,7 +252,7 @@ class BackgroundGuardService : Service() {
             notifyAlert(
                 key = "failed:${current.primarySessionId}:${current.timestamp}",
                 cueType = "sessionFailed",
-                title = "rCodex 执行失败",
+                title = "rCoding 执行失败",
                 body = current.primaryTitle.ifBlank { "当前任务执行失败，请打开 App 查看" },
             )
         }
@@ -295,7 +295,7 @@ class BackgroundGuardService : Service() {
 
     private fun buildOngoingNotification(title: String, text: String, subText: String): Notification {
         val builder = notificationBuilder(ONGOING_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_rcodex)
+            .setSmallIcon(R.drawable.ic_stat_rcoding)
             .setColor(Color.rgb(37, 99, 235))
             .setContentTitle(title)
             .setContentText(text)
@@ -311,7 +311,7 @@ class BackgroundGuardService : Service() {
 
     private fun buildAlertNotification(cueType: String, title: String, body: String): Notification {
         val builder = notificationBuilder(ALERT_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_rcodex)
+            .setSmallIcon(R.drawable.ic_stat_rcoding)
             .setColor(Color.rgb(37, 99, 235))
             .setContentTitle(title)
             .setContentText(body)
@@ -351,7 +351,7 @@ class BackgroundGuardService : Service() {
         if (manager.getNotificationChannel(ONGOING_CHANNEL_ID) == null) {
             val channel = NotificationChannel(
                 ONGOING_CHANNEL_ID,
-                getString(R.string.rcodex_background_guard_channel),
+                getString(R.string.rcoding_background_guard_channel),
                 NotificationManager.IMPORTANCE_DEFAULT,
             ).apply {
                 description = "后台守候运行时展示的常驻状态卡片"
@@ -364,7 +364,7 @@ class BackgroundGuardService : Service() {
         if (manager.getNotificationChannel(ALERT_CHANNEL_ID) == null) {
             val channel = NotificationChannel(
                 ALERT_CHANNEL_ID,
-                getString(R.string.rcodex_background_alert_channel),
+                getString(R.string.rcoding_background_alert_channel),
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply {
                 description = "后台守候发现授权、完成或失败时展示状态；声音由系统通知音主动播放"
@@ -377,9 +377,9 @@ class BackgroundGuardService : Service() {
 
     private fun ongoingTitle(snapshot: GuardSnapshot): String {
         return when {
-            snapshot.pendingTotal > 0 -> "rCodex 等待你确认"
-            snapshot.runningCount > 0 -> "rCodex 正在守候任务"
-            else -> "rCodex 后台守候中"
+            snapshot.pendingTotal > 0 -> "rCoding 等待你确认"
+            snapshot.runningCount > 0 -> "rCoding 正在守候任务"
+            else -> "rCoding 后台守候中"
         }
     }
 
@@ -391,7 +391,7 @@ class BackgroundGuardService : Service() {
             title = if (backgroundGuardEnabled) {
                 ongoingTitle(snapshot)
             } else {
-                "rCodex 会话悬浮运行中"
+                "rCoding 会话悬浮运行中"
             },
             text = snapshot.primaryTitle.ifBlank { "暂无近期会话" },
             subText = if (backgroundGuardEnabled) {
@@ -399,7 +399,7 @@ class BackgroundGuardService : Service() {
                     if (overlayEnabled) "$detail\n会话悬浮已开启" else detail
                 }
             } else {
-                "离开 rCodex 后可快速打开近期会话"
+                "离开 rCoding 后可快速打开近期会话"
             },
         )
     }
@@ -409,9 +409,9 @@ class BackgroundGuardService : Service() {
         overlayEnabled: Boolean,
     ): String {
         return when {
-            backgroundGuardEnabled && overlayEnabled -> "rCodex 正在守候任务"
-            backgroundGuardEnabled -> "rCodex 正在守候任务"
-            else -> "rCodex 会话悬浮运行中"
+            backgroundGuardEnabled && overlayEnabled -> "rCoding 正在守候任务"
+            backgroundGuardEnabled -> "rCoding 正在守候任务"
+            else -> "rCoding 会话悬浮运行中"
         }
     }
 
@@ -422,7 +422,7 @@ class BackgroundGuardService : Service() {
         return when {
             backgroundGuardEnabled && overlayEnabled -> "后台守候与会话悬浮已开启"
             backgroundGuardEnabled -> "后台守候已开启"
-            else -> "离开 rCodex 后显示会话切换浮窗"
+            else -> "离开 rCoding 后显示会话切换浮窗"
         }
     }
 
@@ -588,7 +588,7 @@ class BackgroundGuardService : Service() {
                 !hasConfig -> "未连接 Gateway，登录后可开启后台守候。"
                 enabled && isRunning -> "后台守候运行中，锁屏后会继续同步任务状态。"
                 enabled -> "后台守候已开启，服务将在需要时恢复。"
-                else -> "未开启。开启后通知栏会常驻 rCodex 状态卡。"
+                else -> "未开启。开启后通知栏会常驻 rCoding 状态卡。"
             }
             return mapOf(
                 "supported" to true,

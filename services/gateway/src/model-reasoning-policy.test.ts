@@ -87,7 +87,7 @@ test("最大规模规则精确查表，PI 原生档位不被 Codex 档位表覆�
 });
 
 test("启动资源缺失、无效 JSON、过大文件直接失败，不能静默使用历史策略", (t) => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-json-policy-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-json-policy-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = path.join(dir, "policy.json");
   assert.throws(() => loadModelReasoningPolicy(file));

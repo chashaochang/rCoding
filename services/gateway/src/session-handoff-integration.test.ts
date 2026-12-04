@@ -14,7 +14,7 @@ import type { RemoteSession } from "./session.js";
 import type { HandoffSummarizer } from "./session-handoff-model.js";
 
 async function fixture(t: TestContext, from: "codex" | "claude-code", fail = false, rejectStartup = false) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-handoff-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-handoff-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const to = from === "codex" ? "claude-code" : "codex";
   const config = { ...loadGatewayConfig({}), dataDir: root, allowedFilesystemRoots: [root] };

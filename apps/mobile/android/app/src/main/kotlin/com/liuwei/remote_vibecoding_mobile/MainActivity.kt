@@ -34,11 +34,11 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.File
 
 class MainActivity : FlutterActivity() {
-    private val soundChannelName = "rcodex/sound_cue"
-    private val widgetChannelName = "rcodex/widget"
-    private val backgroundGuardChannelName = "rcodex/background_guard"
-    private val appUpdateChannelName = "rcodex/app_update"
-    private val imageGalleryChannelName = "rcodex/image_gallery"
+    private val soundChannelName = "rcoding/sound_cue"
+    private val widgetChannelName = "rcoding/widget"
+    private val backgroundGuardChannelName = "rcoding/background_guard"
+    private val appUpdateChannelName = "rcoding/app_update"
+    private val imageGalleryChannelName = "rcoding/image_gallery"
     private val notificationChannelId = "rcodex_status_alerts"
     private val silentNotificationChannelId = "rcodex_status_cards"
     private val notificationPermissionRequestCode = 42130
@@ -98,7 +98,7 @@ class MainActivity : FlutterActivity() {
         ensureNotificationChannel()
         imageGallerySaver = ImageGallerySaver(this)
         sessionFileSaver = SessionFileSaver(this)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "rcodex/session_file").setMethodCallHandler { call, result ->
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "rcoding/session_file").setMethodCallHandler { call, result ->
             when (call.method) {
                 "saveFile" -> sessionFileSaver?.save(call, result)
                     ?: result.error("save_failed", "保存文件失败。", null)
@@ -361,7 +361,7 @@ class MainActivity : FlutterActivity() {
             Notification.Builder(this)
                 .setPriority(Notification.PRIORITY_HIGH)
         }
-            .setSmallIcon(R.drawable.ic_stat_rcodex)
+            .setSmallIcon(R.drawable.ic_stat_rcoding)
             .setColor(Color.rgb(37, 99, 235))
             .setContentTitle(title)
             .setContentText(body)
@@ -478,7 +478,7 @@ class MainActivity : FlutterActivity() {
 
         val channel = NotificationChannel(
             notificationChannelId,
-            "rCodex 状态提醒",
+            "rCoding 状态提醒",
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
             description = "授权申请、任务完成和失败时使用系统通知音提醒"
@@ -502,7 +502,7 @@ class MainActivity : FlutterActivity() {
 
         val channel = NotificationChannel(
             silentNotificationChannelId,
-            "rCodex 状态卡片",
+            "rCoding 状态卡片",
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
             description = "展示授权申请、任务完成和失败状态；声音由系统通知音主动播放"
@@ -521,9 +521,9 @@ class MainActivity : FlutterActivity() {
 
     private fun defaultNotificationTitle(cueType: String): String {
         return when (cueType) {
-            "sessionCompleted" -> "rCodex 已完成"
-            "sessionFailed" -> "rCodex 执行失败"
-            else -> "rCodex 需要授权"
+            "sessionCompleted" -> "rCoding 已完成"
+            "sessionFailed" -> "rCoding 执行失败"
+            else -> "rCoding 需要授权"
         }
     }
 
@@ -548,7 +548,7 @@ class MainActivity : FlutterActivity() {
         fun openAppIntent(context: Context): Intent {
             return Intent(context, MainActivity::class.java).apply {
                 // 通知和小组件本身已经由系统通过 PendingIntent 启动 Activity，
-                // 这里不加 NEW_TASK，避免后台入口在最近任务里创建第二个 rCodex。
+                // 这里不加 NEW_TASK，避免后台入口在最近任务里创建第二个 rCoding。
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             }
         }

@@ -83,7 +83,7 @@ export class AntigravityAcpProcess {
       const text = typeof chunk === "string" ? chunk : chunk.toString("utf8");
       this.stderrTail = (this.stderrTail + text).slice(-STDERR_TAIL_LIMIT);
     });
-    this.connection = client({ name: "rcodex-gateway" })
+    this.connection = client({ name: "rcoding-gateway" })
       .onNotification("session/update", ({ params }) => this.handlers.update(params))
       .onRequest("session/request_permission", ({ params, signal }) => this.handlers.permission(params, signal))
       .onRequest("elicitation/create", ({ params, signal }) =>
@@ -109,7 +109,7 @@ export class AntigravityAcpProcess {
     await this.spawned;
     const result = await this.call((agent) => agent.request("initialize", {
       protocolVersion: PROTOCOL_VERSION,
-      clientInfo: { name: "rcodex-gateway", version: "1" },
+      clientInfo: { name: "rcoding-gateway", version: "1" },
       clientCapabilities: { session: { compaction: {}, notices: {} }, elicitation: { form: {} } },
     }));
     if (result?.protocolVersion !== PROTOCOL_VERSION) throw new AntigravityError("startup");

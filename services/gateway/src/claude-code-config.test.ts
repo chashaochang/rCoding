@@ -145,7 +145,7 @@ test("buildClaudeCodeRuntimeConfig 兼容旧配置中的 /v1 地址", () => {
 });
 
 test("GatewayPersistence 保存和读取 Claude Code 配置并收紧权限", () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-claude-config-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-claude-config-"));
   try {
     const persistence = new GatewayPersistence(dir);
     const stored: StoredClaudeCodeConfig = {

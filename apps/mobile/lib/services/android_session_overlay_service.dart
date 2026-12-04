@@ -33,7 +33,7 @@ class AndroidSessionOverlayService {
 
   static final AndroidSessionOverlayService instance =
       AndroidSessionOverlayService._();
-  static const MethodChannel _channel = MethodChannel('rcodex/session_overlay');
+  static const MethodChannel _channel = MethodChannel('rcoding/session_overlay');
 
   Future<AndroidSessionOverlayStatus> getStatus() {
     return _invokeStatus('getStatus');

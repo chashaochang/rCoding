@@ -103,7 +103,7 @@ void main() {
     expect(backgroundBlock, contains('Color.argb(238, 248, 250, 252)'));
     expect(visuals, isNot(contains('root.alpha')));
 
-    expect('rcodex-background-guard'.allMatches(guard), hasLength(1));
+    expect('rcoding-background-guard'.allMatches(guard), hasLength(1));
     expect('worker = Thread('.allMatches(guard), hasLength(1));
     expect(guard, contains('sessionOverlayController.update'));
     expect(guard, contains('override fun onConfigurationChanged'));
@@ -142,7 +142,7 @@ void main() {
     ).readAsStringSync();
     final nativeSource = '$activity\n$bridge';
 
-    expect(nativeSource, contains('rcodex/session_overlay'));
+    expect(nativeSource, contains('rcoding/session_overlay'));
     expect(nativeSource, contains('ACTION_MANAGE_OVERLAY_PERMISSION'));
     expect(nativeSource, contains('consumePendingOpenRequest'));
     expect(activity, contains('override fun onNewIntent'));

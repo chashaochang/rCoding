@@ -110,7 +110,7 @@ const _events = [
 void main() {
   setUpAll(() async {
     // 截图必须加载真实字体，flutter_test 默认 Ahem 只绘制方块。
-    if (Platform.environment['RCODEX_PREVIEW_DIR'] == null) return;
+    if (Platform.environment['RCODING_PREVIEW_DIR'] == null) return;
     final font = FontLoader('AlibabaPuHuiTi');
     for (final weight in [
       '55-Regular',
@@ -338,7 +338,7 @@ void main() {
               (a > b ? a + .05 : b + .05) / (a > b ? b + .05 : a + .05);
           expect(contrast, greaterThanOrEqualTo(4.5), reason: '$dark $tone');
         }
-        final output = Platform.environment['RCODEX_PREVIEW_DIR'];
+        final output = Platform.environment['RCODING_PREVIEW_DIR'];
         if (output != null) {
           final render =
               boundary.currentContext!.findRenderObject()!

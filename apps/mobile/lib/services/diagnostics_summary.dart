@@ -20,7 +20,7 @@ String buildDiagnosticsSummary({
   GatewayConnectionPathKind pathKind = GatewayConnectionPathKind.unknown,
 }) {
   final lines = <String>[
-    'rCodex ${AppText.current('诊断摘要')}',
+    'rCoding ${AppText.current('诊断摘要')}',
     'App: ${_version(appVersion)}',
     'Gateway: ${_version(diagnostics?.gatewayVersion)}',
     '${AppText.current('连接方式')}: ${AppText.current(switch (pathKind) {

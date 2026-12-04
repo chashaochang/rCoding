@@ -93,7 +93,7 @@ npm_publish() {
   unexpected_executables="$(
     printf '%s\n' "$entries" |
       grep -E '\.exe$' |
-      grep -Ev '^package/dist/windows-launcher/windows-(x64|arm64)/rcodex-windows-launcher\.exe$' ||
+      grep -Ev '^package/dist/windows-launcher/windows-(x64|arm64)/rcoding-windows-launcher\.exe$' ||
       true
   )"
   if [ -n "$unexpected_executables" ]; then
@@ -126,8 +126,8 @@ npm_publish() {
     '^package/dist/console-assets/vendor/inter-5\.2\.8/wght\.css$' \
     '^package/dist/console-assets/vendor/inter-5\.2\.8/LICENSE$' \
     '^package/dist/console-assets/vendor/THIRD_PARTY_LICENSES\.txt$' \
-    '^package/dist/windows-launcher/windows-x64/rcodex-windows-launcher\.exe$' \
-    '^package/dist/windows-launcher/windows-arm64/rcodex-windows-launcher\.exe$' \
+    '^package/dist/windows-launcher/windows-x64/rcoding-windows-launcher\.exe$' \
+    '^package/dist/windows-launcher/windows-arm64/rcoding-windows-launcher\.exe$' \
     '^package/package\.json$' \
     '^package/README\.md$' \
     '^package/LICENSE$'; do

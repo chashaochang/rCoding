@@ -48,7 +48,7 @@ test("DeepSeek Harness Skill 使用独立首行手势且按目录精确校验", 
 });
 
 test("DeepSeek Harness Prompt 原生携带图片且普通文件只保留在文本引用中", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-dsh-prompt-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-dsh-prompt-"));
   try {
     const imagePath = path.join(root, "screen.png");
     const filePath = path.join(root, "notes.md");
@@ -85,7 +85,7 @@ test("DeepSeek Harness Prompt 原生携带图片且普通文件只保留在文�
 });
 
 test("DeepSeek Harness Prompt 拒绝超量或实际超限的图片输入", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-dsh-prompt-limit-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-dsh-prompt-limit-"));
   try {
     const imagePath = path.join(root, "screen.png");
     await fs.writeFile(imagePath, Buffer.alloc(8));

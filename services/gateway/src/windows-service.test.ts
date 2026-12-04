@@ -40,9 +40,9 @@ test("Windows 任务 XML 固定当前用户和工作目录", () => {
     author: "DESKTOP\\alice",
     userId: "DESKTOP\\alice",
     launcherPath:
-      "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\rcodex-windows-launcher-0123456789abcdef.exe",
+      "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\rcoding-windows-launcher-0123456789abcdef.exe",
     configPath:
-      "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\windows-launcher.json",
+      "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\windows-launcher.json",
     workingDirectory: "C:\\Users\\alice",
   });
 
@@ -64,7 +64,7 @@ test("Windows 任务 XML 固定当前用户和工作目录", () => {
   assert.match(xml, /<StopIfGoingOnBatteries>false/);
   assert.match(
     xml,
-    /<Command>C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\rcodex-windows-launcher-0123456789abcdef\.exe<\/Command>/,
+    /<Command>C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\rcoding-windows-launcher-0123456789abcdef\.exe<\/Command>/,
   );
   assert.match(
     xml,
@@ -81,7 +81,7 @@ test("Windows 任务 XML 转义用户和路径", () => {
     author: "ACME & DEV\\alice",
     userId: "ACME & DEV\\alice",
     launcherPath:
-      "C:\\Users\\alice\\A < B\\rcodex-windows-launcher.exe",
+      "C:\\Users\\alice\\A < B\\rcoding-windows-launcher.exe",
     configPath: "C:\\Users\\alice\\A < B\\launcher & config.json",
     workingDirectory: "C:\\Users\\alice\\Work & Home",
   });
@@ -89,7 +89,7 @@ test("Windows 任务 XML 转义用户和路径", () => {
   assert.match(xml, /ACME &amp; DEV\\alice/);
   assert.match(
     xml,
-    /A &lt; B\\rcodex-windows-launcher\.exe/,
+    /A &lt; B\\rcoding-windows-launcher\.exe/,
   );
   assert.match(xml, /A &lt; B\\launcher &amp; config\.json/);
   assert.match(xml, /Work &amp; Home/);
@@ -100,9 +100,9 @@ test("Windows 任务 XML 使用带 BOM 的 UTF-16LE 字节", () => {
     author: "DESKTOP\\alice",
     userId: "DESKTOP\\alice",
     launcherPath:
-      "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\rcodex-windows-launcher-0123456789abcdef.exe",
+      "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\rcoding-windows-launcher-0123456789abcdef.exe",
     configPath:
-      "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\windows-launcher.json",
+      "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\windows-launcher.json",
     workingDirectory: "C:\\Users\\alice",
   });
   const payload = encodeWindowsServiceTaskXml(xml);
@@ -140,7 +140,7 @@ test("Windows 原生启动器配置只包含运行路径", () => {
 test("Windows 原生启动器配置使用 UTF-8 JSON", () => {
   const config = buildWindowsLauncherConfig({
     nodePath: "C:\\Program Files\\nodejs\\node.exe",
-    cliPath: "C:\\Users\\李明\\rCodex\\dist\\cli.js",
+    cliPath: "C:\\Users\\李明\\rCoding\\dist\\cli.js",
     workingDirectory: "C:\\Users\\李明",
     outputLogPath: "C:\\Users\\李明\\Gateway\\logs\\service.log",
     errorLogPath:
@@ -157,16 +157,16 @@ test("Windows 原生启动器根据 Node 架构选择 npm 资产", () => {
   assert.equal(
     resolveWindowsLauncherAssetPath(
       "x64",
-      "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcodex-lab\\gateway\\dist\\cli.js",
+      "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcoding-lab\\gateway\\dist\\cli.js",
     ),
-    "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcodex-lab\\gateway\\dist\\windows-launcher\\windows-x64\\rcodex-windows-launcher.exe",
+    "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcoding-lab\\gateway\\dist\\windows-launcher\\windows-x64\\rcoding-windows-launcher.exe",
   );
   assert.equal(
     resolveWindowsLauncherAssetPath(
       "arm64",
       "C:\\gateway\\dist\\cli.js",
     ),
-    "C:\\gateway\\dist\\windows-launcher\\windows-arm64\\rcodex-windows-launcher.exe",
+    "C:\\gateway\\dist\\windows-launcher\\windows-arm64\\rcoding-windows-launcher.exe",
   );
   assert.throws(
     () =>
@@ -181,7 +181,7 @@ test("Windows 原生启动器根据 Node 架构选择 npm 资产", () => {
 test("Windows 原生启动器安装名绑定产物 SHA256", () => {
   assert.equal(
     buildVersionedWindowsLauncherName(Buffer.from("launcher")),
-    "rcodex-windows-launcher-ec9a6e9fe278eb1a.exe",
+    "rcoding-windows-launcher-ec9a6e9fe278eb1a.exe",
   );
 });
 
@@ -215,7 +215,7 @@ test("Windows 原生启动器校验 PE 架构和 GUI 子系统", () => {
 
 test("Windows 原生启动器复制为版本化用户文件", async () => {
   const directory = await mkdtemp(
-    path.join(os.tmpdir(), "rcodex-windows-launcher-"),
+    path.join(os.tmpdir(), "rcoding-windows-launcher-"),
   );
   const assetPath = path.join(directory, "packaged-launcher.exe");
   const configDirectory = path.join(directory, "config");
@@ -249,19 +249,19 @@ test("Windows 原生启动器复制为版本化用户文件", async () => {
 
 test("Windows 原生启动器只保留当前和最近前一版本", async () => {
   const directory = await mkdtemp(
-    path.join(os.tmpdir(), "rcodex-windows-launcher-cleanup-"),
+    path.join(os.tmpdir(), "rcoding-windows-launcher-cleanup-"),
   );
   const current = path.join(
     directory,
-    "rcodex-windows-launcher-aaaaaaaaaaaaaaaa.exe",
+    "rcoding-windows-launcher-aaaaaaaaaaaaaaaa.exe",
   );
   const previous = path.join(
     directory,
-    "rcodex-windows-launcher-bbbbbbbbbbbbbbbb.exe",
+    "rcoding-windows-launcher-bbbbbbbbbbbbbbbb.exe",
   );
   const stale = path.join(
     directory,
-    "rcodex-windows-launcher-cccccccccccccccc.exe",
+    "rcoding-windows-launcher-cccccccccccccccc.exe",
   );
 
   try {
@@ -285,13 +285,13 @@ test("Windows 原生启动器只保留当前和最近前一版本", async () => 
 
 test("卸载只清理生成的 Windows 启动器文件", async () => {
   const directory = await mkdtemp(
-    path.join(os.tmpdir(), "rcodex-windows-launcher-uninstall-"),
+    path.join(os.tmpdir(), "rcoding-windows-launcher-uninstall-"),
   );
   const generated = [
     "windows-launcher.json",
     "windows-service-launcher.ps1",
     "windows-service-task.xml",
-    "rcodex-windows-launcher-aaaaaaaaaaaaaaaa.exe",
+    "rcoding-windows-launcher-aaaaaaaaaaaaaaaa.exe",
   ];
   try {
     await Promise.all(
@@ -327,7 +327,7 @@ test("Windows 任务用户优先使用域和用户名", () => {
 
 test("Windows 服务状态文件可以原子写入和读取", async () => {
   const directory = await mkdtemp(
-    path.join(os.tmpdir(), "rcodex-windows-service-"),
+    path.join(os.tmpdir(), "rcoding-windows-service-"),
   );
   const statePath = path.join(directory, "service-state.json");
   const state = {
@@ -348,7 +348,7 @@ test("Windows 服务状态文件可以原子写入和读取", async () => {
 
 test("Windows 服务日志超过限制时保留一个备份", async () => {
   const directory = await mkdtemp(
-    path.join(os.tmpdir(), "rcodex-windows-service-"),
+    path.join(os.tmpdir(), "rcoding-windows-service-"),
   );
   const logPath = path.join(directory, "service.log");
 
@@ -460,16 +460,16 @@ test("Windows 服务环境覆盖指向系统目录的用户变量", () => {
 
 test("Windows 服务路径位于 Gateway 数据目录", () => {
   assert.deepEqual(
-    buildWindowsServicePaths("C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\data"),
+    buildWindowsServicePaths("C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data"),
     {
       logDirectory:
-        "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\data\\logs",
+        "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data\\logs",
       outputLogPath:
-        "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\data\\logs\\service.log",
+        "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data\\logs\\service.log",
       errorLogPath:
-        "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\data\\logs\\service-error.log",
+        "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data\\logs\\service-error.log",
       statePath:
-        "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\data\\service-state.json",
+        "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data\\service-state.json",
     },
   );
 });

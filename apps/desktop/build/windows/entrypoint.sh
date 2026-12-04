@@ -13,7 +13,7 @@ fi
 mkdir -p "$HOME" "$XDG_RUNTIME_DIR"
 chmod 0700 "$HOME" "$XDG_RUNTIME_DIR"
 
-Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp >/tmp/rcodex-xvfb.log 2>&1 &
+Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp >/tmp/rcoding-xvfb.log 2>&1 &
 xvfb_pid="$!"
 
 cleanup() {
@@ -29,14 +29,14 @@ done
 
 if [ ! -S /tmp/.X11-unix/X99 ]; then
   printf '[desktop-builder] ERROR: Xvfb 启动失败。\n' >&2
-  cat /tmp/rcodex-xvfb.log >&2 || true
+  cat /tmp/rcoding-xvfb.log >&2 || true
   exit 1
 fi
 
 export DISPLAY=:99
 
 # Electron Builder 会运行 NSIS 卸载器；为一次性前缀的磁盘尾延迟保留充足初始化窗口。
-timeout "${RCODEX_WINEBOOT_TIMEOUT_SECONDS:-240}" wineboot --init
+timeout "${RCODING_WINEBOOT_TIMEOUT_SECONDS:-240}" wineboot --init
 wineserver -w
 
 exec "$@"

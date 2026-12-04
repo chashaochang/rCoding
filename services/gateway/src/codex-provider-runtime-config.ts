@@ -26,7 +26,7 @@ for (const key of ["OPENAI_IDENTITY_TOKEN_FILE", "OPENAI_FEDERATION_RULE_ID", "O
 
 export function isolatedCodexEnvironment(base: NodeJS.ProcessEnv, target: Record<string, string>): NodeJS.ProcessEnv {
   return { ...Object.fromEntries(Object.entries(base).filter(([key]) =>
-    !AUTH_ENV.has(key) && !key.startsWith("RCODEX_CODEX_PROVIDER_"))), ...target };
+    !AUTH_ENV.has(key) && !/^RCOD(?:ING|EX)_CODEX_PROVIDER_/.test(key))), ...target };
 }
 
 function setRootValue(toml: string, key: string, value: string | undefined): string {
@@ -135,7 +135,7 @@ export class CodexProviderRuntimeConfig {
       models = Array.isArray(entries) ? entries.filter((model) => typeof model.slug === "string"
         && model.visibility !== "hidden").map((model) => model.slug as string).slice(0, 256) : [];
     }
-    const catalogPath = path.join(homePath, "rcodex-model-catalog.json");
+    const catalogPath = path.join(homePath, "rcoding-model-catalog.json");
     await privateWrite(catalogPath, JSON.stringify(buildCodexModelCatalog(bundled, models,
       { providerConfigId: provider.id, ...(provider.type === "openai-compatible" ? { useResponsesLite: false } : {}) }), null, 2));
     toml = applyCodexModelCatalogPathToToml(toml, catalogPath);

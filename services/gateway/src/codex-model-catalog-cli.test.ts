@@ -30,7 +30,7 @@ async function availablePort(): Promise<number> {
 for (const type of ["codex", "openai-compatible"] as const) {
   test(`内置 CLI 能加载 ${type} 私有 Fast 目录并完成初始化和读取`,
     { timeout: 30_000 }, async (t) => {
-      const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-catalog-cli-"));
+      const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-catalog-cli-"));
       let client: CodexAppServerClient | undefined;
       try {
         const config = loadGatewayConfig({
@@ -74,7 +74,7 @@ for (const type of ["codex", "openai-compatible"] as const) {
         const read = await client.readConfig();
         assert.equal(read.config?.model_provider, provider.providerName);
         assert.equal(read.config?.model_catalog_json,
-          path.join(prepared.homePath, "rcodex-model-catalog.json"));
+          path.join(prepared.homePath, "rcoding-model-catalog.json"));
         const listed = await client.request<{
           data: Array<Record<string, unknown> & { id: string }>;
           nextCursor: string | null;
@@ -84,7 +84,7 @@ for (const type of ["codex", "openai-compatible"] as const) {
         assert.deepEqual(getCodexModelSupportedServiceTiers(listed.data[0]), ["fast"]);
         assert.deepEqual(getCodexModelSupportedServiceTiers(listed.data[1]), []);
         const catalog = JSON.parse(await fs.readFile(
-          path.join(prepared.homePath, "rcodex-model-catalog.json"), "utf8"));
+          path.join(prepared.homePath, "rcoding-model-catalog.json"), "utf8"));
         assert.deepEqual(catalog.models[0].service_tiers, [
           { id: "priority", name: "Fast", description: "优先处理请求" },
         ]);

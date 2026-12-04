@@ -24,7 +24,7 @@ object WidgetSummaryJsonParser {
         }
 
         return WidgetSummary(
-            gatewayName = json.optString("gatewayName", "rCodex"),
+            gatewayName = json.optString("gatewayName", "rCoding"),
             gatewayVersion = json.optString("gatewayVersion", ""),
             timestamp = json.optString("timestamp", ""),
             counts = WidgetCounts(

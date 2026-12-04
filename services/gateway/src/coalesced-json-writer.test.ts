@@ -19,7 +19,7 @@ function deferred(): {
 test("CoalescedJsonWriter 将同一轮 100 次更新合并为最新快照", async () => {
   const payloads: string[] = [];
   const writer = new CoalescedJsonWriter<{ revision: number }>({
-    filePath: "/tmp/rcodex-coalesced.json",
+    filePath: "/tmp/rcoding-coalesced.json",
     serialize: JSON.stringify,
     dependencies: {
       mkdir: async () => undefined,
@@ -45,7 +45,7 @@ test("CoalescedJsonWriter 在写入进行中只保留一个最新待写快照", 
   const payloads: string[] = [];
   let writeCount = 0;
   const writer = new CoalescedJsonWriter<{ revision: number }>({
-    filePath: "/tmp/rcodex-coalesced-inflight.json",
+    filePath: "/tmp/rcoding-coalesced-inflight.json",
     serialize: JSON.stringify,
     dependencies: {
       mkdir: async () => undefined,
@@ -78,7 +78,7 @@ test("CoalescedJsonWriter 写失败时保留最新快照并允许下次 flush �
   const payloads: string[] = [];
   let attempt = 0;
   const writer = new CoalescedJsonWriter<{ revision: number }>({
-    filePath: "/tmp/rcodex-coalesced-retry.json",
+    filePath: "/tmp/rcoding-coalesced-retry.json",
     serialize: JSON.stringify,
     onError: (error) => errors.push(error),
     dependencies: {
@@ -104,7 +104,7 @@ test("CoalescedJsonWriter 写失败时保留最新快照并允许下次 flush �
 });
 
 test("CoalescedJsonWriter 在原子 rename 前保持正式文件完整", async () => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-coalesced-atomic-"));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-coalesced-atomic-"));
   const filePath = path.join(tempDir, "sessions.json");
   const renameStarted = deferred();
   const releaseRename = deferred();
@@ -141,7 +141,7 @@ test("CoalescedJsonWriter 在原子 rename 前保持正式文件完整", async (
 test("CoalescedJsonWriter close 等待最终快照并拒绝后续更新", async () => {
   const payloads: string[] = [];
   const writer = new CoalescedJsonWriter<{ revision: number }>({
-    filePath: "/tmp/rcodex-coalesced-close.json",
+    filePath: "/tmp/rcoding-coalesced-close.json",
     serialize: JSON.stringify,
     dependencies: {
       mkdir: async () => undefined,

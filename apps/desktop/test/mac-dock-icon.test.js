@@ -11,14 +11,14 @@ test("macOS 启动后使用当前打包资源刷新 Dock 图标", () => {
     dock: {
       setIcon: (iconPath) => calls.push(iconPath),
     },
-    getAppPath: () => "/Applications/rCodex.app/Contents/Resources/app.asar",
+    getAppPath: () => "/Applications/rCoding.app/Contents/Resources/app.asar",
   };
 
   assert.equal(applyMacDockIcon(app, { platform: "darwin" }), true);
   assert.deepEqual(calls, [path.join(
     app.getAppPath(),
     "assets",
-    "rcodex-macos.png",
+    "rcoding-macos.png",
   )]);
 });
 

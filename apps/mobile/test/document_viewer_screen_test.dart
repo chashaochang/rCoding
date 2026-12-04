@@ -31,16 +31,16 @@ void main() {
       const MaterialApp(
         home: DocumentViewerScreen(
           document: RemoteDocumentModel(
-            title: 'rCodex 1.1.47 更新说明',
+            title: 'rCoding 1.1.47 更新说明',
             markdown:
-                '# rCodex 1.1.47 更新说明\n\n发布时间：2026-05-24\n\n## 本次更新\n\n- 优化更新说明层级。',
+                '# rCoding 1.1.47 更新说明\n\n发布时间：2026-05-24\n\n## 本次更新\n\n- 优化更新说明层级。',
             sourceUrl: '',
           ),
         ),
       ),
     );
 
-    expect(find.text('rCodex 1.1.47 更新说明'), findsOneWidget);
+    expect(find.text('rCoding 1.1.47 更新说明'), findsOneWidget);
     expect(find.text('发布时间：2026-05-24'), findsOneWidget);
     expect(find.text('本次更新'), findsOneWidget);
     expect(find.text('优化更新说明层级。'), findsOneWidget);

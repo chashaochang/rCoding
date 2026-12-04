@@ -14,7 +14,7 @@ const launchers = [
       gatewayDirectory,
       "runtime",
       "windows-x64",
-      "rcodex-windows-launcher.exe",
+      "rcoding-windows-launcher.exe",
     ),
   },
   {
@@ -24,7 +24,7 @@ const launchers = [
       gatewayDirectory,
       "runtime",
       "windows-arm64",
-      "rcodex-windows-launcher.exe",
+      "rcoding-windows-launcher.exe",
     ),
   },
 ];

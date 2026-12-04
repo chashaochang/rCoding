@@ -98,7 +98,7 @@ test("GatewayPersistence 只暴露近期历史读取，不保留全量历史加�
   );
 });
 test("GatewayPersistence.loadRecentSessionHistory 只返回最近轮次并跳过损坏行", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-history-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-history-"));
   const persistence = new GatewayPersistence(dataDir);
   t.after(() => persistence.closeSessionHistories());
   const sessionId = "s1";
@@ -137,7 +137,7 @@ test("GatewayPersistence.loadRecentSessionHistory 只返回最近轮次并跳过
 });
 test("GatewayPersistence.loadRecentSessionHistoryEntries 按最近条数截断，不依赖用户轮次", async (t) => {
   const dataDir = fs.mkdtempSync(
-    path.join(os.tmpdir(), "rcodex-history-entries-"),
+    path.join(os.tmpdir(), "rcoding-history-entries-"),
   );
   const persistence = new GatewayPersistence(dataDir);
   t.after(() => persistence.closeSessionHistories());
@@ -215,7 +215,7 @@ test("SessionHistoryStore.listRecentEntries 合并历史时不会 stringify 完�
 
 test("GatewayPersistence.loadRecentSessionHistoryEntriesBefore 返回游标之前的最近事件", async (t) => {
   const dataDir = fs.mkdtempSync(
-    path.join(os.tmpdir(), "rcodex-history-before-"),
+    path.join(os.tmpdir(), "rcoding-history-before-"),
   );
   const persistence = new GatewayPersistence(dataDir);
   t.after(() => persistence.closeSessionHistories());
@@ -247,7 +247,7 @@ test("GatewayPersistence.loadRecentSessionHistoryEntriesBefore 返回游标之�
 
 test("GatewayPersistence 旧单文件分页保留最老入选时间戳的完整事件组", (t) => {
   const dataDir = fs.mkdtempSync(
-    path.join(os.tmpdir(), "rcodex-history-legacy-boundary-"),
+    path.join(os.tmpdir(), "rcoding-history-legacy-boundary-"),
   );
   const persistence = new GatewayPersistence(dataDir);
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
@@ -306,7 +306,7 @@ test("GatewayPersistence 旧单文件分页保留最老入选时间戳的完整�
 
 test("GatewayPersistence.loadRecentSessionHistoryEntriesAfter 返回游标之后的新增事件", async (t) => {
   const dataDir = fs.mkdtempSync(
-    path.join(os.tmpdir(), "rcodex-history-after-"),
+    path.join(os.tmpdir(), "rcoding-history-after-"),
   );
   const persistence = new GatewayPersistence(dataDir);
   t.after(() => persistence.closeSessionHistories());
@@ -338,7 +338,7 @@ test("GatewayPersistence.loadRecentSessionHistoryEntriesAfter 返回游标之后
 
 test("GatewayPersistence.loadRecentSessionHistoryEntriesAfter 在游标晚于最新事件时直接返回空", async (t) => {
   const dataDir = fs.mkdtempSync(
-    path.join(os.tmpdir(), "rcodex-history-after-empty-"),
+    path.join(os.tmpdir(), "rcoding-history-after-empty-"),
   );
   const persistence = new GatewayPersistence(dataDir);
   t.after(() => persistence.closeSessionHistories());

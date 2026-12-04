@@ -27,7 +27,7 @@ Future<void> captureSettingsReview(
   GlobalKey key,
   String name,
 ) async {
-  final output = Platform.environment['RCODEX_SETTINGS_REVIEW_DIR'];
+  final output = Platform.environment['RCODING_SETTINGS_REVIEW_DIR'];
   if (output == null) return;
   final boundary =
       key.currentContext!.findRenderObject()! as RenderRepaintBoundary;

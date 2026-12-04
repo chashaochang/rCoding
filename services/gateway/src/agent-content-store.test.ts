@@ -42,7 +42,7 @@ function projected(text: string, status: "streaming" | "completed" = "streaming"
 }
 
 test("Agent 大内容在内联边界内保持原文，超限后使用 UTF-8 安全引用", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-content-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-content-"));
   try {
     const store = new AgentContentStore(root, { inlineBytes: 10, pageBytes: 8 });
     const inline = store.capture(createEvent("甲乙ab"), projected("甲乙ab"));
@@ -66,7 +66,7 @@ test("Agent 大内容在内联边界内保持原文，超限后使用 UTF-8 安�
 });
 
 test("Agent 大内容追加沿用同一引用并保留完整正文", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-append-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-append-"));
   try {
     const store = new AgentContentStore(root, { inlineBytes: 8 });
     const initialText = "abcdefghijk";
@@ -100,7 +100,7 @@ test("Agent 大内容追加沿用同一引用并保留完整正文", async () =>
 });
 
 test("Claude 工具输出与 thinking 共用同一套完整内容追加机制", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-tool-output-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-tool-output-"));
   try {
     const store = new AgentContentStore(root, { inlineBytes: 12 });
     const initialOutput = "第一段命令输出\n第二段输出";
@@ -170,7 +170,7 @@ test("Claude 工具输出与 thinking 共用同一套完整内容追加机制", 
 });
 
 test("Agent 大内容单对象超限后保留前后并明确省略字节", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-retain-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-retain-"));
   try {
     const store = new AgentContentStore(root, {
       inlineBytes: 8,
@@ -199,7 +199,7 @@ test("Agent 大内容单对象超限后保留前后并明确省略字节", async
 });
 
 test("Agent 大内容按会话字节和对象数压缩最旧的已完成对象", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-session-limit-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-session-limit-"));
   try {
     const store = new AgentContentStore(root, {
       inlineBytes: 4,
@@ -236,7 +236,7 @@ test("Agent 大内容按会话字节和对象数压缩最旧的已完成对象",
 });
 
 test("Agent 大内容路径只使用哈希，不接受会话和字段穿越", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-path-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-path-"));
   try {
     const resolved = resolveAgentContentObjectPath(root, "../session", "../../item", "detail.output");
     const relative = path.relative(root, resolved);

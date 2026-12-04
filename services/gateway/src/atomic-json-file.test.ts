@@ -6,7 +6,7 @@ import test from "node:test";
 import { writeJsonFileAtomic } from "./atomic-json-file.js";
 
 test("原子 JSON 写入失败时保留原正式文件", () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-atomic-json-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-atomic-json-"));
   const filePath = path.join(directory, "usage-ledger.json");
   fs.writeFileSync(filePath, JSON.stringify({ revision: 1 }), "utf8");
 
@@ -31,7 +31,7 @@ test("原子 JSON 写入失败时保留原正式文件", () => {
 });
 
 test("原子 JSON 写入成功后替换正式文件并清理临时文件", () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-atomic-json-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-atomic-json-"));
   const filePath = path.join(directory, "usage-ledger.json");
   fs.writeFileSync(filePath, JSON.stringify({ revision: 1 }), "utf8");
 

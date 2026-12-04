@@ -11,15 +11,15 @@ export interface ClaudeCodePresetSystemPrompt {
 
 // Claude CLI 加载 project 设置时会自行读取这些文件，Gateway 不再重复注入。
 const CLI_LOADED_INSTRUCTION_FILES = ["CLAUDE.md", path.join(".claude", "CLAUDE.md")];
-// CLI 不认识 AGENTS.md；rCodex 工作区普遍以它为主，由 Gateway 补充。
+// CLI 不认识 AGENTS.md；rCoding 工作区普遍以它为主，由 Gateway 补充。
 const PROJECT_INSTRUCTION_FILES = ["AGENTS.md"];
 const MAX_INSTRUCTION_FILE_BYTES = 32 * 1024;
 const MAX_TOTAL_INSTRUCTION_BYTES = 64 * 1024;
 const MAX_PARENT_LEVELS = 8;
 
-export const CLAUDE_CODE_RCODEX_APPEND = [
-  "# rCodex 远程协作约定",
-  "- 你正通过 rCodex 远程会话工作，用户在手机或网页上实时查看你的过程输出和工具调用。",
+export const CLAUDE_CODE_RCODING_APPEND = [
+  "# rCoding 远程协作约定",
+  "- 你正通过 rCoding 远程会话工作，用户在手机或网页上实时查看你的过程输出和工具调用。",
   "- 跟随用户使用的语言交流；用户使用中文时，回复、计划、进度说明、工具调用前后的解释和最终总结都使用简体中文，思考过程也尽量使用中文。",
   "- 代码、命令、文件路径、标识符和报错原文保持原样，不要翻译。",
   "- 过程说明保持简短：说明正在做什么、发现了什么、下一步是什么；避免空洞的过渡句。",
@@ -33,7 +33,7 @@ export const CLAUDE_CODE_RCODEX_APPEND = [
 export async function buildClaudeCodeSystemPrompt(
   workspacePath: string,
 ): Promise<ClaudeCodePresetSystemPrompt> {
-  const sections = [CLAUDE_CODE_RCODEX_APPEND];
+  const sections = [CLAUDE_CODE_RCODING_APPEND];
   const projectInstructions = await readProjectInstructions(workspacePath);
   if (projectInstructions) {
     sections.push(projectInstructions);

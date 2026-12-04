@@ -50,7 +50,7 @@ function withService(
     persistence: GatewayPersistence,
   ) => Promise<void> | void,
 ): Promise<void> | void {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-claude-service-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-claude-service-"));
   const persistence = new GatewayPersistence(dir);
   const service = new ClaudeCodeConfigService(config(), persistence);
   const result = run(service, persistence);
@@ -118,7 +118,7 @@ test("buildClaudeCodeProcessEnv 注入 Claude Code 运行时环境", () => {
   assert.equal(env.CLAUDE_CONFIG_DIR, "/tmp/claude-home");
   assert.equal(
     env.CLAUDE_AGENT_SDK_CLIENT_APP,
-    "rcodex-gateway/claude-code-provider",
+    "rcoding-gateway/claude-code-provider",
   );
   assert.equal(env.ANTHROPIC_API_KEY, "secret-key");
   assert.equal(env.ANTHROPIC_BASE_URL, "https://api.example.com");
@@ -153,7 +153,7 @@ test("buildClaudeCodeProcessEnv 不继承未配置的 Anthropic Provider 环境"
 
 test("testDraft 使用已保存 API Key 运行连接测试", async () => {
   let capturedEnv: NodeJS.ProcessEnv | undefined;
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-claude-test-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-claude-test-"));
   try {
     const service = new ClaudeCodeConfigService(
       config(),

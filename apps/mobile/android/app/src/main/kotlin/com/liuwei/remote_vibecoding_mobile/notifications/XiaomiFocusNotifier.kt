@@ -82,7 +82,7 @@ object XiaomiFocusNotifier {
         val sampleParam = try {
             buildFocusParams(
                 eventType = "inputRequested",
-                title = "rCodex 需要回复",
+                title = "rCoding 需要回复",
                 body = "有新的问题等待你处理",
             )
         } catch (_: Exception) {
@@ -124,10 +124,10 @@ object XiaomiFocusNotifier {
 
         val identity = notificationKey?.takeIf(String::isNotBlank)
             ?: "$eventType|$normalizedTitle|$normalizedBody"
-        val orderId = "rcodex_${eventType}_${stablePositiveHash(identity)}"
+        val orderId = "rcoding_${eventType}_${stablePositiveHash(identity)}"
         val paramV2 = JSONObject()
             .put("protocol", 1)
-            .put("business", "rcodex_task")
+            .put("business", "rcoding_task")
             .put("orderId", orderId)
             .put("sequence", 1)
             .put("enableFloat", true)
@@ -193,7 +193,7 @@ object XiaomiFocusNotifier {
         val pictures = notification.extras.getBundle(FOCUS_PICS_KEY) ?: Bundle()
         pictures.putParcelable(
             ISLAND_PIC_KEY,
-            Icon.createWithResource(context, R.drawable.ic_stat_rcodex),
+            Icon.createWithResource(context, R.drawable.ic_stat_rcoding),
         )
         notification.extras.putBundle(FOCUS_PICS_KEY, pictures)
     }
@@ -205,7 +205,7 @@ object XiaomiFocusNotifier {
     private fun String.cleanFocusText(maxLength: Int): String {
         val normalized = trim()
             .replace(Regex("\\s+"), " ")
-            .ifBlank { "rCodex" }
+            .ifBlank { "rCoding" }
         if (normalized.length <= maxLength) {
             return normalized
         }

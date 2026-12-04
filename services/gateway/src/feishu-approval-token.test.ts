@@ -52,7 +52,7 @@ test("HMAC 令牌绑定管理员、私聊、会话、授权、决策和 10 分�
 });
 
 test("授权 HMAC 密钥使用 0600 持久化并在重启后复用", () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-feishu-secret-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-feishu-secret-"));
   try {
     const persistence = new GatewayPersistence(directory);
     const first = persistence.loadOrCreateFeishuApprovalSecret();

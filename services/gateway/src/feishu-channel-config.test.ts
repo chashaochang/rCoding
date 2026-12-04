@@ -59,7 +59,7 @@ test("公共配置不返回 Secret、完整 open ID 或 chat ID", () => {
     appSecret: "app-secret-value",
     domain: "feishu",
     botOpenId: "ou-bot-secret",
-    botName: "rCodex",
+    botName: "rCoding",
     admins: [{ openId: "ou-admin-secret", chatId: "oc-admin-secret", displayName: "管理员" }],
     allowedUserOpenIds: ["ou-user-secret"],
     allowedChatIds: ["oc-group-secret"],

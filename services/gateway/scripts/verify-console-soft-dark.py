@@ -21,8 +21,8 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True, args=['--no-sandbox'])
         for width, theme, mode, system in [(1440, 'professional', 'dark', 'light'),
-                (390, 'professional', 'dark', 'light'), (320, 'rcodex', 'system', 'dark'),
-                (1440, 'professional', 'system', 'light'), (320, 'rcodex', 'light', 'dark')]:
+                (390, 'professional', 'dark', 'light'), (320, 'rcoding', 'system', 'dark'),
+                (1440, 'professional', 'system', 'light'), (320, 'rcoding', 'light', 'dark')]:
             context = await browser.new_context(viewport={'width': width, 'height': 950},
                 has_touch=width < 500, color_scheme=system, reduced_motion='reduce')
             await context.add_init_script("localStorage.setItem('rcodexConsoleToken:'+location.origin,'test-only');sessionStorage.setItem('rcodexConsoleView','sessions');")
@@ -57,7 +57,7 @@ async def main():
                 return Object.fromEntries(['--bg','--text','--text-secondary','--text-muted','--card','--primary']
                     .map(k=>[k,s.getPropertyValue(k).trim()]));}''')
             dark = mode == 'dark' or mode == 'system' and system == 'dark'
-            assert tokens['--bg'] == ('#0b1020' if dark else '#f7f7f5' if theme == 'rcodex' else '#f5f7fa'), tokens
+            assert tokens['--bg'] == ('#0b1020' if dark else '#f7f7f5' if theme == 'rcoding' else '#f5f7fa'), tokens
             if dark:
                 assert tokens['--text'] == '#e5edf7' and tokens['--text-muted'] == '#94a3b8'
             await page.screenshot(path=str(evidence / f'sessions-{width}-{theme}-{mode}.png'))

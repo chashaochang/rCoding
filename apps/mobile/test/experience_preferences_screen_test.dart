@@ -8,9 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const soundCueChannel = MethodChannel('rcodex/sound_cue');
-  const backgroundGuardChannel = MethodChannel('rcodex/background_guard');
-  const sessionOverlayChannel = MethodChannel('rcodex/session_overlay');
+  const soundCueChannel = MethodChannel('rcoding/sound_cue');
+  const backgroundGuardChannel = MethodChannel('rcoding/background_guard');
+  const sessionOverlayChannel = MethodChannel('rcoding/session_overlay');
 
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -66,7 +66,7 @@ void main() {
 
     expect(find.text('小'), findsOneWidget);
     expect(find.text('标准'), findsOneWidget);
-    expect(find.text('使用 rCodex 默认字号。'), findsOneWidget);
+    expect(find.text('使用 rCoding 默认字号。'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('标准'),

@@ -22,7 +22,7 @@ test("parseUpdateManifest 只提取首版需要字段", () => {
     channel: "stable",
     gateway: {
       latestVersion: "1.0.1",
-      image: "rcodexlab/rcodex-gateway:1.0.1",
+      image: "rcodinglab/rcoding-gateway:1.0.1",
       releaseHighlights: [
         " 第一条更新 ",
         null,
@@ -35,8 +35,8 @@ test("parseUpdateManifest 只提取首版需要字段", () => {
     },
     app: {
       latestVersion: "1.0.2",
-      apkUrl: "https://example.com/rCodex-1.0.2.apk",
-      ipaUrl: "https://example.com/rCodex-1.0.2.ipa",
+      apkUrl: "https://example.com/rCoding-1.0.2.apk",
+      ipaUrl: "https://example.com/rCoding-1.0.2.ipa",
     },
     compatibility: {
       minAppVersion: "1.0.0",
@@ -49,7 +49,7 @@ test("parseUpdateManifest 只提取首版需要字段", () => {
     publishedAt: undefined,
     gateway: {
       latestVersion: "1.0.1",
-      image: "rcodexlab/rcodex-gateway:1.0.1",
+      image: "rcodinglab/rcoding-gateway:1.0.1",
       upgradeDocUrl: undefined,
       releaseHighlights: [
         "第一条更新",
@@ -61,8 +61,8 @@ test("parseUpdateManifest 只提取首版需要字段", () => {
     },
     app: {
       latestVersion: "1.0.2",
-      apkUrl: "https://example.com/rCodex-1.0.2.apk",
-      ipaUrl: "https://example.com/rCodex-1.0.2.ipa",
+      apkUrl: "https://example.com/rCoding-1.0.2.apk",
+      ipaUrl: "https://example.com/rCoding-1.0.2.ipa",
       releaseNotesUrl: undefined,
     },
     compatibility: {
@@ -77,7 +77,7 @@ test("buildUpdateSnapshot 能判断 gateway 是否需要升级以及是否低于
     {
       gateway: {
         latestVersion: "1.0.2",
-        image: "rcodexlab/rcodex-gateway:1.0.2",
+        image: "rcodinglab/rcoding-gateway:1.0.2",
         upgradeDocUrl: "https://example.com/deploy",
         releaseHighlights: ["增加更新摘要", "修复缓存问题"],
       },

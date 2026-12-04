@@ -30,7 +30,7 @@ class BackgroundGuardService {
 
   static final BackgroundGuardService instance = BackgroundGuardService._();
   static const MethodChannel _channel = MethodChannel(
-    'rcodex/background_guard',
+    'rcoding/background_guard',
   );
 
   Future<BackgroundGuardStatus> getStatus() async {

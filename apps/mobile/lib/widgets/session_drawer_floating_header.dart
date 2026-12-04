@@ -39,7 +39,7 @@ class SessionDrawerFloatingHeader extends StatelessWidget {
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            'rCodex',
+                            'rCoding',
                             maxLines: 1,
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.w600),

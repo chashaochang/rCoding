@@ -48,7 +48,7 @@ function withCodexConfig(
   run: (configPath: string) => Promise<void> | void,
   authContent?: string,
 ): Promise<void> | void {
-  const dir = mkdtempSync(path.join(tmpdir(), "rcodex-models-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "rcoding-models-"));
   const file = path.join(dir, "config.toml");
   writeFileSync(file, content);
   if (authContent) {

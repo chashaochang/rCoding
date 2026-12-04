@@ -1085,7 +1085,7 @@ async function buildDevecoCodePromptContent(
     }
     content.push({ type: "resource_link", name: attachment.originalName, uri,
       mimeType: attachment.mimeType, size: attachment.size,
-      description: "rCodex 上传的附件，请按需读取。" });
+      description: "rCoding 上传的附件，请按需读取。" });
     if (attachment.extractedTextAbsolutePath) {
       content.push({ type: "resource_link", name: `${attachment.originalName}.extracted.txt`,
         uri: pathToFileURL(attachment.extractedTextAbsolutePath).href,

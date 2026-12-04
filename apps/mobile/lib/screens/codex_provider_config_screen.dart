@@ -43,7 +43,7 @@ class _CodexProviderConfigScreenState extends State<CodexProviderConfigScreen> {
     text: 'rcodex_app',
   );
   final TextEditingController _displayNameController = TextEditingController(
-    text: 'rCodex App Provider',
+    text: 'rCoding App Provider',
   );
   final TextEditingController _baseUrlController = TextEditingController();
   final TextEditingController _apiKeyController = TextEditingController();

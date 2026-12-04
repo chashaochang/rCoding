@@ -9,7 +9,7 @@ void main() {
 
   setUp(() async {
     temporaryRoot = await Directory.systemTemp.createTemp(
-      'rcodex-image-save-test-',
+      'rcoding-image-save-test-',
     );
   });
 
@@ -100,7 +100,7 @@ void main() {
       ChatImageSaveSource.file(
         file: cached,
         mimeType: 'image/webp',
-        suggestedFileName: 'rCodex-image.webp',
+        suggestedFileName: 'rCoding-image.webp',
       ),
     );
 

@@ -137,7 +137,7 @@ export async function createPiModelRuntime(sdk: PiAgentSdkModule, provider: PiAg
 
 /** 仅声明工具以验证协议，永不提供 execute，故连接测试无法访问工作区。 */
 export const PI_CONNECTION_PROBE_TOOL = {
-  name: "rcodex_connection_probe",
+  name: "rcoding_connection_probe",
   description: "Connection capability probe. Do not call this tool.",
   parameters: { type: "object", properties: {}, additionalProperties: false },
   constrainedSampling: { type: "json_schema", strict: "prefer" },

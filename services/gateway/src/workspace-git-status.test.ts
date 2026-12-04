@@ -21,7 +21,7 @@ function git(cwd: string, args: string[]): string {
 }
 
 async function fixture(t: test.TestContext, committed = true): Promise<string> {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-git-insights-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-git-insights-"));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   git(directory, ["init", "-b", "main"]);
   git(directory, ["config", "user.email", "test@example.invalid"]);
@@ -229,7 +229,7 @@ test("进程输出与截止时间受限，缓存最多保留 32 个仓库", asyn
   });
   assert.equal(bounded.truncated, true);
   assert.ok(bounded.stdout.length <= 4);
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-git-lru-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-git-lru-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const service = new WorkspaceGitStatusService([root]);
   const watch = performance.now();

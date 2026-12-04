@@ -31,7 +31,7 @@ async function fixture(run: (fixture: Fixture) => Promise<void>,options: {
   captureQuietMs?: number;
   respond?: (input: CapturePayload) => unknown | Promise<unknown>;
 } = {}): Promise<void> {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(),"rcodex-memory-service-capture-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(),"rcoding-memory-service-capture-"));
   const store = new GatewayMemoryStore(path.join(directory,"memory.sqlite"));
   const requests: CapturePayload[] = [];
   const service = new GatewayMemoryService(store,{ list: () => [provider],get: id => id === provider.id ? provider : undefined },{

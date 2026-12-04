@@ -137,7 +137,7 @@ function convertCodexProvider(
     id: randomUUID(),
     type: "openai-compatible",
     providerName: config.providerName || "rcodex_app",
-    displayName: config.displayName || "rCodex App Provider",
+    displayName: config.displayName || "rCoding App Provider",
     baseUrl: config.baseUrl || "",
     apiKey: config.apiKey,
     models: [...config.models],

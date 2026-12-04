@@ -15,7 +15,7 @@ function git(cwd: string, args: string[]): string {
   });
 }
 async function fixture(t: test.TestContext, commits = 25): Promise<string> {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-git-history-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-git-history-"));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   git(directory, ["init", "-b", "main"]);
   git(directory, ["config", "user.name", "测试作者"]);

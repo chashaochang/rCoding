@@ -79,7 +79,7 @@ class FakeWorker implements ChannelPluginWorkerLike {
       requestId: "response-1",
       success: true,
       botOpenId: input.type === "connect-channel" ? "ou-bot" : undefined,
-      botName: input.type === "connect-channel" ? "rCodex" : undefined,
+      botName: input.type === "connect-channel" ? "rCoding" : undefined,
       messageId: input.type.startsWith("send-") ? "message-1" : undefined,
     };
   }
@@ -147,7 +147,7 @@ test("连接渠道只向子进程传所需凭据并回写机器人状态", async
     },
   });
   assert.equal(stored.status, "connected");
-  assert.equal(stored.feishu?.botName, "rCodex");
+  assert.equal(stored.feishu?.botName, "rCoding");
 });
 
 test("worker 业务事件交给上层，停用插件不删除安装文件", async () => {

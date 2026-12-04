@@ -1,7 +1,7 @@
 const PROTOCOL_VERSION = 1;
 const PROTOCOL_TAG = "rcodex-e2ee-v1";
 const RELAY_PREFIX_PATTERN = /^\/(gw-[a-f0-9]{16})(?:\/|$)/;
-const PIN_STORAGE_PREFIX = "rcodexRelayE2eePin:";
+const PIN_STORAGE_PREFIX = "rcodingRelayE2eePin:";
 const NO_BODY_STATUSES = new Set([204, 205, 304]);
 
 const textEncoder = new TextEncoder();

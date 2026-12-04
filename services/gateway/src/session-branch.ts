@@ -35,7 +35,7 @@ export class SessionBranchCoordinator {
       || (input.lastTurnId !== undefined && !/^[A-Za-z0-9_-]{1,128}$/.test(input.lastTurnId))) {
       throw new SessionBranchError("invalid_branch_request", "分支请求标识或历史位置无效", 400);
     }
-    const digest = createHash("sha256").update(`rcodex-branch:${input.sessionId}:${input.requestId}`).digest("hex");
+    const digest = createHash("sha256").update(`rcoding-branch:${input.sessionId}:${input.requestId}`).digest("hex");
     const id = `${digest.slice(0, 8)}-${digest.slice(8, 12)}-4${digest.slice(13, 16)}-a${digest.slice(17, 20)}-${digest.slice(20, 32)}`;
     const existing = getSession(id);
     const target = branchTargetKey(input);

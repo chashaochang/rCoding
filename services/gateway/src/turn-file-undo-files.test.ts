@@ -6,7 +6,7 @@ import test from "node:test";
 import { UndoWorkspaceAccess, undoHash } from "./turn-file-undo-files.js";
 
 test("受保护读写保留精确内容、权限，拒绝后续修改", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-undo-files-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-undo-files-"));
   const access = new UndoWorkspaceAccess([root], path.join(root, "private"));
   try {
     const workspace = await access.resolve(root);
@@ -26,7 +26,7 @@ test("受保护读写保留精确内容、权限，拒绝后续修改", async ()
 });
 
 test("拒绝文件与父目录符号链接、硬链接、Git 元数据和私有记录路径", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-undo-links-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-undo-links-"));
   const access = new UndoWorkspaceAccess([root], path.join(root, "private"));
   try {
     const workspace = await access.resolve(root);
@@ -42,7 +42,7 @@ test("拒绝文件与父目录符号链接、硬链接、Git 元数据和私有�
 });
 
 test("准备写入失败清理临时文件，保留原内容", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-undo-fail-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-undo-fail-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const access = new UndoWorkspaceAccess([root], path.join(root, "records"));
   await fs.writeFile(path.join(root, "a"), "original");
@@ -52,7 +52,7 @@ test("准备写入失败清理临时文件，保留原内容", async (t) => {
   const originalOpen = fs.open;
   t.mock.method(fs, "open", async (...args: Parameters<typeof fs.open>) => {
     const handle = await originalOpen(...args);
-    if (String(args[0]).includes(".rcodex-undo-")) handle.sync = async () => { throw new Error("injected sync failure"); };
+    if (String(args[0]).includes(".rcoding-undo-")) handle.sync = async () => { throw new Error("injected sync failure"); };
     return handle;
   });
   await assert.rejects(access.write(workspace, "a", before.image, { sha256: undoHash(desired), bytes: desired.length, mode: before.image.mode }, desired), /sync failure/);

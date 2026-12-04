@@ -249,7 +249,7 @@ export class PiAgentSdkInstaller {
         path.join(stagingDirectory, "package.json"),
         JSON.stringify(
           {
-            name: "rcodex-pi-agent-runtime",
+            name: "rcoding-pi-agent-runtime",
             private: true,
             type: "module",
           },

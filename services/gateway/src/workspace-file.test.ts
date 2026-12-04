@@ -12,7 +12,7 @@ import {
 } from "./workspace-file.js";
 
 async function createWorkspace() {
-  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-workspace-"));
+  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-workspace-"));
   await fs.mkdir(path.join(workspace, "docs", "plans"), { recursive: true });
   await fs.mkdir(path.join(workspace, "docs", "ops"), { recursive: true });
   await fs.writeFile(

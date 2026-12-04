@@ -237,7 +237,7 @@ export class FeishuConversationService {
       // 无法交给 SessionManager 的消息也只失败一次，避免坏消息阻塞后续队列。
       this.inbox.markHandedOff(entry.id);
       const message = error instanceof Error && error.message === "session_terminal_wait_timeout"
-        ? "任务仍在执行，请在 rCodex 中查看最新进度。"
+        ? "任务仍在执行，请在 rCoding 中查看最新进度。"
         : "任务暂时无法执行，请稍后再试。";
       await this.sender.sendMessage(entry.channelId, entry.chatId, message)
         .catch(() => undefined);
@@ -352,12 +352,12 @@ export class FeishuConversationService {
 
   private fallbackResponse(session: RemoteSession): string {
     if (session.status === "completed") {
-      return "任务已完成，请在 rCodex 中查看完整结果。";
+      return "任务已完成，请在 rCoding 中查看完整结果。";
     }
     if (session.status === "cancelled") {
       return "任务已取消。";
     }
-    return "任务执行失败，请在 rCodex 中查看详情。";
+    return "任务执行失败，请在 rCoding 中查看详情。";
   }
 
   private resolveIdleWaiters(): void {

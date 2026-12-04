@@ -3,7 +3,7 @@
 ## 使用条件
 
 - Windows 10 或 Windows 11 x64。
-- 已有可访问的 rCodex Gateway。
+- 已有可访问的 rCoding Gateway。
 - Windows 设备能够访问 Gateway 的 HTTP 或 HTTPS 地址。
 
 Desktop 客户端不会安装或启动 Gateway。如果还没有 Gateway，请先按 Gateway npm 部署文档完成安装。
@@ -12,13 +12,13 @@ Desktop 客户端不会安装或启动 Gateway。如果还没有 Gateway，请�
 
 ## 安装
 
-1. 下载并运行 `rCodex-windows-x64-setup.exe`：`https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe`。
+1. 下载并运行 `rCoding-windows-x64-setup.exe`：`https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe`。
 2. 确认安装目录；需要时可以选择其他目录。
-3. 安装完成后，从桌面快捷方式或开始菜单打开 `rCodex`。
+3. 安装完成后，从桌面快捷方式或开始菜单打开 `rCoding`。
 
 `0.3.5` 版本化追溯地址为 `https://dl.rcodex.org/rcodex/desktop/rCodex-0.3.5-windows-x64-setup.exe`，大小 `111415119` 字节，SHA256=`95aee6322751ea7c3580a787dc8ddd2517477b938a77178e79aeb0943d36f252`。官网稳定文件与版本化文件逐字节一致。
 
-安装器采用当前用户安装，不申请管理员权限。安装后的应用、主程序、快捷方式和卸载项名称均为 `rCodex`。
+安装器采用当前用户安装，不申请管理员权限。安装后的应用、主程序、快捷方式和卸载项名称均为 `rCoding`。
 
 从 `0.2.0` 覆盖安装时，应用会继续读取原用户数据目录，已保存的 Gateway、各 origin 登录态和窗口状态不会因为显示名称变化而切换到空目录。
 
@@ -46,7 +46,7 @@ Desktop 客户端不会安装或启动 Gateway。如果还没有 Gateway，请�
 
 ## 连接 Gateway
 
-首次启动会在 rCodex 主窗口内显示不可关闭的“空间管理”模态层。点击“新增空间”，填写名称和地址，例如：
+首次启动会在 rCoding 主窗口内显示不可关闭的“空间管理”模态层。点击“新增空间”，填写名称和地址，例如：
 
 ```text
 http://192.168.1.10:8787
@@ -105,7 +105,7 @@ https://code.example.com/console
 
 ## 卸载
 
-在 Windows“设置 -> 应用”中找到 `rCodex` 并卸载。卸载桌面客户端不会删除或停止 Gateway，也不会影响 Codex CLI、工作区或 Gateway 会话数据。
+在 Windows“设置 -> 应用”中找到 `rCoding` 并卸载。卸载桌面客户端不会删除或停止 Gateway，也不会影响 Codex CLI、工作区或 Gateway 会话数据。
 
 ## Windows 真机补充验收清单
 
@@ -119,7 +119,7 @@ https://code.example.com/console
 - 错误地址、Gateway 离线和证书错误恢复
 - 重复启动只聚焦已有窗口
 - 覆盖安装保留 Gateway origin 和 Console 登录态
-- 覆盖安装正确替换旧 `rCodex Desktop` 快捷方式和卸载项，不产生重复入口
+- 覆盖安装正确替换旧 `rCoding Desktop` 快捷方式和卸载项，不产生重复入口
 - 保存多个 Gateway，验证 `A -> B -> A` 切换和各 origin 登录态隔离
 - 首次无空间时只有一个主窗口且模态不可关闭；新增成功后原地进入 Console
 - 已有 Console 时新增/管理空间不创建第二个业务窗口，关闭按钮和 `Esc` 可返回

@@ -380,7 +380,7 @@ function printStartupBanner(input: {
   const lanUrls = urls.slice(1);
   const lines = [
     "========================================",
-    " rCodex Gateway",
+    " rCoding Gateway",
     "========================================",
     ` Version : ${config.gatewayVersion}`,
     " Status  : running",
@@ -393,14 +393,14 @@ function printStartupBanner(input: {
     ` Manifest: ${input.updateManifestFilePath}`,
     "----------------------------------------",
     " App connection:",
-    "  1. Open the rCodex app.",
+    "  1. Open the rCoding app.",
     "  2. Use the App URL above as the Gateway address.",
     "  3. Find the username, password, and token in the config file.",
     "----------------------------------------",
     " Service commands:",
-    "  rcodex-gateway service status",
-    "  rcodex-gateway service restart",
-    "  rcodex-gateway service stop",
+    "  rcoding-gateway service status",
+    "  rcoding-gateway service restart",
+    "  rcoding-gateway service stop",
     "========================================",
   ];
   console.log(lines.join("\n"));
@@ -954,7 +954,7 @@ const sessionManager = new CodexSessionManager(
       readConfig: () => appServerClient.request<CodexConfigReadResponse>("config/read", { includeLayers: false, providerConfigId: providerId }),
       listSkills: (cwd, forceReload) => appServerClient.request<CodexSkillsListResponse>("skills/list", { cwds: [cwd], forceReload, providerConfigId: providerId }),
     }, { memoryRootPath: path.join(codexRuntimeConfig.homePath(providerId), "memories"),
-      allowedMcpServerNames: ["rcodex_schedule"] }),
+      allowedMcpServerNames: ["rcoding_schedule"] }),
   },
 );
 await sessionManager.restorePersistedSessions();
@@ -4027,9 +4027,9 @@ const server = http.createServer({ requestTimeout: 0, headersTimeout: 60_000 }, 
             "Content-Length": payload.length,
             "Content-Disposition": `attachment; filename="${fallbackName}"`,
             "Cache-Control": "private, no-store",
-            "X-RCodex-Content-Total-Bytes": content.totalBytes,
-            "X-RCodex-Content-Retained-Bytes": content.retainedBytes,
-            "X-RCodex-Content-Omitted-Bytes": content.omittedBytes,
+            "X-RCoding-Content-Total-Bytes": content.totalBytes,
+            "X-RCoding-Content-Retained-Bytes": content.retainedBytes,
+            "X-RCoding-Content-Omitted-Bytes": content.omittedBytes,
           });
           res.end(payload);
           return;
@@ -4124,7 +4124,7 @@ const server = http.createServer({ requestTimeout: 0, headersTimeout: 60_000 }, 
             "Content-Type": "text/plain; charset=utf-8",
             "Content-Length": file.size,
             "Cache-Control": "private, no-store",
-            "X-RCodex-File-Path": encodeURIComponent(file.relativePath),
+            "X-RCoding-File-Path": encodeURIComponent(file.relativePath),
             "Last-Modified": new Date(file.modifiedAt).toUTCString(),
           });
           res.end(file.content);

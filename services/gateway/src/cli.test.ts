@@ -47,7 +47,7 @@ test("service update 被 CLI 接受且源码目录拒绝自更新", async () => 
 });
 
 test("setup 不再把 Gateway 版本写入用户 env", async () => {
-  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcodex-gateway-"));
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-gateway-"));
   const homeDirectory = path.join(tempRoot, "home");
   const configDir = path.join(tempRoot, "config");
   const dataDir = path.join(tempRoot, "data");
@@ -59,8 +59,8 @@ test("setup 不再把 Gateway 版本写入用户 env", async () => {
         HOME: homeDirectory,
         CODEX_HOME: "",
         CLAUDE_HOME: "",
-        RCODEX_GATEWAY_CONFIG_DIR: configDir,
-        RCODEX_GATEWAY_DATA_DIR: dataDir,
+        RCODING_GATEWAY_CONFIG_DIR: configDir,
+        RCODING_GATEWAY_DATA_DIR: dataDir,
       },
     });
 
@@ -70,7 +70,7 @@ test("setup 不再把 Gateway 版本写入用户 env", async () => {
     assert.match(envContent, /^GATEWAY_UPDATE_MANIFEST_FILE=/m);
     assert.match(envContent, /^CODEX_HOME=\/.+\/\.codex$/m);
     assert.match(envContent, /^CLAUDE_HOME=\/.+\/\.claude$/m);
-    assert.match(envContent, /^GATEWAY_AUTH_USERNAME=rcodex-[0-9a-f]{10}$/m);
+    assert.match(envContent, /^GATEWAY_AUTH_USERNAME=rcoding-[0-9a-f]{10}$/m);
     assert.match(envContent, /^GATEWAY_RELAY_URL=wss:\/\/relay\.rcodex\.org\/relay\/gateway$/m);
     assert.match(envContent, /^GATEWAY_RELAY_GATEWAY_ID=$/m);
     assert.match(envContent, /^GATEWAY_RELAY_GATEWAY_TOKEN=$/m);
@@ -80,7 +80,7 @@ test("setup 不再把 Gateway 版本写入用户 env", async () => {
     assert.equal((await stat(path.join(homeDirectory, ".claude"))).isDirectory(), true);
     assert.doesNotMatch(envContent, /^CODEX_COMMAND=/m);
     assert.doesNotMatch(envContent, /^GATEWAY_VERSION=/m);
-    assert.match(result.stdout, /rCodex Gateway config is ready/);
+    assert.match(result.stdout, /rCoding Gateway config is ready/);
     assert.doesNotMatch(result.stdout, /[\u4e00-\u9fff]/);
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
@@ -88,7 +88,7 @@ test("setup 不再把 Gateway 版本写入用户 env", async () => {
 });
 
 test("setup 创建 gateway.env 指定的自定义运行目录", async () => {
-  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcodex-gateway-runtime-home-"));
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-gateway-runtime-home-"));
   const homeDirectory = path.join(tempRoot, "home");
   const configDir = path.join(tempRoot, "config");
   const dataDir = path.join(tempRoot, "data");
@@ -113,8 +113,8 @@ test("setup 创建 gateway.env 指定的自定义运行目录", async () => {
         HOME: homeDirectory,
         CODEX_HOME: "",
         CLAUDE_HOME: "",
-        RCODEX_GATEWAY_CONFIG_DIR: configDir,
-        RCODEX_GATEWAY_DATA_DIR: dataDir,
+        RCODING_GATEWAY_CONFIG_DIR: configDir,
+        RCODING_GATEWAY_DATA_DIR: dataDir,
       },
     });
 
@@ -129,7 +129,7 @@ test("setup 创建 gateway.env 指定的自定义运行目录", async () => {
 });
 
 test("config 输出生效配置并隐藏认证密钥", async () => {
-  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcodex-gateway-config-"));
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-gateway-config-"));
   const configDir = path.join(tempRoot, "config");
   const dataDir = path.join(tempRoot, "data");
   const releaseDir = path.join(tempRoot, "releases");
@@ -166,8 +166,8 @@ test("config 输出生效配置并隐藏认证密钥", async () => {
     const result = await execFileAsync(process.execPath, ["--import", "tsx", "src/cli.ts", "config"], {
       env: {
         ...process.env,
-        RCODEX_GATEWAY_CONFIG_DIR: configDir,
-        RCODEX_GATEWAY_DATA_DIR: dataDir,
+        RCODING_GATEWAY_CONFIG_DIR: configDir,
+        RCODING_GATEWAY_DATA_DIR: dataDir,
         GATEWAY_HOST: "",
         GATEWAY_PORT: "",
         GATEWAY_NAME: "",
@@ -217,7 +217,7 @@ test("config 输出生效配置并隐藏认证密钥", async () => {
 });
 
 test("Linux service install 生成无引号绝对 WorkingDirectory", async () => {
-  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcodex-gateway-systemd-"));
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-gateway-systemd-"));
   const homeDirectory = path.join(tempRoot, "home");
   const configDir = path.join(tempRoot, "config");
   const dataDir = path.join(tempRoot, "data");
@@ -238,8 +238,8 @@ test("Linux service install 生成无引号绝对 WorkingDirectory", async () =>
           ...process.env,
           HOME: homeDirectory,
           PATH: `${fakeBin}:${process.env.PATH ?? ""}`,
-          RCODEX_GATEWAY_CONFIG_DIR: configDir,
-          RCODEX_GATEWAY_DATA_DIR: dataDir,
+          RCODING_GATEWAY_CONFIG_DIR: configDir,
+          RCODING_GATEWAY_DATA_DIR: dataDir,
         },
       },
     );
@@ -265,7 +265,7 @@ test("Linux service install 生成无引号绝对 WorkingDirectory", async () =>
     assert.match(
       unit,
       new RegExp(
-        `^Environment="RCODEX_GATEWAY_ENV=${escapeRegExp(path.join(configDir, "gateway.env"))}"$`,
+        `^Environment="RCODING_GATEWAY_ENV=${escapeRegExp(path.join(configDir, "gateway.env"))}"$`,
         "m",
       ),
     );

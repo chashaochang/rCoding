@@ -198,7 +198,7 @@ export class IlinkNotificationChannelAdapter
     return await this.send(channel, {
       scheduleRunId: `notification-test-${this.createTestRunId()}`,
       scheduleId: "notification-test",
-      title: "rCodex 通知测试",
+      title: "rCoding 通知测试",
       summary: "微信通知渠道连接正常。",
     });
   }

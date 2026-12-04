@@ -25,7 +25,7 @@ function Build-Launcher {
   $env:CGO_ENABLED = "0"
   $env:GOOS = "windows"
   $env:GOARCH = $Architecture
-  $outputPath = Join-Path $OutputDirectory "rcodex-windows-launcher.exe"
+  $outputPath = Join-Path $OutputDirectory "rcoding-windows-launcher.exe"
 
   Push-Location $SourceDir
   try {

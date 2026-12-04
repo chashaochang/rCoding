@@ -44,7 +44,7 @@ test("全局 Inbox 最多 100 条，交给 SessionManager 后立即删除正文"
 });
 
 test("Inbox 和去重收据使用 0600 持久化并可恢复", () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-feishu-inbox-"));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-feishu-inbox-"));
   try {
     const persistence = new GatewayPersistence(directory);
     const inbox = new FeishuInbox(

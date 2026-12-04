@@ -120,7 +120,7 @@ export function normalizeBoardId(value: string): string {
 function normalizeDevice(device: BoardDevice): BoardDevice {
   return {
     id: normalizeBoardId(device.id),
-    name: normalizeName(device.name) || "rCodex Board",
+    name: normalizeName(device.name) || "rCoding Board",
     boardUrl: normalizeBoardUrl(device.boardUrl),
     tokenHash: device.tokenHash,
     createdAt: device.createdAt || new Date(0).toISOString(),

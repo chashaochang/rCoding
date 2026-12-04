@@ -132,7 +132,7 @@ test("10,000 个归档段审计保持有界并稳定保留每会话最新段", (
 });
 
 test("Store 默认 dry-run 只返回候选，显式执行才删除归档文件", async (t) => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcodex-retention-"));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "rcoding-retention-"));
   t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
   const backupDir = path.join(
     dataDir,

@@ -6,7 +6,7 @@ import {
   ScheduleInternalClient,
 } from "./schedule-mcp-server.js";
 
-test("rcodex_schedule 暴露十个有界结构化操作", () => {
+test("rcoding_schedule 暴露十个有界结构化操作", () => {
   assert.deepEqual(
     SCHEDULE_MCP_TOOLS.map((tool) => tool.name),
     [
@@ -135,16 +135,16 @@ test("MCP 内部请求固定携带启动 token 和来源会话", async () => {
 test("MCP 启动环境拒绝缺少凭据和非 loopback 地址", () => {
   assert.throws(
     () => loadScheduleMcpEnvironment({
-      RCODEX_SCHEDULE_INTERNAL_URL: "http://127.0.0.1:8787/internal/schedule-tools",
-      RCODEX_SCHEDULE_SESSION_ID: "session-a",
+      RCODING_SCHEDULE_INTERNAL_URL: "http://127.0.0.1:8787/internal/schedule-tools",
+      RCODING_SCHEDULE_SESSION_ID: "session-a",
     }),
     /schedule_mcp_token_required/,
   );
   assert.throws(
     () => loadScheduleMcpEnvironment({
-      RCODEX_SCHEDULE_INTERNAL_URL: "https://gateway.example.com/internal/schedule-tools",
-      RCODEX_SCHEDULE_INTERNAL_TOKEN: "token",
-      RCODEX_SCHEDULE_SESSION_ID: "session-a",
+      RCODING_SCHEDULE_INTERNAL_URL: "https://gateway.example.com/internal/schedule-tools",
+      RCODING_SCHEDULE_INTERNAL_TOKEN: "token",
+      RCODING_SCHEDULE_SESSION_ID: "session-a",
     }),
     /schedule_mcp_loopback_required/,
   );

@@ -9,7 +9,7 @@ import { MAX_INLINE_ATTACHMENT_BYTES } from "./attachment.js";
 import type { RemoteSession } from "./session.js";
 
 async function fixture(t: test.TestContext) {
-  const root = await mkdtemp(path.join(tmpdir(), "rcodex-multipart-"));
+  const root = await mkdtemp(path.join(tmpdir(), "rcoding-multipart-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const directory = path.join(root, ".rcodex/attachments/test");
   await mkdir(directory, { recursive: true });

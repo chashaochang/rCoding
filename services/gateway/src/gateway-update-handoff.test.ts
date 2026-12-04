@@ -10,7 +10,7 @@ test("Linux Gateway 更新使用独立 transient user unit", async () => {
   const calls: Array<{ command: string; args: string[] }> = [];
   const result = await scheduleGatewayRestartHandoff(
     {
-      packageRoot: "/home/alice/npm/lib/node_modules/@rcodex-lab/gateway",
+      packageRoot: "/home/alice/npm/lib/node_modules/@rcoding-lab/gateway",
       nodePath: "/home/alice/node/bin/node",
       platform: "linux",
       homeDirectory: "/home/alice",
@@ -33,7 +33,7 @@ test("Linux Gateway 更新使用独立 transient user unit", async () => {
       "--collect",
       "--on-active=1s",
       "/home/alice/node/bin/node",
-      "/home/alice/npm/lib/node_modules/@rcodex-lab/gateway/dist/cli.js",
+      "/home/alice/npm/lib/node_modules/@rcoding-lab/gateway/dist/cli.js",
       "service",
       "restart-handoff",
     ],
@@ -45,7 +45,7 @@ test("macOS Gateway 更新使用独立 LaunchAgent", async () => {
   const calls: Array<{ command: string; args: string[]; ignoreError: boolean }> = [];
   const result = await scheduleGatewayRestartHandoff(
     {
-      packageRoot: "/Users/alice/npm/lib/node_modules/@rcodex-lab/gateway",
+      packageRoot: "/Users/alice/npm/lib/node_modules/@rcoding-lab/gateway",
       nodePath: "/opt/homebrew/bin/node",
       platform: "darwin",
       homeDirectory: "/Users/alice",
@@ -79,7 +79,7 @@ test("Windows Gateway 更新使用独立隐藏计划任务", async () => {
   const calls: Array<{ command: string; args: string[] }> = [];
   const result = await scheduleGatewayRestartHandoff(
     {
-      packageRoot: "C:\\Users\\alice\\npm\\node_modules\\@rcodex-lab\\gateway",
+      packageRoot: "C:\\Users\\alice\\npm\\node_modules\\@rcoding-lab\\gateway",
       nodePath: "C:\\Program Files\\nodejs\\node.exe",
       platform: "win32",
       homeDirectory: "C:\\Users\\alice",
@@ -103,7 +103,7 @@ test("Windows Gateway 更新使用独立隐藏计划任务", async () => {
   assert.equal(writes.length, 1);
   assert.ok(Buffer.isBuffer(writes[0]?.content));
   const xml = (writes[0]?.content as Buffer).subarray(2).toString("utf16le");
-  assert.match(xml, /rCodex Gateway update handoff/);
+  assert.match(xml, /rCoding Gateway update handoff/);
   assert.match(xml, /restart-handoff/);
   assert.doesNotMatch(xml, /<Command>rCodexGateway<\/Command>/);
   assert.deepEqual(calls.at(-1), {

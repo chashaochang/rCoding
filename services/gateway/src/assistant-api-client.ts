@@ -52,7 +52,7 @@ export async function streamAssistantResponse(input: {
         authorization: `Bearer ${input.apiKey}`,
         "content-type": "application/json",
         accept: "text/event-stream",
-        "user-agent": "rCodex-Gateway/assistant-api",
+        "user-agent": "rCoding-Gateway/assistant-api",
       },
       body: JSON.stringify({
         model: input.model, instructions: input.instructions, input: input.messages,

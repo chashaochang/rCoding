@@ -1,5 +1,5 @@
 /**
- * rCodex 看板配置存储
+ * rCoding 看板配置存储
  *
  * 只保存桌面看板真正需要的配置：
  * - Gateway URL

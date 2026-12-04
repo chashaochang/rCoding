@@ -111,7 +111,7 @@ function createManager(root: string): {
 }
 
 test("Claude 超长 thinking 在 Gateway 重启后恢复 sequence 并继续完整追加", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-integration-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-integration-"));
   try {
     const initialText = "思考🙂".repeat(20_000);
     const first = createManager(root);
@@ -184,7 +184,7 @@ test("Claude 超长 thinking 在 Gateway 重启后恢复 sequence 并继续完�
 });
 
 test("超出投影窗口的旧条目继续追加时从磁盘定位恢复，不改变首次顺序", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-agent-old-item-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-agent-old-item-"));
   try {
     const runtime = createManager(root);
     for (let n = 1; n <= 500; n++) {

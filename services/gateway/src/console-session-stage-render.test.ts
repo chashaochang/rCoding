@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 
 class Row {
   dataset: Record<string, string> = {};
-  rcodexMessageView: any;
+  rcodingMessageView: any;
   parent: List | null = null;
   expanded = false;
   get nextElementSibling() {
@@ -50,7 +50,7 @@ function renderer() {
     sessionMessageDomKey(view: any, index: number) { return view.id || String(index); },
     sessionMessageViewsEqual(a: any, b: any) { return JSON.stringify(a) === JSON.stringify(b); },
     createSessionMessageRow(view: any, key: string) {
-      const row = new Row(); row.dataset.messageId = key; row.rcodexMessageView = view; return row;
+      const row = new Row(); row.dataset.messageId = key; row.rcodingMessageView = view; return row;
     },
   });
 }

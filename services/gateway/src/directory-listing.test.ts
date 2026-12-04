@@ -6,8 +6,8 @@ import test from "node:test";
 import { listFilesystemDirectory } from "./directory-listing.js";
 
 test("directory listing 仅返回授权根内的直接子目录并稳定排序", async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-directory-listing-"));
-  const outside = await mkdtemp(path.join(os.tmpdir(), "rcodex-directory-outside-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-directory-listing-"));
+  const outside = await mkdtemp(path.join(os.tmpdir(), "rcoding-directory-outside-"));
 
   try {
     await mkdir(path.join(root, "zeta"));
@@ -40,7 +40,7 @@ test("directory listing 仅返回授权根内的直接子目录并稳定排序",
 });
 
 test("directory listing 对目录结果执行有界截断", async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-directory-limit-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-directory-limit-"));
 
   try {
     await Promise.all(
@@ -68,8 +68,8 @@ test("directory listing 对目录结果执行有界截断", async () => {
 });
 
 test("directory listing 拒绝授权根之外的目录", async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-directory-root-"));
-  const outside = await mkdtemp(path.join(os.tmpdir(), "rcodex-directory-denied-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-directory-root-"));
+  const outside = await mkdtemp(path.join(os.tmpdir(), "rcoding-directory-denied-"));
 
   try {
     await assert.rejects(
@@ -87,7 +87,7 @@ test("directory listing 拒绝授权根之外的目录", async () => {
 });
 
 test("directory listing 子目录可返回授权范围内的上级目录", async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "rcodex-directory-parent-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-directory-parent-"));
   const child = path.join(root, "child");
 
   try {

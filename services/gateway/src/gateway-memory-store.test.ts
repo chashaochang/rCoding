@@ -10,7 +10,7 @@ function entry(text = "偏好使用中文交流",projectId: string | null = null
   return { kind: "preference",scope: projectId ? "project" : "personal",projectId,subject: "语言习惯",text,aliases: ["中文"],source: { eventId,role: "manual",excerpt: text,observedAt: "2026-11-19T00:00:00.000Z" } };
 }
 async function fixture(run: (store: GatewayMemoryStore,databasePath: string) => Promise<void>): Promise<void> {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(),"rcodex-unified-memory-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(),"rcoding-unified-memory-"));
   const databasePath = path.join(root,"memory.sqlite");
   const store = new GatewayMemoryStore(databasePath);
   try { await store.ready(); await run(store,databasePath); }
@@ -299,7 +299,7 @@ test("v1历史任务迁移为月汇总，部分计量、跨月与后续更新保
 });
 
 test("记忆初始化失败后close仍正常完成并且可以重复调用",async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(),"rcodex-memory-unavailable-"));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(),"rcoding-memory-unavailable-"));
   const store = new GatewayMemoryStore(root);
   try {
     await assert.rejects(store.ready(),/memory_unavailable/);

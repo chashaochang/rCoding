@@ -230,7 +230,7 @@ test("远程 Harness 使用 RPC 创建会话、提交 prompt 并按 sessionId �
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   const started = await client.startTurn({
-    sessionId: "rcodex-session-1",
+    sessionId: "rcoding-session-1",
     workspacePath: "/workspace/project",
     prompt: "检查项目",
     model: "deepseek-v4-pro",
@@ -299,7 +299,7 @@ test("远程 Harness 使用 RPC 创建会话、提交 prompt 并按 sessionId �
 
   const output = events.find((event) => event.type === "output");
   assert.equal(output?.chunk, "已完成");
-  assert.equal(output?.sessionId, "rcodex-session-1");
+  assert.equal(output?.sessionId, "rcoding-session-1");
 });
 
 test("远程 Harness 保留 Markdown 空白并用完整消息收敛同一步骤草稿", async () => {
@@ -313,7 +313,7 @@ test("远程 Harness 保留 Markdown 空白并用完整消息收敛同一步骤�
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   const started = await client.startTurn({
-    sessionId: "rcodex-markdown-integrity",
+    sessionId: "rcoding-markdown-integrity",
     workspacePath: "/workspace/project",
     prompt: "输出 Markdown",
     providerConfig: harnessProvider(),
@@ -394,13 +394,13 @@ test("远程 Harness 按路径复用工作区并让并发解析单飞", async ()
 
   await Promise.all([
     client.startTurn({
-      sessionId: "rcodex-workspace-a",
+      sessionId: "rcoding-workspace-a",
       workspacePath: "/workspace/shared",
       prompt: "任务 A",
       providerConfig: harnessProvider(),
     }),
     client.startTurn({
-      sessionId: "rcodex-workspace-b",
+      sessionId: "rcoding-workspace-b",
       workspacePath: "/workspace/shared",
       prompt: "任务 B",
       providerConfig: harnessProvider(),
@@ -431,7 +431,7 @@ test("远程 Harness 恢复既有会话时使用 workspaceId 自动挂接", asyn
   });
 
   const started = await client.startTurn({
-    sessionId: "rcodex-resume",
+    sessionId: "rcoding-resume",
     providerSessionId: "harness-existing",
     workspacePath: "/workspace/existing",
     prompt: "继续处理",
@@ -515,13 +515,13 @@ test("远程 Harness 工作区缓存失效时重新登记并只重试一次", as
   });
 
   await client.startTurn({
-    sessionId: "rcodex-before-delete",
+    sessionId: "rcoding-before-delete",
     workspacePath: "/workspace/recreated",
     prompt: "首次任务",
     providerConfig: harnessProvider(),
   });
   await client.startTurn({
-    sessionId: "rcodex-after-delete",
+    sessionId: "rcoding-after-delete",
     workspacePath: "/workspace/recreated",
     prompt: "删除后任务",
     providerConfig: harnessProvider(),
@@ -566,7 +566,7 @@ test("远程 Harness 工作区响应缺少 workspaceId 时不创建会话", asyn
 
   await assert.rejects(
     () => client.startTurn({
-      sessionId: "rcodex-missing-workspace-id",
+      sessionId: "rcoding-missing-workspace-id",
       workspacePath: "/workspace/missing-id",
       prompt: "不能提交",
       providerConfig: harnessProvider(),
@@ -589,7 +589,7 @@ test("远程 Harness 拒绝空工作区且不发送任何 RPC", async () => {
 
   await assert.rejects(
     () => client.startTurn({
-      sessionId: "rcodex-empty-workspace",
+      sessionId: "rcoding-empty-workspace",
       workspacePath: "   ",
       prompt: "不能提交",
       providerConfig: harnessProvider(),
@@ -612,7 +612,7 @@ test("远程 Harness 重连后按 history 的 event 包装回放并识别 aborte
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   await client.startTurn({
-    sessionId: "rcodex-session-history",
+    sessionId: "rcoding-session-history",
     workspacePath: "/workspace/project",
     prompt: "检查断线补偿",
     providerConfig: harnessProvider(),
@@ -643,7 +643,7 @@ test("远程 Harness 审批响应和模型刷新使用专用 envelope", async ()
   });
   const provider = harnessProvider();
   await client.startTurn({
-    sessionId: "rcodex-session-2",
+    sessionId: "rcoding-session-2",
     workspacePath: "/workspace/project",
     prompt: "执行检查",
     providerConfig: provider,
@@ -689,7 +689,7 @@ test("远程 Harness 限制单 Provider 活动会话数，并在终态后释放�
   const started: Array<{ providerSessionId: string }> = [];
   for (let index = 0; index < 256; index += 1) {
     started.push(await client.startTurn({
-      sessionId: `rcodex-session-cap-${index}`,
+      sessionId: `rcoding-session-cap-${index}`,
       workspacePath: "/workspace/project",
       prompt: "保持活动",
       providerConfig: harnessProvider(),
@@ -698,7 +698,7 @@ test("远程 Harness 限制单 Provider 活动会话数，并在终态后释放�
 
   await assert.rejects(
     () => client.startTurn({
-      sessionId: "rcodex-session-cap-overflow",
+      sessionId: "rcoding-session-cap-overflow",
       workspacePath: "/workspace/project",
       prompt: "超过上限",
       providerConfig: harnessProvider(),
@@ -723,7 +723,7 @@ test("远程 Harness 限制单 Provider 活动会话数，并在终态后释放�
   await new Promise<void>((resolve) => setImmediate(resolve));
 
   await assert.doesNotReject(() => client.startTurn({
-    sessionId: "rcodex-session-cap-released",
+    sessionId: "rcoding-session-cap-released",
     workspacePath: "/workspace/project",
     prompt: "释放后继续",
     providerConfig: harnessProvider(),
@@ -745,7 +745,7 @@ test("远程 Harness 把上下文注入转换为不含正文的安全时间线�
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   const started = await client.startTurn({
-    sessionId: "rcodex-context-events",
+    sessionId: "rcoding-context-events",
     workspacePath: "/workspace/project",
     prompt: "检查上下文",
     providerConfig: harnessProvider(),
@@ -880,7 +880,7 @@ test("远程 Harness 合并上下文窗口并按 turn step 去重 Token Usage", 
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   const started = await client.startTurn({
-    sessionId: "rcodex-token-usage",
+    sessionId: "rcoding-token-usage",
     workspacePath: "/workspace/project",
     prompt: "统计用量",
     providerConfig: harnessProvider(),
@@ -983,7 +983,7 @@ test("远程 Harness 在终态缺失时提交 usage chunk 并在会话结束释�
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   const started = await client.startTurn({
-    sessionId: "rcodex-token-fallback",
+    sessionId: "rcoding-token-fallback",
     workspacePath: "/workspace/project",
     prompt: "统计兜底用量",
     providerConfig: harnessProvider(),
@@ -1050,7 +1050,7 @@ test("远程 Harness 规范化 Bash 和 Read 调用并隐藏 Read 正文", async
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   const started = await client.startTurn({
-    sessionId: "rcodex-tool-events",
+    sessionId: "rcoding-tool-events",
     workspacePath: "/workspace/project",
     prompt: "检查工具",
     providerConfig: harnessProvider(),
@@ -1169,7 +1169,7 @@ test("远程 Harness 工具参数降级安全且结果和调用状态保持有�
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   const started = await client.startTurn({
-    sessionId: "rcodex-bounded-tool-events",
+    sessionId: "rcoding-bounded-tool-events",
     workspacePath: "/workspace/project",
     prompt: "检查边界",
     providerConfig: harnessProvider(),
@@ -1340,7 +1340,7 @@ test("远程 Harness 按原生顺序应用 Agent 模式、权限、Skill 和图�
   });
 
   const started = await client.startTurn({
-    sessionId: "rcodex-native",
+    sessionId: "rcoding-native",
     workspacePath: "/workspace/native",
     prompt: "检查截图",
     model: "deepseek-v4-flash",
@@ -1427,7 +1427,7 @@ test("远程 Harness 权限命令失败后不提交正式 Prompt", async () => {
   client.onEvent((event) => events.push(event as unknown as Record<string, unknown>));
 
   await client.startTurn({
-    sessionId: "rcodex-denied",
+    sessionId: "rcoding-denied",
     workspacePath: "/workspace/denied",
     prompt: "不能执行",
     permissionMode: "full",

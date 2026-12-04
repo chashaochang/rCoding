@@ -14,7 +14,7 @@ import { WorkspaceGitStatusService } from "./workspace-git-status.js";
 import { WorkspaceGitHistoryService } from "./workspace-git-history.js";
 
 async function fixture(t: test.TestContext) {
-  const base = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "rcodex-roots-")));
+  const base = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-roots-")));
   t.after(() => fs.rm(base, { recursive: true, force: true }));
   const configured = path.join(base, "configured");
   const extra = path.join(base, " extra root ");
