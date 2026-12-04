@@ -6404,11 +6404,11 @@ test("Console Shell 使用顶部响应式六菜单和单列画布", () => {
   assert.doesNotMatch(html, /class="console-sidebar"/);
   assert.doesNotMatch(html, /id="connectionBadge"/);
   assert.doesNotMatch(html, /id="gatewayName"/);
-  assert.match(html, /id="consoleFavicon" rel="icon" href="console\/favicon\.ico\?v=console-icon-20260630-schedule-recovery-20261020" sizes="any"/);
-  assert.match(html, /id="consoleFaviconPng" rel="icon" type="image\/png" sizes="192x192" href="console\/app-icon\.png\?v=console-icon-20260630-schedule-recovery-20261020"/);
-  assert.match(html, /rel="icon" media="\(prefers-color-scheme: dark\)" href="console\/favicon-dark\.ico\?v=console-icon-20260630-schedule-recovery-20261020"/);
-  assert.match(html, /class="brand-icon brand-icon-light" src="console\/app-icon\.png\?v=console-icon-20260630-schedule-recovery-20261020"/);
-  assert.match(html, /class="brand-icon brand-icon-dark" src="console\/app-icon-dark\.png\?v=console-icon-20260630-schedule-recovery-20261020"/);
+  assert.match(html, /id="consoleFavicon" rel="icon" href="console\/favicon\.ico\?v=rcoding-icon-1" sizes="any"/);
+  assert.match(html, /id="consoleFaviconPng" rel="icon" type="image\/png" sizes="192x192" href="console\/app-icon\.png\?v=rcoding-icon-1"/);
+  assert.match(html, /rel="icon" media="\(prefers-color-scheme: dark\)" href="console\/favicon-dark\.ico\?v=rcoding-icon-1"/);
+  assert.match(html, /class="brand-icon brand-icon-light" src="console\/app-icon\.png\?v=rcoding-icon-1"/);
+  assert.match(html, /class="brand-icon brand-icon-dark" src="console\/app-icon-dark\.png\?v=rcoding-icon-1"/);
   assert.match(html, /class="story-nav console-rail"/);
   assert.match(html, /class="view-stack"/);
   assert.doesNotMatch(html, /topbar-insights/);

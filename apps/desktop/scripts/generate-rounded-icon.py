@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE_ICON = ROOT / "apps" / "website" / "assets" / "rcoding-logo.png"
+SOURCE_ICON = ROOT / "design" / "rcoding-logo-redraw" / "rcoding-logo.png"
 PNG_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcoding.png"
 MACOS_PNG_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcoding-macos.png"
 ICO_TARGET = ROOT / "apps" / "desktop" / "assets" / "rcoding.ico"

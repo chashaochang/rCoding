@@ -2,13 +2,16 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <!-- 通知栏 small icon 只能可靠显示单色 alpha mask，使用极简 rC 轮廓避免小尺寸糊成旧图标。 -->
+    android:viewportWidth="128"
+    android:viewportHeight="128">
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M3.5,18.5 L3.5,7 L6.4,7 L6.4,8.6 C7.2,7.4 8.5,6.8 10,6.8 C10.8,6.8 11.5,7 12,7.2 L11.2,10 C10.6,9.7 10,9.5 9.4,9.5 C7.6,9.5 6.5,10.8 6.5,12.9 L6.5,18.5 Z" />
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:pathData="M26 91V56m0 13c0-8 6-13 13-13" />
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M16.5,5.5 C12.5,5.5 9.5,8.5 9.5,12 C9.5,15.5 12.5,18.5 16.5,18.5 C18.2,18.5 19.7,18 21,17.1 L19.2,14.7 C18.4,15.3 17.4,15.7 16.5,15.7 C14.2,15.7 12.5,14.1 12.5,12 C12.5,9.9 14.2,8.3 16.5,8.3 C17.5,8.3 18.4,8.7 19.2,9.3 L21,6.9 C19.7,6 18.2,5.5 16.5,5.5 Z" />
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="11"
+        android:strokeLineCap="round"
+        android:pathData="M98 45C93 40 87 37 80 37C64 37 54 49 54 65S64 93 80 93C87 93 93 90 98 85" />
 </vector>

@@ -1565,7 +1565,7 @@ elements.providerStrip.addEventListener("click", (event) => {
   }
 });
 
-const CONSOLE_ICON_VERSION = "console-icon-20260630";
+const CONSOLE_ICON_VERSION = "rcoding-icon-1";
 // WORKSPACE_RENDER_LIMIT 已移至 console-dashboard-overview.js
 const SESSION_PREVIEW_IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp"]);
 const SESSION_PAGE_RECONCILE_DELAY_MS = 160;

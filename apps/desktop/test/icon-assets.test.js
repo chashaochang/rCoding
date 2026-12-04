@@ -8,7 +8,7 @@ const PACKAGE_URL = new URL("../package.json", import.meta.url);
 test("Desktop 圆角图标生成器使用统一源图和固定输出", async () => {
   const source = await readFile(GENERATOR_URL, "utf8");
 
-  assert.match(source, /apps"\s*\/\s*"website"\s*\/\s*"assets"\s*\/\s*"rcoding-logo\.png"/);
+  assert.match(source, /design"\s*\/\s*"rcoding-logo-redraw"\s*\/\s*"rcoding-logo\.png"/);
   assert.match(source, /ROUNDING_RATIO\s*=\s*0\.18/);
   assert.match(source, /rcoding\.png/);
   assert.match(source, /rcoding-macos\.png/);

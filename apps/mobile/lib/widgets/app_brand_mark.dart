@@ -1,10 +1,7 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme_tokens.dart';
 
-/// rCoding 的代码绘制品牌标志，避免为不同分辨率维护额外位图资源。
 class AppBrandMark extends StatelessWidget {
   const AppBrandMark({
     super.key,
@@ -20,7 +17,6 @@ class AppBrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.appThemeTokens;
-    final radius = size * 0.28;
     return Semantics(
       container: true,
       image: true,
@@ -29,34 +25,11 @@ class AppBrandMark extends StatelessWidget {
         child: RepaintBoundary(
           child: SizedBox.square(
             dimension: size,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: showSurface ? tokens.surfaceRaised : Colors.transparent,
-                borderRadius: BorderRadius.circular(radius),
-                border: showSurface
-                    ? Border.all(color: tokens.border.withValues(alpha: 0.7))
-                    : null,
-                boxShadow: showSurface
-                    ? [
-                        BoxShadow(
-                          color: tokens.shadow.withValues(alpha: 0.1),
-                          blurRadius: size * 0.2,
-                          offset: Offset(0, size * 0.08),
-                        ),
-                      ]
-                    : null,
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(size * 0.16),
-                child: CustomPaint(
-                  painter: _AppBrandMarkPainter(
-                    primary: tokens.primary,
-                    ink: tokens.textPrimary,
-                    cutout: showSurface
-                        ? tokens.surfaceRaised
-                        : tokens.pageBackground,
-                  ),
-                ),
+            child: CustomPaint(
+              painter: _AppBrandMarkPainter(
+                showSurface: showSurface,
+                accent: showSurface ? const Color(0xff76edbd) : tokens.primary,
+                ink: showSurface ? const Color(0xfffff7e6) : tokens.textPrimary,
               ),
             ),
           ),
@@ -68,55 +41,64 @@ class AppBrandMark extends StatelessWidget {
 
 class _AppBrandMarkPainter extends CustomPainter {
   const _AppBrandMarkPainter({
-    required this.primary,
+    required this.showSurface,
+    required this.accent,
     required this.ink,
-    required this.cutout,
   });
 
-  final Color primary;
+  final bool showSurface;
+  final Color accent;
   final Color ink;
-  final Color cutout;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = size.shortestSide / 100;
+    const bounds = Rect.fromLTWH(0, 0, 128, 128);
+    final scale = size.shortestSide / bounds.width;
     canvas.save();
     canvas.scale(scale, scale);
 
-    final inkPaint = Paint()
-      ..color = ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 14
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final stem = Path()
-      ..moveTo(24, 76)
-      ..lineTo(24, 47)
-      ..cubicTo(24, 34, 34, 26, 48, 26);
-    canvas.drawPath(stem, inkPaint);
+    if (showSurface) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(bounds, const Radius.circular(23)),
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xff303e43), Color(0xff121c24)],
+          ).createShader(bounds),
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(bounds.deflate(2), const Radius.circular(21)),
+        Paint()
+          ..color = const Color(0x2eb1d4cc)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+    }
 
-    final primaryPaint = Paint()
-      ..color = primary
+    final r = Path()
+      ..moveTo(26, 91)
+      ..lineTo(26, 56)
+      ..moveTo(26, 69)
+      ..cubicTo(26, 61, 32, 56, 39, 56);
+    final c = Path()
+      ..moveTo(98, 45)
+      ..cubicTo(93, 40, 87, 37, 80, 37)
+      ..cubicTo(64, 37, 54, 49, 54, 65)
+      ..cubicTo(54, 81, 64, 93, 80, 93)
+      ..cubicTo(87, 93, 93, 90, 98, 85);
+    final stroke = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 14
       ..strokeCap = StrokeCap.round;
-    canvas.drawArc(
-      const Rect.fromLTWH(38, 22, 48, 48),
-      math.pi * 0.23,
-      math.pi * 1.54,
-      false,
-      primaryPaint,
-    );
-
-    // 用表面色收口中心，让标志在浅色和深色主题中都保持清晰留白。
-    canvas.drawCircle(const Offset(62, 46), 12, Paint()..color = cutout);
+    canvas.drawPath(r, stroke..color = accent..strokeWidth = 10);
+    canvas.drawPath(c, stroke..color = ink..strokeWidth = 11);
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _AppBrandMarkPainter oldDelegate) {
-    return oldDelegate.primary != primary ||
-        oldDelegate.ink != ink ||
-        oldDelegate.cutout != cutout;
+    return oldDelegate.showSurface != showSurface ||
+        oldDelegate.accent != accent ||
+        oldDelegate.ink != ink;
   }
 }
