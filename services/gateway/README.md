@@ -62,7 +62,7 @@ Gateway 的 npm 包内置模型推理与速度规则，安装后直接使用；�
 Linux and macOS one-command install:
 
 ```bash
-curl -fsSL https://dl.rcodex.org/rcodex/install.sh | sh
+curl -fsSL https://dl.rcoding.hmos.site/rcoding/install.sh | sh
 ```
 
 Manual npm install:
@@ -102,7 +102,9 @@ The Gateway package includes the official
 required. Codex still needs a valid ChatGPT login, API key, or configured
 provider credential for actual model requests.
 
-Use `rcoding-gateway start` only for foreground debugging. The `service` commands install a user-level background service with auto start.
+Use `rcoding-gateway start` for foreground debugging. The `service` commands manage a user-level background service.
+
+On OpenHarmony, the service uses a detached process, a PID file, and health checks. Run `rcoding-gateway service install`, then `rcoding-gateway service start`. After a device reboot, run `rcoding-gateway service start` again. Logs are stored in the Gateway data directory under `logs/service.log`.
 
 On Windows, new installations store configuration and data under `%LOCALAPPDATA%\rCoding\Gateway`. Existing `C:\ProgramData\rCoding\Gateway\gateway.env` installations remain supported. The background task runs after the current user logs in, uses that user's home directory and Codex credentials, creates no CMD or PowerShell window, and continues running after the terminal closes. Installation does not require administrator privileges or the Windows account password.
 
@@ -114,7 +116,7 @@ print the final status. The command never invokes sudo automatically.
 
 通知渠道插件不会随 Gateway 自动安装。用户在 Console 中主动安装并配置后，插件才会以隔离子进程运行；插件异常不会终止 Gateway 主进程。
 
-PI Agent 是可选运行组件，不会随 Gateway 启动或普通 Provider 配置检查自动安装。首次真正启动 PI Agent 会话时，Gateway 才会在用户目录下的隔离运行时目录中安装固定版本并动态加载；安装失败不会把 npm 输出、临时路径或环境细节展示给用户。默认目录为 `~/.rcodex/gateway/plugins/pi-agent`，也可通过 `GATEWAY_PI_AGENT_RUNTIME_DIR` 指定其他目录。该运行时不写入 Gateway 的 `package.json`、`package-lock.json` 或 `node_modules`。
+PI Agent 是可选运行组件，不会随 Gateway 启动或普通 Provider 配置检查自动安装。首次真正启动 PI Agent 会话时，Gateway 才会在用户目录下的隔离运行时目录中安装固定版本并动态加载；安装失败不会把 npm 输出、临时路径或环境细节展示给用户。默认目录为 `~/.rcoding/gateway/plugins/pi-agent`，也可通过 `GATEWAY_PI_AGENT_RUNTIME_DIR` 指定其他目录。该运行时不写入 Gateway 的 `package.json`、`package-lock.json` 或 `node_modules`。
 
 Use `rcoding-gateway config` to print the effective configuration after the local
 `gateway.env`, process environment, and built-in defaults are merged. Passwords,

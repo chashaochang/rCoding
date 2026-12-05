@@ -144,9 +144,9 @@ macOS 安装、首次启动和签名验证见 `docs/deploy/macos-desktop-client.
 
 Windows 冷启动、可操作时间、空闲内存、空闲 CPU 和进程数量必须在 Windows 10/11 x64 真机补测后记录；macOS 对应指标必须在 Apple Silicon 真机补测，不能用 Ubuntu 测试或打包结果替代。
 
-Windows x64 官网稳定入口：`https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe`。版本化追溯地址为 `https://dl.rcodex.org/rcodex/desktop/rCodex-0.3.5-windows-x64-setup.exe`，大小 `111415119` 字节，SHA256=`95aee6322751ea7c3580a787dc8ddd2517477b938a77178e79aeb0943d36f252`。稳定文件与版本化文件逐字节一致；当前未使用 Windows 代码签名证书，Windows 真机验收仍未完成。
+Windows x64 官网稳定入口：`https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-windows-x64-setup.exe`。版本化追溯地址为 `https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-0.3.5-windows-x64-setup.exe`，大小 `111415119` 字节，SHA256=`95aee6322751ea7c3580a787dc8ddd2517477b938a77178e79aeb0943d36f252`。稳定文件与版本化文件逐字节一致；当前未使用 Windows 代码签名证书，Windows 真机验收仍未完成。
 
-M 系列 MacBook 官网稳定入口：`https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg`。版本化追溯地址为 `https://dl.rcodex.org/rcodex/desktop/rCodex-0.3.5-macos-arm64.dmg`，大小 `127691499` 字节，SHA256=`11220a2f58c26e1c370ba00cf65848d7f0dadd86bcea1baa5d731da1258f108e`。稳定文件与版本化文件逐字节一致；Developer ID、hardened runtime、ARM64 架构、深度签名和 DMG 完整性已验证，Gatekeeper 状态为 `rejected / Unnotarized Developer ID`。
+M 系列 MacBook 官网稳定入口：`https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-macos-arm64.dmg`。版本化追溯地址为 `https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-0.3.5-macos-arm64.dmg`，大小 `127691499` 字节，SHA256=`11220a2f58c26e1c370ba00cf65848d7f0dadd86bcea1baa5d731da1258f108e`。稳定文件与版本化文件逐字节一致；Developer ID、hardened runtime、ARM64 架构、深度签名和 DMG 完整性已验证，Gatekeeper 状态为 `rejected / Unnotarized Developer ID`。
 
 ## 当前不支持
 

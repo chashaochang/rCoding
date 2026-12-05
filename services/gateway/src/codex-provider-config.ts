@@ -565,7 +565,7 @@ function normalizeProviderName(value: unknown): string {
     .replace(/^_+|_+$/g, "")
     .slice(0, 48);
 
-  return normalized || "rcodex_app";
+  return normalized || "rcoding_app";
 }
 
 function normalizeModels(value: unknown): string[] {

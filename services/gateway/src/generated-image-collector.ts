@@ -81,7 +81,7 @@ export class FileSystemGeneratedImageCollector implements GeneratedImageCollecto
 
     const destinationDirectory = path.resolve(
       input.workspacePath,
-      ".rcodex",
+      ".rcoding",
       "generated-images",
       input.sessionId,
     );
@@ -100,7 +100,7 @@ export class FileSystemGeneratedImageCollector implements GeneratedImageCollecto
       const destinationPath = path.resolve(destinationDirectory, destinationName);
       fs.copyFileSync(file.absolutePath, destinationPath);
       copiedRelativePaths.push(
-        toPosixPath(path.join(".rcodex", "generated-images", input.sessionId, destinationName)),
+        toPosixPath(path.join(".rcoding", "generated-images", input.sessionId, destinationName)),
       );
     }
 

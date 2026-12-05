@@ -1,24 +1,23 @@
 {
   "channel": "stable",
-  "publishedAt": "2026-11-30T05:47:09Z",
+  "publishedAt": "2026-12-05T13:43:06.828Z",
   "gateway": {
-    "latestVersion": "1.5.52",
-    "npmPackage": "@rcodex-lab/gateway",
-    "installCommand": "npm install -g @rcodex-lab/gateway",
-    "upgradeDocUrl": "https://dl.rcodex.org/rcodex/deploy.html",
+    "latestVersion": "1.5.54",
+    "npmPackage": "@rcoding-lab/gateway",
+    "installCommand": "npm install -g @rcoding-lab/gateway",
+    "upgradeDocUrl": "https://dl.rcoding.hmos.site/rcoding/deploy.html",
     "releaseHighlights": [
-      "新增全端 Relay 端到端加密（rcodex-e2ee-v1）：ECDH P-256 + ECDSA P-256 长期身份签名 + AES-256-GCM，覆盖业务 HTTP、附件上传与 WebSocket 实时流",
-      "支持扫码带外 e2eePk 自动锚定、局域网直连自动 Pin、首次手工安全码核对与公钥突变硬拦截，双侧默认强制防明文降级",
-      "支持 Antigravity（agy）结构化选择提问（ACP elicitation/form），修复 ACP 上下文占用被整轮累计覆盖的问题",
-      "Console 中继服务卡片新增端到端安全码展示，优化会话列表视觉并精简前置图标"
+      "修复 Console 中重复声明导致的页面启动失败",
+      "补齐前端 JavaScript 语法检查、回归测试和 npm 发布前检查",
+      "CI 覆盖 master 并增加 Gateway 生产构建检查"
     ],
-    "releaseNotesUrl": "https://dl.rcodex.org/rcodex/releases/1.5.52.html"
+    "releaseNotesUrl": "https://dl.rcoding.hmos.site/rcoding/releases/1.5.54.html"
   },
   "app": {
     "latestVersion": "1.5.52",
-    "apkUrl": "https://dl.rcodex.org/rcodex/rCodex-latest.apk",
-    "ipaUrl": "https://dl.rcodex.org/rcodex/rCodex-latest.ipa",
-    "releaseNotesUrl": "https://dl.rcodex.org/rcodex/releases/latest.html"
+    "apkUrl": "https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk",
+    "ipaUrl": "https://dl.rcoding.hmos.site/rcoding/rCoding-latest.ipa",
+    "releaseNotesUrl": "https://dl.rcoding.hmos.site/rcoding/releases/latest.html"
   },
   "compatibility": {
     "minAppVersion": "1.5.52",

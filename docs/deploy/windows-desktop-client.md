@@ -12,11 +12,11 @@ Desktop 客户端不会安装或启动 Gateway。如果还没有 Gateway，请�
 
 ## 安装
 
-1. 下载并运行 `rCoding-windows-x64-setup.exe`：`https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe`。
+1. 下载并运行 `rCoding-windows-x64-setup.exe`：`https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-windows-x64-setup.exe`。
 2. 确认安装目录；需要时可以选择其他目录。
 3. 安装完成后，从桌面快捷方式或开始菜单打开 `rCoding`。
 
-`0.3.5` 版本化追溯地址为 `https://dl.rcodex.org/rcodex/desktop/rCodex-0.3.5-windows-x64-setup.exe`，大小 `111415119` 字节，SHA256=`95aee6322751ea7c3580a787dc8ddd2517477b938a77178e79aeb0943d36f252`。官网稳定文件与版本化文件逐字节一致。
+`0.3.5` 版本化追溯地址为 `https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-0.3.5-windows-x64-setup.exe`，大小 `111415119` 字节，SHA256=`95aee6322751ea7c3580a787dc8ddd2517477b938a77178e79aeb0943d36f252`。官网稳定文件与版本化文件逐字节一致。
 
 安装器采用当前用户安装，不申请管理员权限。安装后的应用、主程序、快捷方式和卸载项名称均为 `rCoding`。
 

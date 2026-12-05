@@ -16,7 +16,7 @@ export interface GatewayDeviceInfo {
 }
 
 export interface GatewayDeviceProbe {
-  platform: NodeJS.Platform;
+  platform: NodeJS.Platform | "openharmony";
   release: string;
   arch: string;
   cpuModel: string;
@@ -41,7 +41,7 @@ export function probeGatewayDevice(): GatewayDeviceProbe {
 }
 
 export function describeGatewayDevice(probe: GatewayDeviceProbe = probeGatewayDevice()): GatewayDeviceInfo {
-  const platform = ["darwin", "linux", "win32", "freebsd"].includes(probe.platform)
+  const platform = ["darwin", "linux", "win32", "freebsd", "openharmony"].includes(probe.platform)
     ? probe.platform
     : "other";
   return {
@@ -74,6 +74,9 @@ function describeOsVersion(probe: GatewayDeviceProbe): string {
     const fields = parseOsRelease(probe.osReleaseText);
     const name = fields.NAME?.replace(/\s*(GNU\/)?Linux$/i, "") || "Linux";
     return fields.VERSION_ID ? `${name} ${fields.VERSION_ID}` : name;
+  }
+  if (probe.platform === "openharmony") {
+    return "OpenHarmony";
   }
   return probe.platform === "linux" ? "Linux" : probe.platform;
 }

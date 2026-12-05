@@ -11,9 +11,9 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 [![CI](https://github.com/chashaochang/rCoding/actions/workflows/ci.yml/badge.svg)](https://github.com/chashaochang/rCoding/actions/workflows/ci.yml)
 
-[上游官网](https://rcodex.org/) · [快速开始](#快速开始) · [下载客户端](#下载客户端) · [上游更新说明](https://dl.rcodex.org/rcodex/releases/latest.html)
+[官网](https://rcoding.hmos.site/) · [快速开始](#快速开始) · [下载客户端](#下载客户端) · [更新说明](https://dl.rcoding.hmos.site/rcoding/releases/latest.html)
 
-rCoding 基于 [rCodex](https://github.com/liu-x-x-lab/rcodex) 定制。当前版本从本仓库构建，`@rcoding-lab/*` 为定制包名。下方下载链接与在线安装脚本由上游提供，对应上游发行版。
+rCoding 基于 [rCodex](https://github.com/liu-x-x-lab/rcodex) 定制。当前版本从本仓库构建，`@rcoding-lab/*` 为定制包名。客户端安装包、Gateway 版本清单与发行说明使用 rCoding 的公共发布地址。
 
 rCoding 是一个自托管的 AI 开发控制台。把 Gateway 安装在你的电脑或服务器上，就能从其他设备发起任务、查看执行过程、处理审批，并继续已有会话。
 
@@ -78,8 +78,8 @@ http://localhost:8787/console
 
 | 系统 | 配置文件 |
 | --- | --- |
-| Windows | `%LOCALAPPDATA%\rCodex\Gateway\gateway.env` |
-| macOS / Linux | `~/.rcodex/gateway/gateway.env` |
+| Windows | `%LOCALAPPDATA%\rCoding\Gateway\gateway.env` |
+| macOS / Linux | `~/.rcoding/gateway/gateway.env` |
 
 配置路径沿用上游命名，以兼容已有安装。实际路径可用 `rcoding-gateway config` 查看。
 
@@ -93,14 +93,14 @@ http://localhost:8787/console
 
 ## 下载客户端
 
-桌面及移动端的定制版构建命令见下方「开发」。这里列出上游安装包。
+桌面及移动端的定制版构建命令见下方「开发」。这里列出 rCoding 公共发布入口。
 
 | 平台 | 入口 | 说明 |
 | --- | --- | --- |
-| Android | [下载 APK](https://dl.rcodex.org/rcodex/rCodex-latest.apk) | 仅支持 `arm64-v8a` 设备 |
-| iOS | [获取 IPA](https://dl.rcodex.org/rcodex/rCodex-latest.ipa) | App Store / TestFlight 签名包，不能直接扫码或拖入手机安装 |
-| Windows | [下载安装程序](https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe) | Windows 10 / 11，x64 |
-| macOS | [下载 DMG](https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg) | Apple Silicon，arm64 |
+| Android | [下载 APK](https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk) | 仅支持 `arm64-v8a` 设备 |
+| iOS | [获取 IPA](https://dl.rcoding.hmos.site/rcoding/rCoding-latest.ipa) | App Store / TestFlight 签名包，不能直接扫码或拖入手机安装 |
+| Windows | [下载安装程序](https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-windows-x64-setup.exe) | Windows 10 / 11，x64 |
+| macOS | [下载 DMG](https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-macos-arm64.dmg) | Apple Silicon，arm64 |
 | Web | 打开你的 Gateway 地址下的 `/console` | 无需安装客户端 |
 
 桌面客户端基于 Electron，连接已有 Gateway。Windows 和 macOS 的安装、签名与系统验证状态分别见[Windows 使用说明](docs/deploy/windows-desktop-client.md)和[macOS 使用说明](docs/deploy/macos-desktop-client.md)。
@@ -161,7 +161,7 @@ rcoding-gateway service status
 | `rcoding-gateway --version` | 查看已安装的 Gateway 版本 |
 | `rcoding-gateway start` | 在前台运行，关闭终端后停止 |
 
-App 下载使用上方固定入口。[App 更新说明](https://dl.rcodex.org/rcodex/releases/latest.html)与[Gateway 升级说明](https://dl.rcodex.org/rcodex/deploy.html)随发布更新。
+App 下载使用上方固定入口。[App 更新说明](https://dl.rcoding.hmos.site/rcoding/releases/latest.html)与[Gateway 升级说明](https://dl.rcoding.hmos.site/rcoding/deploy.html)随发布更新。
 
 ## 开发
 
@@ -235,7 +235,7 @@ docs/deploy/      用户部署、客户端使用与运维文档
 
 欢迎提交 Issue、文档改进和代码贡献！参与贡献前请阅读[协作者研发约定](agents-dev.md)、[贡献指南](CONTRIBUTING.md)与[行为准则](CODE_OF_CONDUCT.md)。
 
-- 使用问题与功能建议可通过[官网](https://rcodex.org/)的“联系”入口或仓库 Issue 反馈；请附上客户端平台、Gateway 版本、复现步骤和脱敏后的日志。
+- 使用问题与功能建议可通过[官网](https://rcoding.hmos.site/)的“联系”入口或仓库 Issue 反馈；请附上客户端平台、Gateway 版本、复现步骤和脱敏后的日志。
 - 若发现安全漏洞，**请勿在公开 Issue 披露**，请遵循[安全政策](SECURITY.md)通过私密通道报告。
 - 提交改动时，请聚焦一个问题，说明改动目的与验证结果。涉及安装、功能或平台支持的文档更新，请同步维护中英文 README。
 

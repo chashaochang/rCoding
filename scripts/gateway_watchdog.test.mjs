@@ -262,7 +262,7 @@ test("install 生成并启用可自动重启的 systemd user unit", async () => 
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const unitPath = path.join(
     fixture.systemdDirectory,
-    "rcodex-gateway-watchdog.service",
+    "rcoding-gateway-watchdog.service",
   );
   const unit = await readFile(unitPath, "utf8");
   assert.match(unit, /^Restart=always$/m);
@@ -274,6 +274,24 @@ test("install 生成并启用可自动重启的 systemd user unit", async () => 
   assert.match(actions, /systemctl --user daemon-reload/);
   assert.match(
     actions,
-    /systemctl --user enable --now rcodex-gateway-watchdog\.service/,
+    /systemctl --user enable --now rcoding-gateway-watchdog\.service/,
   );
+});
+
+test("旧 watchdog 可以管理且重新安装会切换到新服务名", async () => {
+  const fixture = await createFixture();
+  await mkdir(fixture.systemdDirectory, { recursive: true });
+  const legacyPath = path.join(fixture.systemdDirectory, "rcodex-gateway-watchdog.service");
+  await writeFile(legacyPath, "[Unit]\nDescription=legacy watchdog\n");
+
+  const status = runWatchdog("status", fixture);
+  assert.equal(status.status, 0, status.stderr || status.stdout);
+  assert.match(await readActions(fixture), /systemctl --user status rcodex-gateway-watchdog\.service/);
+
+  const install = runWatchdog("install", fixture);
+  assert.equal(install.status, 0, install.stderr || install.stdout);
+  const actions = await readActions(fixture);
+  assert.match(actions, /systemctl --user disable --now rcodex-gateway-watchdog\.service/);
+  assert.match(actions, /systemctl --user enable --now rcoding-gateway-watchdog\.service/);
+  await assert.rejects(readFile(legacyPath), { code: "ENOENT" });
 });

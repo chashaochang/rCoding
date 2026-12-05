@@ -5,7 +5,7 @@ export interface PublishedAppFileRoute {
   extension: PublishedAppFileExtension;
 }
 
-const publishedAppFilePattern = /^\/rcodex\/([A-Za-z0-9._-]+\.(apk|ipa))$/;
+const publishedAppFilePattern = /^\/(?:rcoding|rcodex)\/([A-Za-z0-9._-]+\.(apk|ipa))$/;
 
 export function matchPublishedAppFileRoute(url: string): PublishedAppFileRoute | undefined {
   const matched = url.match(publishedAppFilePattern);
@@ -29,7 +29,7 @@ export function getPublishedAppFileContentType(extension: PublishedAppFileExtens
 }
 
 export function getPublishedAppFileCacheControl(fileName: string): string {
-  return fileName.startsWith("rCoding-latest.")
+  return /^(?:rCoding|rCodex)-latest\./.test(fileName)
     ? "no-store"
     : "public, max-age=300";
 }

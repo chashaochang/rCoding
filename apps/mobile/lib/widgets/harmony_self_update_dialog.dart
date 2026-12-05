@@ -10,7 +10,7 @@ class HarmonySelfUpdateDialog extends StatelessWidget {
     canPop: false,
     child: AlertDialog(
       scrollable: true,
-      title: Text(context.tr('即将更新 rCodex')),
+      title: Text(context.tr('即将更新 rCoding')),
       content: Text(
         context.tr('安装包已准备就绪。安装更新时本应用将关闭，请等待安装完成后重新打开。\n\n是否现在安装？'),
       ),

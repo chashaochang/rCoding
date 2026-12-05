@@ -26,6 +26,7 @@ test("Console 同一模块在所有入口使用相同的缓存键", () => {
 });
 
 for (const { title, modules, marker } of [
+  { title: "Console 额度初始化", modules: ["console.js"], marker: "quota-init-20261205" },
   { title: "Git 分支与差异导航", modules: ["console-workspace-git-data.js", "console-workspace-git.js", "console-workspace-git-view.js", "console-workspace-git-explorer.js", "console-workspace-git-diff-view.js", "console.js"], marker: "git-navigation-20261105" },
   { title: "Agent 最近优先排序", modules: ["console-agent-relationships.js"], marker: "agent-recent-first-20261102" },
   { title: "Claude 详情", modules: ["console-claude-tool-detail.js", "console-utils.js"], marker: "claude-details-20261028" },

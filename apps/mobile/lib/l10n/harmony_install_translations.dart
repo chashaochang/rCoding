@@ -54,7 +54,7 @@ const harmonyInstallEnglish = <String, String>{
   '安装到本机': 'Install on this device',
   '我已核对证书申请结果': 'I have checked the certificate request result',
   '取消操作': 'Cancel operation',
-  '即将更新 rCodex': 'About to update rCodex',
+  '即将更新 rCoding': 'About to update rCoding',
   '安装包已准备就绪。安装更新时本应用将关闭，请等待安装完成后重新打开。\n\n是否现在安装？':
       'The package is ready. This app will close during the update. Wait for installation to finish, then open it again.\n\nInstall now?',
   '暂不安装': 'Not now',

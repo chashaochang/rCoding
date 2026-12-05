@@ -23,7 +23,7 @@ export function sessionLocalFileHref(value, workspacePath, origin = globalThis.l
   const locationSuffix = /^[^/\\]+\.[A-Za-z\d][A-Za-z\d._-]*:\d+(?::\d+)?$/.test(decoded);
   if (/^[A-Za-z][A-Za-z\d+.-]*:/.test(decoded) && !locationSuffix) return "";
   // Gateway 自有网页和稳定下载入口仍按网页处理，不能误判成服务器磁盘路径。
-  if (/^\/(?:rcodex|console|auth|healthz)(?:[/?#]|$)/i.test(decoded)) return "";
+  if (/^\/(?:rcoding|rcodex|console|auth|healthz)(?:[/?#]|$)/i.test(decoded)) return "";
   if (decoded.startsWith("/")) return decoded !== "/" ? href : "";
   return decoded.startsWith("./") || decoded.includes("/") || decoded.includes("\\")
     || /\.[A-Za-z\d][A-Za-z\d._-]*(?::\d+(?::\d+)?)?(?:#L\d+(?:C\d+)?)?$/i.test(decoded) ? href : "";

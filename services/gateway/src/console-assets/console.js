@@ -746,15 +746,6 @@ const topbarQuotaController = createTopbarQuotaController({
   requestJson,
   onOpen: () => topbarStatusController.close(),
 });
-const topbarQuotaController = createTopbarQuotaController({
-  document,
-  trigger: elements.topbarQuotaButton,
-  panel: elements.topbarQuotaStrip,
-  list: elements.topbarQuotaList,
-  refreshButton: elements.topbarQuotaRefresh,
-  requestJson,
-  onOpen: () => topbarStatusController.close(),
-});
 const sessionMessageScrollController = createSessionMessagePositionController({
   getTab: activeSessionTab,
   getStream: () => elements.sessionMessages,

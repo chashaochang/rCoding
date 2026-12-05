@@ -12,7 +12,7 @@ test("日常助手运行目录只由安全会话 id 生成", async () => {
   assert.equal(runtime.workspacePath("session-a"), path.join(root, "session-a"));
   assert.equal(
     runtime.attachmentDirectory("session-a"),
-    path.join(root, "session-a", ".rcodex", "attachments", "session-a"),
+    path.join(root, "session-a", ".rcoding", "attachments", "session-a"),
   );
   assert.throws(() => runtime.workspacePath("../escape"), /invalid_session_id/);
 
@@ -42,4 +42,22 @@ test("附件路径不能通过符号链接或相对路径逃逸", async () => {
 
   await fs.rm(root, { recursive: true, force: true });
   await fs.rm(outside, { recursive: true, force: true });
+});
+
+test("旧附件可读取，新附件写入 .rcoding，旧目录仍校验符号链接", async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-legacy-"));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const runtime = new AssistantSessionRuntime(root);
+  const legacyDirectory = path.join(root, "session-a", ".rcodex", "attachments", "session-a");
+  await fs.mkdir(legacyDirectory, { recursive: true });
+  const legacyFile = path.join(legacyDirectory, "image.png");
+  await fs.writeFile(legacyFile, "legacy-image");
+  assert.equal(runtime.resolveAttachmentPath("session-a", "image.png"), legacyFile);
+  const newDirectory = await runtime.ensureAttachmentDirectory("session-a");
+  assert.equal(newDirectory, path.join(root, "session-a", ".rcoding", "attachments", "session-a"));
+  assert.equal(runtime.resolveAttachmentPath("session-a", "image.png"), legacyFile);
+  await fs.rm(legacyFile);
+  await fs.symlink(path.join(newDirectory, "other.png"), legacyFile);
+  await fs.writeFile(path.join(newDirectory, "other.png"), "other-image");
+  assert.throws(() => runtime.resolveAttachmentPath("session-a", "image.png"), /assistant_symlink_escape/);
 });

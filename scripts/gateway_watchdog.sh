@@ -16,7 +16,8 @@ PROC_ROOT="${GATEWAY_WATCHDOG_PROC_ROOT:-/proc}"
 
 PORT="${GATEWAY_PORT:-8787}"
 HEALTH_URL="${GATEWAY_WATCHDOG_HEALTH_URL:-http://127.0.0.1:${PORT}/healthz}"
-UNIT_NAME="rcodex-gateway-watchdog.service"
+UNIT_NAME="rcoding-gateway-watchdog.service"
+LEGACY_UNIT_NAME="rcodex-gateway-watchdog.service"
 USER_HOME="${HOME:-}"
 if [ -z "$USER_HOME" ]; then
   USER_HOME="$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6 || true)"
@@ -26,6 +27,12 @@ if [ -z "$USER_HOME" ]; then
 fi
 SYSTEMD_USER_DIR="${GATEWAY_WATCHDOG_SYSTEMD_USER_DIR:-${XDG_CONFIG_HOME:-$USER_HOME/.config}/systemd/user}"
 UNIT_PATH="$SYSTEMD_USER_DIR/$UNIT_NAME"
+LEGACY_UNIT_PATH="$SYSTEMD_USER_DIR/$LEGACY_UNIT_NAME"
+if [ ! -f "$UNIT_PATH" ] && [ -f "$LEGACY_UNIT_PATH" ] &&
+  [ "${1:-}" != install ]; then
+  UNIT_NAME="$LEGACY_UNIT_NAME"
+  UNIT_PATH="$LEGACY_UNIT_PATH"
+fi
 
 log() {
   printf '[gateway-watchdog] %s %s\n' "$(date -Is)" "$*"
@@ -312,6 +319,10 @@ install_watchdog() {
   require_command systemctl
   require_command loginctl
   mkdir -p "$SYSTEMD_USER_DIR"
+  if [ -f "$LEGACY_UNIT_PATH" ]; then
+    systemctl --user disable --now "$LEGACY_UNIT_NAME"
+    rm -f "$LEGACY_UNIT_PATH"
+  fi
 
   local temporary_unit="$UNIT_PATH.tmp.$$"
   render_systemd_unit >"$temporary_unit"

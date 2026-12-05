@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { resolveCodexCommand, type CodexRuntimeSource } from "./codex-command.js";
 import {
   pathApiForPlatform,
+  resolveGatewayUserDirectories,
   resolveUserHomeDirectory,
   resolveUserScopedPath,
   type UserPathOptions,
@@ -132,16 +133,7 @@ function defaultGatewayDataDirectory(
     return repositoryDataDirectory;
   }
 
-  if (platform === "win32") {
-    return path.join(env.ProgramData ?? "C:\\ProgramData", "rCodex", "Gateway", "data");
-  }
-
-  return path.join(
-    resolveUserHomeDirectory(env, { platform }),
-    ".rcodex",
-    "gateway",
-    "data",
-  );
+  return resolveGatewayUserDirectories(env, { platform }).dataDirectory;
 }
 
 function repositoryPath(...segments: string[]): string {
@@ -204,7 +196,7 @@ function readGatewayPackageVersion(): string {
     // 版本展示不能影响 Gateway 主链路；极端情况下退回当前源码版本。
   }
 
-  cachedPackageVersion = "1.5.52";
+  cachedPackageVersion = "1.5.54";
 
   return cachedPackageVersion;
 }
@@ -244,6 +236,7 @@ export function loadGatewayConfig(
   const existsSync = options.existsSync ?? fs.existsSync;
   const homeDirectory = resolveUserHomeDirectory(env, options);
   const platformPath = pathApiForPlatform(platform);
+  const gatewayDirectory = resolveGatewayUserDirectories(env, options).configDirectory;
   const codexHomePath = resolveUserScopedPath(
     env.CODEX_HOME ?? ".codex",
     homeDirectory,
@@ -256,9 +249,7 @@ export function loadGatewayConfig(
         platform,
       )
     : platformPath.join(
-        homeDirectory,
-        ".rcodex",
-        "gateway",
+        gatewayDirectory,
         "plugins",
         "codex",
       );
@@ -269,9 +260,7 @@ export function loadGatewayConfig(
         platform,
       )
     : platformPath.join(
-        homeDirectory,
-        ".rcodex",
-        "gateway",
+        gatewayDirectory,
         "plugins",
         "claude-code",
       );
@@ -298,9 +287,7 @@ export function loadGatewayConfig(
         platform,
       )
     : platformPath.join(
-        homeDirectory,
-        ".rcodex",
-        "gateway",
+        gatewayDirectory,
         "assistant-sessions",
       );
   const piAgentRuntimeDir = env.GATEWAY_PI_AGENT_RUNTIME_DIR?.trim()
@@ -310,9 +297,7 @@ export function loadGatewayConfig(
         platform,
       )
     : platformPath.join(
-        homeDirectory,
-        ".rcodex",
-        "gateway",
+        gatewayDirectory,
         "plugins",
         "pi-agent",
       );
@@ -334,7 +319,7 @@ export function loadGatewayConfig(
   return {
     host: env.GATEWAY_HOST ?? "0.0.0.0",
     port: gatewayPort,
-    gatewayName: env.GATEWAY_NAME ?? "remote-vibecoding-gateway",
+    gatewayName: env.GATEWAY_NAME ?? "rcoding-gateway",
     gatewayVersion: readGatewayPackageVersion(),
     dataDir:
       env.GATEWAY_DATA_DIR ??
@@ -398,7 +383,7 @@ export function loadGatewayConfig(
     authToken: configuredAuthToken || createRandomCredential(),
     authTokenGenerated: !configuredAuthToken,
     updateManifestUrl:
-      env.GATEWAY_UPDATE_MANIFEST_URL ?? "https://dl.rcodex.org/rcodex/version.json",
+      env.GATEWAY_UPDATE_MANIFEST_URL ?? "https://dl.rcoding.hmos.site/rcoding/version.json",
     scheduleInternalUrl: parsedScheduleInternalUrl.toString(),
     relayServiceUrl,
     relay,

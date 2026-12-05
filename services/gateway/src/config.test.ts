@@ -88,7 +88,7 @@ test("loadGatewayConfig 支持显式 CODEX_COMMAND 覆盖与用户级 codexRunti
 test("loadGatewayConfig 默认将 codexRuntimeDir 放到用户级插件目录", () => {
   const config = loadGatewayConfig({ HOME: "/home/alice", USERPROFILE: "/home/alice" }, { platform: "linux" });
 
-  assert.equal(config.codexRuntimeDir, "/home/alice/.rcodex/gateway/plugins/codex");
+  assert.equal(config.codexRuntimeDir, "/home/alice/.rcoding/gateway/plugins/codex");
 });
 
 test("loadGatewayConfig 会把 Claude Code 配置模型和内置候选去重合并", () => {
@@ -160,7 +160,7 @@ test("loadGatewayConfig 支持显式调整或关闭事件历史限制", () => {
 test("loadGatewayConfig 默认使用公网版本源", () => {
   assert.equal(
     loadGatewayConfig({}).updateManifestUrl,
-    "https://dl.rcodex.org/rcodex/version.json",
+    "https://dl.rcoding.hmos.site/rcoding/version.json",
   );
 });
 
@@ -204,7 +204,7 @@ test("日常助手目录默认位于用户目录且不落到仓库数据目录",
 
   assert.equal(
     config.assistantSessionDataDir,
-    "/home/alice/.rcodex/gateway/assistant-sessions",
+    "/home/alice/.rcoding/gateway/assistant-sessions",
   );
   assert.notEqual(config.assistantSessionDataDir, config.dataDir);
 });
@@ -239,7 +239,7 @@ test("PI Agent 运行时目录默认位于用户级插件目录", () => {
 
   assert.equal(
     config.piAgentRuntimeDir,
-    "/home/alice/.rcodex/gateway/plugins/pi-agent",
+    "/home/alice/.rcoding/gateway/plugins/pi-agent",
   );
   assert.notEqual(config.piAgentRuntimeDir, config.dataDir);
 });

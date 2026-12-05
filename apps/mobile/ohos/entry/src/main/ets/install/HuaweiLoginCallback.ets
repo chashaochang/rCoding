@@ -2,7 +2,7 @@ import { util } from '@kit.ArkTS';
 
 export const AUTH_ORIGIN = 'https://cn.devecostudio.huawei.com';
 // 此链接只负责回到已有界面，绝不携带或接收账号令牌。
-export const AUTH_RETURN_URI = 'rcodex://harmony-install/authorization';
+export const AUTH_RETURN_URI = 'rcoding://harmony-install/authorization';
 
 export class LoginRequest {
   preflight: boolean = false;

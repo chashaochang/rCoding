@@ -51,7 +51,7 @@ test("打包资源使用空间模态 preload 且不保留旧管理页", async ()
 test("Windows 安装后统一使用 rCoding 且允许自定义安装目录", async () => {
   const pkg = JSON.parse(await readFile(packageUrl, "utf8"));
 
-  assert.equal(pkg.build.appId, "org.rcodex.desktop");
+  assert.equal(pkg.build.appId, "org.rcoding.desktop");
   assert.equal(pkg.build.productName, "rCoding");
   assert.equal(pkg.build.win.artifactName, "rCoding-${version}-windows-${arch}-setup.${ext}");
   assert.equal(pkg.build.nsis.shortcutName, "rCoding");

@@ -47,10 +47,21 @@ fail() {
 
 show_linux_service_diagnostics() {
   log "systemd 用户服务状态："
-  systemctl --user status rcodex-gateway.service --no-pager || true
+  systemctl --user status rcoding-gateway.service --no-pager || true
   if command -v journalctl >/dev/null 2>&1; then
     log "Gateway 最近 80 行日志："
-    journalctl --user -u rcodex-gateway.service -n 80 --no-pager || true
+    journalctl --user -u rcoding-gateway.service -n 80 --no-pager || true
+  fi
+}
+
+show_openharmony_service_diagnostics() {
+  data_dir="${GATEWAY_DATA_DIR:-${RCODING_GATEWAY_DATA_DIR:-$HOME/.rcoding/gateway/data}}"
+  service_log="$data_dir/logs/service.log"
+  if [ -f "$service_log" ]; then
+    log "Gateway service.log 最近 80 行："
+    tail -n 80 "$service_log" || true
+  else
+    log "未找到 Gateway 服务日志：$service_log"
   fi
 }
 
@@ -65,6 +76,9 @@ run_gateway_service_action() {
 
   if [ "$platform" = "linux" ]; then
     show_linux_service_diagnostics
+  fi
+  if [ "$platform" = "openharmony" ]; then
+    show_openharmony_service_diagnostics
   fi
   fail "Gateway 后台服务 $action 失败"
 }
@@ -86,7 +100,7 @@ gateway_env_path() {
     printf '%s\n' "$RCODING_GATEWAY_ENV"
     return
   fi
-  config_dir="${RCODING_GATEWAY_CONFIG_DIR:-$HOME/.rcodex/gateway}"
+  config_dir="${RCODING_GATEWAY_CONFIG_DIR:-${RCODEX_GATEWAY_CONFIG_DIR:-$HOME/.rcoding/gateway}}"
   printf '%s\n' "$config_dir/gateway.env"
 }
 
@@ -101,8 +115,26 @@ normalize_platform() {
   case "$1" in
     Linux) printf '%s\n' "linux" ;;
     Darwin) printf '%s\n' "darwin" ;;
+    HarmonyOS|OpenHarmony) printf '%s\n' "openharmony" ;;
     *) return 1 ;;
   esac
+}
+
+assert_not_root() {
+  current_uid="$(id -u 2>/dev/null || true)"
+  if [ -n "$current_uid" ]; then
+    [ "$current_uid" -ne 0 ] || fail "Run this installer as the normal user, not root"
+    return 0
+  fi
+  [ "${EUID:-x}" != "0" ] || fail "Run this installer as the normal user, not root"
+  current_name="$(whoami 2>/dev/null || logname 2>/dev/null || true)"
+  [ "$current_name" != "root" ] || fail "Run this installer as the normal user, not root"
+}
+
+ensure_openharmony_system_node() {
+  if [ "$1" = "openharmony" ] && [ "$2" -eq 0 ]; then
+    fail "OpenHarmony 需要系统自带的 Node.js 22.13.0 或更高版本，请先通过应用市场或 HNP 安装 Node.js，再重新运行本脚本"
+  fi
 }
 
 normalize_arch() {
@@ -143,7 +175,7 @@ version_at_least() {
 
 ensure_official_node_compatible() {
   platform="$1"
-  [ "$platform" = "linux" ] || return
+  [ "$platform" = "linux" ] || return 0
 
   detected_glibc="$(glibc_version)"
   if [ -z "$detected_glibc" ]; then
@@ -156,7 +188,7 @@ ensure_official_node_compatible() {
 
 ensure_service_manager() {
   platform="$1"
-  [ "$platform" = "linux" ] || return
+  [ "$platform" = "linux" ] || return 0
 
   command -v systemctl >/dev/null 2>&1 || fail "Linux installation requires systemd user services, but systemctl is not available"
   if ! systemctl --user show-environment >/dev/null 2>&1; then
@@ -300,19 +332,19 @@ main() {
   show_banner
   step_start 1 "检查系统与架构"
   [ -n "${HOME:-}" ] || fail "HOME is not available"
-  [ "$(id -u)" -ne 0 ] || fail "Run this installer as the normal user, not root"
+  assert_not_root
 
-  platform="$(normalize_platform "$(uname -s)")" || fail "Only Linux and macOS are supported"
+  platform="$(normalize_platform "$(uname -s)")" || fail "Only Linux, macOS, and OpenHarmony are supported"
   architecture="$(normalize_arch "$(uname -m)")" || fail "Only x64 and arm64 are supported"
   step_ok "$platform / $architecture"
 
   step_start 2 "检查后台服务环境"
   ensure_service_manager "$platform"
-  if [ "$platform" = "linux" ]; then
-    step_ok "systemd 用户服务可用"
-  else
-    step_ok "macOS LaunchAgent 可用"
-  fi
+  case "$platform" in
+    linux) step_ok "systemd 用户服务可用" ;;
+    openharmony) step_ok "OpenHarmony 内置后台服务可用，设备重启后需手动启动" ;;
+    *) step_ok "macOS LaunchAgent 可用" ;;
+  esac
 
   install_root="${RCODING_INSTALL_ROOT:-$HOME/.local/share/rcoding}"
   node_base="$install_root/node"
@@ -337,6 +369,7 @@ main() {
   fi
 
   if [ "$use_existing_node" -eq 0 ]; then
+    ensure_openharmony_system_node "$platform" "$use_existing_node"
     ensure_official_node_compatible "$platform"
     install_node_runtime "$platform" "$architecture" "$node_base" "$bin_dir"
     node_bin="$bin_dir/node"

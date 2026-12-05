@@ -29,7 +29,7 @@ test("Linux Gateway 更新使用独立 transient user unit", async () => {
     command: "systemd-run",
     args: [
       "--user",
-      "--unit=rcodex-gateway-update",
+      "--unit=rcoding-gateway-update",
       "--collect",
       "--on-active=1s",
       "/home/alice/node/bin/node",
@@ -66,10 +66,10 @@ test("macOS Gateway 更新使用独立 LaunchAgent", async () => {
 
   assert.equal(result.kind, "launch-agent");
   assert.equal(writes.length, 1);
-  assert.match(writes[0]?.content || "", /org\.rcodex\.gateway\.update/);
+  assert.match(writes[0]?.content || "", /org\.rcoding\.gateway\.update/);
   assert.match(writes[0]?.content || "", /restart-handoff/);
   assert.deepEqual(calls.map((item) => item.args.slice(0, 2)), [
-    ["bootout", "gui/501/org.rcodex.gateway.update"],
+    ["bootout", "gui/501/org.rcoding.gateway.update"],
     ["bootstrap", "gui/501"],
   ]);
 });
@@ -108,7 +108,7 @@ test("Windows Gateway 更新使用独立隐藏计划任务", async () => {
   assert.doesNotMatch(xml, /<Command>rCodexGateway<\/Command>/);
   assert.deepEqual(calls.at(-1), {
     command: "schtasks.exe",
-    args: ["/Run", "/TN", "rCodexGatewayUpdate"],
+    args: ["/Run", "/TN", "rCodingGatewayUpdate"],
   });
 });
 
@@ -127,4 +127,48 @@ test("更新任务定义转义路径且不拼接 shell", () => {
   assert.match(windows, /A&amp;B/);
   assert.doesNotMatch(mac, /sh -c|bash -c/);
   assert.doesNotMatch(windows, /powershell|cmd\.exe/i);
+});
+
+test("OpenHarmony Gateway 更新使用分离 restart-handoff 进程", async () => {
+  const spawns: Array<{ command: string; args: string[]; options: unknown }> = [];
+  let unrefCount = 0;
+  const result = await scheduleGatewayRestartHandoff(
+    {
+      packageRoot: "/home/alice/npm/lib/node_modules/@rcoding-lab/gateway",
+      nodePath: "/usr/bin/node",
+      platform: "openharmony",
+      homeDirectory: "/home/alice",
+    },
+    {
+      existsSync: () => true,
+      spawnDetached: (command, args, options) => {
+        spawns.push({ command, args, options });
+        return { unref: () => { unrefCount += 1; } };
+      },
+    },
+  );
+
+  assert.equal(result.kind, "openharmony-detached");
+  assert.equal(result.taskName, "rcoding-gateway-update");
+  assert.equal(unrefCount, 1);
+  assert.deepEqual(spawns, [{
+    command: "/usr/bin/node",
+    args: [
+      "/home/alice/npm/lib/node_modules/@rcoding-lab/gateway/dist/cli.js",
+      "service",
+      "restart-handoff",
+    ],
+    options: { cwd: "/home/alice", stdio: "ignore", detached: true },
+  }]);
+});
+
+test("OpenHarmony 更新重启交接透传启动失败", async () => {
+  await assert.rejects(() => scheduleGatewayRestartHandoff({
+    packageRoot: "/opt/gateway",
+    nodePath: "/missing/node",
+    platform: "openharmony",
+  }, {
+    existsSync: () => true,
+    spawnDetached: async () => { throw new Error("spawn ENOENT"); },
+  }), /ENOENT/);
 });

@@ -18,6 +18,7 @@ import { AppController } from "./app-controller.js";
 import { installConsoleCachePolicy } from "./console-cache-policy.js";
 import { waitForConsoleReady } from "./console-readiness.js";
 import { DesktopConfigStore } from "./config-store.js";
+import { prepareDesktopUserDataDirectory } from "./user-data-directory.js";
 import { DesktopUpdateController } from "./desktop-update-controller.js";
 import { ConsoleThemeController } from "./console-theme-controller.js";
 import { installContextMenu } from "./context-menu.js";
@@ -138,8 +139,7 @@ async function prepareForQuit() {
   await controller?.shutdown();
 }
 
-// 产品显示名改为 rCoding 后继续沿用旧目录，避免升级时丢失 Gateway 配置和登录态。
-app.setPath("userData", path.join(app.getPath("appData"), "rCodex Desktop"));
+app.setPath("userData", prepareDesktopUserDataDirectory(app.getPath("appData")));
 
 const hasSingleInstanceLock = app.requestSingleInstanceLock();
 if (!hasSingleInstanceLock) {

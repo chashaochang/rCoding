@@ -81,18 +81,18 @@ test("Windows 新安装默认使用 LOCALAPPDATA", () => {
 
   assert.deepEqual(directories, {
     configDirectory:
-      "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway",
+      "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway",
     dataDirectory:
-      "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\data",
+      "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data",
     releaseDirectory:
-      "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\releases",
+      "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\releases",
     envPath:
-      "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\gateway.env",
+      "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\gateway.env",
     legacyWindowsInstall: false,
   });
 });
 
-test("Windows 继续复用已有 ProgramData 配置", () => {
+test("Windows 默认指向迁移后的当前用户目录", () => {
   const legacyEnvPath =
     "C:\\ProgramData\\rCodex\\Gateway\\gateway.env";
   const directories = resolveGatewayUserDirectories(
@@ -109,12 +109,24 @@ test("Windows 继续复用已有 ProgramData 配置", () => {
   );
 
   assert.deepEqual(directories, {
-    configDirectory: "C:\\ProgramData\\rCodex\\Gateway",
-    dataDirectory: "C:\\ProgramData\\rCodex\\Gateway\\data",
-    releaseDirectory: "C:\\ProgramData\\rCodex\\Gateway\\releases",
-    envPath: legacyEnvPath,
-    legacyWindowsInstall: true,
+    configDirectory: "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway",
+    dataDirectory: "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\data",
+    releaseDirectory: "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\releases",
+    envPath: "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\gateway.env",
+    legacyWindowsInstall: false,
   });
+});
+
+test("POSIX 新安装统一使用 .rcoding 并兼容旧环境变量", () => {
+  const options = { platform: "linux" as const };
+  const directories = resolveGatewayUserDirectories({ HOME: "/home/alice" }, options);
+  assert.equal(directories.configDirectory, "/home/alice/.rcoding/gateway");
+  assert.equal(directories.dataDirectory, "/home/alice/.rcoding/gateway/data");
+  const legacy = resolveGatewayUserDirectories({
+    HOME: "/home/alice",
+    RCODEX_GATEWAY_CONFIG_DIR: "custom-config",
+  }, options);
+  assert.equal(legacy.configDirectory, "/home/alice/custom-config");
 });
 
 test("Windows 显式 Gateway 目录覆盖默认目录", () => {

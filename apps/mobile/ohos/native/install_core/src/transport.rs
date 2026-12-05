@@ -109,7 +109,7 @@ fn validate_hap_profile(path:&Path,info:&Value,udid:&str)->Result<(),String>{
 
 fn install_app(port:u16,input:&Path,info:&Value,udid:&str)->Result<String,String>{
     let modules=signing::stage_app_modules(input,input)?;
-    let folder=format!("/data/local/tmp/rcodex-install-{:016x}",rand::random::<u64>());
+    let folder=format!("/data/local/tmp/rcoding-install-{:016x}",rand::random::<u64>());
     command(Step::PrepareFiles,port,&["shell".into(),"mkdir".into(),folder.clone()],15)?;
     let result=(||{
         let mut paths=Vec::new();

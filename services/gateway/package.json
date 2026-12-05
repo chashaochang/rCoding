@@ -1,6 +1,6 @@
 {
   "name": "@rcoding-lab/gateway",
-  "version": "1.5.52",
+  "version": "1.5.54",
   "license": "AGPL-3.0-only",
 
   "private": false,
@@ -30,7 +30,8 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
-    "build": "node scripts/check-console-typography.mjs && tsc -p tsconfig.json && node scripts/copy-console-assets.mjs && node scripts/build-console-code-reader.mjs && node scripts/compress-console-assets.mjs && node scripts/verify-windows-launcher.mjs && node scripts/copy-runtime-assets.mjs",
+    "build": "npm run check:console-javascript && node scripts/check-console-typography.mjs && tsc -p tsconfig.json && node scripts/copy-console-assets.mjs && node scripts/build-console-code-reader.mjs && node scripts/check-console-javascript.mjs dist/console-assets && node scripts/compress-console-assets.mjs && node scripts/verify-windows-launcher.mjs && node scripts/copy-runtime-assets.mjs",
+    "check:console-javascript": "node scripts/check-console-javascript.mjs",
     "check:console-typography": "node scripts/check-console-typography.mjs",
     "benchmark:session-history": "npm run build --silent && node scripts/benchmark-session-history.mjs",
     "benchmark:agent-timeline": "node --import tsx scripts/benchmark-agent-timeline.mjs",
@@ -38,6 +39,7 @@
     "test": "node --import tsx --test --test-concurrency=8 src/*.test.ts",
     "test:coverage": "node --import tsx --test --experimental-test-coverage --test-concurrency=8 src/*.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run typecheck && npm test && npm run build",
     "test:file": "node --import tsx --test"
   },
   "engines": {
@@ -45,23 +47,23 @@
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "1.8.0",
-    "@hono/node-server": "1.19.17",
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@hono/node-server": "2.1.11",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "@xmldom/xmldom": "0.8.15",
-    "body-parser": "2.3.0",
+    "body-parser": "2.4.0",
     "busboy": "^1.6.0",
     "croner": "^9.1.0",
-    "cross-spawn": "^7.0.6",
-    "fast-uri": "3.1.6",
-    "fast-xml-parser": "^5.8.0",
-    "hono": "4.13.5",
-    "ip-address": "10.5.0",
+    "cross-spawn": "^7.1.1",
+    "fast-uri": "3.1.9",
+    "fast-xml-parser": "^5.12.1",
+    "hono": "4.13.23",
+    "ip-address": "10.7.7",
     "jszip": "^3.10.1",
     "mammoth": "^1.12.0",
     "qrcode": "^1.5.4",
-    "qs": "6.16.0",
+    "qs": "6.17.1",
     "smol-toml": "1.9.1",
-    "ws": "^8.18.3"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.311",

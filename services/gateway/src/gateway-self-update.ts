@@ -5,7 +5,7 @@ import { spawnPlatformCommand } from "./platform-command.js";
 export interface GatewayUpdateInput {
   packageRoot: string;
   nodePath: string;
-  platform: NodeJS.Platform;
+  platform: NodeJS.Platform | "openharmony";
   targetVersion: string;
 }
 
@@ -36,7 +36,7 @@ export interface GatewayUpdateDependencies {
 
 export function resolveGatewayNpmPrefix(
   packageRootInput: string,
-  platform: NodeJS.Platform,
+  platform: NodeJS.Platform | "openharmony",
 ): string {
   const pathApi = platform === "win32" ? path.win32 : path.posix;
   const packageRoot = pathApi.resolve(packageRootInput);

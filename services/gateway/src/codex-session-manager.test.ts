@@ -2119,7 +2119,7 @@ test("imageGeneration 会实时直传图片且历史仅保存轻量元数据", a
   assert.equal(liveEvent.payload.base64, base64);
   assert.equal(liveEvent.payload.revisedPrompt, "noop");
   assert.equal(liveEvent.payload.historyAvailable, true);
-  assert.match(liveEvent.payload.relativePath, /^\.rcodex\/generated-images\//u);
+  assert.match(liveEvent.payload.relativePath, /^\.rcoding\/generated-images\//u);
   assert.deepEqual(
     await fs.readFile(path.resolve(workspacePath, liveEvent.payload.relativePath)),
     png,

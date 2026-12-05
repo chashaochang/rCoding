@@ -40,7 +40,7 @@ class _CodexProviderConfigScreenState extends State<CodexProviderConfigScreen> {
   ];
 
   final TextEditingController _providerNameController = TextEditingController(
-    text: 'rcodex_app',
+    text: 'rcoding_app',
   );
   final TextEditingController _displayNameController = TextEditingController(
     text: 'rCoding App Provider',
@@ -414,7 +414,7 @@ class _CodexProviderConfigScreenState extends State<CodexProviderConfigScreen> {
                 textInputAction: TextInputAction.next,
                 decoration: _inputDecoration(
                   context,
-                  AppText.current('rcodex_app'),
+                  AppText.current('rcoding_app'),
                 ),
               ),
             ),

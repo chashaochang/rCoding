@@ -25,10 +25,12 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GATEWAY_DIR="$ROOT_DIR/services/gateway"
 DIST_DIR="$ROOT_DIR/dist/npm"
 
-# NPM_TOKEN 未设置时从本机 AGENTS.local.env（不进仓库）读取。
-# shellcheck source=lib/load_local_secrets.sh
-source "$ROOT_DIR/scripts/lib/load_local_secrets.sh"
-load_local_secrets "$ROOT_DIR"
+# Load private-worktree credentials when the optional helper is available.
+if [ -f "$ROOT_DIR/scripts/lib/load_local_secrets.sh" ]; then
+  # shellcheck source=lib/load_local_secrets.sh
+  source "$ROOT_DIR/scripts/lib/load_local_secrets.sh"
+  load_local_secrets "$ROOT_DIR"
+fi
 
 require_command() {
   if ! command -v "$1" >/dev/null 2>&1; then
@@ -67,7 +69,7 @@ npm_publish() {
   cd "$GATEWAY_DIR"
   npm ci
   rm -rf dist
-  npm run build
+  # npm pack runs the required typecheck, tests and build through prepack.
   package_name="$(npm pack --pack-destination "$DIST_DIR" | tail -n 1)"
   package_path="$DIST_DIR/$package_name"
 

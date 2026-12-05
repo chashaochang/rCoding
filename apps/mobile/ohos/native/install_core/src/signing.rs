@@ -38,7 +38,7 @@ impl PendingOutput {
         for _ in 0..16 {
             let nonce = NEXT_TEMP.fetch_add(1, Ordering::Relaxed);
             let path = parent.join(format!(
-                ".{}.rcodex-{}-{nonce}.hap",
+                ".{}.rcoding-{}-{nonce}.hap",
                 name.to_string_lossy(),
                 std::process::id()
             ));
@@ -233,7 +233,7 @@ pub extern "C" fn rcodex_key_matches_certificate(
 pub(super) fn csr_from_private_key(private_key_pem: &str) -> Result<String, String> {
     let private_key = parse_ec_private_key(private_key_pem)?;
     // RFC4514 order is reverse of the slash-separated subject used by ArkTS.
-    let subject = Name::from_str("CN=rcodex-installer,OU=Device,O=rCodex,C=CN")
+    let subject = Name::from_str("CN=rcoding-installer,OU=Device,O=rCoding,C=CN")
         .map_err(|_| "invalid CSR subject")?;
     let request = match private_key {
         EcPrivateKey::P256(key) => {

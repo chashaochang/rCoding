@@ -70,7 +70,7 @@ test("persistGeneratedImageResult 使用内容哈希写入会话工作区", asyn
 
   assert.equal(
     persisted.relativePath,
-    `.rcodex/generated-images/session-1/${result.sha256}.png`,
+    `.rcoding/generated-images/session-1/${result.sha256}.png`,
   );
   assert.deepEqual(await fs.readFile(persisted.absolutePath), png);
 

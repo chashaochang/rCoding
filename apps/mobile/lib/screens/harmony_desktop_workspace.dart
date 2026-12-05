@@ -39,7 +39,7 @@ class HarmonyDesktopWorkspace extends StatefulWidget {
 class _HarmonyDesktopWorkspaceState extends State<HarmonyDesktopWorkspace> {
   static const _channel = MethodChannel('rcodex/harmony_desktop');
   static const _desktopHapDownloadUrl =
-      'https://dl.rcodex.org/rcodex/rCodex-latest.hap';
+      'https://dl.rcoding.hmos.site/rcoding/rCoding-latest.hap';
   final _reloadRequests = ValueNotifier(0);
   final _backRequests = ValueNotifier(0);
   final _forwardRequests = ValueNotifier(0);

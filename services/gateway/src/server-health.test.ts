@@ -56,6 +56,25 @@ test("server health snapshot degrades when a disk path cannot be read", async ()
   assert.equal(snapshot.risks.some((risk) => risk.id === "disk-unavailable"), true);
 });
 
+test("OpenHarmony server health reads available proc metrics", async () => {
+  const snapshot = await buildServerHealthSnapshot({
+    gateway: baseGateway,
+    processInfo: { platform: "openharmony" },
+    diskPaths: [],
+    readTextFile: async (targetPath) => {
+      if (targetPath === "/proc/meminfo") {
+        return "SwapTotal: 2048 kB\nSwapFree: 1024 kB\n";
+      }
+      throw new Error("ENOENT");
+    },
+    readDirectory: async () => [],
+  });
+  assert.equal(snapshot.runtime.platform, "openharmony");
+  assert.equal(snapshot.linux?.swap?.totalBytes, 2048 * 1024);
+  assert.equal(snapshot.linux?.swap?.freeBytes, 1024 * 1024);
+  assert.equal(snapshot.linux?.swap?.usedPercent, 50);
+});
+
 test("server health snapshot marks low disk and memory pressure as risks", async () => {
   const snapshot = await buildServerHealthSnapshot({
     gateway: baseGateway,

@@ -26,7 +26,14 @@ fi
 export HOME="${HOME:-$USER_HOME}"
 
 # 源码目录启动也必须复用持久配置，否则每次重启都会生成新的临时密码和 Token。
-GATEWAY_ENV_FILE="${RCODING_GATEWAY_ENV:-${RCODEX_GATEWAY_ENV:-$USER_HOME/.rcodex/gateway/gateway.env}}"
+GATEWAY_CONFIG_DIR="${RCODING_GATEWAY_CONFIG_DIR:-${RCODEX_GATEWAY_CONFIG_DIR:-$USER_HOME/.rcoding/gateway}}"
+GATEWAY_ENV_FILE="${RCODING_GATEWAY_ENV:-${RCODEX_GATEWAY_ENV:-$GATEWAY_CONFIG_DIR/gateway.env}}"
+if [ ! -f "$GATEWAY_ENV_FILE" ] &&
+  [ "$GATEWAY_ENV_FILE" = "$USER_HOME/.rcoding/gateway/gateway.env" ] &&
+  [ -f "$USER_HOME/.rcodex/gateway/gateway.env" ]; then
+  GATEWAY_ENV_FILE="$USER_HOME/.rcodex/gateway/gateway.env"
+fi
+export RCODING_GATEWAY_ENV="$GATEWAY_ENV_FILE"
 if [ -f "$GATEWAY_ENV_FILE" ]; then
   set -a
   # shellcheck disable=SC1090
@@ -49,7 +56,12 @@ export CLAUDE_PERMISSION_MODE="${CLAUDE_PERMISSION_MODE:-default}"
 export CLAUDE_AUTO_APPROVE="${CLAUDE_AUTO_APPROVE:-false}"
 
 # API Key、Base URL 等敏感配置只允许放在用户目录，避免误提交到仓库。
-PRIVATE_PROVIDER_ENV="${CLAUDE_PROVIDER_ENV:-$CLAUDE_HOME/rcodex-provider.env}"
+PRIVATE_PROVIDER_ENV="${CLAUDE_PROVIDER_ENV:-$CLAUDE_HOME/rcoding-provider.env}"
+if [ ! -f "$PRIVATE_PROVIDER_ENV" ] &&
+  [ -z "${CLAUDE_PROVIDER_ENV:-}" ] &&
+  [ -f "$CLAUDE_HOME/rcodex-provider.env" ]; then
+  PRIVATE_PROVIDER_ENV="$CLAUDE_HOME/rcodex-provider.env"
+fi
 if [ -f "$PRIVATE_PROVIDER_ENV" ]; then
   set -a
   # shellcheck disable=SC1090

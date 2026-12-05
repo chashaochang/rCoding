@@ -10,7 +10,7 @@ export const USAGE_REPORT_MAX_APPS = 20;
 const RUNTIME_ENVS = new Set(["native", "docker", "wsl"]);
 const MEMORY_TIERS = new Set(["<8G", "8G", "16G", "32G", "64G+"]);
 const APP_PLATFORMS = new Set(["android", "ios"]);
-const GATEWAY_PLATFORMS = new Set(["darwin", "linux", "win32", "freebsd", "other"]);
+const GATEWAY_PLATFORMS = new Set(["darwin", "linux", "win32", "freebsd", "openharmony", "other"]);
 
 export interface GatewayUsageFields {
   version: string;

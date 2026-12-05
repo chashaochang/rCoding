@@ -620,7 +620,7 @@ function createInitialCodexProviderConfig(
   config: GatewayConfig,
 ): StoredCodexProviderConfig {
   return {
-    providerName: "rcodex_app",
+    providerName: "rcoding_app",
     displayName: "rCoding App Provider",
     baseUrl: "",
     models: [...config.codexAvailableModels],

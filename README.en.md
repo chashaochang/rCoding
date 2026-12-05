@@ -11,9 +11,9 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 [![CI](https://github.com/chashaochang/rCoding/actions/workflows/ci.yml/badge.svg)](https://github.com/chashaochang/rCoding/actions/workflows/ci.yml)
 
-[Upstream website](https://rcodex.org/) · [Quick start](#quick-start) · [Downloads](#downloads) · [Upstream release notes](https://dl.rcodex.org/rcodex/releases/latest.html)
+[Website](https://rcoding.hmos.site/) · [Quick start](#quick-start) · [Downloads](#downloads) · [Release notes](https://dl.rcoding.hmos.site/rcoding/releases/latest.html)
 
-rCoding is a customized fork of [rCodex](https://github.com/liu-x-x-lab/rcodex). Build this version from this repository. The `@rcoding-lab/*` names identify the customized packages. Download links and online installation scripts below belong to the upstream releases.
+rCoding is a customized fork of [rCodex](https://github.com/liu-x-x-lab/rcodex). Build this version from this repository. The `@rcoding-lab/*` names identify the customized packages. Client downloads, the Gateway update manifest, and release notes use rCoding's public release endpoints.
 
 rCoding is a self-hosted console for AI development. Install the Gateway on your computer or server, then start tasks, follow execution, respond to approvals, and resume conversations from your other devices.
 
@@ -78,8 +78,8 @@ Default configuration paths for new installations:
 
 | System | Configuration file |
 | --- | --- |
-| Windows | `%LOCALAPPDATA%\rCodex\Gateway\gateway.env` |
-| macOS / Linux | `~/.rcodex/gateway/gateway.env` |
+| Windows | `%LOCALAPPDATA%\rCoding\Gateway\gateway.env` |
+| macOS / Linux | `~/.rcoding/gateway/gateway.env` |
 
 Existing installations may retain an earlier location. Use the path shown by `setup` or `rcoding-gateway config`.
 
@@ -95,10 +95,10 @@ When connecting from a phone or another computer, use a reachable Gateway IP add
 
 | Platform | Download | Details |
 | --- | --- | --- |
-| Android | [APK](https://dl.rcodex.org/rcodex/rCodex-latest.apk) | `arm64-v8a` devices only |
-| iOS | [IPA](https://dl.rcodex.org/rcodex/rCodex-latest.ipa) | App Store / TestFlight distribution signature; cannot be installed directly by scanning a code or dragging it onto a phone |
-| Windows | [Installer](https://dl.rcodex.org/rcodex/desktop/rCodex-windows-x64-setup.exe) | Windows 10 / 11, x64 |
-| macOS | [DMG](https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg) | Apple Silicon, arm64 |
+| Android | [APK](https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk) | `arm64-v8a` devices only |
+| iOS | [IPA](https://dl.rcoding.hmos.site/rcoding/rCoding-latest.ipa) | App Store / TestFlight distribution signature; cannot be installed directly by scanning a code or dragging it onto a phone |
+| Windows | [Installer](https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-windows-x64-setup.exe) | Windows 10 / 11, x64 |
+| macOS | [DMG](https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-macos-arm64.dmg) | Apple Silicon, arm64 |
 | Web | Open `/console` on your Gateway | No client installation required |
 
 The Electron desktop client connects to an existing Gateway. See the [Windows guide](docs/deploy/windows-desktop-client.md) and [macOS guide](docs/deploy/macos-desktop-client.md) for installation, signing, and platform verification status.
@@ -159,7 +159,7 @@ The upgrade preserves configuration and session data.
 | `rcoding-gateway --version` | Show the installed Gateway version |
 | `rcoding-gateway start` | Run in the foreground; closing the terminal stops it |
 
-App downloads use the stable URLs above. [App release notes](https://dl.rcodex.org/rcodex/releases/latest.html) and the [Gateway upgrade guide](https://dl.rcodex.org/rcodex/deploy.html) are updated with each release.
+App downloads use the stable URLs above. [App release notes](https://dl.rcoding.hmos.site/rcoding/releases/latest.html) and the [Gateway upgrade guide](https://dl.rcoding.hmos.site/rcoding/deploy.html) are updated with each release.
 
 ## Development
 
@@ -235,7 +235,7 @@ Detailed guides are currently maintained in Chinese.
 
 Issues, documentation improvements, and pull requests are welcome! Please read the [Development Guidelines](agents-dev.md), [Contributing Guide](CONTRIBUTING.md), and [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
 
-- For usage questions and bug reports, open an issue or use the contact menu on the [website](https://rcodex.org/). Include your client platform, Gateway version, reproduction steps, and logs with credentials removed.
+- For usage questions and bug reports, open an issue or use the contact menu on the [website](https://rcoding.hmos.site/). Include your client platform, Gateway version, reproduction steps, and logs with credentials removed.
 - **Do not report security vulnerabilities publicly.** Follow [SECURITY.md](SECURITY.md) for private disclosure.
 - Keep changes focused on one issue and explain their purpose and validation. Update both READMEs when changing installation instructions, features, or platform support.
 

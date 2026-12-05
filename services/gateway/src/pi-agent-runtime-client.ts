@@ -170,7 +170,7 @@ export class PiAgentRuntimeClient {
     this.configTester = new PiAgentConfigTester(() => this.loadSdk(), options.configTestTimeoutMs);
     this.permissions = new PiAgentPermissions(options.approvalTimeoutMs);
     this.storage = new PiAgentSessionStorage(options.sessionRoot
-      ?? path.join(_config.dataDir ?? path.join(os.homedir(), ".rcodex", "gateway"), "pi-agent-sessions"));
+      ?? path.join(_config.dataDir ?? path.join(os.homedir(), ".rcoding", "gateway"), "pi-agent-sessions"));
   }
 
   private readonly sdkInstaller: PiAgentSdkInstaller;

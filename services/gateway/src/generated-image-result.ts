@@ -117,7 +117,7 @@ export function persistGeneratedImageResult(input: {
   result: GeneratedImageResult;
 }): PersistedGeneratedImageResult {
   const relativePath = path.join(
-    ".rcodex",
+    ".rcoding",
     "generated-images",
     safeSessionDirectoryName(input.sessionId),
     `${input.result.sha256}${input.result.extension}`,

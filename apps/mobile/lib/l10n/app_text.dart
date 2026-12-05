@@ -1453,8 +1453,8 @@ class AppText {
         'Sign-in timed out. Check the network or whether the remote service is running.',
     '已选择只用局域网，但还没有填写局域网地址。':
         'LAN-only mode is selected, but no LAN address has been entered.',
-    '网关地址格式不正确，请只填写域名或端口，例如 https://code.rcodex.org 或 http://192.0.2.10:8787':
-        'Invalid Gateway address. Enter only a domain or endpoint, such as https://code.rcodex.org or http://192.0.2.10:8787.',
+    '网关地址格式不正确，请只填写域名或端口，例如 https://rcoding.hmos.site 或 http://192.0.2.10:8787':
+        'Invalid Gateway address. Enter only a domain or endpoint, such as https://rcoding.hmos.site or http://192.0.2.10:8787.',
     '网关地址格式不正确，请填写 Gateway 根地址或 Relay 地址，例如 http://192.0.2.10:8787 或 https://relay.rcodex.org/gw-1234567890abcdef':
         'Invalid Gateway address. Enter a Gateway root URL or Relay address, such as http://192.0.2.10:8787 or https://relay.rcodex.org/gw-1234567890abcdef.',
     '创建会话需要工作区路径和任务描述。':

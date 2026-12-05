@@ -7,7 +7,7 @@
 Android 最新安装包：
 
 ```text
-https://dl.rcodex.org/rcodex/rCodex-latest.apk
+https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk
 ```
 
 iOS 走 App Store / TestFlight 分发。App Store / TestFlight 签名 IPA 不能直接拖到 iPhone 安装。
@@ -17,13 +17,13 @@ iOS 走 App Store / TestFlight 分发。App Store / TestFlight 签名 IPA 不能
 Linux/macOS 推荐使用一键安装：
 
 ```bash
-curl -fsSL https://dl.rcodex.org/rcodex/install.sh | sh
+curl -fsSL https://dl.rcoding.hmos.site/rcoding/install.sh | sh
 ```
 
 脚本会在当前用户目录准备 Node.js 22、npm、Gateway、配置和后台服务，不使用 sudo，也不会覆盖已有配置。安装过程按 7 个阶段显示当前进度和结果，完成后直接给出随机管理员账号和密码；请勿把安装日志发送给他人。Linux 服务失败时会直接显示 systemd 状态与最近日志。Linux 自动准备 Node.js 时要求 glibc 2.28 或更高版本；旧系统可先自行安装能运行的 Node.js 22。没有 curl 时使用：
 
 ```bash
-wget -qO- https://dl.rcodex.org/rcodex/install.sh | sh
+wget -qO- https://dl.rcoding.hmos.site/rcoding/install.sh | sh
 ```
 
 Windows 或手工管理环境时，先准备 Node.js 22+ 与 npm，再执行：
@@ -72,7 +72,7 @@ http://<电脑IP>:8787
 默认配置路径：
 
 - Windows 新安装：`%LOCALAPPDATA%\rCoding\Gateway\gateway.env`
-- macOS / Linux：`~/.rcodex/gateway/gateway.env`
+- macOS / Linux：`~/.rcoding/gateway/gateway.env`
 
 已有 Windows 安装如果存在 `C:\ProgramData\rCoding\Gateway\gateway.env`，升级后会继续使用原配置和数据，不需要手工迁移。
 
@@ -115,7 +115,7 @@ rcoding-gateway service update
 升级 App：
 
 ```text
-https://dl.rcodex.org/rcodex/rCodex-latest.apk
+https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk
 ```
 
 ## 6. 安全建议

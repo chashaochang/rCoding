@@ -79,6 +79,14 @@ test("使用上报拒绝非法身份并忽略越界的 App 条目", () => {
   );
 });
 
+test("使用上报保留 OpenHarmony 平台", () => {
+  const report = parseUsageReport(validReport({
+    gateway: { ...validReport().gateway, platform: "openharmony", osVersion: "OpenHarmony" },
+  }), NOW);
+  assert.equal(report.gateway.platform, "openharmony");
+  assert.equal(report.gateway.osVersion, "OpenHarmony");
+});
+
 class UsageDatabase implements RelaySqlClient, RelaySqlTransaction {
   readonly queries: Array<{ text: string; values: readonly unknown[] }> = [];
   storedSecret: string | null = null;

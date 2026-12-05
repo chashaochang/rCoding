@@ -278,7 +278,7 @@ class _VersionUpgradeScreenState extends State<VersionUpgradeScreen> {
       return '';
     }
     if (_isHarmonyAppUpdate) {
-      return 'https://dl.rcodex.org/rcodex/rCodex-latest.hap';
+      return 'https://dl.rcoding.hmos.site/rcoding/rCoding-latest.hap';
     }
     return _isIosAppUpdate ? status.ipaUrl : status.apkUrl;
   }

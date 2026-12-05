@@ -26,7 +26,7 @@ test("collectNewImages 会复制本轮新增图片并返回工作区相对路径
   });
 
   assert.equal(relativePaths.length, 1);
-  assert.match(relativePaths[0] ?? "", /^\.rcodex\/generated-images\/session-1\/new-after-[a-f0-9]+\.png$/);
+  assert.match(relativePaths[0] ?? "", /^\.rcoding\/generated-images\/session-1\/new-after-[a-f0-9]+\.png$/);
 
   const copiedPath = path.resolve(workspacePath, relativePaths[0] ?? "");
   assert.deepEqual(await fs.readFile(copiedPath), Buffer.from([4, 5, 6]));

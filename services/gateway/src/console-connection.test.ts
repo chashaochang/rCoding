@@ -30,7 +30,7 @@ function testConfig(overrides: Partial<GatewayConfig> = {}): GatewayConfig {
     authUsername: "admin",
     authPassword: "secret-password",
     authToken: "secret-token",
-    updateManifestUrl: "https://dl.rcodex.org/rcodex/version.json",
+    updateManifestUrl: "https://dl.rcoding.hmos.site/rcoding/version.json",
     ...overrides,
   };
 }
@@ -47,9 +47,9 @@ test("Console 连接接口生成当前地址、本机地址和局域网地址", 
       readLocalManifest: async () => ({
         app: {
           latestVersion: "1.3.20",
-          apkUrl: "http://code.rcodex.org/rcodex/rCodex-latest.apk",
-          ipaUrl: "http://code.rcodex.org/rcodex/rCodex-latest.ipa",
-          releaseNotesUrl: "https://dl.rcodex.org/rcodex/releases/latest.html",
+          apkUrl: "http://code.rcodex.org/rcodex/rCoding-latest.apk",
+          ipaUrl: "http://code.rcodex.org/rcodex/rCoding-latest.ipa",
+          releaseNotesUrl: "https://dl.rcoding.hmos.site/rcoding/releases/latest.html",
         },
       }),
     },
@@ -88,23 +88,23 @@ test("Console 连接接口生成当前地址、本机地址和局域网地址", 
   assert.deepEqual(snapshot.urls.lan, ["http://192.168.1.10:8787"]);
   assert.equal(
     snapshot.downloads.androidApkUrl,
-    "https://dl.rcodex.org/rcodex/rCodex-latest.apk",
+    "https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk",
   );
   assert.equal(
     snapshot.downloads.iosIpaUrl,
-    "https://dl.rcodex.org/rcodex/rCodex-latest.ipa",
+    "https://dl.rcoding.hmos.site/rcoding/rCoding-latest.ipa",
   );
   assert.equal(
     snapshot.downloads.releaseNotesUrl,
-    "https://dl.rcodex.org/rcodex/releases/latest.html",
+    "https://dl.rcoding.hmos.site/rcoding/releases/latest.html",
   );
   assert.equal(
     snapshot.downloads.manifestUrl,
-    "https://dl.rcodex.org/rcodex/version.json",
+    "https://dl.rcoding.hmos.site/rcoding/version.json",
   );
   assert.match(
     snapshot.qr.gatewayConnectUri,
-    /^rcodex-gateway:\/\/login\?baseUrl=http%3A%2F%2F192\.168\.1\.10%3A8787/,
+    /^rcoding-gateway:\/\/login\?baseUrl=http%3A%2F%2F192\.168\.1\.10%3A8787/,
   );
   assert.deepEqual(ticketConnection, {
     lanBaseUrl: "http://192.168.1.10:8787",
@@ -171,15 +171,15 @@ test("Console 连接接口在本机地址打开时优先生成局域网扫码地
   assert.equal(snapshot.urls.primary, "http://192.168.1.10:8787");
   assert.equal(
     snapshot.downloads.androidApkUrl,
-    "https://dl.rcodex.org/rcodex/rCodex-latest.apk",
+    "https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk",
   );
   assert.equal(
     snapshot.downloads.iosIpaUrl,
-    "https://dl.rcodex.org/rcodex/rCodex-latest.ipa",
+    "https://dl.rcoding.hmos.site/rcoding/rCoding-latest.ipa",
   );
   assert.match(
     snapshot.qr.gatewayConnectUri,
-    /^rcodex-gateway:\/\/login\?baseUrl=http%3A%2F%2F192\.168\.1\.10%3A8787/,
+    /^rcoding-gateway:\/\/login\?baseUrl=http%3A%2F%2F192\.168\.1\.10%3A8787/,
   );
   assert.match(snapshot.qr.gatewayConnectUri, /pairingToken=local-pairing-token/);
 });

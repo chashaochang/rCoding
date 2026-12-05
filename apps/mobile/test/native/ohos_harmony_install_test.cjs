@@ -277,12 +277,16 @@ test('成功页脚本清除浏览器查询凭据后尝试返回，历史 API 不
 
 test('浏览器返回复用 EntryAbility，拦截无凭据返回链接并保留其他 Want 分发', async () => {
   const { AUTH_RETURN_URI } = await load('HuaweiLoginCallback');
+  assert.equal(AUTH_RETURN_URI, 'rcoding://harmony-install/authorization');
+  const legacyUri = 'rcodex://harmony-install/authorization';
   const manifest = JSON.parse(fs.readFileSync(path.join(source, '../../module.json5'), 'utf8'));
   const ability = manifest.module.abilities.find(row => row.name === 'EntryAbility');
   assert.equal(ability.launchType, 'singleton');
-  assert.ok(ability.skills.some(skill => skill.actions.includes('ohos.want.action.viewData') &&
-    skill.entities.includes('entity.system.browsable') && skill.uris.some(uri =>
-      uri.scheme + '://' + uri.host + '/' + uri.path === AUTH_RETURN_URI)));
+  for (const returnUri of [AUTH_RETURN_URI, legacyUri]) {
+    assert.ok(ability.skills.some(skill => skill.actions.includes('ohos.want.action.viewData') &&
+      skill.entities.includes('entity.system.browsable') && skill.uris.some(uri =>
+        uri.scheme + '://' + uri.host + '/' + uri.path === returnUri)));
+  }
   const calls = [];
   class FlutterAbility { onNewWant(want, params) { calls.push({ want, params }); } }
   const { default: EntryAbility } = await load('../entryability/EntryAbility', {
@@ -297,8 +301,9 @@ test('浏览器返回复用 EntryAbility，拦截无凭据返回链接并保留�
   });
   const entry = new EntryAbility();
   entry.onNewWant({ uri: AUTH_RETURN_URI }, {});
+  entry.onNewWant({ uri: legacyUri }, {});
   assert.equal(calls.length, 0);
-  const otherWant = { uri: 'rcodex://another-route' };
+  const otherWant = { uri: 'rcoding://another-route' };
   entry.onNewWant(otherWant, {});
   assert.equal(calls.length, 1);
   assert.equal(calls[0].want, otherWant);

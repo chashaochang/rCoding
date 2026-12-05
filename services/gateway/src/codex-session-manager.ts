@@ -3386,19 +3386,36 @@ export class CodexSessionManager {
     const targetRoot = await this.assistantSessionRuntime.ensureWorkspace(id);
     try {
       await copyAssistantBranchFiles(sourceRoot, targetRoot);
-      const copiedAttachments = path.join(targetRoot, ".rcodex", "attachments", source.id);
+      const copiedAttachmentDirectories = [".rcoding", ".rcodex"].map((directory) =>
+        path.join(targetRoot, directory, "attachments", source.id));
       const targetAttachments = this.assistantSessionRuntime.attachmentDirectory(id);
       // 直连按当前会话的私有附件目录取图；分支复制后同步目录名和历史引用。
-      await fs.rename(copiedAttachments, targetAttachments).catch((error) => {
-        if (error.code !== "ENOENT") throw error;
-      });
+      for (const directory of copiedAttachmentDirectories) {
+        const entries = await fs.readdir(directory).catch((error) => {
+          if (error.code !== "ENOENT") throw error;
+          return [];
+        });
+        if (!entries.length) continue;
+        await fs.mkdir(targetAttachments, { recursive: true, mode: 0o700 });
+        for (const entry of entries) {
+          await fs.cp(path.join(directory, entry), path.join(targetAttachments, entry), {
+            recursive: true, force: false, errorOnExist: true,
+          });
+        }
+        await fs.rm(directory, { recursive: true });
+      }
       const history = await copyBranchHistory(this.historyStore, source.id, id, turnId, {
         transform: (event) => {
-          const remapped = remapAssistantBranchPaths(remapAssistantBranchPaths(event, sourceRoot, targetRoot),
-            copiedAttachments, targetAttachments);
+          const remapped = copiedAttachmentDirectories.reduce(
+            (value, directory) => remapAssistantBranchPaths(value, directory, targetAttachments),
+            remapAssistantBranchPaths(event, sourceRoot, targetRoot),
+          );
           if (remapped.type === "session-user-input" && remapped.payload.attachments) {
             return { ...remapped, payload: { ...remapped.payload, attachments: remapped.payload.attachments.map((attachment) => ({
-              ...attachment, relativePath: path.posix.join(".rcodex", "attachments", id, path.basename(attachment.absolutePath)),
+              ...attachment, relativePath: path.posix.join(".rcoding", "attachments", id, path.basename(attachment.absolutePath)),
+              extractedTextRelativePath: attachment.extractedTextAbsolutePath
+                ? path.posix.join(".rcoding", "attachments", id, path.basename(attachment.extractedTextAbsolutePath))
+                : undefined,
             })) } };
           }
           return remapped;

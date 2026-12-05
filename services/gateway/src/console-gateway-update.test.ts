@@ -10,7 +10,7 @@ const manifestUpdate = {
   hasUpdate: true,
   latestVersion: "1.4.10",
   releaseHighlights: ["增加更新摘要", "修复缓存问题"],
-  upgradeDocUrl: "https://dl.rcodex.org/rcodex/deploy.html",
+  upgradeDocUrl: "https://dl.rcoding.hmos.site/rcodex/deploy.html",
 };
 
 test("Console Gateway 更新状态映射两阶段动作", () => {
@@ -23,7 +23,7 @@ test("Console Gateway 更新状态映射两阶段动作", () => {
       busy: false,
       errorMessage: "",
       releaseHighlights: ["增加更新摘要", "修复缓存问题"],
-      upgradeDocUrl: "https://dl.rcodex.org/rcodex/deploy.html",
+      upgradeDocUrl: "https://dl.rcoding.hmos.site/rcodex/deploy.html",
     },
   );
   assert.equal(gatewayUpdatePresentation({

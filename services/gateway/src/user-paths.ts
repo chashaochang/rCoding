@@ -110,14 +110,12 @@ export function resolveGatewayUserDirectories(
   const platform = options.platform ?? process.platform;
   const platformPath = pathApiForPlatform(platform);
   const homeDirectory = resolveUserHomeDirectory(env, options);
-  const existsSync = options.existsSync ?? (() => false);
   const currentConfigDirectory = env.RCODING_GATEWAY_CONFIG_DIR?.trim();
   const configuredEnvPath = env.RCODING_GATEWAY_ENV?.trim()
     || (currentConfigDirectory ? undefined : env.RCODEX_GATEWAY_ENV?.trim());
   const configuredDirectory = currentConfigDirectory || env.RCODEX_GATEWAY_CONFIG_DIR?.trim();
   const configuredDataDirectory = env.RCODING_GATEWAY_DATA_DIR?.trim() || env.RCODEX_GATEWAY_DATA_DIR?.trim();
   let configDirectory: string;
-  let legacyWindowsInstall = false;
 
   if (configuredDirectory) {
     configDirectory = resolveUserScopedPath(
@@ -130,27 +128,15 @@ export function resolveGatewayUserDirectories(
       resolveUserScopedPath(configuredEnvPath, homeDirectory, platform),
     );
   } else if (platform === "win32") {
-    const legacyDirectory = path.win32.join(
-      env.ProgramData?.trim() || "C:\\ProgramData",
-      "rCodex",
+    configDirectory = path.win32.join(
+      resolveWindowsLocalAppDataDirectory(env, options),
+      "rCoding",
       "Gateway",
     );
-    const legacyEnvPath = path.win32.join(
-      legacyDirectory,
-      "gateway.env",
-    );
-    legacyWindowsInstall = existsSync(legacyEnvPath);
-    configDirectory = legacyWindowsInstall
-      ? legacyDirectory
-      : path.win32.join(
-          resolveWindowsLocalAppDataDirectory(env, options),
-          "rCodex",
-          "Gateway",
-        );
   } else {
     configDirectory = platformPath.join(
       homeDirectory,
-      ".rcodex",
+      ".rcoding",
       "gateway",
     );
   }
@@ -178,7 +164,7 @@ export function resolveGatewayUserDirectories(
     dataDirectory,
     releaseDirectory,
     envPath,
-    legacyWindowsInstall,
+    legacyWindowsInstall: false,
   };
 }
 

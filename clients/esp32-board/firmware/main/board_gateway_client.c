@@ -352,7 +352,7 @@ static void build_pairing_uri(char *buf, size_t buf_len)
 
     board_config_get_device_id(board_id, sizeof(board_id));
     snprintf(buf, buf_len,
-             "rcodex-board://pair?boardId=%s&boardUrl=http%%3A%%2F%%2F%s%%3A9876&name=rCoding%%20Cute%%20Board",
+             "rcoding-board://pair?boardId=%s&boardUrl=http%%3A%%2F%%2F%s%%3A9876&name=rCoding%%20Cute%%20Board",
              board_id, wifi_comm_get_ip());
 }
 

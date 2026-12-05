@@ -22,6 +22,13 @@ import {
   updateGatewayService,
 } from "./gateway-self-update.js";
 import { UpdateManifestService } from "./update-manifest.js";
+import { migrateGatewayUserDirectories } from "./gateway-directory-migration.js";
+import {
+  startOpenHarmonyService,
+  statusOpenHarmonyService,
+  stopOpenHarmonyService,
+  type OpenHarmonyServiceContext,
+} from "./openharmony-service.js";
 import {
   pathApiForPlatform,
   resolveGatewayUserDirectories,
@@ -72,9 +79,9 @@ type ServiceAction = "install" | "start" | "stop" | "restart" | "status" | "upda
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cliPath = fileURLToPath(import.meta.url);
-const serviceName = "rCodexGateway";
-const launchdLabel = "org.rcodex.gateway";
-const systemdUnitName = "rcodex-gateway.service";
+let serviceName = "rCodingGateway";
+let launchdLabel = "org.rcoding.gateway";
+let systemdUnitName = "rcoding-gateway.service";
 const execFileAsync = promisify(execFile);
 const packageJson = JSON.parse(
   fs.readFileSync(path.join(packageRoot, "package.json"), "utf8"),
@@ -109,6 +116,7 @@ function defaultAllowedPath(): string {
 }
 
 function defaultEnvPath(): string {
+  migrateGatewayUserDirectories();
   return resolveGatewayUserDirectories(process.env, {
     existsSync: fs.existsSync,
   }).envPath;
@@ -272,6 +280,7 @@ async function showConfig(): Promise<void> {
 async function setup(): Promise<void> {
   assertNonRootUser("setup");
   const envPath = defaultEnvPath();
+  await loadGatewayEnvFile(envPath);
   const dataDir = defaultDataDirectory();
   const releaseDir = defaultReleaseDirectory();
   const manifestFilePath = defaultManifestFilePath();
@@ -293,7 +302,7 @@ async function setup(): Promise<void> {
       `GATEWAY_APP_RELEASE_DIR=${releaseDir}`,
       `GATEWAY_UPDATE_MANIFEST_FILE=${manifestFilePath}`,
       `GATEWAY_ALLOWED_PATHS=${defaultAllowedPath()}`,
-      "GATEWAY_UPDATE_MANIFEST_URL=https://dl.rcodex.org/rcodex/version.json",
+      "GATEWAY_UPDATE_MANIFEST_URL=https://dl.rcoding.hmos.site/rcoding/version.json",
       "",
       `CODEX_HOME=${codexHome}`,
       "CODEX_APP_SERVER_PORT=8899",
@@ -681,12 +690,52 @@ async function loadWindowsServiceRuntime(): Promise<{
   };
 }
 
-async function windowsTaskExists(): Promise<boolean> {
+async function windowsTaskExists(taskName = serviceName): Promise<boolean> {
   try {
-    await runCommand("schtasks.exe", ["/Query", "/TN", serviceName]);
+    await runCommand("schtasks.exe", ["/Query", "/TN", taskName]);
     return true;
   } catch {
     return false;
+  }
+}
+
+async function prepareServiceIdentity(action: ServiceAction): Promise<void> {
+  if (process.platform === "linux") {
+    const unitDirectory = path.join(os.homedir(), ".config", "systemd", "user");
+    const legacyUnit = "rcodex-gateway.service";
+    if (fs.existsSync(path.join(unitDirectory, legacyUnit))) {
+      if (action === "install") {
+        await runCommand("systemctl", ["--user", "disable", "--now", legacyUnit]);
+        await fs.promises.rm(path.join(unitDirectory, legacyUnit));
+      } else if (!fs.existsSync(path.join(unitDirectory, systemdUnitName))) {
+        systemdUnitName = legacyUnit;
+      }
+    }
+  } else if (process.platform === "darwin") {
+    const agentDirectory = path.join(os.homedir(), "Library", "LaunchAgents");
+    const legacyLabel = "org.rcodex.gateway";
+    const legacyPlist = path.join(agentDirectory, `${legacyLabel}.plist`);
+    if (fs.existsSync(legacyPlist)) {
+      if (action === "install") {
+        await runCommand("launchctl", ["unload", "-w", legacyPlist], { ignoreError: true });
+        await fs.promises.rm(legacyPlist);
+      } else if (!fs.existsSync(path.join(agentDirectory, `${launchdLabel}.plist`))) {
+        launchdLabel = legacyLabel;
+      }
+    }
+  } else if (process.platform === "win32") {
+    const legacyTask = "rCodexGateway";
+    if (await windowsTaskExists(legacyTask)) {
+      if (action === "install") {
+        const currentName = serviceName;
+        serviceName = legacyTask;
+        await stopWindowsService();
+        await runCommand("schtasks.exe", ["/Delete", "/TN", legacyTask, "/F"]);
+        serviceName = currentName;
+      } else if (!(await windowsTaskExists())) {
+        serviceName = legacyTask;
+      }
+    }
   }
 }
 
@@ -793,6 +842,34 @@ async function uninstallLinuxService(): Promise<void> {
   console.log(`Linux user systemd service removed: ${systemdUnitName}`);
 }
 
+async function openHarmonyServiceContext(): Promise<OpenHarmonyServiceContext> {
+  const envPath = defaultEnvPath();
+  await loadGatewayEnvFile(envPath);
+  const config = loadGatewayConfig(process.env);
+  return {
+    nodePath: process.execPath,
+    cliPath,
+    pidPath: path.join(defaultDataDirectory(), "service.pid"),
+    logPath: path.join(defaultLogDirectory(), "service.log"),
+    port: config.port,
+    homeDirectory: resolveUserHomeDirectory(process.env),
+    env: { ...process.env, RCODING_GATEWAY_ENV: envPath },
+    startupTimeoutMs: resolveWindowsServiceStartupTimeoutMs(
+      config.codexAppServerStartupTimeoutMs,
+    ),
+  };
+}
+
+async function installOpenHarmonyService(): Promise<void> {
+  await setup();
+  console.log("OpenHarmony 后台服务已就绪。设备重启后请执行 rcoding-gateway service start。");
+}
+
+async function uninstallOpenHarmonyService(): Promise<void> {
+  await stopOpenHarmonyService(await openHarmonyServiceContext());
+  console.log("OpenHarmony 后台服务已移除。");
+}
+
 async function service(action: ServiceAction): Promise<void> {
   if (["install", "start", "restart", "update", "run", "restart-handoff"].includes(action)) {
     assertNonRootUser(`service ${action}`);
@@ -847,6 +924,7 @@ async function service(action: ServiceAction): Promise<void> {
     return;
   }
 
+  await prepareServiceIdentity(action);
   const handlers = {
     win32: {
       install: installWindowsService,
@@ -881,9 +959,25 @@ async function service(action: ServiceAction): Promise<void> {
       status: statusLinuxService,
       uninstall: uninstallLinuxService,
     },
+    openharmony: {
+      install: installOpenHarmonyService,
+      start: async () => {
+        await startOpenHarmonyService(await openHarmonyServiceContext());
+      },
+      stop: async () => {
+        await stopOpenHarmonyService(await openHarmonyServiceContext());
+      },
+      restart: async () => {
+        await startOpenHarmonyService(await openHarmonyServiceContext());
+      },
+      status: async () => {
+        await statusOpenHarmonyService(await openHarmonyServiceContext());
+      },
+      uninstall: uninstallOpenHarmonyService,
+    },
   } as const;
 
-  const platformHandlers = handlers[process.platform as "win32" | "darwin" | "linux"];
+  const platformHandlers = handlers[process.platform as keyof typeof handlers];
   if (!platformHandlers) {
     throw new Error(`The service command is not supported on this platform: ${process.platform}`);
   }
@@ -920,7 +1014,7 @@ Install:
 }
 
 async function manageRuntime(action: RuntimeAction, target?: string, extraArgs: string[] = []): Promise<void> {
-  loadGatewayEnvFile(defaultEnvPath());
+  await loadGatewayEnvFile(defaultEnvPath());
   const config = loadGatewayConfig();
   const codexDir = config.codexRuntimeDir ?? path.join(path.dirname(config.piAgentRuntimeDir), "codex");
   const claudeDir = config.claudeRuntimeDir ?? path.join(path.dirname(config.piAgentRuntimeDir), "claude-code");

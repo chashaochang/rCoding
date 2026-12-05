@@ -11,7 +11,6 @@ import { serveConsoleAsset } from "./console-static.js";
 
 let server: http.Server;
 let baseUrl = "";
-const testModulePath = new URL("./console-assets/vendor/test-module.mjs", import.meta.url);
 const brotliCompressAsync = promisify(brotliCompress);
 const gzipAsync = promisify(gzip);
 
@@ -47,7 +46,6 @@ async function startAssetServer(assetsDir: string): Promise<{
 }
 
 before(async () => {
-  await fs.writeFile(testModulePath, "export const ready = true;\n");
   server = http.createServer(async (req, res) => {
     try {
       const pathname = new URL(req.url ?? "/", "http://127.0.0.1").pathname;
@@ -74,7 +72,6 @@ after(async () => {
   await new Promise<void>((resolve, reject) => {
     server.close((error) => error ? reject(error) : resolve());
   });
-  await fs.rm(testModulePath, { force: true });
 });
 
 test("Console HTML 每次校验且普通资源保持短缓存", async () => {
@@ -140,10 +137,20 @@ test("Console vendor 字体使用正确 MIME 与长期 immutable 缓存", async 
 });
 
 test("Console 代码阅读器 ESM bundle 使用 JavaScript MIME", async () => {
-  const response = await fetch(`${baseUrl}/console/vendor/test-module.mjs`);
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get("content-type"), "text/javascript; charset=utf-8");
-  assert.equal(response.headers.get("cache-control"), "public, max-age=31536000, immutable");
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-console-module-"));
+  await fs.mkdir(path.join(tempDir, "vendor"));
+  await fs.writeFile(path.join(tempDir, "vendor/test-module.mjs"), "export const ready = true;\n");
+  const testServer = await startAssetServer(tempDir);
+
+  try {
+    const response = await fetch(`${testServer.baseUrl}/console/vendor/test-module.mjs`);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "text/javascript; charset=utf-8");
+    assert.equal(response.headers.get("cache-control"), "public, max-age=31536000, immutable");
+  } finally {
+    await testServer.close();
+    await fs.rm(tempDir, { recursive: true, force: true });
+  }
 });
 
 test("Console 静态资源协商 Brotli、gzip 与 identity 实体", async () => {

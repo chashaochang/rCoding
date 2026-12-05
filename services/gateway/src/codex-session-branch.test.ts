@@ -154,40 +154,43 @@ test("用户首次续问只在分支原生线程启动，模型强度和 Fast �
   assert.equal(f.sessions.getSessionById("source")?.status, "completed");
 });
 
-test("助手分支保留独立附件和原生权限，删除源目录后可继续", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-branch-"));
-  t.after(() => fs.rm(root, { recursive: true, force: true }));
-  const runtime = new AssistantSessionRuntime(root);
-  const sourceDir = await runtime.ensureAttachmentDirectory("source");
-  await fs.writeFile(path.join(sourceDir, "picture.png"), "附件内容");
-  const f = fixture({ assistantRoot: root });
-  // 用真实附件事件重新准备历史，确保副本中的绝对路径落在新工作目录。
-  f.history.delete("source");
-  f.history.append("source", { type: "session-user-input", sessionId: "source", timestamp: f.source.createdAt,
-    payload: { sessionId: "source", prompt: "看图片", attachments: [{ absolutePath: path.join(sourceDir, "picture.png"), relativePath: ".rcodex/attachments/source/picture.png" }] as never } });
-  f.history.append("source", { type: "session-output", sessionId: "source", timestamp: f.source.lastUpdatedAt,
-    payload: { sessionId: "source", stream: "event", eventType: "turn/completed", jsonPayload: { turn: { id: "turn-1", status: "completed" } } } });
-  const branch = (await f.manager.branchSession({ sessionId: "source", requestId: "test-assistant-branch" }))!;
-  assert.equal(branch.sessionType, "assistant");
-  assert.equal(branch.workspacePath, "");
-  const fork = f.calls[0]!.input as CodexThreadOptions;
-  assert.equal(fork.cwd, runtime.workspacePath(branch.id));
-  assert.equal(fork.permissions, "rcoding-assistant-web");
-  assert.deepEqual(fork.environments, []);
-  const copiedInput = f.history.listRecentEntries(branch.id, 100).find((entry) => entry.message.type === "session-user-input")!;
-  const copiedPath = (copiedInput.message.payload as { attachments: Array<{ absolutePath: string }> }).attachments[0]!.absolutePath;
-  assert.ok(copiedPath.startsWith(runtime.workspacePath(branch.id) + path.sep));
-  f.manager.deleteSession("source");
-  await runtime.removeWorkspace("source");
-  assert.equal(await fs.readFile(copiedPath, "utf8"), "附件内容");
-  const image = await resolveSessionImageFile({ session: branch, relativePath: ".rcodex/attachments/source/picture.png",
-    allowedFilesystemRoots: [], assistantRuntime: runtime });
-  assert.equal(image.absolutePath, copiedPath);
-  await assert.rejects(resolveSessionImageFile({ session: branch, relativePath: "../outside.png",
-    allowedFilesystemRoots: [], assistantRuntime: runtime }), /image_path_escape/);
-  await assert.rejects(resolveSessionImageFile({ session: branch, relativePath: ".rcodex/attachments/source/picture.png",
-    allowedFilesystemRoots: [process.cwd()] }), /workspace_not_allowed/);
-  const running = await f.manager.continueSession({ sessionId: branch.id, prompt: "继续分析图片" });
-  assert.equal(running?.providerSessionId, "native-branch");
-  assert.equal(f.calls.filter((call) => call.method === "startTurn").length, 1);
-});
+for (const attachmentRoot of [".rcoding", ".rcodex"]) {
+  test(`助手分支保留独立附件和原生权限，删除源目录后可继续 (${attachmentRoot})`, async (t) => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-assistant-branch-"));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const runtime = new AssistantSessionRuntime(root);
+    const sourceDir = path.join(runtime.workspacePath("source"), attachmentRoot, "attachments", "source");
+    await fs.mkdir(sourceDir, { recursive: true });
+    await fs.writeFile(path.join(sourceDir, "picture.png"), "附件内容");
+    const f = fixture({ assistantRoot: root });
+    // 用真实附件事件重新准备历史，确保副本中的绝对路径落在新工作目录。
+    f.history.delete("source");
+    f.history.append("source", { type: "session-user-input", sessionId: "source", timestamp: f.source.createdAt,
+      payload: { sessionId: "source", prompt: "看图片", attachments: [{ absolutePath: path.join(sourceDir, "picture.png"), relativePath: `${attachmentRoot}/attachments/source/picture.png` }] as never } });
+    f.history.append("source", { type: "session-output", sessionId: "source", timestamp: f.source.lastUpdatedAt,
+      payload: { sessionId: "source", stream: "event", eventType: "turn/completed", jsonPayload: { turn: { id: "turn-1", status: "completed" } } } });
+    const branch = (await f.manager.branchSession({ sessionId: "source", requestId: "test-assistant-branch" }))!;
+    assert.equal(branch.sessionType, "assistant");
+    assert.equal(branch.workspacePath, "");
+    const fork = f.calls[0]!.input as CodexThreadOptions;
+    assert.equal(fork.cwd, runtime.workspacePath(branch.id));
+    assert.equal(fork.permissions, "rcoding-assistant-web");
+    assert.deepEqual(fork.environments, []);
+    const copiedInput = f.history.listRecentEntries(branch.id, 100).find((entry) => entry.message.type === "session-user-input")!;
+    const copiedPath = (copiedInput.message.payload as { attachments: Array<{ absolutePath: string }> }).attachments[0]!.absolutePath;
+    assert.ok(copiedPath.startsWith(runtime.workspacePath(branch.id) + path.sep));
+    f.manager.deleteSession("source");
+    await runtime.removeWorkspace("source");
+    assert.equal(await fs.readFile(copiedPath, "utf8"), "附件内容");
+    const image = await resolveSessionImageFile({ session: branch, relativePath: `${attachmentRoot}/attachments/source/picture.png`,
+      allowedFilesystemRoots: [], assistantRuntime: runtime });
+    assert.equal(image.absolutePath, copiedPath);
+    await assert.rejects(resolveSessionImageFile({ session: branch, relativePath: "../outside.png",
+      allowedFilesystemRoots: [], assistantRuntime: runtime }), /image_path_escape/);
+    await assert.rejects(resolveSessionImageFile({ session: branch, relativePath: `${attachmentRoot}/attachments/source/picture.png`,
+      allowedFilesystemRoots: [process.cwd()] }), /workspace_not_allowed/);
+    const running = await f.manager.continueSession({ sessionId: branch.id, prompt: "继续分析图片" });
+    assert.equal(running?.providerSessionId, "native-branch");
+    assert.equal(f.calls.filter((call) => call.method === "startTurn").length, 1);
+  });
+}

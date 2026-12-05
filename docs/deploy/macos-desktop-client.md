@@ -8,7 +8,7 @@
 
 ## 安装
 
-1. 下载并打开 `rCoding-macos-arm64.dmg`：`https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg`。
+1. 下载并打开 `rCoding-macos-arm64.dmg`：`https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-macos-arm64.dmg`。
 2. 将 `rCoding` 拖到“应用程序”目录。
 3. 从“应用程序”打开 `rCoding`。
 4. 首次使用时在主窗口的“空间管理”模态层填写空间名称和 Gateway 地址，连接成功后原地进入 Console。
@@ -68,7 +68,7 @@ npm run verify:macos
 
 `verify:macos` 会检查 DMG 完整性、主程序 ARM64 架构、ASAR 发布边界、Developer ID 签名、Team ID、SHA256 和 Gatekeeper 评估结果。Gatekeeper 评估失败不能被忽略；若原因是缺少 notarization，发布记录必须明确写为“已签名、未公证”。
 
-当前 `0.3.5` 版本化追溯地址为 `https://dl.rcodex.org/rcodex/desktop/rCodex-0.3.5-macos-arm64.dmg`，大小 `127691499` 字节，SHA256=`11220a2f58c26e1c370ba00cf65848d7f0dadd86bcea1baa5d731da1258f108e`。官网稳定入口为 `https://dl.rcodex.org/rcodex/desktop/rCodex-macos-arm64.dmg`，稳定文件与版本化文件逐字节一致。Developer ID、hardened runtime、ARM64 架构、深度签名和 DMG 完整性已通过；Gatekeeper 状态为 `rejected / Unnotarized Developer ID`。
+当前 `0.3.5` 版本化追溯地址为 `https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-0.3.5-macos-arm64.dmg`，大小 `127691499` 字节，SHA256=`11220a2f58c26e1c370ba00cf65848d7f0dadd86bcea1baa5d731da1258f108e`。官网稳定入口为 `https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-macos-arm64.dmg`，稳定文件与版本化文件逐字节一致。Developer ID、hardened runtime、ARM64 架构、深度签名和 DMG 完整性已通过；Gatekeeper 状态为 `rejected / Unnotarized Developer ID`。
 
 ## 性能边界
 

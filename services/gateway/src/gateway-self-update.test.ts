@@ -33,6 +33,13 @@ test("resolveGatewayNpmPrefix 解析 POSIX 和 Windows 全局 npm 前缀", () =>
   );
   assert.equal(
     resolveGatewayNpmPrefix(
+      "/home/alice/npm/lib/node_modules/@rcoding-lab/gateway",
+      "openharmony",
+    ),
+    "/home/alice/npm",
+  );
+  assert.equal(
+    resolveGatewayNpmPrefix(
       "C:\\Users\\alice\\AppData\\Roaming\\npm\\node_modules\\@rcoding-lab\\gateway",
       "win32",
     ),

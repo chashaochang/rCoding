@@ -86,7 +86,7 @@ export function readAttachmentMultipart(
           const storedKind = sessionTypeOf(session) !== "assistant" && size > MAX_INLINE_ATTACHMENT_BYTES
             ? "file" : kind;
           attachments.push({ id, originalName: safeName, mimeType, size, kind: storedKind,
-            absolutePath, relativePath: path.posix.join(".rcodex", "attachments", session.id, storedName) });
+            absolutePath, relativePath: path.posix.join(".rcoding", "attachments", session.id, storedName) });
         }).catch(fail);
         // 创建时即挂错误处理，不能等整个请求 finish 才处理超限/断流异常。
         writes.push(write);

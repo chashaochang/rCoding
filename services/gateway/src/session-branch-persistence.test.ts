@@ -6,7 +6,7 @@ import test from "node:test";
 import { SegmentedEventHistoryStore } from "./segmented-event-history.js";
 import { SessionHistoryStore, type SessionTimelineEntry } from "./session-history.js";
 import { copyBranchHistory } from "./session-branch-history.js";
-import { copyAssistantBranchFiles } from "./session-branch-files.js";
+import { copyAssistantBranchFiles, remapAssistantBranchPaths } from "./session-branch-files.js";
 
 function entry(index: number): SessionTimelineEntry {
   const turnId = `turn-${Math.floor(index / 10)}`;
@@ -72,4 +72,35 @@ test("助手分支资源独立复制，源资源修改删除不影响分支，�
   assert.equal(await fs.readFile(path.join(target, relative), "utf8"), "原图片");
   await fs.symlink(root, path.join(source, "external"));
   await assert.rejects(copyAssistantBranchFiles(source, path.join(root, "invalid")), /外部链接/);
+});
+
+test("目录迁移后分支重写旧绝对附件路径和提取文本路径", async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-branch-migration-"));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const currentRoot = path.join(root, ".rcoding");
+  const legacyRoot = path.join(root, ".rcodex");
+  const relativeFile = path.join("source", ".rcodex", "attachments", "source", "file.png");
+  await fs.mkdir(path.dirname(path.join(currentRoot, relativeFile)), { recursive: true });
+  await fs.writeFile(path.join(currentRoot, relativeFile), "image");
+  await fs.writeFile(path.join(currentRoot, `${relativeFile}.txt`), "extracted text");
+  await fs.symlink(currentRoot, legacyRoot, process.platform === "win32" ? "junction" : "dir");
+  const source = path.join(currentRoot, "source");
+  const target = path.join(currentRoot, "branch");
+  const event = {
+    type: "session-user-input" as const, sessionId: "source", timestamp: "",
+    payload: { sessionId: "source", prompt: "", attachments: [{
+      id: "image", kind: "image" as const, originalName: "file.png",
+      relativePath: ".rcodex/attachments/source/file.png", size: 5, mimeType: "image/png",
+      absolutePath: path.join(legacyRoot, relativeFile),
+      extractedTextAbsolutePath: path.join(legacyRoot, `${relativeFile}.txt`),
+    }] },
+  };
+
+  const remapped = remapAssistantBranchPaths(event, source, target) as typeof event;
+  const expected = path.join(target, path.relative(source, path.join(currentRoot, relativeFile)));
+  assert.equal(remapped.payload.attachments[0]!.absolutePath, expected);
+  assert.equal(remapped.payload.attachments[0]!.extractedTextAbsolutePath, `${expected}.txt`);
+  await copyAssistantBranchFiles(source, target);
+  await fs.rm(source, { recursive: true });
+  assert.equal(await fs.readFile(expected, "utf8"), "image");
 });

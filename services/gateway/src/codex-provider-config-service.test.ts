@@ -647,7 +647,7 @@ test("CodexProviderConfigService enables update_plan for built-in Codex login", 
     );
 
     assert.deepEqual(service.getSummary(), {
-      providerName: "rcodex_app",
+      providerName: "rcoding_app",
       displayName: "rCoding App Provider",
       baseUrl: "",
       hasApiKey: false,
@@ -668,7 +668,7 @@ test("CodexProviderConfigService enables update_plan for built-in Codex login", 
     );
     assert.match(
       readFileSync(path.join(dataDir, "codex-provider-config.json"), "utf8"),
-      /"providerName": "rcodex_app"/,
+      /"providerName": "rcoding_app"/,
     );
   } finally {
     rmSync(dir, { recursive: true, force: true });

@@ -67,6 +67,18 @@ test("设备信息只输出粗粒度系统、硬件与运行环境", () => {
   assert.equal(simplifyCpuModel("AMD Ryzen 9 7950X 16-Core Processor"), "AMD Ryzen 9 7950X");
   assert.equal(memoryTier(3.8 * GiB), "<8G");
   assert.equal(memoryTier(7.7 * GiB), "8G");
+  const openharmony = describeGatewayDevice({
+    platform: "openharmony",
+    release: "HongMeng Kernel 1.13.0",
+    arch: "arm64",
+    cpuModel: "",
+    totalMemoryBytes: 16 * GiB,
+    nodeVersion: "24.18.1",
+    dockerEnv: false,
+  });
+  assert.equal(openharmony.platform, "openharmony");
+  assert.equal(openharmony.osVersion, "OpenHarmony");
+  assert.equal(openharmony.runtimeEnv, "native");
 });
 
 test("App 信息缓存去重、按天记录、保留 30 天且最多 20 个", async () => {

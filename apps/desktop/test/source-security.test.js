@@ -39,7 +39,7 @@ test("证书错误只使用统一拒绝策略", async () => {
   assert.doesNotMatch(securitySource, /certificate-error[\s\S]{0,400}callback\s*\(\s*true\s*\)/);
 });
 
-test("产品改名后继续使用旧的内部用户数据目录", async () => {
+test("产品改名后在单实例锁之前迁移用户数据目录", async () => {
   const mainSource = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
   const setPathIndex = mainSource.indexOf('app.setPath("userData"');
   const singleInstanceIndex = mainSource.indexOf("app.requestSingleInstanceLock()");
@@ -47,7 +47,7 @@ test("产品改名后继续使用旧的内部用户数据目录", async () => {
   assert.notEqual(setPathIndex, -1);
   assert.match(
     mainSource,
-    /app\.setPath\("userData", path\.join\(app\.getPath\("appData"\), "rCodex Desktop"\)\)/,
+    /app\.setPath\("userData", prepareDesktopUserDataDirectory\(app\.getPath\("appData"\)\)\)/,
   );
   assert.equal(setPathIndex < singleInstanceIndex, true);
 });

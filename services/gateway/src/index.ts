@@ -42,6 +42,7 @@ import {
 } from "./app-usage-summary.js";
 import {
   assertSessionAttachmentKindAllowed,
+  attachmentPathsEqual,
   ensurePathInside,
   parseAttachmentMetadataList,
 } from "./attachment.js";
@@ -406,6 +407,11 @@ function printStartupBanner(input: {
   console.log(lines.join("\n"));
 }
 
+const { migrateGatewayUserDirectories } = await import("./gateway-directory-migration.js");
+const { loadGatewayEnvFile } = await import("./gateway-env.js");
+const { resolveGatewayUserDirectories } = await import("./user-paths.js");
+migrateGatewayUserDirectories();
+await loadGatewayEnvFile(resolveGatewayUserDirectories(process.env).envPath);
 const config = loadGatewayConfig();
 const codexRuntimeCapabilityService = new CodexRuntimeCapabilityService(config);
 const assistantSessionCapability =
@@ -1555,7 +1561,7 @@ async function getConsoleSummary(origin: string, sessions: RemoteSession[], comp
   const claudeCode = await claudeCodeClient.checkAvailability();
   const updateSourceUrl =
     updateSnapshot.updateSourceUrl ||
-    `${origin}/rcodex/version.json`;
+    `${origin}/rcoding/version.json`;
   return buildConsoleSummary({
       config,
       sessions,
@@ -2138,7 +2144,7 @@ function trustedRelayPrefix(req: http.IncomingMessage): string {
 }
 
 function matchReleaseNotesRoute(url: string): { version: string } | undefined {
-  const matched = url.match(/^\/rcodex\/releases\/([A-Za-z0-9._-]+)\.html$/);
+  const matched = url.match(/^\/(?:rcoding|rcodex)\/releases\/([A-Za-z0-9._-]+)\.html$/);
   if (!matched) {
     return undefined;
   }
@@ -2149,7 +2155,7 @@ function matchReleaseNotesRoute(url: string): { version: string } | undefined {
 }
 
 function matchGatewayUpgradeDocRoute(url: string): boolean {
-  return url === "/rcodex/deploy.html";
+  return url === "/rcoding/deploy.html" || url === "/rcodex/deploy.html";
 }
 
 function getSessionAttachmentDirectory(session: RemoteSession): string {
@@ -2158,7 +2164,7 @@ function getSessionAttachmentDirectory(session: RemoteSession): string {
   }
   return path.resolve(
     session.workspacePath,
-    ".rcodex",
+    ".rcoding",
     "attachments",
     session.id,
   );
@@ -2175,7 +2181,6 @@ function validateAttachmentsForSession(
   value: unknown,
 ): SessionAttachment[] {
   const attachments = parseAttachmentMetadataList(value);
-  const attachmentDirectory = getSessionAttachmentDirectory(session);
   const executionWorkspace = getSessionExecutionWorkspace(session);
 
   for (const attachment of attachments) {
@@ -2187,16 +2192,17 @@ function validateAttachmentsForSession(
       executionWorkspace,
       attachment.relativePath,
     );
-    if (expectedAbsolutePath !== path.resolve(attachment.absolutePath)) {
+    if (!attachmentPathsEqual(expectedAbsolutePath, attachment.absolutePath)) {
       throw new Error("invalid_attachment_path");
     }
 
-    ensurePathInside(attachmentDirectory, expectedAbsolutePath);
-    if (
-      !attachment.relativePath.includes(`.rcodex/attachments/${session.id}/`)
-    ) {
+    const attachmentRoot = [".rcoding", ".rcodex"].find((directory) =>
+      attachment.relativePath.startsWith(`${directory}/attachments/${session.id}/`));
+    if (!attachmentRoot) {
       throw new Error("invalid_attachment_path");
     }
+    const attachmentDirectory = path.resolve(executionWorkspace, attachmentRoot, "attachments", session.id);
+    ensurePathInside(attachmentDirectory, expectedAbsolutePath);
 
     if (
       attachment.extractedTextRelativePath ||
@@ -2214,8 +2220,7 @@ function validateAttachmentsForSession(
         attachment.extractedTextRelativePath,
       );
       if (
-        expectedExtractedPath !==
-        path.resolve(attachment.extractedTextAbsolutePath)
+        !attachmentPathsEqual(expectedExtractedPath, attachment.extractedTextAbsolutePath)
       ) {
         throw new Error("invalid_attachment_path");
       }
@@ -2399,7 +2404,7 @@ const server = http.createServer({ requestTimeout: 0, headersTimeout: 60_000 }, 
 
   if (
     method === "GET" &&
-    (pathname === "/version-manifest" || pathname === "/rcodex/version.json")
+    (pathname === "/version-manifest" || pathname === "/rcoding/version.json" || pathname === "/rcodex/version.json")
   ) {
     const localManifest = await updateManifestService.readLocalManifest();
     if (!localManifest) {
@@ -3706,7 +3711,7 @@ const server = http.createServer({ requestTimeout: 0, headersTimeout: 60_000 }, 
     const updateSnapshot = await updateManifestService.getSnapshot();
     const diagnosticsUpdateSourceUrl =
       updateSnapshot.updateSourceUrl ||
-      `${buildRequestOrigin(req)}/rcodex/version.json`;
+      `${buildRequestOrigin(req)}/rcoding/version.json`;
     const runningCount = sessions.filter(
       (session) =>
         session.status === "running" || session.status === "starting",
@@ -5950,11 +5955,11 @@ const server = http.createServer({ requestTimeout: 0, headersTimeout: 60_000 }, 
         "/channel-plugins/feishu/enable",
         "/channel-plugins/feishu/disable",
         "/channel-plugins/feishu",
-        "/rcodex/:file.apk",
-        "/rcodex/:file.ipa",
-        "/rcodex/deploy.html",
-        "/rcodex/releases/:version.html",
-        "/rcodex/releases/latest.html",
+        "/rcoding/:file.apk",
+        "/rcoding/:file.ipa",
+        "/rcoding/deploy.html",
+        "/rcoding/releases/:version.html",
+        "/rcoding/releases/latest.html",
         "/importable-threads",
         "/sessions/:id",
         "/sessions/:id/overview",

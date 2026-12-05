@@ -47,7 +47,7 @@ export class AssistantSessionRuntime {
   attachmentDirectory(sessionId: string): string {
     return path.join(
       this.workspacePath(sessionId),
-      ".rcodex",
+      ".rcoding",
       "attachments",
       sessionId,
     );
@@ -70,7 +70,13 @@ export class AssistantSessionRuntime {
 
   resolveAttachmentPath(sessionId: string, storedName: string): string {
     assertSafeAttachmentName(storedName);
-    const directory = this.attachmentDirectory(sessionId);
+    let directory = this.attachmentDirectory(sessionId);
+    if (!fs.existsSync(path.join(directory, storedName))) {
+      const legacyDirectory = path.join(this.workspacePath(sessionId), ".rcodex", "attachments", sessionId);
+      if (fs.existsSync(path.join(legacyDirectory, storedName))) {
+        directory = legacyDirectory;
+      }
+    }
     const candidate = path.resolve(directory, storedName);
     ensureInside(directory, candidate);
     this.assertExistingPathChainInsideRoot(directory);

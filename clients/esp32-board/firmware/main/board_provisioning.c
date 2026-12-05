@@ -84,7 +84,7 @@ static void build_pairing_info(char *board_url,
     board_config_get_device_id(board_id, sizeof(board_id));
     snprintf(board_url, board_url_len, "http://%s:%d", ip, BOARD_HTTP_PORT);
     snprintf(pairing_uri, pairing_uri_len,
-             "rcodex-board://pair?boardId=%s&boardUrl=http%%3A%%2F%%2F%s%%3A%d&name=rCoding%%20Cute%%20Board",
+             "rcoding-board://pair?boardId=%s&boardUrl=http%%3A%%2F%%2F%s%%3A%d&name=rCoding%%20Cute%%20Board",
              board_id, ip, BOARD_HTTP_PORT);
 }
 

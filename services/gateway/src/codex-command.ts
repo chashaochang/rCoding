@@ -127,7 +127,7 @@ export function findSystemCodexInPath(
 /**
  * 多来源解析 Codex CLI，未安装时优雅返回 available=false，不再阻断 Gateway 启动：
  * 1. 显式配置的 CODEX_COMMAND（非默认占位名 "codex"）；
- * 2. Gateway 托管目录（~/.rcodex/gateway/plugins/codex）；
+ * 2. Gateway 托管目录（~/.rcoding/gateway/plugins/codex）；
  * 3. 向后兼容开发/旧环境 node_modules 中存在的 @openai/codex；
  * 4. 本机 PATH 中已安装的全局 codex。
  */

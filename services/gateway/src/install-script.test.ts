@@ -153,7 +153,12 @@ test("install_gateway.sh PATH 配置重复执行保持单个标记块", async ()
   }
 });
 
-test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装", async () => {
+for (const platform of ["Linux", "HarmonyOS"]) {
+  test(`install_gateway.sh 在 ${platform} 使用现有 Node 完成用户态 npm 与服务安装`, () =>
+    verifyInstallerFlow(platform));
+}
+
+async function verifyInstallerFlow(platform: string): Promise<void> {
   const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcoding-installer-flow-"));
   const fakeBin = path.join(tempHome, "fake-bin");
   const commandLog = path.join(tempHome, "commands.log");
@@ -161,7 +166,7 @@ test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装",
 
   try {
     await mkdir(fakeBin, { recursive: true });
-    const gatewayConfigDir = path.join(tempHome, ".rcodex", "gateway");
+    const gatewayConfigDir = path.join(tempHome, ".rcoding", "gateway");
     await mkdir(gatewayConfigDir, { recursive: true });
     await writeFile(
       path.join(gatewayConfigDir, "gateway.env"),
@@ -179,7 +184,7 @@ test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装",
     );
     await writeExecutable(
       path.join(fakeBin, "uname"),
-      '#!/bin/sh\n[ "${1:-}" = "-s" ] && { echo Linux; exit 0; }\n[ "${1:-}" = "-m" ] && { echo x86_64; exit 0; }\nexit 1\n',
+      `#!/bin/sh\n[ "\${1:-}" = "-s" ] && { echo ${platform}; exit 0; }\n[ "\${1:-}" = "-m" ] && { echo x86_64; exit 0; }\nexit 1\n`,
     );
     await writeExecutable(
       path.join(fakeBin, "node"),
@@ -207,7 +212,10 @@ test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装",
         "",
       ].join("\n"),
     );
-    await writeExecutable(path.join(fakeBin, "systemctl"), "#!/bin/sh\nexit 0\n");
+    await writeExecutable(
+      path.join(fakeBin, "systemctl"),
+      `#!/bin/sh\nexit ${platform === "Linux" ? 0 : 1}\n`,
+    );
 
     const env = {
       ...process.env,
@@ -257,7 +265,7 @@ test("install_gateway.sh 使用现有 Node 完成用户态 npm 与服务安装",
   } finally {
     await rm(tempHome, { recursive: true, force: true });
   }
-});
+}
 
 test("install_gateway.sh 服务失败时显示阶段、systemd 状态和 journal", async () => {
   const tempHome = await mkdtemp(path.join(os.tmpdir(), "rcoding-installer-diagnostics-"));
@@ -312,6 +320,81 @@ test("install_gateway.sh 服务失败时显示阶段、systemd 状态和 journal
     );
   } finally {
     await rm(tempHome, { recursive: true, force: true });
+  }
+});
+
+test("install_gateway.sh OpenHarmony 跳过 systemd 和 glibc 检查", async () => {
+  const result = await execFileAsync("sh", ["-c", [
+    'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"',
+    'normalize_platform HarmonyOS',
+    'normalize_platform OpenHarmony',
+    'ensure_service_manager openharmony',
+    'ensure_official_node_compatible openharmony',
+    'ensure_official_node_compatible darwin',
+    'printf "%s\\n" ok',
+  ].join("; "), "sh", installerPath]);
+  assert.deepEqual(result.stdout.trim().split("\n"), ["openharmony", "openharmony", "ok"]);
+});
+
+test("install_gateway.sh OpenHarmony 要求可用的系统 Node", async () => {
+  await assert.rejects(() => execFileAsync("sh", ["-c", [
+    'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"',
+    'ensure_openharmony_system_node openharmony 0',
+  ].join("; "), "sh", installerPath]), (error: unknown) => {
+    assert.match((error as { stderr: string }).stderr, /Node\.js 22\.13\.0.*HNP/);
+    return true;
+  });
+  await execFileAsync("sh", ["-c", [
+    'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"',
+    'ensure_openharmony_system_node openharmony 1',
+    'ensure_openharmony_system_node linux 0',
+  ].join("; "), "sh", installerPath]);
+});
+
+test("install_gateway.sh 缺少 id 时识别普通用户和 root", async () => {
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-installer-noid-"));
+  try {
+    for (const command of ["id", "whoami", "logname"]) {
+      await writeExecutable(path.join(tempRoot, command), "#!/bin/sh\nexit 127\n");
+    }
+    const args = ["-c", 'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"; assert_not_root', "sh", installerPath];
+    const env = { ...process.env, PATH: tempRoot, EUID: "1000" };
+    await execFileAsync("/bin/sh", args, { env });
+    await assert.rejects(
+      () => execFileAsync("/bin/sh", args, { env: { ...env, EUID: "0" } }),
+      (error: unknown) => {
+        assert.match((error as { stderr: string }).stderr, /not root/);
+        return true;
+      },
+    );
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test("install_gateway.sh OpenHarmony 服务失败显示日志尾部", async () => {
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-installer-ohos-log-"));
+  try {
+    const serviceLog = path.join(tempRoot, "logs", "service.log");
+    const gatewayPath = path.join(tempRoot, "rcoding-gateway");
+    await mkdir(path.dirname(serviceLog), { recursive: true });
+    await writeFile(serviceLog, Array.from({ length: 100 }, (_, index) => `line-${index}\n`).join(""));
+    await writeExecutable(gatewayPath, "#!/bin/sh\nexit 42\n");
+    await assert.rejects(() => execFileAsync("sh", ["-c", [
+      'RCODING_INSTALLER_SOURCE_ONLY=1 . "$1"',
+      'run_gateway_service_action openharmony "$2" start',
+    ].join("; "), "sh", installerPath, gatewayPath], {
+      env: { ...process.env, GATEWAY_DATA_DIR: tempRoot },
+    }), (error: unknown) => {
+      const failure = error as { stdout: string; stderr: string };
+      assert.match(failure.stdout, /service\.log 最近 80 行/);
+      assert.match(failure.stdout, /line-99/);
+      assert.doesNotMatch(failure.stdout, /line-5\b/);
+      assert.match(failure.stderr, /Gateway 后台服务 start 失败/);
+      return true;
+    });
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
   }
 });
 

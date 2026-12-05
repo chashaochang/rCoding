@@ -1,16 +1,19 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { spawnPlatformCommand } from "./platform-command.js";
 
-const MAC_UPDATE_LABEL = "org.rcodex.gateway.update";
-const WINDOWS_UPDATE_TASK = "rCodexGatewayUpdate";
-const LINUX_UPDATE_UNIT = "rcodex-gateway-update";
+const MAC_UPDATE_LABEL = "org.rcoding.gateway.update";
+const WINDOWS_UPDATE_TASK = "rCodingGatewayUpdate";
+const LINUX_UPDATE_UNIT = "rcoding-gateway-update";
+const OPENHARMONY_UPDATE_TASK = "rcoding-gateway-update";
 
 interface GatewayRestartHandoffInput {
   packageRoot: string;
   nodePath: string;
-  platform: NodeJS.Platform;
+  platform: NodeJS.Platform | "openharmony";
   homeDirectory?: string;
   userId?: number;
   userName?: string;
@@ -26,10 +29,15 @@ interface GatewayRestartHandoffDependencies {
     args: string[],
     options?: { ignoreError?: boolean },
   ) => Promise<string>;
+  spawnDetached?: (
+    command: string,
+    args: string[],
+    options: { cwd: string; stdio: "ignore"; detached: true },
+  ) => { unref(): void } | Promise<{ unref(): void }>;
 }
 
 export interface GatewayRestartHandoffResult {
-  kind: "systemd-transient-unit" | "launch-agent" | "windows-task";
+  kind: "systemd-transient-unit" | "launch-agent" | "windows-task" | "openharmony-detached";
   taskName: string;
 }
 
@@ -172,7 +180,7 @@ export async function scheduleGatewayRestartHandoff(
       throw new Error("Unable to resolve the Windows user for Gateway restart.");
     }
     const handoffDirectory = input.handoffDirectory
-      || path.win32.join(homeDirectory, ".rcodex");
+      || path.win32.join(homeDirectory, ".rcoding");
     const taskXmlPath = path.win32.join(handoffDirectory, "windows-update-task.xml");
     await mkdir(handoffDirectory);
     await runCommand("schtasks.exe", ["/End", "/TN", WINDOWS_UPDATE_TASK], { ignoreError: true });
@@ -188,7 +196,28 @@ export async function scheduleGatewayRestartHandoff(
     return { kind: "windows-task", taskName: WINDOWS_UPDATE_TASK };
   }
 
+  if (input.platform === "openharmony") {
+    const spawnDetached = dependencies.spawnDetached ?? spawnHandoffProcess;
+    const child = await spawnDetached(input.nodePath, [cliPath, "service", "restart-handoff"], {
+      cwd: homeDirectory,
+      stdio: "ignore",
+      detached: true,
+    });
+    child.unref();
+    return { kind: "openharmony-detached", taskName: OPENHARMONY_UPDATE_TASK };
+  }
+
   throw new Error(`Gateway restart handoff is not supported on ${input.platform}`);
+}
+
+async function spawnHandoffProcess(
+  command: string,
+  args: string[],
+  options: { cwd: string; stdio: "ignore"; detached: true },
+): Promise<{ unref(): void }> {
+  const child = spawn(command, args, options);
+  await once(child, "spawn");
+  return child;
 }
 
 async function runHandoffCommand(

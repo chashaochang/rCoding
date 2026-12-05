@@ -1,4 +1,4 @@
-import { constants } from "node:fs";
+import { constants, realpathSync } from "node:fs";
 import { copyFile, lstat, mkdir, opendir } from "node:fs/promises";
 import path from "node:path";
 import type { ServerMessage } from "./protocol.js";
@@ -34,9 +34,24 @@ export async function copyAssistantBranchFiles(source: string, target: string): 
 }
 
 export function remapAssistantBranchPaths(event: ServerMessage, source: string, target: string): ServerMessage {
+  let canonicalSource = source;
+  try {
+    canonicalSource = realpathSync(source);
+  } catch {
+    // Newly copied attachment directories may already have been moved.
+  }
   function visit(value: unknown, key = ""): unknown {
-    if (typeof value === "string" && ["absolutePath", "extractedTextAbsolutePath"].includes(key)
-      && value.startsWith(`${source}${path.sep}`)) return `${target}${value.slice(source.length)}`;
+    if (typeof value === "string" && ["absolutePath", "extractedTextAbsolutePath"].includes(key)) {
+      if (value.startsWith(`${source}${path.sep}`)) return `${target}${value.slice(source.length)}`;
+      try {
+        const relative = path.relative(canonicalSource, realpathSync(value));
+        if (relative && !relative.startsWith(`..${path.sep}`) && relative !== ".." && !path.isAbsolute(relative)) {
+          return path.join(target, relative);
+        }
+      } catch {
+        // Missing historical files keep their original references.
+      }
+    }
     if (Array.isArray(value)) return value.map((item) => visit(item));
     if (value && typeof value === "object") {
       return Object.fromEntries(Object.entries(value).map(([name, child]) => [name, visit(child, name)]));

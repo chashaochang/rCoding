@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import type { SessionAttachment } from './session.js';
 import type { WorkspaceFileReference } from './workspace-file.js';
-import { appendAttachmentPrompt } from './attachment.js';
+import { appendAttachmentPrompt, attachmentPathsEqual } from './attachment.js';
 
 export interface PiImageContent { type: 'image'; data: string; mimeType: string }
 export interface PiInputContext {
@@ -96,8 +96,9 @@ export async function preparePiInputContext(input: PiInputContext): Promise<{ pr
     for (const attachment of attachments) {
       input.signal?.throwIfAborted();
       if (!/^[A-Za-z0-9_-]{1,128}$/.test(input.sessionId)
-        || !attachment.relativePath.startsWith(`.rcodex/attachments/${input.sessionId}/`)
-        || path.resolve(input.workspacePath, attachment.relativePath) !== path.resolve(attachment.absolutePath)) {
+        || ![".rcoding", ".rcodex"].some((directory) =>
+          attachment.relativePath.startsWith(`${directory}/attachments/${input.sessionId}/`))
+        || !attachmentPathsEqual(path.resolve(input.workspacePath, attachment.relativePath), attachment.absolutePath)) {
         return fail('附件不属于当前会话');
       }
       const file = await checkedPath(root, attachment.relativePath);
@@ -105,8 +106,9 @@ export async function preparePiInputContext(input: PiInputContext): Promise<{ pr
       if (stat.size !== attachment.size) return fail('附件大小已变化，请重新上传');
       if (attachment.extractedTextRelativePath || attachment.extractedTextAbsolutePath) {
         if (!attachment.extractedTextRelativePath || !attachment.extractedTextAbsolutePath
-          || !attachment.extractedTextRelativePath.startsWith(`.rcodex/attachments/${input.sessionId}/`)
-          || path.resolve(input.workspacePath, attachment.extractedTextRelativePath) !== path.resolve(attachment.extractedTextAbsolutePath)) {
+          || ![".rcoding", ".rcodex"].some((directory) =>
+            attachment.extractedTextRelativePath!.startsWith(`${directory}/attachments/${input.sessionId}/`))
+          || !attachmentPathsEqual(path.resolve(input.workspacePath, attachment.extractedTextRelativePath), attachment.extractedTextAbsolutePath)) {
           return fail('附件抽取文本路径无效');
         }
         await checkedPath(root, attachment.extractedTextRelativePath);

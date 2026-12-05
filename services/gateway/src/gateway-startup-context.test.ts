@@ -37,6 +37,6 @@ test("Gateway 启动上下文在 Windows 新安装时使用 LocalAppData", () =>
       homedir: () => "C:\\Users\\alice",
       existsSync: () => false,
     }),
-    "C:\\Users\\alice\\AppData\\Local\\rCodex\\Gateway\\gateway.env",
+    "C:\\Users\\alice\\AppData\\Local\\rCoding\\Gateway\\gateway.env",
   );
 });

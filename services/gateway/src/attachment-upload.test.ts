@@ -11,7 +11,7 @@ import type { RemoteSession } from "./session.js";
 async function fixture(t: test.TestContext) {
   const root = await mkdtemp(path.join(tmpdir(), "rcoding-multipart-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const directory = path.join(root, ".rcodex/attachments/test");
+  const directory = path.join(root, ".rcoding/attachments/test");
   await mkdir(directory, { recursive: true });
   const req = Object.assign(new PassThrough(), { headers: { "content-type": "multipart/form-data; boundary=upload" } });
   const result = readAttachmentMultipart(req as never, { id: "test", workspacePath: root } as RemoteSession, directory);

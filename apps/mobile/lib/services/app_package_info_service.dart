@@ -25,8 +25,8 @@ class AppPackageInfoService {
     }
 
     const buildTimeVersion = String.fromEnvironment(
-      'RCODEX_APP_VERSION',
-      defaultValue: '',
+      'RCODING_APP_VERSION',
+      defaultValue: String.fromEnvironment('RCODEX_APP_VERSION'),
     );
     return buildTimeVersion.isNotEmpty ? buildTimeVersion : fallbackVersion;
   }

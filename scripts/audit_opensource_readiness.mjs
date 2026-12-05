@@ -21,6 +21,7 @@ const IGNORED_DIRS = new Set([
   ".agents",
   ".aws",
   ".rcodex",
+  ".rcoding",
   ".superpowers",
   "__pycache__",
 ]);

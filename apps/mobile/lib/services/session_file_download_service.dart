@@ -203,7 +203,7 @@ class SessionFileDownloadService {
         'single_connection_fallback=${diagnostics.usedSingleConnectionFallback} '
         'elapsed_ms=${diagnostics.elapsed.inMilliseconds} '
         'bytes_per_second=${diagnostics.bytesPerSecond.toStringAsFixed(0)}',
-        name: 'rcodex.session_file_download',
+        name: 'rcoding.session_file_download',
       );
       token._listeners.remove(abort);
       requests.abort();

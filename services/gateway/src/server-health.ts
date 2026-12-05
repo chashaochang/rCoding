@@ -496,7 +496,7 @@ async function buildLinuxHealth(
   readTextFile: (targetPath: string) => Promise<string>,
   readDirectory: (targetPath: string) => Promise<string[]>,
 ): Promise<ServerLinuxHealth | undefined> {
-  if (platformName !== "linux") {
+  if (platformName !== "linux" && platformName !== "openharmony") {
     return undefined;
   }
 

@@ -80,11 +80,11 @@ export interface BuildConsoleConnectionSnapshotInput {
 
 const ANDROID_LATEST_FILE = "rCoding-latest.apk";
 const IOS_LATEST_FILE = "rCoding-latest.ipa";
-const PUBLIC_DOWNLOAD_BASE_URL = "https://dl.rcodex.org";
-const PUBLIC_ANDROID_APK_URL = `${PUBLIC_DOWNLOAD_BASE_URL}/rcodex/rCodex-latest.apk`;
-const PUBLIC_IOS_IPA_URL = `${PUBLIC_DOWNLOAD_BASE_URL}/rcodex/rCodex-latest.ipa`;
-const PUBLIC_RELEASE_NOTES_URL = `${PUBLIC_DOWNLOAD_BASE_URL}/rcodex/releases/latest.html`;
-const PUBLIC_MANIFEST_URL = `${PUBLIC_DOWNLOAD_BASE_URL}/rcodex/version.json`;
+const PUBLIC_DOWNLOAD_BASE_URL = "https://dl.rcoding.hmos.site";
+const PUBLIC_ANDROID_APK_URL = `${PUBLIC_DOWNLOAD_BASE_URL}/rcoding/rCoding-latest.apk`;
+const PUBLIC_IOS_IPA_URL = `${PUBLIC_DOWNLOAD_BASE_URL}/rcoding/rCoding-latest.ipa`;
+const PUBLIC_RELEASE_NOTES_URL = `${PUBLIC_DOWNLOAD_BASE_URL}/rcoding/releases/latest.html`;
+const PUBLIC_MANIFEST_URL = `${PUBLIC_DOWNLOAD_BASE_URL}/rcoding/version.json`;
 
 export async function buildConsoleConnectionSnapshot(
   input: BuildConsoleConnectionSnapshotInput,
@@ -315,7 +315,7 @@ function buildGatewayLoginUri(input: {
   if (input.e2eePk) {
     params.set("e2eePk", input.e2eePk);
   }
-  return `rcodex-gateway://login?${params.toString()}`;
+  return `rcoding-gateway://login?${params.toString()}`;
 }
 
 async function renderQrSvg(

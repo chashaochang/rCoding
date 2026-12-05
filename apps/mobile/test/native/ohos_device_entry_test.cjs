@@ -20,7 +20,7 @@ for (const type of ['2in1', 'tablet', 'phone', 'default']) {
     const plugins = [];
     const received = [];
     const forwarded = [];
-    const authorizationUri = 'rcodex://harmony-install/authorization';
+    const authorizationUri = 'rcoding://harmony-install/authorization';
     const mocks = {
       '@ohos/flutter_ohos': { FlutterAbility: class {
         configureFlutterEngine() {}
@@ -60,6 +60,7 @@ for (const type of ['2in1', 'tablet', 'phone', 'default']) {
     ability.onCreate(cold, {});
     ability.onNewWant(warm, {});
     ability.onNewWant({ uri: authorizationUri }, {});
+    ability.onNewWant({ uri: 'rcodex://harmony-install/authorization' }, {});
     ability.onNewWant(home, {});
     assert.deepEqual(received, [cold, warm, home]);
     assert.deepEqual(forwarded, [['create', cold], ['new', home]]);

@@ -55,7 +55,7 @@ export default class EntryAbility extends FlutterAbility {
 
   onNewWant(want: Want, launchParams: AbilityConstant.LaunchParam): void {
     // 浏览器返回只恢复当前安装页，不向 Flutter 注入未注册路由，也不从链接接收凭据。
-    if (want.uri === AUTH_RETURN_URI) return;
+    if (want.uri === AUTH_RETURN_URI || want.uri === 'rcodex://harmony-install/authorization') return;
     if (this.fileOpen.acceptWant(want)) return;
     super.onNewWant(want, launchParams);
   }

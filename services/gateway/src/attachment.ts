@@ -1,6 +1,7 @@
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
+import { existsSync, realpathSync } from "node:fs";
 import mammoth from "mammoth";
 import JSZip from "jszip";
 import { XMLParser } from "fast-xml-parser";
@@ -90,6 +91,11 @@ export function ensurePathInside(parentPath: string, childPath: string): void {
   }
 }
 
+export function attachmentPathsEqual(left: string, right: string): boolean {
+  return path.resolve(left) === path.resolve(right)
+    || (existsSync(left) && existsSync(right) && realpathSync(left) === realpathSync(right));
+}
+
 export function validateAttachmentMetadata(value: unknown): SessionAttachment {
   if (!value || typeof value !== "object") {
     throw new Error("invalid_attachment");
@@ -108,7 +114,7 @@ export function validateAttachmentMetadata(value: unknown): SessionAttachment {
     extractedTextAbsolutePath: optionalString(record.extractedTextAbsolutePath),
   };
 
-  if (!attachment.relativePath.startsWith(".rcodex/attachments/")) {
+  if (!/^\.rcod(?:ing|ex)\/attachments\//.test(attachment.relativePath)) {
     throw new Error("invalid_attachment_path");
   }
 

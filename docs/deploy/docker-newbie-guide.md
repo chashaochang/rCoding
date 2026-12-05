@@ -113,7 +113,7 @@ GATEWAY_PORT=8787
 GATEWAY_NAME=rcoding-gateway
 GATEWAY_VERSION=1.2.5
 GATEWAY_ALLOWED_PATHS=/data
-GATEWAY_UPDATE_MANIFEST_URL=http://code.rcodex.org/rcodex/version.json
+GATEWAY_UPDATE_MANIFEST_URL=https://dl.rcoding.hmos.site/rcoding/version.json
 CODEX_APP_SERVER_PORT=8899
 CODEX_APP_SERVER_STARTUP_TIMEOUT_MS=60000
 
@@ -228,7 +228,7 @@ docker compose logs -f gateway
 
 ```bash
 curl http://127.0.0.1:8787/healthz
-curl http://127.0.0.1:8787/rcodex/version.json
+curl http://127.0.0.1:8787/rcoding/version.json
 ```
 
 在手机所在网络能访问服务器时，App 里填写：

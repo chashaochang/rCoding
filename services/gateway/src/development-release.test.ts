@@ -25,6 +25,6 @@ test("源码候选版本同步且未发布候选不进入稳定升级投影", ()
   assert.equal(stable?.gateway?.latestVersion, manifest.gateway.latestVersion);
   assert.equal(stable?.app?.latestVersion, manifest.app.latestVersion);
   assert.equal("developmentCandidate" in (stable ?? {}), false);
-  assert.equal(stable?.app?.apkUrl, "https://dl.rcodex.org/rcodex/rCodex-latest.apk");
-  assert.equal(stable?.app?.ipaUrl, "https://dl.rcodex.org/rcodex/rCodex-latest.ipa");
+  assert.equal(stable?.app?.apkUrl, "https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk");
+  assert.equal(stable?.app?.ipaUrl, "https://dl.rcoding.hmos.site/rcoding/rCoding-latest.ipa");
 });

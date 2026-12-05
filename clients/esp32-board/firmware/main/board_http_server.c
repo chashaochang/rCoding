@@ -120,13 +120,13 @@ static void build_pairing_uri(char *buf, size_t buf_len)
 
     board_config_get_device_id(board_id, sizeof(board_id));
     if (!wifi_comm_is_connected()) {
-        snprintf(buf, buf_len, "rcodex-board://pair?boardId=%s", board_id);
+        snprintf(buf, buf_len, "rcoding-board://pair?boardId=%s", board_id);
         return;
     }
 
     /* boardUrl 只包含固定格式 http://IP:9876，手工百分号编码更清晰。 */
     snprintf(buf, buf_len,
-             "rcodex-board://pair?boardId=%s&boardUrl=http%%3A%%2F%%2F%s%%3A%d&name=rCoding%%20Cute%%20Board",
+             "rcoding-board://pair?boardId=%s&boardUrl=http%%3A%%2F%%2F%s%%3A%d&name=rCoding%%20Cute%%20Board",
              board_id, wifi_comm_get_ip(), BOARD_HTTP_PORT);
 }
 
