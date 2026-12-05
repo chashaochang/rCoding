@@ -32,7 +32,7 @@ By default, tasks run on the Gateway host using its project directories and tool
 
 ## Features
 
-- **Continue across devices.** Connect to the same Gateway from Android, iOS, Windows, macOS, or a browser to view, create, and resume sessions.
+- **Continue across devices.** Connect to the same Gateway from Android, iOS, HarmonyOS (phones, tablets, and PCs), Windows, macOS, or a browser to view, create, and resume sessions.
 - **Follow execution.** Stream responses, command output, file changes, and sub-agent activity. Provide additional input or interrupt a task when needed.
 - **Choose your models and runtimes.** Manage multiple providers and select available models, reasoning levels, Fast mode, and access permissions.
 - **Keep your context.** Manage Gateway connections and project workspaces, import existing Codex sessions, or use an everyday assistant without a project directory.
@@ -45,7 +45,7 @@ Session actions, extensions, reasoning levels, and speed options depend on the s
 
 ### 1. Install the Gateway
 
-On a Windows, macOS, or Linux computer with **Node.js 22 or later** and npm, run these commands as your regular system user:
+On a Windows, macOS, or Linux computer with **Node.js 22.13.0 or later** and npm, run these commands as your regular system user. For HarmonyOS PCs, follow [Run the Gateway on a HarmonyOS PC](#run-the-gateway-on-a-harmonyos-pc) below.
 
 ```bash
 git clone https://github.com/chashaochang/rCoding.git
@@ -60,7 +60,7 @@ rcoding-gateway service start
 rcoding-gateway service status
 ```
 
-The Gateway package installs the Codex runtime. A separate global Codex CLI installation is unnecessary, but model requests still require a valid account login or provider credentials. Using the distributed clients does not require Flutter, the Android SDK, or a source build environment.
+Manage optional runtimes on the Console's Provider page, or inspect their installation status with `rcoding-gateway runtime status`. Model tasks require a runtime that supports the host system and valid account credentials or provider settings. Using the distributed clients does not require Flutter, the Android SDK, or a source build environment.
 
 Linux and macOS users can also use the installation script in the [deployment guide](docs/deploy/npm-gateway-deployment.md). Background services use a current-user scheduled task on Windows, a LaunchAgent on macOS, and user-level systemd on Linux.
 
@@ -79,9 +79,9 @@ Default configuration paths for new installations:
 | System | Configuration file |
 | --- | --- |
 | Windows | `%LOCALAPPDATA%\rCoding\Gateway\gateway.env` |
-| macOS / Linux | `~/.rcoding/gateway/gateway.env` |
+| macOS / Linux / OpenHarmony (HarmonyOS PC) | `~/.rcoding/gateway/gateway.env` |
 
-Existing installations may retain an earlier location. Use the path shown by `setup` or `rcoding-gateway config`.
+Upgrades migrate the old default `~/.rcodex` directory and preserve a compatibility link. Explicitly configured custom directories remain in use. Check the actual path with `rcoding-gateway config`.
 
 ### 3. Configure a provider and start a session
 
@@ -91,17 +91,47 @@ Existing installations may retain an earlier location. Use the path shown by `se
 
 When connecting from a phone or another computer, use a reachable Gateway IP address or domain, such as `https://gateway.example.com`. `localhost` refers to the device you are currently using. Install any project dependencies and build tools on the Gateway host.
 
+### Run the Gateway on a HarmonyOS PC
+
+Install an OpenHarmony build of **Node.js 22.13.0 or later** and npm on your HarmonyOS PC first. Run the following commands in a terminal as your regular system user.
+
+```bash
+node --version
+npm --version
+npm install -g @rcoding-lab/gateway@latest
+rcoding-gateway setup
+rcoding-gateway service install
+rcoding-gateway service start
+rcoding-gateway service status
+```
+
+After startup, open `http://127.0.0.1:8787/console` in a local browser, or connect from the HarmonyOS client. The default configuration directory is `~/.rcoding/gateway`. Select a runtime such as DevEco Code in the Console, according to the runtimes and authorization available on the device.
+
+The HarmonyOS background service uses a detached process, a PID file, and startup health checks. It continues running after the terminal that started it closes. After a device reboot or a background process exit, run `rcoding-gateway service start` to restore the service.
+
+If a connection drops, capture service status and logs before restarting. Use these commands with the default port and data directory.
+
+```bash
+rcoding-gateway --version
+rcoding-gateway service status
+curl --max-time 5 http://127.0.0.1:8787/healthz
+tail -n 150 ~/.rcoding/gateway/data/logs/service.log
+```
+
+Use the log path printed by `service start`. Older versions may use `~/.rcodex/gateway/data/logs/service.log`. Adjust the commands for a custom data directory or port. When reporting a problem, include these outputs, the time of the failure, and whether it followed closing the terminal, locking the screen, or suspending the device. Remove credentials and private project content from shared logs.
+
 ## Downloads
 
 | Platform | Download | Details |
 | --- | --- | --- |
 | Android | [APK](https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk) | `arm64-v8a` devices only |
 | iOS | [IPA](https://dl.rcoding.hmos.site/rcoding/rCoding-latest.ipa) | App Store / TestFlight distribution signature; cannot be installed directly by scanning a code or dragging it onto a phone |
+| HarmonyOS | [Build the HarmonyOS client](#harmonyos-client) | Phones, tablets, and PCs (`2in1`), `arm64-v8a`, using a HAP signed for the target device |
 | Windows | [Installer](https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-windows-x64-setup.exe) | Windows 10 / 11, x64 |
 | macOS | [DMG](https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-macos-arm64.dmg) | Apple Silicon, arm64 |
 | Web | Open `/console` on your Gateway | No client installation required |
 
-The Electron desktop client connects to an existing Gateway. See the [Windows guide](docs/deploy/windows-desktop-client.md) and [macOS guide](docs/deploy/macos-desktop-client.md) for installation, signing, and platform verification status.
+The Windows and macOS desktop clients use Electron. See the [Windows guide](docs/deploy/windows-desktop-client.md) and [macOS guide](docs/deploy/macos-desktop-client.md) for installation, signing, and platform verification status. The HarmonyOS client uses Flutter / ArkTS with phone, tablet, and PC adaptations. All clients connect to an existing Gateway.
 
 ## Models and runtimes
 
@@ -122,6 +152,7 @@ Manage providers in the Console. Model availability, reasoning levels, and Fast 
 ```mermaid
 flowchart LR
   Mobile["Android / iOS App"] --> Gateway["rCoding Gateway"]
+  Harmony["HarmonyOS phones / tablets / PCs"] --> Gateway
   Desktop["Windows / macOS Desktop"] --> Gateway
   Web["Browser Console"] --> Gateway
   Gateway --> Runtime["Agent runtime"]
@@ -154,6 +185,7 @@ The upgrade preserves configuration and session data.
 | Command | Purpose |
 | --- | --- |
 | `rcoding-gateway config` | Inspect effective configuration and its source, with credentials hidden |
+| `rcoding-gateway service status` | Inspect the background process, including HTTP health on HarmonyOS PCs |
 | `rcoding-gateway service restart` | Restart after configuration changes |
 | `rcoding-gateway service stop` | Stop the background service |
 | `rcoding-gateway --version` | Show the installed Gateway version |
@@ -189,6 +221,25 @@ flutter test
 
 For Android development, run `flutter run --flavor dev`. iOS development requires macOS, Xcode, and appropriate device signing configuration.
 
+### HarmonyOS client
+
+The HarmonyOS client lives in [`apps/mobile/ohos`](apps/mobile/ohos). It shares Flutter application screens with Android and iOS and uses ArkTS for HarmonyOS windows, notifications, files, and HAP installation. The project declares support for phones, tablets, and PCs (`2in1`), with native components targeting `arm64-v8a`.
+
+Prepare the following build environment.
+
+- A Flutter SDK with OHOS target support that satisfies the project's Dart `^3.12.0` constraint.
+- DevEco Studio and a matching HarmonyOS SDK. The project currently specifies `6.1.0(23)`.
+- Rust `1.90.0` with the `aarch64-unknown-linux-ohos` target for native installation components.
+- Local signing configuration and debugging authorization for the target device.
+
+Use this Flutter SDK to fetch dependencies in `apps/mobile`, then open its `ohos` project in DevEco Studio. Configure local signing and use the HarmonyOS Flutter toolchain to build a HAP and install it on the target device. Keep signing configuration, certificates, and authorization details on your local machine.
+
+Run the following Node.js tests from the repository root to check HarmonyOS platform bridge logic. Full HAP builds and device testing require the HarmonyOS toolchain described above.
+
+```bash
+node --experimental-vm-modules --test apps/mobile/test/native/ohos_*.cjs
+```
+
 ### Desktop · Electron
 
 ```bash
@@ -204,7 +255,9 @@ See the [desktop documentation](apps/desktop/README.md) for development and buil
 
 ```text
 apps/
-  mobile/          Flutter Android / iOS app
+  mobile/          Flutter Android / iOS / HarmonyOS client
+    ohos/          ArkTS / native project for HarmonyOS phones, tablets, and PCs
+    ohos_packages/ HarmonyOS platform plugins
   desktop/         Electron Windows / macOS client
 services/
   gateway/         Gateway, Console, and agent integrations
@@ -225,6 +278,8 @@ Detailed guides are currently maintained in Chinese.
 | [Development guidelines](agents-dev.md) | Cross-platform engineering rules, performance bounds, and checks |
 | [Gateway deployment](docs/deploy/npm-gateway-deployment.md) | npm installation, configuration, background services, and updates |
 | [Gateway capabilities and configuration](services/gateway/README.md) | Model capabilities, extensions, and optional runtimes |
+| [HarmonyOS PC Gateway](#run-the-gateway-on-a-harmonyos-pc) | Installation, background service, configuration paths, and log diagnostics |
+| [HarmonyOS client](#harmonyos-client) | Phone, tablet, and PC project, build environment, and platform tests |
 | [Windows client](docs/deploy/windows-desktop-client.md) | Installation, connections, and troubleshooting |
 | [macOS client](docs/deploy/macos-desktop-client.md) | Installation, connections, and signing status |
 | [Relay access](docs/deploy/relay-internal-beta.md) | Beta scope and access boundaries |

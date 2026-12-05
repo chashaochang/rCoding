@@ -32,7 +32,7 @@ rCoding 是一个自托管的 AI 开发控制台。把 Gateway 安装在你的�
 
 ## 核心功能
 
-- **跨设备继续工作**：在 Android、iOS、Windows、macOS 和浏览器中连接同一个 Gateway，查看、创建和继续会话。
+- **跨设备继续工作**：在 Android、iOS、HarmonyOS（手机、平板与 PC）、Windows、macOS 和浏览器中连接同一个 Gateway，查看、创建和继续会话。
 - **查看执行过程**：流式阅读回复、命令输出、文件改动和子 Agent 状态，按需补充输入或中断任务。
 - **选择模型与运行方式**：管理多个 Provider，并按其能力选择模型、推理强度、Fast 模式和访问权限。
 - **保留工作上下文**：管理多个空间与项目工作区，导入已有 Codex 会话；支持无需项目目录的日常助手会话。
@@ -45,7 +45,7 @@ rCoding 是一个自托管的 AI 开发控制台。把 Gateway 安装在你的�
 
 ### 1. 安装 Gateway
 
-准备一台 Windows、macOS 或 Linux 电脑，安装 **Node.js 22 或更高版本**及 npm，然后以日常使用的系统用户执行：
+准备一台 Windows、macOS 或 Linux 电脑，安装 **Node.js 22.13.0 或更高版本**及 npm，然后以日常使用的系统用户执行。鸿蒙 PC 的安装步骤见下方[鸿蒙 PC 运行 Gateway](#鸿蒙-pc-运行-gateway)。
 
 ```bash
 git clone https://github.com/chashaochang/rCoding.git
@@ -60,7 +60,7 @@ rcoding-gateway service start
 rcoding-gateway service status
 ```
 
-Gateway 随 npm 包安装 Codex 运行时，无需额外全局安装 Codex CLI。执行模型任务仍需有效的账号登录态或 Provider 凭据。使用已发布的客户端不需要 Flutter、Android SDK 或源码构建环境。
+Gateway 可在 Console 的 Provider 页面管理可选运行时，也可用 `rcoding-gateway runtime status` 查看安装状态。执行模型任务需要所选运行时支持当前系统，并具备有效的账号登录态或 Provider 凭据。使用已发布的客户端不需要 Flutter、Android SDK 或源码构建环境。
 
 Linux 和 macOS 也可使用[安装脚本与详细部署指南](docs/deploy/npm-gateway-deployment.md)。后台服务分别使用 Windows 当前用户计划任务、macOS LaunchAgent 和 Linux 用户级 systemd。
 
@@ -79,9 +79,9 @@ http://localhost:8787/console
 | 系统 | 配置文件 |
 | --- | --- |
 | Windows | `%LOCALAPPDATA%\rCoding\Gateway\gateway.env` |
-| macOS / Linux | `~/.rcoding/gateway/gateway.env` |
+| macOS / Linux / OpenHarmony（鸿蒙 PC） | `~/.rcoding/gateway/gateway.env` |
 
-配置路径沿用上游命名，以兼容已有安装。实际路径可用 `rcoding-gateway config` 查看。
+升级时会迁移旧的 `~/.rcodex` 默认目录并保留兼容链接，显式配置的自定义目录继续生效。实际路径可用 `rcoding-gateway config` 查看。
 
 ### 3. 配置模型并创建会话
 
@@ -91,6 +91,35 @@ http://localhost:8787/console
 
 从手机或另一台电脑连接时，使用可访问的 Gateway IP 或域名，例如 `https://gateway.example.com`。`localhost` 只指当前设备。项目编译、测试所需的依赖和工具链应安装在 Gateway 主机上。
 
+### 鸿蒙 PC 运行 Gateway
+
+鸿蒙 PC 使用 OpenHarmony 版 Node.js，需预先安装 **Node.js 22.13.0 或更高版本**及 npm。以日常使用的系统用户在终端运行以下命令。
+
+```bash
+node --version
+npm --version
+npm install -g @rcoding-lab/gateway@latest
+rcoding-gateway setup
+rcoding-gateway service install
+rcoding-gateway service start
+rcoding-gateway service status
+```
+
+启动后，在本机浏览器打开 `http://127.0.0.1:8787/console`，或从鸿蒙客户端连接该 Gateway。默认配置目录为 `~/.rcoding/gateway`，可在 Console 中选择 DevEco Code 等运行方式，具体可用性取决于设备上的运行时与授权。
+
+鸿蒙后台服务使用分离进程、PID 文件和启动健康检查。关闭启动命令所在的终端后可继续运行。设备重启或后台进程退出后，执行 `rcoding-gateway service start` 恢复运行。
+
+遇到连接中断时，先保存服务状态和日志，再重启。默认端口和数据目录下的检查命令如下。
+
+```bash
+rcoding-gateway --version
+rcoding-gateway service status
+curl --max-time 5 http://127.0.0.1:8787/healthz
+tail -n 150 ~/.rcoding/gateway/data/logs/service.log
+```
+
+日志路径以 `service start` 的输出为准。旧版本可能使用 `~/.rcodex/gateway/data/logs/service.log`。自定义数据目录或端口时，请相应调整命令。反馈问题时附上上述输出、故障发生时间，以及是否发生在关闭终端、锁屏或休眠之后，并隐去日志中的凭据和私人项目内容。
+
 ## 下载客户端
 
 桌面及移动端的定制版构建命令见下方「开发」。这里列出 rCoding 公共发布入口。
@@ -99,11 +128,12 @@ http://localhost:8787/console
 | --- | --- | --- |
 | Android | [下载 APK](https://dl.rcoding.hmos.site/rcoding/rCoding-latest.apk) | 仅支持 `arm64-v8a` 设备 |
 | iOS | [获取 IPA](https://dl.rcoding.hmos.site/rcoding/rCoding-latest.ipa) | App Store / TestFlight 签名包，不能直接扫码或拖入手机安装 |
+| HarmonyOS | [鸿蒙客户端构建](#鸿蒙客户端) | 手机、平板与 PC（`2in1`），`arm64-v8a`，使用按设备配置签名的 HAP |
 | Windows | [下载安装程序](https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-windows-x64-setup.exe) | Windows 10 / 11，x64 |
 | macOS | [下载 DMG](https://dl.rcoding.hmos.site/rcoding/desktop/rCoding-macos-arm64.dmg) | Apple Silicon，arm64 |
 | Web | 打开你的 Gateway 地址下的 `/console` | 无需安装客户端 |
 
-桌面客户端基于 Electron，连接已有 Gateway。Windows 和 macOS 的安装、签名与系统验证状态分别见[Windows 使用说明](docs/deploy/windows-desktop-client.md)和[macOS 使用说明](docs/deploy/macos-desktop-client.md)。
+Windows 和 macOS 桌面客户端基于 Electron，安装、签名与系统验证状态分别见[Windows 使用说明](docs/deploy/windows-desktop-client.md)和[macOS 使用说明](docs/deploy/macos-desktop-client.md)。鸿蒙客户端基于 Flutter / ArkTS，提供手机、平板与 PC 适配。各端均连接已有 Gateway。
 
 ## 模型与运行方式
 
@@ -124,6 +154,7 @@ Provider 在 Console 中集中管理。模型是否可用、是否支持某个�
 ```mermaid
 flowchart LR
   Mobile["Android / iOS App"] --> Gateway["rCoding Gateway"]
+  Harmony["HarmonyOS 手机 / 平板 / PC"] --> Gateway
   Desktop["Windows / macOS Desktop"] --> Gateway
   Web["浏览器 Console"] --> Gateway
   Gateway --> Runtime["Agent 运行时"]
@@ -156,6 +187,7 @@ rcoding-gateway service status
 | 命令 | 用途 |
 | --- | --- |
 | `rcoding-gateway config` | 查看生效配置与来源，凭据会隐藏 |
+| `rcoding-gateway service status` | 查看后台进程状态，鸿蒙 PC 同时检查 HTTP 健康状态 |
 | `rcoding-gateway service restart` | 修改配置后重启后台服务 |
 | `rcoding-gateway service stop` | 停止后台服务 |
 | `rcoding-gateway --version` | 查看已安装的 Gateway 版本 |
@@ -191,6 +223,25 @@ flutter test
 
 Android 开发运行使用 `flutter run --flavor dev`；iOS 开发需要 macOS、Xcode 和适用的设备签名配置。
 
+### 鸿蒙客户端
+
+鸿蒙客户端代码位于 [`apps/mobile/ohos`](apps/mobile/ohos)，与 Android / iOS 共用 Flutter 业务界面，通过 ArkTS 接入鸿蒙窗口、通知、文件与 HAP 安装能力。工程声明支持手机、平板和 PC（`2in1`），原生组件目标架构为 `arm64-v8a`。
+
+构建前准备以下环境。
+
+- 支持 OHOS 目标、且满足项目 Dart `^3.12.0` 约束的 Flutter SDK。
+- DevEco Studio 与匹配的 HarmonyOS SDK，当前工程配置为 `6.1.0(23)`。
+- Rust `1.90.0` 及 `aarch64-unknown-linux-ohos` 目标，用于构建原生安装组件。
+- 本机签名配置与目标设备的调试授权。
+
+在 `apps/mobile` 中使用上述 Flutter SDK 获取依赖，再在 DevEco Studio 中打开 `ohos` 工程，配置本机签名，使用鸿蒙 Flutter 工具链构建 HAP 并安装到目标设备。工程的签名配置、证书与授权信息应保存在本机。
+
+鸿蒙平台桥接逻辑可在仓库根目录执行以下 Node.js 测试。完整 HAP 构建和真机联调需要上述鸿蒙工具链。
+
+```bash
+node --experimental-vm-modules --test apps/mobile/test/native/ohos_*.cjs
+```
+
 ### 桌面端 · Electron
 
 ```bash
@@ -206,7 +257,9 @@ npm start
 
 ```text
 apps/
-  mobile/          Flutter Android / iOS App
+  mobile/          Flutter Android / iOS / HarmonyOS 客户端
+    ohos/          鸿蒙手机、平板与 PC 的 ArkTS / 原生工程
+    ohos_packages/ 鸿蒙适配插件
   desktop/         Electron Windows / macOS 客户端
 services/
   gateway/         Gateway、Console 与 Agent 集成
@@ -225,6 +278,8 @@ docs/deploy/      用户部署、客户端使用与运维文档
 | [协作者研发约定](agents-dev.md) | 各端工程红线、性能边界、文案与校验规范 |
 | [Gateway 部署](docs/deploy/npm-gateway-deployment.md) | npm 安装、配置、后台服务与升级 |
 | [Gateway 能力与配置](services/gateway/README.md) | 模型能力、扩展和可选运行时 |
+| [鸿蒙 PC Gateway](#鸿蒙-pc-运行-gateway) | 安装、后台运行、配置路径与日志排查 |
+| [鸿蒙客户端](#鸿蒙客户端) | 手机、平板与 PC 工程、构建环境与平台测试 |
 | [Windows 客户端](docs/deploy/windows-desktop-client.md) | 安装、连接与常见问题 |
 | [macOS 客户端](docs/deploy/macos-desktop-client.md) | 安装、连接与签名状态 |
 | [Relay 远程访问](docs/deploy/relay-internal-beta.md) | 内测范围与访问边界 |
