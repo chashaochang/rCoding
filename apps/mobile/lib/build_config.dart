@@ -5,9 +5,7 @@ class BuildConfig {
 
   static const String defaultGatewayUrl = String.fromEnvironment(
     'RCODING_DEFAULT_GATEWAY_URL',
-    defaultValue: isDevBuild
-        ? 'http://192.168.1.10:8788'
-        : 'http://192.168.1.10:8787',
+    defaultValue: '',
   );
 
   static const String appTitle = isDevBuild ? 'rCoding Dev' : 'rCoding';

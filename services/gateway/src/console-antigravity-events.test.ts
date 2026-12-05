@@ -103,3 +103,4 @@ test("Antigravity focus 通知映射为进度事件并保留焦点文案", () =>
   assert.equal(view.eventType, "focus");
   assert.equal(view.text, "Inspecting Console plan rendering");
 });
+

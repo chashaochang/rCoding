@@ -175,3 +175,4 @@ test("执行计划卡片独立呈现且不随工具调用阶段折叠", () => {
   assert.deepEqual(entries.map((entry) => entry.id), ["u-1", "stage-tool-1", "plan-turn-1", "a-1"]);
   assert.equal(entries[2], plan);
 });
+

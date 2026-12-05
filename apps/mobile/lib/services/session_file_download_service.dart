@@ -1,11 +1,16 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
 
 import '../l10n/app_text.dart';
 import 'relay_e2ee_http_client.dart';
+
+part 'session_file_download_engine.dart';
+part 'session_file_download_state.dart';
 
 class SessionFileDownloadCancelled implements Exception {}
 
@@ -28,11 +33,49 @@ class SessionFileDownloadCancellation {
   }
 }
 
+class SessionFileDownloadSource {
+  const SessionFileDownloadSource({required this.uri, required this.headers});
+
+  final Uri uri;
+  final Map<String, String> headers;
+}
+
+class SessionFileDownloadDiagnostics {
+  const SessionFileDownloadDiagnostics({
+    required this.configuredConnectionLimit,
+    required this.workerConnectionCount,
+    required this.peakActiveRangeRequests,
+    required this.rangeSupported,
+    required this.usedSingleConnectionFallback,
+    required this.totalBytes,
+    required this.elapsed,
+  });
+
+  final int configuredConnectionLimit;
+  final int workerConnectionCount;
+  final int peakActiveRangeRequests;
+  final bool rangeSupported;
+  final bool usedSingleConnectionFallback;
+  final int totalBytes;
+  final Duration elapsed;
+
+  double get bytesPerSecond => elapsed.inMicroseconds == 0
+      ? 0
+      : totalBytes * 1000000 / elapsed.inMicroseconds;
+}
+
 class DownloadedSessionFile {
-  const DownloadedSessionFile(this.file, {this.temporaryDirectory});
+  const DownloadedSessionFile(
+    this.file, {
+    this.temporaryDirectory,
+    this.sourceIndex = 0,
+    this.diagnostics,
+  });
 
   final File file;
   final Directory? temporaryDirectory;
+  final int sourceIndex;
+  final SessionFileDownloadDiagnostics? diagnostics;
 
   Future<void> dispose() async {
     final directory = temporaryDirectory;
@@ -48,22 +91,39 @@ class SessionFileDownloadService {
   const SessionFileDownloadService({
     this.idleTimeout = const Duration(seconds: 60),
     this.temporaryDirectory,
-  });
+    this.maxParallelConnections = 4,
+    this.segmentBytes = chunkBytes,
+    this.retryDelays = const [
+      Duration(milliseconds: 300),
+      Duration(seconds: 1),
+      Duration(seconds: 2),
+    ],
+  }) : assert(maxParallelConnections > 0),
+       assert(segmentBytes > 0);
 
   static const chunkBytes = 4 * 1024 * 1024;
   final Duration idleTimeout;
   final Directory? temporaryDirectory;
+  final int maxParallelConnections;
+  final int segmentBytes;
+  final List<Duration> retryDelays;
 
   Future<DownloadedSessionFile> download({
     required Uri uri,
     required Map<String, String> headers,
     required String fileName,
     required String Function(http.Response) errorMessage,
+    List<SessionFileDownloadSource> fallbackSources = const [],
     SessionFileDownloadCancellation? cancellation,
     void Function(int received, int? total)? onProgress,
+    void Function(int sourceIndex, Object error)? onSourceFailure,
   }) async {
     final token = cancellation ?? SessionFileDownloadCancellation();
     token._check();
+    final sources = [
+      SessionFileDownloadSource(uri: uri, headers: headers),
+      ...fallbackSources,
+    ];
     final directory = await (temporaryDirectory ?? Directory.systemTemp)
         .createTemp('rcoding-download-');
     var safeName = path.basename(fileName.replaceAll('\\', '/'));
@@ -71,121 +131,84 @@ class SessionFileDownloadService {
     if (safeName.isEmpty || safeName == '.' || safeName == '..') {
       safeName = 'download';
     }
-    final artifact = DownloadedSessionFile(
-      File(path.join(directory.path, safeName)),
-      temporaryDirectory: directory,
+    final file = File(path.join(directory.path, safeName));
+    final requests = _DownloadRequestPool(createRelayE2eeClient);
+    final coordinator = _DownloadCoordinator(
+      sourceCount: sources.length,
+      onProgress: onProgress,
+      onSourceFailure: onSourceFailure,
+      requests: requests,
+      configuredConnectionLimit: maxParallelConnections,
     );
-    final client = createRelayE2eeClient();
-    void abort() => client.close();
+    final stopwatch = Stopwatch()..start();
+    void abort() => requests.abort();
     token._listeners.add(abort);
-    RandomAccessFile? output;
     var succeeded = false;
     try {
+      final initial = await _openInitialResponse(
+        sources: sources,
+        token: token,
+        coordinator: coordinator,
+        errorMessage: errorMessage,
+      );
+      if (initial.empty) {
+        await file.create();
+        onProgress?.call(0, 0);
+      } else if (initial.total == null || initial.etag == null) {
+        coordinator.markSingleConnectionFallback();
+        await _downloadLegacyResponse(
+          initial: initial,
+          file: file,
+          token: token,
+          coordinator: coordinator,
+        );
+      } else {
+        await _downloadRanges(
+          initial: initial,
+          sources: sources,
+          file: file,
+          token: token,
+          coordinator: coordinator,
+          errorMessage: errorMessage,
+        );
+      }
       token._check();
-      output = await artifact.file.open(mode: FileMode.write);
-      var offset = 0;
-      int? total;
-      String? etag;
-      do {
-        token._check();
-        final request = http.Request('GET', uri);
-        request.headers.addAll({
-          ...headers,
-          'Range': 'bytes=$offset-${offset + chunkBytes - 1}',
-          'If-Match': ?etag,
-        });
-        final response = await client.send(request).timeout(idleTimeout);
-        token._check();
-        if (response.statusCode == 416 &&
-            offset == 0 &&
-            response.headers['content-range'] == 'bytes */0') {
-          await response.stream.listen(null).cancel();
-          total = 0;
-          break;
-        }
-        if (response.statusCode != 200 && response.statusCode != 206) {
-          final body = <int>[];
-          await for (final chunk in response.stream.timeout(idleTimeout)) {
-            if (body.length + chunk.length > 64 * 1024) {
-              throw Exception(AppText.current('下载文件失败'));
-            }
-            body.addAll(chunk);
-          }
-          throw Exception(
-            errorMessage(
-              http.Response.bytes(
-                body,
-                response.statusCode,
-                headers: response.headers,
-              ),
-            ),
-          );
-        }
-        int? expectedLength;
-        if (response.statusCode == 206) {
-          final match = RegExp(
-            r'^bytes (\d+)-(\d+)/(\d+)$',
-          ).firstMatch(response.headers['content-range'] ?? '');
-          final start = int.tryParse(match?.group(1) ?? '');
-          final end = int.tryParse(match?.group(2) ?? '');
-          final size = int.tryParse(match?.group(3) ?? '');
-          final nextEtag = response.headers['etag'];
-          if (start != offset ||
-              end == null ||
-              size == null ||
-              size <= end ||
-              end !=
-                  (offset + chunkBytes < size ? offset + chunkBytes : size) -
-                      1 ||
-              (total != null && total != size) ||
-              nextEtag == null ||
-              nextEtag.isEmpty ||
-              (etag != null && etag != nextEtag)) {
-            throw Exception(AppText.current('文件已变化或下载响应无效，请重新下载。'));
-          }
-          total = size;
-          etag = nextEtag;
-          expectedLength = end - offset + 1;
-        } else if (offset == 0) {
-          // 旧 Gateway 没有 Range 时直接流式落盘，不恢复内存累积和总大小限制。
-          expectedLength = response.contentLength;
-        } else {
-          throw Exception(AppText.current('文件已变化或下载响应无效，请重新下载。'));
-        }
-        var received = 0;
-        await for (final chunk in response.stream.timeout(idleTimeout)) {
-          token._check();
-          received += chunk.length;
-          if (expectedLength != null && received > expectedLength) {
-            throw Exception(AppText.current('文件下载不完整，请重试。'));
-          }
-          // 每次等待文件写入完成再读取下一块，磁盘和网络均保持背压。
-          await output.writeFrom(chunk);
-          onProgress?.call(offset + received, total ?? expectedLength);
-        }
-        if (expectedLength != null && received != expectedLength) {
-          throw Exception(AppText.current('文件下载不完整，请重试。'));
-        }
-        offset += received;
-        if (response.statusCode == 200) total = offset;
-      } while (offset < total!);
-      token._check();
-      await output.flush();
-      await output.close();
-      output = null;
-      onProgress?.call(offset, total);
+      coordinator.throwIfFailed();
       succeeded = true;
-      return artifact;
+      stopwatch.stop();
+      final diagnostics = coordinator.diagnostics(stopwatch.elapsed);
+      return DownloadedSessionFile(
+        file,
+        temporaryDirectory: directory,
+        sourceIndex: coordinator.highestSourceIndex,
+        diagnostics: diagnostics,
+      );
     } catch (_) {
       token._check();
       rethrow;
     } finally {
+      if (stopwatch.isRunning) stopwatch.stop();
+      final diagnostics = coordinator.diagnostics(stopwatch.elapsed);
+      developer.log(
+        'outcome=${succeeded
+            ? 'completed'
+            : token.isCancelled
+            ? 'cancelled'
+            : 'failed'} '
+        'bytes=${diagnostics.totalBytes} '
+        'connection_limit=${diagnostics.configuredConnectionLimit} '
+        'workers=${diagnostics.workerConnectionCount} '
+        'peak_active_ranges=${diagnostics.peakActiveRangeRequests} '
+        'range_supported=${diagnostics.rangeSupported} '
+        'single_connection_fallback=${diagnostics.usedSingleConnectionFallback} '
+        'elapsed_ms=${diagnostics.elapsed.inMilliseconds} '
+        'bytes_per_second=${diagnostics.bytesPerSecond.toStringAsFixed(0)}',
+        name: 'rcodex.session_file_download',
+      );
       token._listeners.remove(abort);
-      client.close();
-      try {
-        await output?.close();
-      } finally {
-        if (!succeeded) await artifact.dispose();
+      requests.abort();
+      if (!succeeded && await directory.exists()) {
+        await directory.delete(recursive: true);
       }
     }
   }

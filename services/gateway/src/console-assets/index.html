@@ -41,6 +41,7 @@
     <link rel="stylesheet" href="console/console-session-tool-dock.css?v=dock-20261120">
     <link rel="stylesheet" href="console/console-workbench-unified.css?v=unified-workbench-20261125-v3-shadow-spacing-20261127">
     <link rel="stylesheet" href="console/console-design-system.css?v=design-system-20261130">
+
   </head>
   <body class="auth-pending login-active">
     <div class="app-shell">
@@ -73,6 +74,7 @@
                 <path d="M16 6v12"></path>
               </svg>
               <span data-i18n="模型">模型</span>
+
             </button>
             <button class="tab-button" type="button" role="tab" data-view="automation" title="自动化" data-i18n-title="自动化" aria-label="自动化" data-i18n-aria-label="自动化" aria-controls="view-automation">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -104,6 +106,7 @@
               <summary data-i18n="更新说明">更新说明</summary>
               <p id="gatewayUpdatePopoverTitle" class="gateway-update-popover-title"></p>
               <ul id="gatewayUpdatePopoverList" class="gateway-update-popover-list"></ul>
+              <button id="gatewayUpdatePopoverAction" class="primary-button gateway-update-popover-action" type="button" hidden></button>
               <a id="gatewayUpdatePopoverLink" class="gateway-update-popover-link" target="_blank" rel="noopener noreferrer" hidden data-i18n="查看完整说明">查看完整说明</a>
             </details>
             <div id="topbarHealthStrip" class="topbar-health-strip" aria-label="服务器硬件监控" data-i18n-aria-label="服务器硬件监控">
@@ -1125,6 +1128,7 @@
                               <div><span data-i18n="Gateway ID">Gateway ID</span><strong id="relayAccessGatewayId">--</strong></div>
                               <div class="relay-access-url"><span data-i18n="公网地址">公网地址</span><strong id="relayAccessPublicUrl">--</strong></div>
                               <div class="relay-access-url"><span data-i18n="端到端安全码">端到端安全码</span><strong id="relayAccessSafetyNumber">--</strong></div>
+
                             </div>
                             <div class="usage-report-row">
                               <div>
@@ -1191,6 +1195,7 @@
                       <div class="console-workbench-main-actions">
                         <span id="connectionSampledAt" class="subtle">--</span>
                       </div>
+
                     </header>
                     <div class="console-workbench-body">
                       <div class="console-workbench-body-inner">
@@ -1445,6 +1450,8 @@
                         <section class="panel usage-calendar-panel" data-animate="card">
                           <div class="panel-heading">
                             <div>
+                              <p class="eyebrow" data-i18n="年度活跃">年度活跃</p>
+
                               <h2 data-i18n="过去一年">过去一年</h2>
                             </div>
                             <span id="usageCalendarSummary" class="subtle" data-i18n="暂无数据">暂无数据</span>
@@ -1547,6 +1554,7 @@
                             <button id="modelReasoningJsonToggle" class="ghost-button" type="button" role="menuitem" aria-pressed="false" data-i18n="JSON">JSON</button>
                           </div>
                         </div>
+
                       </div>
                     </header>
                     <div class="console-workbench-body">
@@ -2257,6 +2265,7 @@
     </div>
 
     <script type="module" src="console/console.js?v=console-provider-daily-usage-20260923-console-history-reset-20260928-console-session-restore-skeleton-20260928-console-rich-links-20260929-console-file-change-labels-20260929-console-turn-files-scroll-anchor-20260929-console-turn-file-refresh-20260929-console-provider-auto-reasoning-20261006-console-history-retain-20261008-console-model-capabilities-20261006-claude-details-20261028-ui-complete-20261030-create-popovers-20261030-workspace-roots-20261030-all-sessions-20261030-provider-token-chart-20261030-million-wide-codex-provider-add-20261030-process-tones-20261030-subagent-stop-20261101-agent-card-icons-20261102-agent-metrics-20261102-agent-launch-20261102-agent-inline-20261102-agent-directory-detail-20261102-agent-stop-icons-20261102-agent-history-20261102-agent-recent-first-20261102-agent-display-merge-20261102-admin-shadow-20261104-extension-tools-20261105-light-loading-20261105-provider-inline-20261105-provider-select-20261105-git-navigation-20261105-usage-report-20261106-gateway-version-row-20261118-board-tones-20261119-memory-monthly-budget-20261119-memory-galaxy-hover-20261120-handoff-20261119-claw-20261120-tool-floats-20261120-import-tone-20261120-rail-inline-reference-20261120-main-compact-antigravity-20261121-unified-workbench-20261125-v3-turn-speed-v2-20261127-unified-picker-v2-20261127-process-plan-20261127-deveco-code-20261126-session-list-no-glyph-20261130-acp-context-snapshot-20261130-relay-e2ee-20261130"></script>
+
     <script type="module" src="console/console-session-primary-collapse.js?v=console-session-primary-collapse-20260923-schedule-recovery-20261020"></script>
     <div id="sessionCreateModelPickerPopover"></div>
   </body>

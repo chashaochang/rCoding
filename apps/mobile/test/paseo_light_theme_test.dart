@@ -5,6 +5,7 @@ import 'package:remote_vibecoding_mobile/l10n/app_locale_preset.dart';
 import 'package:remote_vibecoding_mobile/l10n/app_text.dart';
 import 'package:remote_vibecoding_mobile/theme/app_theme_factory.dart';
 import 'package:remote_vibecoding_mobile/theme/app_layout_tokens.dart';
+import 'package:remote_vibecoding_mobile/theme/app_settings_theme.dart';
 import 'package:remote_vibecoding_mobile/theme/paseo_light_theme.dart';
 import 'package:remote_vibecoding_mobile/widgets/session_input_bar.dart';
 import 'package:remote_vibecoding_mobile/widgets/settings_ui.dart';
@@ -13,7 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Paseo 浅色文字、状态和主按钮保持可读对比度', () {
+  test('Codex 风格文字、状态和主按钮保持可读对比度', () {
     final tokens = PaseoLightTheme.tokens;
     final scheme = AppThemeFactory.paseoLight().colorScheme;
     final pairs = <(Color, Color)>[
@@ -39,14 +40,14 @@ void main() {
     }
   });
 
-  test('Paseo 浅色使用温暖中性色层级和统一组件圆角', () {
+  test('Codex 风格使用白底中性色层级和统一组件圆角', () {
     final tokens = PaseoLightTheme.tokens;
     final theme = AppThemeFactory.paseoLight();
 
-    expect(tokens.pageBackground, const Color(0xFFF7F7F5));
+    expect(tokens.pageBackground, Colors.white);
     expect(tokens.surface, Colors.white);
-    expect(tokens.surfaceSoft, const Color(0xFFF5F4F1));
-    expect(tokens.pageBackground, isNot(tokens.surface));
+    expect(tokens.surfaceSoft, const Color(0xFFF7F7F7));
+    expect(tokens.pageBackground, tokens.surface);
     expect(theme.scaffoldBackgroundColor, tokens.pageBackground);
 
     final cardShape = theme.cardTheme.shape! as RoundedRectangleBorder;
@@ -77,7 +78,7 @@ void main() {
     expect(dialogShape.side, BorderSide.none);
   });
 
-  testWidgets('设置分组在 Paseo 和专业浅色下均使用实体表面', (tester) async {
+  testWidgets('Codex 风格设置使用扁平列表，其他主题保留原样', (tester) async {
     Future<void> pumpPanel(ThemeData theme) {
       return tester.pumpWidget(
         MaterialApp(
@@ -96,16 +97,31 @@ void main() {
     }
 
     await pumpPanel(AppThemeFactory.paseoLight());
-    final paseoMaterial = tester.widget<Material>(
-      find.descendant(
-        of: find.byKey(const ValueKey('settings-panel-surface')),
-        matching: find.byType(Material),
-      ),
+    expect(find.byType(Card), findsNothing);
+    final codexSettingsTheme = Theme.of(
+      tester.element(find.byKey(const ValueKey('settings-panel-surface'))),
+    ).extension<AppSettingsTheme>();
+    expect(codexSettingsTheme?.plainRows, isTrue);
+    final codexIcon = tester.widget<Icon>(find.byIcon(Icons.info_outline));
+    expect(codexIcon.size, 24);
+    expect(
+      codexIcon.color,
+      AppThemeFactory.paseoLight().colorScheme.onSurfaceVariant,
     );
-    expect(paseoMaterial.color, PaseoLightTheme.tokens.surface);
-    expect(paseoMaterial.elevation, 0);
-
     await pumpPanel(AppThemeFactory.professionalLight());
+    expect(find.byType(Card), findsNothing);
+    final professionalSettingsTheme = Theme.of(
+      tester.element(find.byKey(const ValueKey('settings-panel-surface'))),
+    ).extension<AppSettingsTheme>();
+    expect(professionalSettingsTheme, isNull);
+    final professionalIcon = tester.widget<Icon>(
+      find.byIcon(Icons.info_outline),
+    );
+    expect(professionalIcon.size, 18);
+    expect(
+      professionalIcon.color,
+      AppThemeFactory.professionalLight().colorScheme.primary,
+    );
     final lightMaterial = tester.widget<Material>(
       find.descendant(
         of: find.byKey(const ValueKey('settings-panel-surface')),
@@ -117,7 +133,7 @@ void main() {
   });
 
   for (final width in [320.0, 390.0, 430.0]) {
-    testWidgets('Paseo 浅色输入框在 $width 宽大字号下可聚焦与发送', (tester) async {
+    testWidgets('Codex 风格输入框在 $width 宽大字号下可聚焦与发送', (tester) async {
       SharedPreferences.setMockInitialValues({});
       AppText.setLocalePreset(AppLocalePreset.zh);
       tester.view.physicalSize = Size(width, 800);

@@ -103,7 +103,7 @@ void main() {
     expect(preferences.getString('app_theme_preset'), 'system');
   });
 
-  testWidgets('小屏大字号可选择并保存 Paseo 浅色主题', (tester) async {
+  testWidgets('小屏大字号可选择并保存 Codex 风格主题', (tester) async {
     SharedPreferences.setMockInitialValues({
       'app_theme_preset': 'professionalLight',
       'app_locale_preset': 'zh',
@@ -124,7 +124,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final option = find.text('Paseo 浅色');
+    final option = find.text('Codex 风格');
     expect(option, findsOneWidget);
     await tester.ensureVisible(option);
     await tester.pumpAndSettle();

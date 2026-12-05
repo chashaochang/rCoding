@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "org.rcoding.mobile",
+    "vendor": "rCoding",
+    "versionCode": 306,
+    "versionName": "1.5.50",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

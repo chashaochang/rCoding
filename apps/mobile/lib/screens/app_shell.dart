@@ -12,6 +12,7 @@ import '../services/local_storage_service.dart';
 import '../services/session_open_request_service.dart';
 import '../widgets/app_motion_switcher.dart';
 import '../widgets/app_toast.dart';
+import 'harmony_desktop_workspace.dart';
 import 'login_screen.dart';
 import 'sessions_screen.dart';
 
@@ -29,12 +30,14 @@ class AppShell extends StatefulWidget {
     this.namespaceRepository,
     this.sessionOpenRequestService,
     this.sessionsBuilder,
+    this.harmonyDesktop = false,
   });
 
   final LocalStorageService? storageService;
   final GatewayNamespaceRepository? namespaceRepository;
   final SessionOpenRequestService? sessionOpenRequestService;
   final AppShellSessionsBuilder? sessionsBuilder;
+  final bool harmonyDesktop;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -58,10 +61,14 @@ class _AppShellState extends State<AppShell> {
   void initState() {
     super.initState();
     GatewayConnectionPathTracker.instance.reset();
-    _sessionOpenRequestSubscription = _sessionOpenRequestService.requests
-        .listen(_enqueueSessionOpenRequest);
+    if (!widget.harmonyDesktop) {
+      _sessionOpenRequestSubscription = _sessionOpenRequestService.requests
+          .listen(_enqueueSessionOpenRequest);
+    }
     _namespaceFuture = _loadActiveNamespace();
-    unawaited(_sessionOpenRequestService.initialize());
+    if (!widget.harmonyDesktop) {
+      unawaited(_sessionOpenRequestService.initialize());
+    }
   }
 
   @override
@@ -130,20 +137,22 @@ class _AppShellState extends State<AppShell> {
     return FutureBuilder<GatewayNamespace?>(
       future: _namespaceFuture,
       builder: (context, snapshot) {
-        late final Widget content;
-        if (snapshot.connectionState != ConnectionState.done) {
-          content = const Scaffold(
-            key: ValueKey('app-shell-loading'),
-            body: Center(child: CircularProgressIndicator()),
-          );
-        } else if (snapshot.data == null) {
-          content = LoginScreen(
-            key: const ValueKey('app-shell-login'),
+        final loading = snapshot.connectionState != ConnectionState.done;
+        final namespace = loading ? null : snapshot.data;
+        if (widget.harmonyDesktop) {
+          // 原生工具栏在未连接网关时也能打开本机安装面板。
+          return HarmonyDesktopWorkspace(
+            namespace: namespace,
+            namespaceRepository: _namespaceRepository,
             storageService: _storageService,
-            onLoginSuccess: _handleLoginSuccess,
+            onNamespaceChanged: _handleNamespaceChanged,
+            entryContent: _buildEntryContent(loading),
           );
+        }
+        late final Widget content;
+        if (namespace == null) {
+          content = _buildEntryContent(loading);
         } else {
-          final namespace = snapshot.data!;
           final sessionsBuilder = widget.sessionsBuilder;
           content = KeyedSubtree(
             key: ValueKey('app-shell-sessions-${namespace.id}'),
@@ -165,6 +174,20 @@ class _AppShellState extends State<AppShell> {
         }
         return AppMotionSwitcher(child: content);
       },
+    );
+  }
+
+  Widget _buildEntryContent(bool loading) {
+    if (loading) {
+      return const Scaffold(
+        key: ValueKey('app-shell-loading'),
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    return LoginScreen(
+      key: const ValueKey('app-shell-login'),
+      storageService: _storageService,
+      onLoginSuccess: _handleLoginSuccess,
     );
   }
 }

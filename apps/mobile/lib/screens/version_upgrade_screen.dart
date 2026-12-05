@@ -10,6 +10,7 @@ import '../models/diagnostics_info.dart';
 import '../models/update_manifest.dart';
 import '../services/apk_update_installer.dart';
 import '../services/gateway_api.dart';
+import '../services/harmony_install_service.dart';
 import '../services/update_manifest_api.dart';
 import '../widgets/app_toast.dart';
 import '../widgets/settings_ui.dart';
@@ -247,6 +248,9 @@ class _VersionUpgradeScreenState extends State<VersionUpgradeScreen> {
       return AppText.current('当前 App 版本低于最低兼容要求，建议优先升级');
     }
     if (appUpdateStatus.hasUpdate) {
+      if (_isHarmonyAppUpdate) {
+        return AppText.current('发现新版 App，可下载 HAP 更新');
+      }
       return _isIosAppUpdate
           ? AppText.current('发现新版 App，可下载 IPA 更新')
           : AppText.current('发现新版 App，可下载 APK 更新');
@@ -256,15 +260,25 @@ class _VersionUpgradeScreenState extends State<VersionUpgradeScreen> {
 
   bool get _isIosAppUpdate => defaultTargetPlatform == TargetPlatform.iOS;
 
-  bool get _isAndroidAppUpdate =>
-      defaultTargetPlatform == TargetPlatform.android;
+  bool get _isHarmonyAppUpdate => HarmonyInstallService.supported;
 
-  String get _appPackageLabel => _isIosAppUpdate ? 'IPA' : 'APK';
+  bool get _isAndroidAppUpdate =>
+      !_isHarmonyAppUpdate && defaultTargetPlatform == TargetPlatform.android;
+
+  String get _appPackageLabel {
+    if (_isHarmonyAppUpdate) {
+      return 'HAP';
+    }
+    return _isIosAppUpdate ? 'IPA' : 'APK';
+  }
 
   String get _appDownloadUrl {
     final status = _appUpdateStatus;
     if (status == null) {
       return '';
+    }
+    if (_isHarmonyAppUpdate) {
+      return 'https://dl.rcodex.org/rcodex/rCodex-latest.hap';
     }
     return _isIosAppUpdate ? status.ipaUrl : status.apkUrl;
   }

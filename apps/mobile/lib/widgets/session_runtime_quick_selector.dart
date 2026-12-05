@@ -876,17 +876,8 @@ class _SessionRuntimeQuickSelectorState
           controller: _menuController,
           useRootOverlay: true,
           clipBehavior: widget.unifiedPanel ? Clip.none : Clip.hardEdge,
-          animated:
-              sessionSelectionMotionDuration(menuContext) != Duration.zero,
           onOpen: () {
             if (mounted && !_menuOpen) setState(() => _menuOpen = true);
-          },
-          onAnimationStatusChanged: (status) {
-            if (status == AnimationStatus.reverse) {
-              // 动画结束才触发 onClose，取消旧保存回调和翻转箭头必须在退出开始时完成。
-              _cancelSelectionClose();
-              if (mounted && _menuOpen) setState(() => _menuOpen = false);
-            }
           },
           crossAxisUnconstrained: false,
           alignmentOffset: Offset(horizontalOffset, 4),

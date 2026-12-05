@@ -2,6 +2,7 @@
   "name": "@rcoding-lab/gateway",
   "version": "1.5.52",
   "license": "AGPL-3.0-only",
+
   "private": false,
   "homepage": "https://github.com/chashaochang/rCoding",
   "repository": {

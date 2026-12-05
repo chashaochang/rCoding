@@ -7,6 +7,15 @@ import 'package:remote_vibecoding_mobile/services/chat_image_save_service.dart';
 void main() {
   late Directory temporaryRoot;
 
+  test('Android、iOS 和 OHOS 支持保存图片到系统图库', () {
+    expect(isChatImageSavePlatformSupported('android'), isTrue);
+    expect(isChatImageSavePlatformSupported('ios'), isTrue);
+    expect(isChatImageSavePlatformSupported('ohos'), isTrue);
+    expect(isChatImageSavePlatformSupported('macos'), isFalse);
+    expect(isChatImageSavePlatformSupported('linux'), isFalse);
+    expect(isChatImageSavePlatformSupported('windows'), isFalse);
+  });
+
   setUp(() async {
     temporaryRoot = await Directory.systemTemp.createTemp(
       'rcoding-image-save-test-',

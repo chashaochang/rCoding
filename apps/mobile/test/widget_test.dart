@@ -26,7 +26,7 @@ void main() {
     );
   });
 
-  testWidgets('Paseo 浅色在深色系统下仍为浅色且切换后可恢复', (tester) async {
+  testWidgets('Codex 风格在深色系统下仍为浅色且切换后可恢复', (tester) async {
     SharedPreferences.setMockInitialValues({
       'app_locale_preset': 'zh',
       'app_theme_preset': 'paseoLight',
@@ -38,7 +38,7 @@ void main() {
 
     MaterialApp app() => tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app().themeMode, ThemeMode.light);
-    expect(app().theme!.scaffoldBackgroundColor, const Color(0xFFF7F7F5));
+    expect(app().theme!.scaffoldBackgroundColor, Colors.white);
     expect(app().theme!.colorScheme.primary.computeLuminance(), lessThan(0.05));
 
     final service = AppAppearanceSettingsService.instance;
@@ -51,7 +51,7 @@ void main() {
       AppThemePreset.fromStorageValue('paseoLight'),
     );
     await tester.pumpAndSettle();
-    expect(app().theme!.scaffoldBackgroundColor, const Color(0xFFF7F7F5));
+    expect(app().theme!.scaffoldBackgroundColor, Colors.white);
     expect((await service.loadThemePreset()).storageValue, 'paseoLight');
     expect(tester.takeException(), isNull);
   });

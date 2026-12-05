@@ -1,0 +1,6 @@
+{
+  "name": "librcodex_install.so",
+  "version": "0.1.0",
+  "types": "./index.d.ts",
+  "description": "rCodex local HarmonyOS signing and installation"
+}

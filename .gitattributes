@@ -1,3 +1,4 @@
 *.sh text eol=lf
 deploy/homebrew/Formula/*.rb text eol=lf
 *.ps1 text eol=crlf
+apps/mobile/ohos_packages/flutter_zxing/android/gradlew.bat text eol=crlf

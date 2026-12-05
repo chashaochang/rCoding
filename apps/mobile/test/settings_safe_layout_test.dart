@@ -10,7 +10,6 @@ import 'package:remote_vibecoding_mobile/theme/app_theme_factory.dart';
 import 'package:remote_vibecoding_mobile/widgets/app_floating_app_bar.dart';
 import 'package:remote_vibecoding_mobile/widgets/approval_rule_console_widgets.dart';
 import 'package:remote_vibecoding_mobile/widgets/settings_scaffold.dart';
-import 'package:remote_vibecoding_mobile/widgets/settings_surface.dart';
 import 'package:remote_vibecoding_mobile/widgets/settings_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -67,7 +66,8 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final card = tester.getRect(find.byType(SettingsSurface).first);
+        // 检查分组本身的安全间距，同时覆盖扁平 Codex 主题与圆角卡片主题。
+        final card = tester.getRect(find.byType(SettingsPanel).first);
         expect(card.left, greaterThanOrEqualTo(24));
         expect(card.right, lessThanOrEqualTo(width - 24));
         expect(

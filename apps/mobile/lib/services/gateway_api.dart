@@ -55,6 +55,7 @@ import 'gateway_connection_quality.dart';
 import 'gateway_connection_resolver.dart';
 import 'gateway_endpoint.dart';
 import 'relay_e2ee_http_client.dart';
+import 'session_file_background_transfer_service.dart';
 import 'session_file_download_service.dart';
 
 part 'gateway_api_schedule_configuration.dart';
@@ -95,6 +96,8 @@ class GatewayApi {
     this.resolver = const GatewayConnectionResolver(),
     this.connectionPathTracker,
     this.connectionQuality,
+    this.sessionFileBackgroundTransfer =
+        const SessionFileBackgroundTransferService(),
     Duration? requestTimeout,
     Duration? sessionStartupTimeout,
     this.sessionImportPollInterval = const Duration(milliseconds: 500),
@@ -114,6 +117,7 @@ class GatewayApi {
           resolver: resolver,
           connectionPathTracker: connectionPathTracker,
           connectionQuality: connectionQuality,
+          sessionFileBackgroundTransfer: sessionFileBackgroundTransfer,
           requestTimeout: requestTimeout,
           sessionStartupTimeout: sessionStartupTimeout,
           sessionImportPollInterval: sessionImportPollInterval,
@@ -122,6 +126,7 @@ class GatewayApi {
   final GatewayConnectionResolver resolver;
   final GatewayConnectionPathTracker? connectionPathTracker;
   final GatewayConnectionQuality? connectionQuality;
+  final SessionFileBackgroundTransferService sessionFileBackgroundTransfer;
   GatewayConnectionQuality get _quality =>
       connectionQuality ?? GatewayConnectionQuality.instance;
   final Duration requestTimeout;
@@ -2132,33 +2137,70 @@ class GatewayApi {
     void Function(int received, int? total)? onProgress,
   }) async {
     final effective = await resolver.resolve(config);
-    Future<DownloadedSessionFile> perform(AuthConfig connection) =>
-        const SessionFileDownloadService().download(
-          uri: GatewayEndpoint.buildHttpUri(
-            connection,
-            '/sessions/$sessionId/files/download',
-            queryParameters: {'path': path},
-          ),
-          headers: _authHeaders(connection),
-          fileName: path.replaceAll('\\', '/').split('/').last,
-          errorMessage: (response) =>
-              AppText.current(_friendlyErrorMessage(response, '下载文件失败')),
-          cancellation: cancellation,
-          onProgress: onProgress,
-        );
-    // 下载只限制每段无进展时间；不套普通接口的 12 秒总超时。
+    final connections = <AuthConfig>[effective];
+    if (resolver.shouldRetryPrimary(config, effective)) {
+      connections.add(resolver.primaryConfig(config));
+    }
+    var transportFailureRecorded = false;
+    void recordTransportFailure(int _, Object error) {
+      if (transportFailureRecorded) return;
+      transportFailureRecorded = true;
+      _quality.recordTransportFailure(config);
+    }
+
+    final fileName = path.replaceAll('\\', '/').split('/').last;
+    final backgroundLease = await sessionFileBackgroundTransfer.acquire(
+      fileName: fileName,
+    );
+    var outcome = SessionFileDownloadOutcome.failed;
     try {
-      final artifact = await perform(effective);
-      _pathTracker.reportSuccess(original: config, effective: effective);
+      // 下载只限制每个连接的无进展时间；分段失败会保留已写入区间并切换线路续传。
+      final artifact = await const SessionFileDownloadService().download(
+        uri: GatewayEndpoint.buildHttpUri(
+          connections.first,
+          '/sessions/$sessionId/files/download',
+          queryParameters: {'path': path},
+        ),
+        headers: _authHeaders(connections.first),
+        fallbackSources: [
+          for (final connection in connections.skip(1))
+            SessionFileDownloadSource(
+              uri: GatewayEndpoint.buildHttpUri(
+                connection,
+                '/sessions/$sessionId/files/download',
+                queryParameters: {'path': path},
+              ),
+              headers: _authHeaders(connection),
+            ),
+        ],
+        fileName: fileName,
+        errorMessage: (response) =>
+            AppText.current(_friendlyErrorMessage(response, '下载文件失败')),
+        cancellation: cancellation,
+        onProgress: (received, total) {
+          backgroundLease.updateProgress(received, total);
+          onProgress?.call(received, total);
+        },
+        onSourceFailure: recordTransportFailure,
+      );
+      final usedIndex = artifact.sourceIndex < connections.length
+          ? artifact.sourceIndex
+          : connections.length - 1;
+      final usedConnection = connections[usedIndex];
+      _pathTracker.reportSuccess(original: config, effective: usedConnection);
+      outcome = SessionFileDownloadOutcome.completed;
       return artifact;
     } catch (error) {
-      if (error is SessionFileDownloadCancelled) rethrow;
-      _quality.recordTransportFailure(config);
-      if (!resolver.shouldRetryPrimary(config, effective)) rethrow;
-      final primary = resolver.primaryConfig(config);
-      final artifact = await perform(primary);
-      _pathTracker.reportSuccess(original: config, effective: primary);
-      return artifact;
+      if (error is SessionFileDownloadCancelled) {
+        outcome = SessionFileDownloadOutcome.cancelled;
+        rethrow;
+      }
+      if (!transportFailureRecorded) {
+        _quality.recordTransportFailure(config);
+      }
+      rethrow;
+    } finally {
+      await backgroundLease.release(outcome: outcome);
     }
   }
 

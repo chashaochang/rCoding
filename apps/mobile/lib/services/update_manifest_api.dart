@@ -7,6 +7,9 @@ import '../l10n/app_text.dart';
 import '../models/update_manifest.dart';
 
 class UpdateManifestApi {
+  static const String publicManifestUrl =
+      'https://dl.rcodex.org/rcodex/version.json';
+
   Map<String, dynamic>? _tryDecodeJsonObject(String body) {
     final trimmed = body.trim();
     if (trimmed.isEmpty ||

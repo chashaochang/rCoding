@@ -1,3 +1,5 @@
+import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_settings_style.dart';
@@ -18,12 +20,32 @@ class SessionRuntimePanelViewport extends StatelessWidget {
       child: Builder(
         builder: (viewportContext) {
           final viewport = MediaQuery.of(viewportContext);
+          final keyboardHeight = viewport.viewInsets.bottom.clamp(
+            0.0,
+            viewport.size.height,
+          );
           return MediaQuery(
             // 保留应用字号与减少动画设置，只恢复平台安全区和键盘信息。
             data: inherited.copyWith(
               padding: viewport.padding,
               viewPadding: viewport.viewPadding,
               viewInsets: viewport.viewInsets,
+              // 鸿蒙 MenuAnchor 只按遮挡区域定位，需在局部视口补入键盘边界。
+              // 保留真实折叠屏信息，避免面板在大字号下落入键盘区域。
+              displayFeatures: [
+                ...viewport.displayFeatures,
+                if (keyboardHeight > 0)
+                  DisplayFeature(
+                    bounds: Rect.fromLTWH(
+                      0,
+                      viewport.size.height - keyboardHeight,
+                      viewport.size.width,
+                      keyboardHeight,
+                    ),
+                    type: DisplayFeatureType.unknown,
+                    state: DisplayFeatureState.unknown,
+                  ),
+              ],
             ),
             child: Builder(builder: builder),
           );

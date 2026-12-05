@@ -5,6 +5,7 @@ import 'app_sheet_content.dart';
 
 import '../l10n/app_text.dart';
 import '../theme/app_settings_style.dart';
+import '../theme/app_settings_theme.dart';
 import '../theme/app_theme_tokens.dart';
 import 'app_floating_scaffold.dart';
 import 'settings_surface.dart';
@@ -122,14 +123,20 @@ class SettingsSectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final plainRows =
+        Theme.of(context).extension<AppSettingsTheme>()?.plainRows == true;
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-          fontWeight: FontWeight.w600,
-        ),
+        style:
+            (plainRows
+                    ? Theme.of(context).textTheme.bodyMedium
+                    : Theme.of(context).textTheme.labelMedium)
+                ?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                  fontWeight: plainRows ? FontWeight.w500 : FontWeight.w600,
+                ),
       ),
     );
   }
@@ -151,12 +158,14 @@ class SettingsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SettingsSurface(
-      padding: const EdgeInsets.all(4),
-      child: _SettingsPanelScope(
-        child: Column(mainAxisSize: MainAxisSize.min, children: children),
-      ),
+    final content = _SettingsPanelScope(
+      child: Column(mainAxisSize: MainAxisSize.min, children: children),
     );
+    // 保留 Codex 主题的扁平分组；其余主题沿用统一圆角表面。
+    if (Theme.of(context).extension<AppSettingsTheme>()?.plainRows == true) {
+      return content;
+    }
+    return SettingsSurface(padding: const EdgeInsets.all(4), child: content);
   }
 }
 
@@ -627,16 +636,22 @@ class _SettingsRowShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final accentColor = destructive ? colorScheme.error : colorScheme.primary;
+    final plainRows =
+        Theme.of(context).extension<AppSettingsTheme>()?.plainRows == true;
     final grouped = _SettingsPanelScope.contains(context);
     final row = Opacity(
       opacity: enabled ? 1 : 0.46,
       child: InkWell(
         onTap: onTap,
-        borderRadius: AppSettingsStyle.controlRadius,
+        borderRadius: plainRows
+            ? BorderRadius.zero
+            : AppSettingsStyle.controlRadius,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 56),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: plainRows
+                ? const EdgeInsets.symmetric(horizontal: 2, vertical: 13)
+                : const EdgeInsets.all(16),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 // 窄屏、长值与放大文字改为上下排，避免挤压标题和操作区。
@@ -658,13 +673,21 @@ class _SettingsRowShell extends StatelessWidget {
                 return Row(
                   children: [
                     Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: accentColor.withValues(alpha: 0.08),
-                        borderRadius: AppSettingsStyle.controlRadius,
+                      width: plainRows ? 34 : 32,
+                      height: plainRows ? 34 : 32,
+                      decoration: plainRows
+                          ? null
+                          : BoxDecoration(
+                              color: accentColor.withValues(alpha: 0.08),
+                              borderRadius: AppSettingsStyle.controlRadius,
+                            ),
+                      child: Icon(
+                        icon,
+                        color: plainRows && !destructive
+                            ? colorScheme.onSurfaceVariant
+                            : accentColor,
+                        size: plainRows ? 24 : 18,
                       ),
-                      child: Icon(icon, color: accentColor, size: 18),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -716,7 +739,7 @@ class _SettingsRowShell extends StatelessWidget {
         ),
       ),
     );
-    return grouped
+    return grouped || plainRows
         ? row
         : SettingsSurface(padding: EdgeInsets.zero, child: row);
   }

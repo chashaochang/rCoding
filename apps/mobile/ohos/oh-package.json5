@@ -1,0 +1,28 @@
+{
+  "modelVersion": "5.1.0",
+  "name": "mobile",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "@ohos/flutter_ohos": "file:./har/flutter.har"
+  },
+  "devDependencies": {
+    "@ohos/hypium": "1.0.6"
+  },
+  "overrides": {
+    "@ohos/flutter_ohos": "file:./har/flutter.har",
+    "url_launcher_harmonyos": "../ohos_packages/url_launcher_harmonyos/ohos",
+    "shared_preferences_harmonyos": "../ohos_packages/shared_preferences_harmonyos/ohos",
+    "package_info_plus_ohos": "../ohos_packages/package_info_plus_ohos/ohos",
+    "@ohos/flutter_module": "file:./entry",
+    "file_picker": "../ohos_packages/file_picker/ohos",
+    "webview_flutter_ohos": "../ohos_packages/webview_flutter_ohos/ohos",
+    "sqflite_ohos": "../ohos_packages/sqflite_ohos/ohos",
+    "flutter_zxing": "../ohos_packages/flutter_zxing/ohos",
+    "image_picker_ohos": "../ohos_packages/image_picker_ohos/ohos",
+    "camera_ohos": "../ohos_packages/camera_ohos/ohos"
+  }
+}

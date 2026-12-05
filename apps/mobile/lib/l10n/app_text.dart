@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'app_locale_preset.dart';
+import 'harmony_install_translations.dart';
 import 'schedule_translations.dart';
 import 'pi_model_translations.dart';
 
@@ -50,6 +51,7 @@ class AppText {
     return _english[source] ??
         piModelEnglish[source] ??
         scheduleEnglish[source] ??
+        harmonyInstallEnglish[source] ??
         source;
   }
 
@@ -68,6 +70,7 @@ class AppText {
     }
     return _englishCompact[source] ??
         _english[source] ??
+        harmonyInstallEnglish[source] ??
         piModelEnglish[source] ??
         source;
   }
@@ -1200,8 +1203,9 @@ class AppText {
     '验证码已刷新，请重新输入后登录。':
         'The verification code was refreshed. Enter it again before signing in.',
     '专业浅色': 'Professional Light',
-    'Paseo 浅色': 'Paseo Light',
-    '黑白灰层次，专注对话与代码。': 'A neutral palette for focused conversations and code.',
+    'Codex 风格': 'Codex Style',
+    '清爽白底与简洁列表，专注对话与代码。':
+        'A clean white canvas and simple lists for focused work.',
     '清爽、可信，适合产品截图和日常使用。':
         'Clean and trustworthy, suitable for product screenshots and daily use.',
     '开发者深色': 'Developer Dark',
@@ -1378,6 +1382,11 @@ class AppText {
     '可达': 'Reachable',
     '不可达': 'Unreachable',
     '网关连接': 'Gateway connection',
+    'Gateway Web 管理台': 'Gateway Web Console',
+    '在 App 内打开 Gateway 网页': 'Open the Gateway webpage in the app',
+    '正在打开 Gateway Web 管理台': 'Opening Gateway Web Console',
+    'Gateway Web 管理台加载失败': 'Failed to load Gateway Web Console',
+    '页面加载失败，请重试。': 'The page failed to load. Try again.',
     '空间': 'Space',
     '默认空间': 'Default space',
     '当前空间连接': 'Current space connection',
@@ -1444,10 +1453,10 @@ class AppText {
         'Sign-in timed out. Check the network or whether the remote service is running.',
     '已选择只用局域网，但还没有填写局域网地址。':
         'LAN-only mode is selected, but no LAN address has been entered.',
-    '网关地址格式不正确，请只填写域名或端口，例如 https://code.rcodex.org 或 http://192.168.1.10:8787':
-        'Invalid Gateway address. Enter only a domain or endpoint, such as https://code.rcodex.org or http://192.168.1.10:8787.',
-    '网关地址格式不正确，请填写 Gateway 根地址或 Relay 地址，例如 http://192.168.1.10:8787 或 https://relay.rcodex.org/gw-1234567890abcdef':
-        'Invalid Gateway address. Enter a Gateway root URL or Relay address, such as http://192.168.1.10:8787 or https://relay.rcodex.org/gw-1234567890abcdef.',
+    '网关地址格式不正确，请只填写域名或端口，例如 https://code.rcodex.org 或 http://192.0.2.10:8787':
+        'Invalid Gateway address. Enter only a domain or endpoint, such as https://code.rcodex.org or http://192.0.2.10:8787.',
+    '网关地址格式不正确，请填写 Gateway 根地址或 Relay 地址，例如 http://192.0.2.10:8787 或 https://relay.rcodex.org/gw-1234567890abcdef':
+        'Invalid Gateway address. Enter a Gateway root URL or Relay address, such as http://192.0.2.10:8787 or https://relay.rcodex.org/gw-1234567890abcdef.',
     '创建会话需要工作区路径和任务描述。':
         'Creating a session requires a workspace path and task description.',
     '当前 Codex 版本不支持日常助手，请升级后再试。':
@@ -1709,6 +1718,7 @@ class AppText {
     'DevEco Code': 'DevEco Code',
     'DevEco Code CLI 连接成功；登录状态将在首次会话时验证。':
         'DevEco Code CLI is reachable. Sign-in will be checked when starting a session.',
+    '文件读取': 'File read',
     'Antigravity CLI 连接成功；登录状态将在首次会话时验证。':
         'Antigravity CLI is reachable. Sign-in will be checked when starting a session.',
     '使用 PI Agent 多模型运行时': 'Use the PI Agent multi-model runtime',
@@ -2419,6 +2429,8 @@ class AppText {
         'A new App version is available. Download the APK to update.',
     '发现新版 App，可下载 IPA 更新':
         'A new App version is available. Download the IPA to update.',
+    '发现新版 App，可下载 HAP 更新':
+        'A new App version is available. Download the HAP to update.',
     '当前 App 已是最新版本或暂未发布更新':
         'The current App is up to date, or no update has been published yet.',
     '暂时无法获取最新版本清单': 'Unable to fetch the latest version manifest for now',
@@ -2435,6 +2447,31 @@ class AppText {
     '查看本次 App 版本变化': 'View changes in this App version',
     'Gateway 升级说明': 'Gateway upgrade guide',
     '查看网关部署和回滚说明': 'View Gateway deployment and rollback guide',
+    'Gateway 已是最新版本': 'Gateway is up to date',
+    '下载 Gateway': 'Download Gateway',
+    '下载最新版 Gateway': 'Download latest Gateway',
+    '正在下载 Gateway': 'Downloading Gateway',
+    '正在准备 Gateway 更新': 'Preparing Gateway update',
+    '立即更新 Gateway': 'Update Gateway now',
+    '重试下载 Gateway': 'Retry Gateway download',
+    '重试更新 Gateway': 'Retry Gateway update',
+    'Gateway 正在重启': 'Gateway is restarting',
+    'Gateway 新版本已下载，可以立即更新。':
+        'The new Gateway version is ready. You can update now.',
+    '更新并重启 Gateway': 'Update and restart Gateway',
+    '更新期间 Gateway 会短暂断开，请等待应用自动恢复连接。':
+        'Gateway will disconnect briefly during the update. Wait for the App to reconnect automatically.',
+    '立即更新': 'Update now',
+    'Gateway 已更新到': 'Gateway updated to',
+    '当前 Gateway 版本不支持应用内更新，请先按升级说明手动更新一次。':
+        'This Gateway version does not support in-app updates. Follow the upgrade guide once to update it manually.',
+    'Gateway 返回了无法识别的更新状态。': 'Gateway returned an unrecognized update status.',
+    'Gateway 更新失败': 'Gateway update failed',
+    'Gateway 更新失败，请稍后重试。': 'Gateway update failed. Try again later.',
+    'Gateway 尚未完成下载，请稍后重试。':
+        'Gateway has not finished downloading. Try again shortly.',
+    'Gateway 更新时间较长，请稍后刷新状态。':
+        'The Gateway update is taking longer than expected. Refresh the status later.',
     '暂无可下载 APK': 'No downloadable APK available',
     '暂无可下载 IPA': 'No downloadable IPA available',
     '当前已是最新版本': 'Already up to date',

@@ -205,6 +205,7 @@ function readGatewayPackageVersion(): string {
   }
 
   cachedPackageVersion = "1.5.52";
+
   return cachedPackageVersion;
 }
 

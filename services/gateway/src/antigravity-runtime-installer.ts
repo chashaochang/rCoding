@@ -55,6 +55,7 @@ export function findAntigravityExecutable(
   platform: NodeJS.Platform = process.platform,
 ): { executable: string; source: "env" | "system" } | undefined {
   const configured = env.RCODING_ANTIGRAVITY_COMMAND?.trim();
+
   if (configured && configured.toLowerCase() !== "agy") {
     return { executable: configured, source: "env" };
   }
@@ -227,6 +228,7 @@ export class AntigravityRuntimeInstaller {
   clearQuotaCache(): void {
     this.quotaCache = undefined;
   }
+
 
   async getStatus(forceProbe = false): Promise<AntigravityRuntimeStatus> {
     const env = this.options.env ?? process.env;

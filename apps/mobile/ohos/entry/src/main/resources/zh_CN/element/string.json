@@ -1,0 +1,43 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "模块描述"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "rCoding"
+    },
+    {
+      "name": "rcodex_widget_label",
+      "value": "rCoding"
+    },
+    {
+      "name": "rcodex_widget_display_name",
+      "value": "rCoding 任务"
+    },
+    {
+      "name": "rcodex_widget_description",
+      "value": "显示当前 rCoding 任务状态"
+    },
+    {
+      "name": "camera_permission_reason",
+      "value": "用于扫描 Gateway 和看板二维码"
+    },
+    {"name": "desktop_refresh", "value": "重新加载"},
+    {"name": "desktop_gateway", "value": "网关连接"},
+    {"name": "desktop_install", "value": "鸿蒙应用安装"},
+    {"name": "desktop_update", "value": "下载更新"},
+    {"name": "desktop_settings", "value": "设置"},
+    {"name": "desktop_account", "value": "账户菜单"},
+    {"name": "desktop_pet", "value": "显示虚拟宠物"},
+    {"name": "desktop_pet_bubble", "value": "我在这儿"},
+    {"name": "desktop_pet_hide", "value": "隐藏宠物"},
+    {"name": "desktop_pet_open", "value": "打开 rCoding"},
+    {"name": "desktop_logout", "value": "退出登录"}
+  ]
+}

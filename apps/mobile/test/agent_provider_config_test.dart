@@ -44,6 +44,7 @@ void main() {
     );
   });
   test('可配置模型的 Provider 保存默认值，Antigravity 与 DevEco Code 沿用 CLI 默认模型', () {
+
     for (final type in AgentProviderType.values) {
       final json = AgentProviderConfigDraft(
         type: type,

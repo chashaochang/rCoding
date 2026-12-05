@@ -1,0 +1,45 @@
+dependency_overrides:
+  # Dart 注册与 ArkTS 实现必须来自同一份仓库插件，避免 Flutter 用下载缓存覆盖本地修复。
+  camera_ohos:
+    path: ohos_packages/camera_ohos
+  image_picker_ohos:
+    path: ohos_packages/image_picker_ohos
+  package_info_plus_ohos:
+    path: ohos_packages/package_info_plus_ohos
+  shared_preferences_harmonyos:
+    path: ohos_packages/shared_preferences_harmonyos
+  sqflite_ohos:
+    path: ohos_packages/sqflite_ohos
+  url_launcher_harmonyos:
+    path: ohos_packages/url_launcher_harmonyos
+  file_picker:
+    path: ohos_packages/file_picker
+  webview_flutter_ohos:
+    path: ohos_packages/webview_flutter_ohos
+  # 社区 ZXing 依赖旧 openharmony-sig 大仓；统一使用锁文件固定提交的 tpc 源。
+  camera:
+    git:
+      url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+      path: packages/camera/camera
+      ref: br_camera-v0.11.1_ohos
+  image_picker:
+    git:
+      url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+      path: packages/image_picker/image_picker
+      ref: br_image_picker-v1.1.2_ohos
+  # camera_ohos 的开发依赖仍指向旧 sig 大仓，这里统一压到同源 tpc 分支。
+  pigeon:
+    git:
+      url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+      path: packages/pigeon
+      ref: br_pigeon-v25.3.2_ohos
+  # 社区版含 OHOS FFI 注册；Git 依赖不会携带 ZXing submodule，因此将完整源码纳入仓库。
+  flutter_zxing:
+    path: ohos_packages/flutter_zxing
+  # 鸿蒙社区适配版提供 sqflite_ohos 原生插件，避免 OHOS 运行时落入未支持的 FFI 路径。
+  sqflite:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_sqflite.git
+      ref: 2.4.2-ohos-1.0.0-beta.2
+      path: sqflite
+  sqflite_common_ffi: 2.4.0+3

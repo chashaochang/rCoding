@@ -33,6 +33,7 @@ export class ClaudeRuntimeNotInstalledError extends Error {
 
   constructor(
     message = "未启用 Claude Code 运行时。请在 Console 的 Provider 页面一键安装，或运行 `rcoding-gateway runtime install claude-code`。",
+
   ) {
     super(message);
     this.name = "ClaudeRuntimeNotInstalledError";
@@ -197,6 +198,7 @@ export class ClaudeRuntimeInstaller {
       await writeFile(
         path.join(stagingDir, "package.json"),
         JSON.stringify({ name: "rcoding-claude-runtime", private: true, type: "module" }, null, 2),
+
       );
       await this.runNpm(
         ["install", "--no-save", "--package-lock=false", "--no-audit", "--no-fund", `${CLAUDE_SDK_PACKAGE_NAME}@${version}`],

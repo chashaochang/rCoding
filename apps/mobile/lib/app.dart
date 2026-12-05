@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,9 +13,12 @@ import 'theme/app_system_ui.dart';
 import 'theme/app_theme_factory.dart';
 import 'theme/app_theme_tokens.dart';
 import 'widgets/relay_e2ee_trust_dialog.dart';
+import 'widgets/harmony_file_open_handler.dart';
 
 class RemoteVibeCodingApp extends StatefulWidget {
-  const RemoteVibeCodingApp({super.key});
+  const RemoteVibeCodingApp({super.key, this.harmonyDesktop = false});
+
+  final bool harmonyDesktop;
 
   @override
   State<RemoteVibeCodingApp> createState() => _RemoteVibeCodingAppState();
@@ -80,7 +85,10 @@ class _RemoteVibeCodingAppState extends State<RemoteVibeCodingApp> {
       title: BuildConfig.appTitle,
       debugShowCheckedModeBanner: false,
       builder: (context, child) {
-        final mediaQuery = MediaQuery.of(context);
+        final mediaQuery = widget.harmonyDesktop
+            // ArkUI 已为系统三键预留一行，嵌入层报告的顶部避让不能再占一行。
+            ? MediaQuery.of(context).removePadding(removeTop: true)
+            : MediaQuery.of(context);
         final overlayStyle = AppSystemUi.overlayStyleFor(
           context.appThemeTokens,
         );
@@ -90,7 +98,11 @@ class _RemoteVibeCodingAppState extends State<RemoteVibeCodingApp> {
             data: mediaQuery.copyWith(
               textScaler: TextScaler.linear(_resolveTextScale(context)),
             ),
-            child: child ?? const SizedBox.shrink(),
+            child: HarmonyFileOpenHandler(
+              navigatorKey: _navigatorKey,
+              enabled: Platform.operatingSystem == 'ohos',
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
         );
       },
@@ -108,7 +120,7 @@ class _RemoteVibeCodingAppState extends State<RemoteVibeCodingApp> {
         AppText.setResolvedLocale(resolved);
         return resolved;
       },
-      home: const AppShell(),
+      home: AppShell(harmonyDesktop: widget.harmonyDesktop),
     );
   }
 

@@ -12,7 +12,11 @@ import '../models/chat_image.dart';
 import '../models/markdown_external_link.dart';
 import '../models/session_file_link.dart';
 import '../screens/workspace_text_file_viewer_screen.dart';
+import '../screens/harmony_install_screen.dart';
 import '../services/gateway_api.dart';
+import '../services/harmony_install_service.dart';
+import '../services/session_file_download_cache.dart';
+import '../services/session_file_download_service.dart';
 import '../services/session_file_save_service.dart';
 import 'session_file_download_dialog.dart';
 import 'app_toast.dart';
@@ -43,6 +47,7 @@ class MarkdownMessageContent extends StatelessWidget {
     this.externalLinkOpener,
     this.externalLinkFaviconBuilder,
     this.fileSaver,
+    this.completedDownloadCache,
     this.imagePreviewOpener,
     this.codeFontFamily = 'JetBrainsMono',
     this.codeFontFamilyFallback = const ['monospace'],
@@ -60,6 +65,7 @@ class MarkdownMessageContent extends StatelessWidget {
   final MarkdownExternalLinkOpener? externalLinkOpener;
   final MarkdownExternalLinkFaviconBuilder? externalLinkFaviconBuilder;
   final MarkdownSessionFileSaver? fileSaver;
+  final SessionFileDownloadCache? completedDownloadCache;
   final MarkdownSessionImagePreviewOpener? imagePreviewOpener;
   final String codeFontFamily;
   final List<String>? codeFontFamilyFallback;
@@ -175,32 +181,87 @@ class MarkdownMessageContent extends StatelessWidget {
     String normalizedSessionId,
     SessionFileLinkModel file,
   ) async {
-    final key = '${config.baseUrl}/$normalizedSessionId/${file.relativePath}';
-    if (!_activeFileDownloads.add(key)) return;
-    SessionFileDownloadResult? result;
+    final key = SessionFileDownloadCacheKey(
+      config: config,
+      sessionId: normalizedSessionId,
+      namespaceId: namespaceId,
+      file: file,
+    );
+    if (!_activeFileDownloads.add(key.resourceId)) return;
+    final cache =
+        completedDownloadCache ??
+        (HarmonyInstallService.supported
+            ? SessionFileDownloadCache.instance
+            : null);
+    DownloadedSessionFile? download;
     try {
-      result = await showDialog<SessionFileDownloadResult>(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => SessionFileDownloadDialog(
-          fileName: file.displayName,
-          download: (cancellation, onProgress) =>
-              gatewayApi.downloadSessionFile(
+      download = await cache?.find(key);
+      if (!context.mounted) return;
+      if (download == null) {
+        final result = await showDialog<SessionFileDownloadResult>(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => SessionFileDownloadDialog(
+            fileName: file.displayName,
+            download: (cancellation, onProgress) async {
+              final completed = await gatewayApi.downloadSessionFile(
                 config,
                 sessionId: normalizedSessionId,
                 path: file.relativePath,
                 cancellation: cancellation,
                 onProgress: onProgress,
+              );
+              // 用户已取消的迟到结果仍由弹窗清理，不能登记为已完成缓存。
+              if (cache == null || cancellation.isCancelled) return completed;
+              return cache.retain(key, completed);
+            },
+          ),
+        );
+        final error = result?.error;
+        if (error != null) throw error;
+        download = result?.download;
+      }
+      final readyDownload = download;
+      if (readyDownload == null || !context.mounted) return;
+      if (HarmonyInstallService.supported &&
+          HarmonyInstallService.packageExtension(file.displayName) != null) {
+        final action = await showDialog<String>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(dialogContext.tr('安装包已下载')),
+            content: Text(file.displayName),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: Text(dialogContext.tr('取消')),
               ),
-        ),
-      );
-      final error = result?.error;
-      if (error != null) throw error;
-      final download = result?.download;
-      if (download == null || !context.mounted) return;
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, 'save'),
+                child: Text(dialogContext.tr('保存文件')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, 'install'),
+                child: Text(dialogContext.tr('安装到本机')),
+              ),
+            ],
+          ),
+        );
+        if (action == null || !context.mounted) return;
+        if (action == 'install') {
+          await Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => HarmonyInstallScreen(
+                file: readyDownload.file,
+                fileName: file.displayName,
+              ),
+            ),
+          );
+          return;
+        }
+      }
       final saved = await (fileSaver ?? _saveDownloadedFile)(
         file.displayName.isEmpty ? 'download' : file.displayName,
-        download.file,
+        readyDownload.file,
       );
       if (saved && context.mounted) {
         AppToast.showSuccess(context, context.tr('文件已保存。'));
@@ -210,8 +271,11 @@ class MarkdownMessageContent extends StatelessWidget {
         AppToast.showError(context, _errorMessage(error));
       }
     } finally {
-      _activeFileDownloads.remove(key);
-      await result?.download?.dispose();
+      try {
+        await download?.dispose();
+      } finally {
+        _activeFileDownloads.remove(key.resourceId);
+      }
     }
   }
 

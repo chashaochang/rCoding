@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:remote_vibecoding_mobile/l10n/app_locale_preset.dart';
 import 'package:remote_vibecoding_mobile/l10n/app_text.dart';
 import 'package:remote_vibecoding_mobile/models/runtime_model_catalog.dart';
+import 'package:remote_vibecoding_mobile/models/session_attachment.dart';
 import 'package:remote_vibecoding_mobile/models/workspace_file_reference.dart';
 import 'package:remote_vibecoding_mobile/theme/app_theme_tokens.dart';
 import 'package:remote_vibecoding_mobile/widgets/session_input_bar.dart';
@@ -893,6 +894,49 @@ void main() {
     expect(find.text('继续'), findsNothing);
     await expectCustomPromptVisible();
   });
+
+  testWidgets('已选附件在输入框内展示并可移除', (tester) async {
+    final controller = TextEditingController();
+    addTearDown(controller.dispose);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 800);
+    int? removedIndex;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          bottomNavigationBar: SessionInputBar(
+            controller: controller,
+            enabled: true,
+            submitting: false,
+            actionLabel: '发送',
+            onSubmit: () {},
+            pendingAttachments: const [
+              PendingSessionAttachmentModel(
+                name: '报告.pdf',
+                path: '/tmp/report.pdf',
+                size: 2048,
+              ),
+            ],
+            onRemoveAttachment: (index) {
+              removedIndex = index;
+            },
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('报告.pdf · 2 KB'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byTooltip('移除附件'));
+    await tester.pump();
+
+    expect(removedIndex, 0);
+  });
+
   testWidgets('窄屏状态栏同时容纳权限和模型控件', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
@@ -1111,4 +1155,5 @@ void main() {
     );
     expect(fadeRect.bottom - surfaceRect.bottom, closeTo(8, 0.5));
   });
+
 }

@@ -54,6 +54,7 @@ function filterProbeEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 }
 
 /** 解析顺序：显式配置（RCODING_DEVECO_CODE_COMMAND）> PATH 探测 > HAP 内置路径常量（非 Windows）。 */
+
 export function findDevecoCodeExecutable(
   env: NodeJS.ProcessEnv = process.env,
   platform: NodeJS.Platform = process.platform,
@@ -74,6 +75,7 @@ export function findDevecoCodeExecutable(
   }
 
   const configured = env.RCODING_DEVECO_CODE_COMMAND?.trim();
+
   if (configured && configured.toLowerCase() !== "deveco") {
     // 显式指定路径时必须验证目标文件存在且可执行，避免把无效路径误判为已安装。
     const hasPathSeparator = configured.includes("/") || configured.includes("\\");

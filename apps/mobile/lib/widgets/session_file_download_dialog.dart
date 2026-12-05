@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -31,15 +32,18 @@ class SessionFileDownloadDialog extends StatefulWidget {
       _SessionFileDownloadDialogState();
 }
 
-class _SessionFileDownloadDialogState extends State<SessionFileDownloadDialog> {
+class _SessionFileDownloadDialogState extends State<SessionFileDownloadDialog>
+    with WidgetsBindingObserver {
   final _cancellation = SessionFileDownloadCancellation();
   final _progressWatch = Stopwatch()..start();
   double? _progress;
   bool _finished = false;
+  SessionFileDownloadResult? _pendingResult;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(_run());
   }
 
@@ -53,9 +57,13 @@ class _SessionFileDownloadDialogState extends State<SessionFileDownloadDialog> {
         }
         _progressWatch.reset();
         setState(() {
-          _progress = total != null && total > 0
+          final nextProgress = total != null && total > 0
               ? (received / total).clamp(0.0, 1.0)
               : null;
+          // 线路切换或底层重试也不能让用户看到进度倒退。
+          _progress = nextProgress == null || _progress == null
+              ? nextProgress
+              : math.max(_progress!, nextProgress);
         });
       });
       if (!mounted || _finished) {
@@ -72,8 +80,31 @@ class _SessionFileDownloadDialogState extends State<SessionFileDownloadDialog> {
 
   void _finish(SessionFileDownloadResult? result) {
     if (!mounted || _finished) return;
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (result != null &&
+        lifecycle != null &&
+        lifecycle != AppLifecycleState.resumed) {
+      // 后台完成只保留结果；返回前台才交给保存选择器，避免后台启动系统窗口失败。
+      _pendingResult = result;
+      return;
+    }
+    final pending = _pendingResult;
+    _pendingResult = null;
+    if (pending?.download != null && pending != result) {
+      unawaited(pending!.download!.dispose());
+    }
     _finished = true;
     Navigator.of(context).pop(result);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    // 等前台第一帧再关闭下载弹窗，让调用方安全打开系统保存窗口。
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final pending = _pendingResult;
+      if (pending != null) _finish(pending);
+    });
   }
 
   void _cancel() {
@@ -83,6 +114,10 @@ class _SessionFileDownloadDialogState extends State<SessionFileDownloadDialog> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    final pending = _pendingResult;
+    _pendingResult = null;
+    if (pending?.download != null) unawaited(pending!.download!.dispose());
     _cancellation.cancel();
     _progressWatch.stop();
     super.dispose();

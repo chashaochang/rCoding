@@ -347,6 +347,7 @@ test("normalizeDevecoCodeTurnTokenUsage 正确归一化单轮增量与缓存命�
     thoughtTokens: 18,
     totalTokens: 10305,
   }, 1048576, 10285);
+
   const turn2 = normalizeDevecoCodeTurnTokenUsage({
     inputTokens: 2153,
     outputTokens: 21,
@@ -363,6 +364,7 @@ test("normalizeDevecoCodeTurnTokenUsage 正确归一化单轮增量与缓存命�
   assert.equal((turn2.turnUsage as { reasoningOutputTokens: number }).reasoningOutputTokens, 19);
   assert.equal((turn2.last as { totalTokens: number }).totalTokens, 10381);
   assert.equal((turn2.last as { outputTokens: number }).outputTokens, 0);
+
   assert.equal((turn1 as { modelContextWindow: number }).modelContextWindow, 1048576);
 
   const ledger = new UsageLedgerStore();
@@ -471,3 +473,4 @@ test("DevEco Code 轮次结束的 3M 整轮累计不会覆盖 usage_update 记�
   assert.equal(tokenUsage.turnUsage.totalTokens, 3_000_000);
   assert.equal(tokenUsage.total.totalTokens, 3_000_000);
 });
+

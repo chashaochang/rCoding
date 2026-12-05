@@ -7,6 +7,7 @@ import '../l10n/app_text.dart';
 import '../models/reply_strong_syntax.dart';
 import '../models/reply_text_style.dart';
 import '../models/reply_html.dart';
+import 'codex_file_citation_syntax.dart';
 import 'reply_code_block.dart';
 import 'reply_markdown_ast.dart';
 import 'reply_markdown_table.dart';
@@ -97,7 +98,11 @@ class _RichReplyBodyState extends State<RichReplyBody>
             extensionSet: md.ExtensionSet.gitHubWeb,
             encodeHtml: false,
             blockSyntaxes: [const ReplyFenceSyntax()],
-            inlineSyntaxes: [ReplyStyleSyntax(), ReplyAsteriskSyntax()],
+            inlineSyntaxes: [
+              CodexFileCitationSyntax(),
+              ReplyStyleSyntax(),
+              ReplyAsteriskSyntax(),
+            ],
           );
           _ast = _document!.parseLines(const LineSplitter().convert(text));
         }

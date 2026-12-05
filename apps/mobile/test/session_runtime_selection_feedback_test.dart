@@ -112,7 +112,9 @@ void main() {
       await tester.tap(find.text('普通模型'));
       await tester.pump(const Duration(milliseconds: 120));
       expect(find.byType(SessionRuntimeModelPanel), findsNothing);
+
       await tester.pumpAndSettle();
+      expect(find.byType(SessionRuntimeModelPanel), findsNothing);
       expect(tester.binding.transientCallbackCount, 0);
     });
   }
@@ -120,6 +122,7 @@ void main() {
   testWidgets('选择推理强度后保持展开可连续调整，点击外部关闭', (tester) async {
     final selections = <String?>[];
     await _mount(tester, (draft) async => selections.add(draft.reasoningEffort));
+
     await _open(tester);
     await tester.tap(_key('session-runtime-effort-stop-high'));
     await tester.pump(const Duration(milliseconds: 400));

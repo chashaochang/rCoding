@@ -46,6 +46,7 @@ import { createRelayAccessController } from "./console-relay-access.js?v=console
 import { createConsoleE2eeTransport } from "./console-e2ee.js?v=relay-e2ee-20261130";
 import { createQuickPromptsController } from "./console-quick-prompts.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-agent-metrics-20261102-tool-tone-20261120-inline-antigravity-20261121";
 import { adoptUnchangedMarkdownBlocks, createMarkdownController } from "./console-markdown.js?v=console-rich-links-20260929-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-console-image-preview-20261014-console-feed-stream-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-file-preview-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126";
+
 import { applyFileChangeSummaries } from "./console-file-change-summary.js?v=console-file-change-labels-20260929-schedule-recovery-20261020";
 import {
   applyStaticConsoleTranslations,
@@ -116,6 +117,7 @@ import { createConsoleSoundController } from "./console-sound.js?v=board-tones-2
 import { createSessionCockpitController, hasSessionUsage, sessionFactTitles } from "./console-session-cockpit.js?v=console-cockpit-readability-20260911-schedule-recovery-20261020-console-hierarchy-20261020-console-polish-20261020-file-drawer-20261029-details-open-20261029-info-20261120";
 import { createSessionCreateControls } from "./console-session-create-controls.js?v=create-popovers-20261030-unified-picker-20261127";
 import { renderSessionPixelStatus } from "./console-session-status.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126";
+
 import {
   createSessionChangesController,
   createSessionChangesWorkbenchState,
@@ -129,6 +131,7 @@ import {
 } from "./console-gateway-update.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-source-update-notice-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-agent-metrics-20261102-antigravity-20261121";
 import { createTopbarStatusController } from "./console-topbar-status.js?v=console-direct-two-row-topbar-20260826-schedule-recovery-20261020-console-monitor-fold-20261029";
 import { createTopbarQuotaController } from "./console-topbar-quota.js?v=agent-metrics-20261102-topbar-quota-20261126";
+
 // connectionQrCountdownPresentation 已移至 console-connection-page.js
 import {
   applyConsoleSessionsUpdate,
@@ -166,6 +169,7 @@ import { sessionComposerAction, sessionComposerButtonLabels } from "./console-se
 import { resetSessionCreationRuntime, reconcileSessionCreationProvider, sessionCreationModelChoices } from "./console-session-create-default.js?v=default-model-20261007-schedule-recovery-20261020";
 import { createSessionWorkspacePickerController } from "./console-session-workspace-picker.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-workspace-roots-20261030-agent-metrics-20261102-antigravity-20261121";
 import { createConsoleSessionRuntimeConfigController } from "./console-session-runtime-config.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-runtime-compact-20261010-extension-source-i18n-20261010-mcp-oauth-20261014-runtime-app-style-20261015-model-only-effort-default-structured-questions-20261016-claude-user-extensions-20261016-dsh-reasoning-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-provider-hierarchy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-create-popovers-20261030-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261123-runtime-default-unified-picker-v2-20261127-process-plan-20261127-deveco-code-20261126";
+
 import {
   createConsoleSessionPermissionController,
   sessionPermissionOptions,
@@ -188,6 +192,7 @@ import {
   removeOptimisticSessionInput,
   updateOptimisticSessionInputAttachments,
 } from "./console-session-optimistic-input.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126";
+
 import {
   appendSessionMessageContext,
   messageContextSignature,
@@ -204,11 +209,13 @@ import {
   sessionConversationEntries,
   sessionStageSearchText,
 } from "./console-session-stages.js?v=console-turn-files-20260928-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-antigravity-20261121-turn-speed-v2-20261127-process-plan-20261127";
+
 import {
   renderSessionTurnFiles,
   turnFileListRenderSignature,
 } from "./console-session-turn-files.js?v=console-turn-files-20260928-schedule-recovery-20261020";
 import { createSessionMessagePositionController } from "./console-session-message-position.js?v=console-history-retain-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-console-feed-smooth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126";
+
 import {
   localizeSessionEventDetailBody,
   localizeSessionEventSummary,
@@ -228,6 +235,7 @@ import {
   olderSessionPageState,
   shouldContinueSessionHistoryBatch,
 } from "./console-session-history.js?v=console-history-reset-20260928-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-history-retain-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126";
+
 import {
   SUBAGENT_DETAIL_FETCH_LIMIT,
   isSubagentDetailEventFor,
@@ -254,6 +262,7 @@ import {
   createConsoleState,
   isCurrentSessionDetailRequest,
 } from "./console-state.js?v=console-session-first-frame-20260923-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-console-session-branch-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-file-preview-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-tool-floats-20261120-project-first-antigravity-20261121-process-plan-20261127-deveco-code-20261126";
+
 import { createBoltIconNode, createModelPicker, formatShortEffortLabel } from "./console-model-picker.js?v=create-draft-20261029-context-create-20261029-antigravity-20261123-capabilities-unified-picker-v2-20261127";
 import { providerIconDescriptor, resolveModelBrandKey } from "./console-provider-icon.js";
 import {
@@ -331,6 +340,7 @@ import {
   workspaceSessionGroups,
 } from "./console-utils.js?v=console-history-event-merge-20260928-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126-acp-context-snapshot-20261130";
 
+
 const tokenStorageKey = consoleTokenStorageKey(globalThis);
 const CONSOLE_BASE_PATH = consoleBasePath(window.location.pathname);
 const state = createConsoleState(globalThis);
@@ -395,6 +405,7 @@ const elements = {
   gatewayUpdateNotes: document.getElementById("gatewayUpdateNotes"),
   gatewayUpdatePopoverTitle: document.getElementById("gatewayUpdatePopoverTitle"),
   gatewayUpdatePopoverList: document.getElementById("gatewayUpdatePopoverList"),
+  gatewayUpdatePopoverAction: document.getElementById("gatewayUpdatePopoverAction"),
   gatewayUpdatePopoverLink: document.getElementById("gatewayUpdatePopoverLink"),
   topbarStatusButton: document.getElementById("topbarStatusButton"),
   topbarRuntimeStrip: document.getElementById("topbarRuntimeStrip"),
@@ -735,6 +746,15 @@ const topbarQuotaController = createTopbarQuotaController({
   requestJson,
   onOpen: () => topbarStatusController.close(),
 });
+const topbarQuotaController = createTopbarQuotaController({
+  document,
+  trigger: elements.topbarQuotaButton,
+  panel: elements.topbarQuotaStrip,
+  list: elements.topbarQuotaList,
+  refreshButton: elements.topbarQuotaRefresh,
+  requestJson,
+  onOpen: () => topbarStatusController.close(),
+});
 const sessionMessageScrollController = createSessionMessagePositionController({
   getTab: activeSessionTab,
   getStream: () => elements.sessionMessages,
@@ -1016,6 +1036,7 @@ const memoryFeatureLoader = createConsoleFeatureLoader({
 const scheduleFeatureLoader = createConsoleFeatureLoader({
   exportName: "createConsoleSchedulesController",
   loadModule: (requestVersion) => import(consoleFeatureModuleUrl("./console-schedules.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126", requestVersion)),
+
   createController: (factory) => factory({
     requestJson: (...args) => requestJson(...args),
     renderMarkdown: (text, options) => markdownController.renderMarkdown(text, options),
@@ -1038,6 +1059,7 @@ const notificationChannelFeatureLoader = createConsoleFeatureLoader({
   exportName: "createConsoleNotificationChannelsController",
   loadModule: (requestVersion) => import(consoleFeatureModuleUrl(
     "./console-notification-channels.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-console-whitespace-20261019-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-provider-dialog-system-channels-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-app-event-policy-20261021-subagent-lifecycle-20261022-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-claude-details-20261028-context-create-20261029-file-drawer-20261029-session-unlimited-20261029-process-tones-20261030-agent-metrics-20261102-agent-launch-20261102-agent-history-20261102-provider-select-20261105-antigravity-20261121-process-plan-20261127-deveco-code-20261126",
+
     requestVersion,
   )),
   createController: (factory) => factory({
@@ -1382,6 +1404,7 @@ const modelReasoningController = createModelReasoningController({
     trigger: "Trigger", dialog: "Dialog", closeButton: "Close",
     search: "Search", protocolFilter: "Filter", reload: "Reload", addButton: "Add", jsonToggle: "JsonToggle",
     moreButton: "MoreButton", moreMenu: "MoreMenu",
+
     importToggle: "ImportToggle", importPanel: "ImportPanel",
     tablePanel: "TablePanel", rows: "Rows", pagination: "Pagination", prev: "Prev", next: "Next", editor: "Editor",
     model: "Model", protocol: "Protocol", providerScope: "ProviderScope", displayName: "DisplayName",
@@ -1943,6 +1966,7 @@ async function loadConsoleFeatureView({
 function syncProviderTab(requestGeneration) {
   const name = state.view === "providers" ? providerPageTabs.current() : "";
   document.getElementById("view-providers")?.setAttribute("data-provider-tab", name || "config");
+
   if (name === "usage") {
     if (state.summary) renderUsage(state.summary);
     void loadUsageAnalytics();
@@ -1967,6 +1991,7 @@ function syncProviderTab(requestGeneration) {
 function syncAutomationTab(requestGeneration) {
   const name = state.view === "automation" ? automationPageTabs.current() : "";
   document.getElementById("view-automation")?.setAttribute("data-automation-tab", name || "tasks");
+
   if (name === "notifications") {
     scheduleFeatureLoader.peek()?.deactivate?.();
     void loadConsoleFeatureView({
@@ -2067,6 +2092,30 @@ function applyView(view) {
   syncWorkspaceGitPanel();
   scheduleConsoleSummaryRefresh();
 }
+
+// 桌宠点击使用同一个会话入口：先切回会话页，再把焦点交给当前会话输入框。
+// 该函数挂到 globalThis 是因为 Console 以 module 脚本加载，原生 WebView
+// 不能直接调用 module 内部的函数。
+globalThis.RcodexDesktopOpenSession = () => {
+  if (!state.token) return;
+  applyView("sessions");
+  renderSessionWorkbench();
+  const focusEntry = () => {
+    const input = elements.sessionPromptInput;
+    if (input && !input.disabled && !input.hidden) {
+      input.focus({ preventScroll: true });
+      input.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    const createInput = elements.sessionCreatePrompt;
+    if (createInput && !createInput.disabled && !createInput.hidden) {
+      createInput.focus({ preventScroll: true });
+      createInput.scrollIntoView({ block: "nearest" });
+    }
+  };
+  requestAnimationFrame(focusEntry);
+  window.setTimeout(focusEntry, 120);
+};
 
 function isCompactSessionViewport() {
   return compactSessionMediaQuery?.matches
@@ -2360,6 +2409,11 @@ function renderGatewayVersion(gateway) {
       elements.gatewayUpdatePopoverList.append(el("li", "", highlight));
     }
   }
+  // 三个入口共享当前更新阶段，触屏用户可在说明内直接执行操作。
+  elements.gatewayUpdatePopoverAction.textContent = presentation.actionLabel;
+  elements.gatewayUpdatePopoverAction.hidden = !hasUpdate || !presentation.actionLabel;
+  elements.gatewayUpdatePopoverAction.disabled = !hasAction;
+  elements.gatewayUpdatePopoverAction.dataset.action = presentation.action;
   if (hasUpdate && upgradeDocUrl) {
     elements.gatewayUpdatePopoverLink.href = upgradeDocUrl;
     elements.gatewayUpdatePopoverLink.hidden = false;
@@ -4691,9 +4745,63 @@ function renderSessionComposerAction(session = selectedSession()) {
 function renderSessionShell() {
   renderSessionList();
   renderSessionDetailShell();
+  publishDesktopSessionState();
 }
 
+// 鸿蒙 PC 桌宠只订阅当前会话的轻量状态，不读取消息正文，也不增加网络轮询。
+let lastDesktopSessionState = "";
+
+function publishDesktopSessionState() {
+  const bridge = globalThis.RcodexDesktopState;
+  if (!bridge || typeof bridge.postMessage !== "function") return;
+  const session = selectedSession();
+  const tab = session ? sessionTabFor(session.id) : null;
+  const pendingInput = Boolean(
+    session
+    && (
+      (Array.isArray(state.sessionApprovals)
+        && state.sessionApprovals.some((item) => item.status === "pending"))
+      || (Array.isArray(state.sessionInputRequests)
+        && state.sessionInputRequests.some((item) => item.status === "pending"))
+    )
+  );
+  let petState = "idle";
+  if (!state.token) {
+    petState = "offline";
+  } else if (pendingInput || ["waiting-approval", "waiting-input"].includes(session?.status)) {
+    petState = "needs_input";
+  } else if (["running", "starting"].includes(session?.status)) {
+    petState = "working";
+  } else if (["failed", "cancelled"].includes(session?.status)) {
+    petState = "blocked";
+  } else if (Number(tab?.unreadCount || 0) > 0) {
+    petState = "ready";
+  }
+  const payload = {
+    state: petState,
+    sessionId: session?.id || "",
+    // 标题只用于桌宠旁路提示，限制长度，避免把大字段带入原生桥。
+    title: session ? String(sessionDisplayTitle(session) || "").slice(0, 120) : "",
+    status: session?.status || "",
+    unreadCount: Number(tab?.unreadCount || 0),
+  };
+  const serialized = JSON.stringify(payload);
+  if (serialized === lastDesktopSessionState) return;
+  lastDesktopSessionState = serialized;
+  try {
+    bridge.postMessage(serialized);
+  } catch (_) {
+    // WebView 未注册桌面桥时忽略，桌宠状态不影响 Console。
+  }
+}
+
+// Flutter WebView 首次加载时可能早于 Console 的第一次渲染注册桌宠桥，
+// 暴露一个无副作用的刷新入口，让宿主在页面完成加载后主动补发当前状态。
+globalThis.RcodexDesktopPublishState = publishDesktopSessionState;
+
 function renderSessionDetailShell() {
+  // 实时事件只更新当前会话详情时也要同步桌宠，不能只依赖完整 Shell 重绘。
+  publishDesktopSessionState();
   const session = selectedSession();
   sessionBranchView.render();
   renderSessionPendingContext();
@@ -8823,7 +8931,7 @@ elements.sessionAgentBody.addEventListener("click", (event) => {
   elements.sessionAgentBody.classList.add("hidden");
   elements.sessionAgentToggle.setAttribute("aria-expanded", "false");
 });
-for (const button of [elements.gatewayVersion, elements.systemGatewayVersion]) {
+for (const button of [elements.gatewayVersion, elements.systemGatewayVersion, elements.gatewayUpdatePopoverAction]) {
   button.addEventListener("click", () => {
     if (!button.disabled) void runGatewayUpdateAction(button.dataset.action);
   });

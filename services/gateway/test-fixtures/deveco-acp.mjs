@@ -145,6 +145,7 @@ reader.on("line", (line) => {
         });
         break;
       }
+
       if (prompt === "rich-reply") {
         update({ sessionUpdate: "agent_thought_chunk", content: { type: "text", text: "思考".repeat(3000) + "THOUGHT_TAIL" } });
         update({ sessionUpdate: "plan", entries: [{ content: "修改文件并验证", priority: "high", status: "in_progress" }] });

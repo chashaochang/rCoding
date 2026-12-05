@@ -1301,6 +1301,7 @@ test("Console 信息架构资源使用单一缓存版本加载链", () => {
     "console-antigravity-events.js", "console-utils.js", "console-session-stages.js",
     "console-session-event-i18n.js", "console.js",
   ]);
+
   // DevEco Code Provider 接入：刷新改动的模块及其所有引用者，保证浏览器缓存一致。
   const devecoCodeModules = ancestors([
     "console-api-provider.js", "console-codex-runtime.js", "console-antigravity-events.js",
@@ -1409,6 +1410,7 @@ test("Console 信息架构资源使用单一缓存版本加载链", () => {
             + (devecoCodeModules.has(`${moduleName}.js`) ? "-deveco-code-20261126" : "")
             + (moduleName === "console-utils" ? "-acp-context-snapshot-20261130" : "")
             + (moduleName === "console-relay-access" ? "-relay-e2ee-20261130" : ""),
+
           `${fileName} 必须使用统一缓存键加载 ${moduleName}.js`,
         );
       }
@@ -1875,6 +1877,7 @@ test("Console 会话运行配置模块作为独立资产随 Gateway 分发", () 
   assert.match(source, /shouldCloseRuntimeConfigForScroll/);
   // 缓存键由完整加载链测试单独约束，模块体积预算只计算代码，避免刷新键挤占预算。
   assert.ok(Buffer.byteLength(source.replace(/\?v=[^"'\s]+/g, "")) < 42_000);
+
 });
 
 test("Console Provider 能力解析器作为独立有界资产随 Gateway 分发", () => {
@@ -6438,6 +6441,7 @@ test("Console Shell 使用顶部响应式六菜单和单列画布", () => {
   assert.doesNotMatch(topbar, /id="logoutButton"/);
   assert.doesNotMatch(topbar, /class="topbar-navigation"/);
   assert.match(html, /data-view="providers"[^>]*title="模型与扩展"[\s\S]*?<span data-i18n="模型">模型<\/span>/);
+
   assert.match(html, /id="view-providers"[\s\S]*?class="period-tabs"/);
   assert.match(html, /id="view-providers"[^]*?id="addProviderButton"/);
   assert.doesNotMatch(html, /<h2>战报<\/h2>/);
@@ -7317,6 +7321,37 @@ test("Console 顶部 Gateway 版本提供两阶段精确更新", () => {
   assert.match(css, /\.gateway-version-update\s*\{/);
   assert.match(css, /\.gateway-update-notes\s*\{/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
+});
+
+test("Console Gateway 更新浮窗为触屏提供显式更新按钮", () => {
+  const html = readFileSync(
+    new URL("./console-assets/index.html", import.meta.url),
+    "utf8",
+  );
+  const source = readFileSync(
+    new URL("./console-assets/console.js", import.meta.url),
+    "utf8",
+  );
+  const css = readFileSync(
+    new URL("./console-assets/console.css", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(
+    html,
+    /<details id="gatewayUpdateNotes"[^>]*>[\s\S]*?<button id="gatewayUpdatePopoverAction" class="primary-button gateway-update-popover-action" type="button" hidden><\/button>[\s\S]*?<\/details>/,
+  );
+  assert.match(source, /gatewayUpdatePopoverAction: document\.getElementById\("gatewayUpdatePopoverAction"\)/);
+  assert.match(source, /elements\.gatewayUpdatePopoverAction\.textContent = presentation\.actionLabel/);
+  assert.match(source, /elements\.gatewayUpdatePopoverAction\.disabled = !hasAction/);
+  assert.match(
+    source,
+    /for \(const button of \[elements\.gatewayVersion, elements\.systemGatewayVersion, elements\.gatewayUpdatePopoverAction\]\) \{[\s\S]*?runGatewayUpdateAction\(button\.dataset\.action\)/,
+  );
+  assert.match(
+    css,
+    /\.gateway-update-popover-action\s*\{[\s\S]*?width:\s*100%;[\s\S]*?min-height:\s*40px;/,
+  );
 });
 
 test("Console 从计划事件解析当前步骤并对齐单调进度", () => {

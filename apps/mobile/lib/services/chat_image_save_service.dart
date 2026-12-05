@@ -7,6 +7,12 @@ typedef ChatImageNativeInvoker =
     Future<Object?> Function(String method, Map<String, Object?> arguments);
 typedef ChatImageTemporaryDirectoryProvider = Future<Directory> Function();
 
+bool isChatImageSavePlatformSupported(String operatingSystem) {
+  return operatingSystem == 'android' ||
+      operatingSystem == 'ios' ||
+      operatingSystem == 'ohos';
+}
+
 enum ChatImageSaveFailure {
   unsupportedPlatform,
   permissionDenied,
@@ -77,7 +83,8 @@ class ChatImageSaveService implements ChatImageSaver {
     this.maxBytes = defaultMaxBytes,
   }) : _nativeInvoker = nativeInvoker ?? _invokeNative,
        _supportedPlatform =
-           supportedPlatform ?? (Platform.isAndroid || Platform.isIOS);
+           supportedPlatform ??
+           isChatImageSavePlatformSupported(Platform.operatingSystem);
 
   static const int defaultMaxBytes = 25 * 1024 * 1024;
   static const MethodChannel _channel = MethodChannel('rcoding/image_gallery');

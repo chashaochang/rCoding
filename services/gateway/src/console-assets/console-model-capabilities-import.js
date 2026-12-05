@@ -1,4 +1,5 @@
 import { formatTokenShort, providerTypeToPolicyProtocol } from "./console-model-reasoning-data.js?v=model-capabilities-20261125-deveco-code-20261126-preserve-efforts-20261126";
+
 import { providerIconElement, resolveModelBrandKey } from "./console-provider-icon.js";
 
 const SEARCH_PAGE_SIZE = 24;

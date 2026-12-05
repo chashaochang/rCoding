@@ -1,0 +1,37 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "rCoding"
+    },
+    {
+      "name": "rcodex_widget_label",
+      "value": "rCoding"
+    },
+    {
+      "name": "rcodex_widget_display_name",
+      "value": "rCoding Task"
+    },
+    {
+      "name": "rcodex_widget_description",
+      "value": "Show current rCoding task status"
+    },
+    {
+      "name": "camera_permission_reason",
+      "value": "Used to scan Gateway and board QR codes"
+    },
+    {"name": "desktop_refresh", "value": "Reload"},
+    {"name": "desktop_pet", "value": "Show virtual pet"},
+    {"name": "desktop_pet_bubble", "value": "I'm here"},
+    {"name": "desktop_pet_hide", "value": "Hide pet"},
+    {"name": "desktop_pet_open", "value": "Open rCoding"}
+  ]
+}

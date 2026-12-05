@@ -1,0 +1,30 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { test } = require('node:test');
+const { prepare, sourceHash } = require('../../ohos/entry/native_source.cjs');
+
+test('外部 Rust 输入变化更新原生依赖指纹，未变化时不触发重复构建', (t) => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'rcodex-native-hash-'));
+  t.after(() => fs.rmSync(temporary, { recursive: true }));
+  const entry = path.join(temporary, 'entry');
+  const native = path.join(temporary, 'native');
+  fs.mkdirSync(path.join(entry, 'src/main/cpp'), { recursive: true });
+  fs.mkdirSync(path.join(native, 'target'), { recursive: true });
+  fs.writeFileSync(path.join(native, 'core.rs'), 'fn main() {}');
+  fs.writeFileSync(path.join(native, 'Cargo.lock'), 'lock');
+  const first = prepare(entry);
+  const header = path.join(entry, 'src/main/cpp/native_source_hash.h');
+  const time = fs.statSync(header).mtimeMs;
+  assert.equal(prepare(entry), first);
+  assert.equal(fs.statSync(header).mtimeMs, time);
+  fs.writeFileSync(path.join(native, 'target', 'ignored.rs'), 'ignored');
+  assert.equal(sourceHash(native), first);
+  fs.writeFileSync(path.join(native, 'core.rs'), 'fn main() { /* changed */ }');
+  const second = prepare(entry);
+  assert.notEqual(second, first);
+  assert.ok(fs.readFileSync(header, 'utf8').includes(second));
+  fs.writeFileSync(path.join(native, 'Cargo.lock'), 'new-lock');
+  assert.notEqual(sourceHash(native), second);
+});

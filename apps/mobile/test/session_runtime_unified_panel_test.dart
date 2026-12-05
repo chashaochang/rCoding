@@ -262,4 +262,5 @@ void main() {
     expect(cardRect.bottom - sliderRect.bottom, greaterThanOrEqualTo(12));
     expect(tester.takeException(), isNull);
   });
+
 }

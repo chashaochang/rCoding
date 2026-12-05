@@ -789,6 +789,7 @@ const antigravityAccountService = new AntigravityAccountService({
     }
   },
 });
+
 // deveco CLI 在 HOME 目录下只返回降级模型目录（deveco/glm-5），探测必须使用非 HOME 的独立空目录。
 const devecoCodeProbeCwd = path.join(dataDirectoryPath, "deveco-code-probe");
 mkdirSync(devecoCodeProbeCwd, { recursive: true });
@@ -3099,11 +3100,13 @@ const server = http.createServer({ requestTimeout: 0, headersTimeout: 60_000 }, 
   );
   if (antigravityAccountResult) { writeJson(res, antigravityAccountResult.statusCode, antigravityAccountResult.body); return; }
 
+
   if (await handleProviderQuotaSummaryRoute(res, method, pathname, requestUrl.searchParams, {
     getProviders: () => unifiedProviderService.getAllProviders(),
     usageService: providerUsageService,
     antigravityInstaller: antigravityRuntimeInstaller,
     getAntigravityAccountInfo: () => antigravityAccountService.getCachedAccountInfo(),
+
     writeJson,
   })) {
     return;

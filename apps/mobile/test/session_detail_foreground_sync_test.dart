@@ -3192,6 +3192,17 @@ Future<void> _expandExecutionProcess(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 400));
 }
 
+Future<void> _expandExecutionProcess(WidgetTester tester) async {
+  final header = find.byKey(const ValueKey('thinking-process-toggle'));
+  await _pumpUntil(tester, () => header.evaluate().isNotEmpty);
+  await tester.tap(header.first);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+  _conversationPosition(tester).scrollToLatest();
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
 Future<void> _pumpUntil(WidgetTester tester, bool Function() condition) async {
   for (var attempt = 0; attempt < 30 && !condition(); attempt++) {
     await tester.pump(const Duration(milliseconds: 20));

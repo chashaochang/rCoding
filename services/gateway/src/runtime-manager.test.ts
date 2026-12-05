@@ -63,6 +63,7 @@ test("parseCliVersionOutput 正确提取各类 CLI 版本号", () => {
 
 test("CodexRuntimeInstaller 支持检查最新版本并原子更新到最新版", async (t) => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "rcoding-codex-update-"));
+
   t.after(async () => { await rm(dir, { recursive: true, force: true }); });
 
   const installer = new CodexRuntimeInstaller(dir, {
@@ -82,6 +83,7 @@ test("CodexRuntimeInstaller 支持检查最新版本并原子更新到最新版"
 
 test("ClaudeRuntimeInstaller 支持按需安装、动态加载 query、更新与卸载", async (t) => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "rcoding-claude-runtime-"));
+
   t.after(async () => { await rm(dir, { recursive: true, force: true }); });
 
   const installer = new ClaudeRuntimeInstaller(dir, {
@@ -105,6 +107,7 @@ test("AntigravityRuntimeInstaller 支持版本探测、官方安装与 agy updat
   let version = "1.0.0";
 
   const fakeBinDir = await mkdtemp(path.join(os.tmpdir(), "rcoding-agy-bin-"));
+
   const agyName = process.platform === "win32" ? "agy.exe" : "agy";
   const agyPath = path.join(fakeBinDir, agyName);
 
@@ -130,6 +133,7 @@ test("AntigravityRuntimeInstaller 支持版本探测、官方安装与 agy updat
     const installer = new AntigravityRuntimeInstaller({
       spawnCommand,
       env: { PATH: fakeBinDir, HOME: fakeBinDir, USERPROFILE: fakeBinDir },
+
       probeVersion: async () => version,
     });
 
@@ -150,6 +154,7 @@ test("AntigravityRuntimeInstaller 支持版本探测、官方安装与 agy updat
 
 test("handleRuntimeManagerRoute 统一返回 5 个运行时并支持 Codex 更新热刷新", async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "rcoding-runtime-route-"));
+
   t.after(async () => { await rm(root, { recursive: true, force: true }); });
 
   const codexDir = path.join(root, "codex");
@@ -167,6 +172,7 @@ test("handleRuntimeManagerRoute 统一返回 5 个运行时并支持 Codex 更�
   // DevEco Code 仅探测不安装；版本探测用桩避免真实执行 CLI。
   const devecoInstaller = new DevecoCodeRuntimeInstaller({
     env: { PATH: "", HOME: root, USERPROFILE: root },
+
     probeVersion: async () => "0.2.7",
   });
   const piInstaller = {

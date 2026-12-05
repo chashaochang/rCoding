@@ -8,3 +8,9 @@ void main() {
   AppSystemUi.enableEdgeToEdge();
   runApp(const RemoteVibeCodingApp());
 }
+
+@pragma('vm:entry-point')
+void harmonyDesktopMain() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const RemoteVibeCodingApp(harmonyDesktop: true));
+}

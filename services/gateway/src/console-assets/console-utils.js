@@ -6,6 +6,7 @@ import {
 } from "./console-session-message-context.js?v=console-information-architecture-20260921-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-agent-metrics-20261102-antigravity-20261121";
 import { normalizeAssistantContentBlocks } from "./console-inline-visualization.js";
 import { antigravityEventView } from "./console-antigravity-events.js?v=process-plan-20261127-deveco-code-20261127";
+
 import { contextCompactionView, compactionAdvisoryView, isCompactionAdvisory } from "./console-context-compaction.js";
 import {
   isAssistantSession,

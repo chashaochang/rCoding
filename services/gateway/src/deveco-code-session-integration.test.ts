@@ -39,6 +39,7 @@ function nextEvent<K extends ServerMessage["type"]>(manager: CodexSessionManager
 
 async function createHarness(t: TestContext, mode = "resume") {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "rcoding-deveco-int-"));
+
   const cwd = await fs.realpath(await fs.mkdtemp(path.join(root, "workspace-")));
   const dataDir = path.join(root, "data");
   const config = {

@@ -1,6 +1,7 @@
 import { t, tf } from "./console-i18n.js?v=console-model-capabilities-20261006-provider-insights-20261007-default-model-20261007-console-workspace-git-20261008-console-file-download-20261008-console-runtime-config-20261009-extension-source-i18n-20261010-mcp-oauth-20261014-structured-questions-20261016-claude-user-extensions-20261016-dsh-token-20261016-gateway-space-update-20261019-schedule-provider-20261020-ilink-provider-20261020-schedule-recovery-20261020-ilink-onboarding-20261020-console-hierarchy-20261020-console-interactions-20261020-console-image-feedback-20261020-assistant-search-20261021-pi-direct-steer-20261028-pi-levels-20261028-create-draft-20261029-context-create-20261029-file-drawer-20261029-agent-metrics-20261102-antigravity-20261121";
 import { createMemoryGalaxy } from "./console-memory-galaxy.js?v=agent-metrics-20261102-memory-galaxy-unified-20261125-v2";
 
+
 const PAGE_SIZE = 20;
 const KINDS = { preference: "个人习惯", resource: "服务器与服务", decision: "项目约定", experience: "经验", temporary: "临时观察" };
 const JOB_STATES = { pending: "待整理", running: "整理中", completed: "已完成", failed: "失败", discarded: "已丢弃", paused: "已暂停" };
@@ -402,6 +403,7 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
     const workbenchHeader = node("header", "memory-workbench-header");
     refs.header = workbenchHeader;
 
+
     const topNav = node("div", "memory-floating-nav");
     topNav.setAttribute("role", "tablist");
     const galaxyBtn = button("记忆星系", () => selectPanel("galaxy"), "memory-floating-tab");
@@ -466,6 +468,7 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
       refs.panelBodies ||= {};
       refs.panelBodies[key] = inner;
     }
+
     const entriesBody = refs.panelBodies.entries;
     const settingsBody = refs.panelBodies.settings;
     const toolbar = node("div", "memory-toolbar memory-filter-bar"); entriesBody.append(toolbar);
@@ -494,6 +497,7 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
     advancedTitle.setAttribute("data-i18n", "高级设置");
     advanced.append(advancedTitle);
     form.append(advanced);
+
     const advancedBody = node("div", "memory-form"); advanced.append(advancedBody);
     refs.mode = field(advancedBody, "自动记忆", "checkbox");
     const budgets = node("div", "memory-form-grid"); advancedBody.append(budgets);
@@ -540,6 +544,7 @@ export function createConsoleMemoryController({ requestJson, confirmAction = asy
       if (refs.header) refs.header.hidden = payload.available === false;
       if (refs.galaxyTrigger) refs.galaxyTrigger.hidden = payload.available === false;
       if (refs.distill) refs.distill.hidden = payload.available === false;
+
       if (refs.galaxyFilterGroup) refs.galaxyFilterGroup.hidden = payload.available === false || view !== "galaxy";
       galaxy?.setVisible?.(payload.available !== false && view === "galaxy");
       for (const trigger of Object.values(refs.triggers)) trigger.hidden = payload.available === false;

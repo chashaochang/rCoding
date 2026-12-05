@@ -18,7 +18,7 @@ val hasReleaseKeystore = listOf("keyAlias", "keyPassword", "storeFile", "storePa
 }
 
 android {
-    namespace = "com.liuwei.remote_vibecoding_mobile"
+    namespace = "org.rcoding.mobile"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -28,7 +28,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.liuwei.remote_vibecoding_mobile"
+        applicationId = "org.rcoding.mobile"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

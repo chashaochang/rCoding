@@ -41,6 +41,7 @@
 }
 
 /* 默认主题与会话页共用中性灰白/炭灰体系；不覆盖备用 rCoding 配色及 Git、错误、授权的语义色。 */
+
 :root[data-theme="openclaw"] {
   --bg: #f8f8f8; --bg-accent: #f0f0f0; --canvas: #f8f8f8;
   --card: #fbfbfb; --panel: #f4f4f4; --soft: #f0f0f0; --soft-2: #f4f4f4;

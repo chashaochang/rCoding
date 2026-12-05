@@ -19,7 +19,7 @@ enum AppThemePreset {
     return switch (this) {
       AppThemePreset.system => AppText.current('跟随系统'),
       AppThemePreset.professionalLight => AppText.current('专业浅色'),
-      AppThemePreset.paseoLight => AppText.current('Paseo 浅色'),
+      AppThemePreset.paseoLight => AppText.current('Codex 风格'),
       AppThemePreset.developerDark => AppText.current('开发者深色'),
     };
   }
@@ -28,7 +28,7 @@ enum AppThemePreset {
     return switch (this) {
       AppThemePreset.system => AppText.current('自动匹配手机的浅色或深色外观。'),
       AppThemePreset.professionalLight => AppText.current('清爽、可信，适合产品截图和日常使用。'),
-      AppThemePreset.paseoLight => AppText.current('黑白灰层次，专注对话与代码。'),
+      AppThemePreset.paseoLight => AppText.current('清爽白底与简洁列表，专注对话与代码。'),
       AppThemePreset.developerDark => AppText.current('低眩光工作台，适合长任务监控和夜间使用。'),
     };
   }

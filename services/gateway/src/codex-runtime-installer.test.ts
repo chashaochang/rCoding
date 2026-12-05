@@ -44,6 +44,7 @@ function createFakeNpmSpawn(version = CODEX_RECOMMENDED_VERSION) {
 
 test("CodexRuntimeInstaller 支持单飞按需安装、原子切换与卸载清理", async (t) => {
   const runtimeDir = await mkdtemp(path.join(os.tmpdir(), "rcoding-codex-installer-"));
+
   t.after(async () => { await rm(runtimeDir, { recursive: true, force: true }); });
 
   const { fakeSpawn, getSpawnCount } = createFakeNpmSpawn("0.169.0");
@@ -71,6 +72,7 @@ test("CodexRuntimeInstaller 支持单飞按需安装、原子切换与卸载清�
 
 test("handleCodexRuntimeRoute 支持查询、一键安装热生效与卸载停止进程", async (t) => {
   const runtimeDir = await mkdtemp(path.join(os.tmpdir(), "rcoding-codex-route-"));
+
   t.after(async () => { await rm(runtimeDir, { recursive: true, force: true }); });
 
   const { fakeSpawn } = createFakeNpmSpawn("0.169.0");

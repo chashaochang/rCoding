@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -456,8 +458,12 @@ class SessionDetailScaffold extends StatelessWidget {
       bottomNavigationBar: _KeyboardInsetPadding(child: bottomBarContent),
       // 使用纯淡入缓进切换（不做纵向位移，避免正文加载时弹跳错位）。
       body: AppMotionSwitcher(
-        duration: AppMotion.standard,
-        reverseDuration: AppMotion.fast,
+        duration: Platform.operatingSystem == 'ohos'
+            ? Duration.zero
+            : AppMotion.standard,
+        reverseDuration: Platform.operatingSystem == 'ohos'
+            ? Duration.zero
+            : AppMotion.fast,
         slide: false,
         expandLayout: true,
         child: bodyContent,

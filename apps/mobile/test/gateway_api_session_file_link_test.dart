@@ -1,17 +1,29 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remote_vibecoding_mobile/models/auth_config.dart';
 import 'package:remote_vibecoding_mobile/services/gateway_api.dart';
+import 'package:remote_vibecoding_mobile/services/session_file_download_service.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  // 本文件以真实本地 HTTP 验证下载与 MethodChannel 联动，不使用组件测试的 400 替身。
+  HttpOverrides.global = null;
+  const channel = MethodChannel('rcodex/session_file');
   late HttpServer server;
   late AuthConfig config;
+  var slowDownload = false;
+  var rejectDownload = false;
+  Completer<void>? progressNotification;
   final requests = <({String path, String? authorization, String? href})>[];
 
   setUp(() async {
     requests.clear();
+    slowDownload = false;
+    rejectDownload = false;
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     config = AuthConfig(
       baseUrl: 'http://${server.address.address}:${server.port}',
@@ -42,7 +54,20 @@ void main() {
         request.response.headers.contentType = ContentType.text;
         request.response.write('void main() {}');
       } else if (request.uri.path.endsWith('/files/download')) {
-        request.response.add([1, 2, 3, 4]);
+        if (rejectDownload) {
+          request.response.statusCode = HttpStatus.forbidden;
+        } else if (slowDownload) {
+          request.response.bufferOutput = false;
+          request.response.contentLength = 4;
+          request.response.add([1, 2]);
+          await request.response.flush();
+          await progressNotification!.future.timeout(
+            const Duration(seconds: 5),
+          );
+          request.response.add([3, 4]);
+        } else {
+          request.response.add([1, 2, 3, 4]);
+        }
       } else {
         request.response.statusCode = HttpStatus.notFound;
       }
@@ -51,6 +76,8 @@ void main() {
   });
 
   tearDown(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
     await server.close(force: true);
   });
 
@@ -87,5 +114,65 @@ void main() {
       requests.every((item) => item.authorization == 'Bearer token-1'),
       true,
     );
+  });
+
+  test('Gateway 下载将文件名、真实进度和成功终态传给原生通知', () async {
+    slowDownload = true;
+    progressNotification = Completer<void>();
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+          calls.add(call);
+          if (call.method == 'updateBackgroundDownload' &&
+              !progressNotification!.isCompleted) {
+            progressNotification!.complete();
+          }
+          return true;
+        });
+    final file = await const GatewayApi().downloadSessionFile(
+      config,
+      sessionId: 's',
+      path: 'dir/file.bin',
+    );
+    await file.dispose();
+    expect(calls.first.arguments['fileName'], 'file.bin');
+    final update = calls.firstWhere(
+      (call) => call.method == 'updateBackgroundDownload',
+    );
+    expect(update.arguments['received'], 2);
+    expect(update.arguments['total'], 4);
+    expect(update.arguments['bytesPerSecond'], greaterThan(0));
+    expect(calls.last.method, 'endBackgroundDownload');
+    expect(calls.last.arguments['outcome'], 'completed');
+  });
+
+  test('Gateway 下载异常和取消发送各自终态，不误报完成', () async {
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+          calls.add(call);
+          return true;
+        });
+    rejectDownload = true;
+    await expectLater(
+      const GatewayApi().downloadSessionFile(
+        config,
+        sessionId: 's',
+        path: 'file.bin',
+      ),
+      throwsA(isA<Exception>()),
+    );
+    expect(calls.last.arguments['outcome'], 'failed');
+    final cancellation = SessionFileDownloadCancellation()..cancel();
+    await expectLater(
+      const GatewayApi().downloadSessionFile(
+        config,
+        sessionId: 's',
+        path: 'file.bin',
+        cancellation: cancellation,
+      ),
+      throwsA(isA<SessionFileDownloadCancelled>()),
+    );
+    expect(calls.last.arguments['outcome'], 'cancelled');
   });
 }

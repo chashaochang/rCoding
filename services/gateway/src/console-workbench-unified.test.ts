@@ -100,6 +100,7 @@ test("记忆页升级为全视口记忆星系工作台，顶部悬浮精简导�
   assert.match(memoryJs, /memory-workbench-main/);
   assert.match(memoryJs, /memory-floating-nav/);
   assert.match(memoryJs, /console-memory-galaxy\.js\?v=[^"']*memory-galaxy-unified-20261125-v2/);
+
   const memoryCss = readAsset("console-memory.css");
   assert.match(memoryCss, /\.galaxy-header\s*\{/);
   assert.doesNotMatch(memoryCss, /calc\(100dvh - 104px\)/, "不再残留旧顶栏时代的 104px 底部空白");

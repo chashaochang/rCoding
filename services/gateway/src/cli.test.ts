@@ -218,6 +218,7 @@ test("config 输出生效配置并隐藏认证密钥", async () => {
 
 test("Linux service install 生成无引号绝对 WorkingDirectory", async () => {
   const tempRoot = await mkdtemp(path.join(os.tmpdir(), "rcoding-gateway-systemd-"));
+
   const homeDirectory = path.join(tempRoot, "home");
   const configDir = path.join(tempRoot, "config");
   const dataDir = path.join(tempRoot, "data");

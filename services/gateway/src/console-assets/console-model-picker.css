@@ -196,6 +196,7 @@
 :root[data-resolved-theme="dark"] .console-model-picker.is-unified {
   background: var(--surface-section);
   box-shadow: var(--ds-shadow-popover, 0 22px 54px rgba(0, 0, 0, 0.52)), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
 }
 
 .console-model-picker.is-unified .console-model-picker-search {
@@ -274,11 +275,13 @@
 
 .console-model-picker-brand-fallback.is-selected {
   color: var(--primary);
+
 }
 
 .console-model-picker-effort-tag {
   flex: 0 0 auto;
   color: var(--text-secondary);
+
   font-size: var(--font-size-meta);
   font-weight: var(--weight-title);
   letter-spacing: 0.01em;
@@ -302,6 +305,7 @@
 
 :root[data-resolved-theme="dark"] .console-model-picker-effort-tag.is-ultra {
   color: var(--primary);
+
 }
 
 .console-picker-bolt-icon {
@@ -330,12 +334,14 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--primary) 14%, transparent);
   color: var(--primary);
+
   opacity: 1;
 }
 
 :root[data-resolved-theme="dark"] .console-model-picker-fast-badge.is-active {
   background: color-mix(in srgb, var(--primary) 22%, transparent);
   color: var(--primary);
+
 }
 
 /* 底部一体化推理等级滑块区域 */
@@ -374,6 +380,7 @@
 
 .console-model-picker-reasoning-value {
   color: var(--primary);
+
   font-size: var(--font-size-meta);
   font-weight: var(--weight-title);
   font-variant-numeric: tabular-nums;
@@ -389,6 +396,7 @@
 
 :root[data-resolved-theme="dark"] .console-model-picker-reasoning-value.is-ultra {
   color: var(--primary);
+
 }
 
 .console-model-picker-fast-chip {
@@ -420,6 +428,7 @@
 :root[data-resolved-theme="dark"] .console-model-picker-fast-chip.is-active {
   background: color-mix(in srgb, var(--primary) 24%, transparent);
   color: var(--primary);
+
 }
 
 /* 蓝紫星光渐变胶囊滑轨 */
@@ -453,6 +462,7 @@
   background: var(--primary);
   box-shadow: none;
   pointer-events: none;
+
   transition: width 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -463,6 +473,7 @@
 
 .console-model-picker-effort-track.is-fast .console-model-picker-effort-fill {
   background: var(--primary);
+
 }
 
 .console-model-picker-effort-stops {
@@ -555,6 +566,7 @@
 .runtime-summary-effort {
   flex: 0 0 auto;
   color: var(--primary);
+
   font-size: var(--font-size-meta);
   font-weight: var(--weight-title);
 }
@@ -569,6 +581,7 @@
 
 :root[data-resolved-theme="dark"] .runtime-summary-effort.is-ultra {
   color: var(--primary);
+
 }
 
 .runtime-summary-fast {
@@ -576,12 +589,14 @@
   display: inline-flex;
   align-items: center;
   color: var(--primary);
+
   font-size: var(--font-size-meta);
   line-height: 1;
 }
 
 :root[data-resolved-theme="dark"] .runtime-summary-fast {
   color: var(--primary);
+
 }
 
 .runtime-summary-caret {

@@ -1,0 +1,21 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "librcodex_install.so": "file:./src/main/cpp/types/librcodex_install",
+    "@ohos/flutter_ohos": "har/flutter.har",
+    "url_launcher_harmonyos": "file:../har/url_launcher_harmonyos.har",
+    "shared_preferences_harmonyos": "file:../har/shared_preferences_harmonyos.har",
+    "package_info_plus_ohos": "file:../har/package_info_plus_ohos.har",
+    "file_picker": "file:../har/file_picker.har",
+    "webview_flutter_ohos": "file:../har/webview_flutter_ohos.har",
+    "sqflite_ohos": "file:../har/sqflite_ohos.har",
+    "flutter_zxing": "file:../har/flutter_zxing.har",
+    "image_picker_ohos": "file:../har/image_picker_ohos.har",
+    "camera_ohos": "file:../har/camera_ohos.har"
+  }
+}

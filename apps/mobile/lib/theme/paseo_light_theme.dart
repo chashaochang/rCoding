@@ -3,28 +3,29 @@ import 'package:flutter/material.dart';
 import 'app_composer_theme.dart';
 import 'app_layout_tokens.dart';
 import 'app_modal_style.dart';
+import 'app_settings_theme.dart';
 import 'app_theme_tokens.dart';
 
-/// Paseo / Codex 浅色：用温暖中性色建立层次，彩色仅承担语义状态。
+/// Codex 浅色：用清晰的白底和克制中性色建立层次，彩色仅承担语义状态。
 abstract final class PaseoLightTheme {
   static final tokens = AppThemeTokens.professionalLight.copyWith(
-    pageBackground: const Color(0xFFF7F7F5),
-    pageBackgroundAlt: const Color(0xFFF0F0EC),
+    pageBackground: const Color(0xFFFFFFFF),
+    pageBackgroundAlt: const Color(0xFFF7F7F7),
     surface: const Color(0xFFFFFFFF),
-    surfaceSoft: const Color(0xFFF5F4F1),
-    surfaceRaised: const Color(0xFFECEBE6),
-    primary: const Color(0xFF20201E),
-    primarySoft: const Color(0xFFEEEDE8),
-    accent: const Color(0xFF57554F),
-    accentSoft: const Color(0xFFF2F0EB),
-    textPrimary: const Color(0xFF20201E),
-    textSecondary: const Color(0xFF5B5954),
-    // 辅助文字保持 4.5:1 对比度，避免暖灰层级影响小字号可读性。
-    textMuted: const Color(0xFF6F6C66),
-    border: const Color(0xFFE3E1DC),
-    shadow: const Color(0xFF20201E),
-    neutral: const Color(0xFF6F6C66),
-    neutralSoft: const Color(0xFFF0EFEB),
+    surfaceSoft: const Color(0xFFF7F7F7),
+    surfaceRaised: const Color(0xFFECECEC),
+    primary: const Color(0xFF202124),
+    primarySoft: const Color(0xFFF0F0F0),
+    accent: const Color(0xFF62656A),
+    accentSoft: const Color(0xFFF4F4F4),
+    textPrimary: const Color(0xFF202124),
+    textSecondary: const Color(0xFF5F6368),
+    // 中性灰仍保持小字号对比度，图标与次要信息不使用低对比浅灰。
+    textMuted: const Color(0xFF696E73),
+    border: const Color(0xFFE5E5E5),
+    shadow: const Color(0xFF202124),
+    neutral: const Color(0xFF696E73),
+    neutralSoft: const Color(0xFFF2F2F2),
     success: const Color(0xFF20744A),
     successSoft: const Color(0xFFF0F8F3),
     warning: const Color(0xFF946000),
@@ -114,6 +115,7 @@ abstract final class PaseoLightTheme {
       ),
       extensions: [
         tokens,
+        const AppSettingsTheme(panelAsCard: false, plainRows: true),
         AppComposerTheme(
           idle: composer(tokens.border.withValues(alpha: 0.38), 0.045),
           focused: composer(tokens.primary.withValues(alpha: 0.18), 0.075),

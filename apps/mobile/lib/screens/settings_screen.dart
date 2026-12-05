@@ -10,6 +10,7 @@ import '../services/gateway_connection_path_tracker.dart';
 import '../services/gateway_namespace_repository.dart';
 import '../services/local_storage_service.dart';
 import '../services/schedule_repository.dart';
+import '../services/harmony_install_service.dart';
 import '../widgets/gateway_connection_sheet.dart';
 import '../widgets/app_floating_app_bar.dart';
 import '../widgets/settings_scaffold.dart';
@@ -24,8 +25,10 @@ import 'diagnostics_screen.dart';
 import 'experience_preferences_screen.dart';
 import 'gateway_connection_screen.dart';
 import 'provider_quota_summary_screen.dart';
+import 'gateway_console_screen.dart';
 import 'version_upgrade_screen.dart';
 import 'schedules_screen.dart';
+import 'harmony_install_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -126,6 +129,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         onNamespaceChanged: _handleNamespaceChanged,
       ),
     );
+  }
+
+  Future<void> _openGatewayConsole() {
+    return _push(GatewayConsoleScreen(config: _config));
   }
 
   Future<void> _openAgentProviders() {
@@ -294,11 +301,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SettingsSectionLabel(context.tr('配置')),
           SettingsPanel(
             children: [
+              if (HarmonyInstallService.supported) ...[
+                SettingsActionRow(
+                  icon: Icons.install_mobile_rounded,
+                  title: context.tr('鸿蒙应用安装'),
+                  subtitle: context.tr('华为账号授权、签名与本机安装'),
+                  onTap: () => unawaited(_push(const HarmonyInstallScreen())),
+                ),
+                const SettingsItemGap(),
+              ],
               SettingsActionRow(
                 icon: Icons.cloud_sync_outlined,
                 title: context.tr('网关连接'),
                 subtitle: _gatewayConnectionSummary(),
                 onTap: () => unawaited(_openGatewayConnection()),
+              ),
+              const SettingsItemGap(),
+              SettingsActionRow(
+                icon: Icons.language_rounded,
+                title: context.tr('Gateway Web 管理台'),
+                subtitle: context.tr('在 App 内打开 Gateway 网页'),
+                onTap: () => unawaited(_openGatewayConsole()),
               ),
               const SettingsItemGap(),
               SettingsActionRow(

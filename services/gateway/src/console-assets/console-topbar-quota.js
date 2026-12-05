@@ -74,6 +74,7 @@ export function createTopbarQuotaController({
           ? t("余额")
           : item.kind === "antigravity"
             ? (item.antigravity?.tierName || (item.antigravity?.version ? `v${item.antigravity.version}` : "agy"))
+
             : t("未就绪");
       head.append(el("span", "topbar-quota-badge", badgeText));
       card.append(head);
@@ -89,6 +90,7 @@ export function createTopbarQuotaController({
       if (accountMeta) {
         card.append(el("p", "topbar-quota-note", accountMeta));
       }
+
 
       if (item.error) {
         card.append(el("p", "topbar-quota-note is-error", t(item.error)));

@@ -35,6 +35,7 @@ export function antigravityEventView(message, payload) {
       text,
     };
   }
+
   const item = data.item || {};
   // Antigravity 与 DevEco Code 均为 ACP 工具事件，共用同一渲染逻辑。
   if (!["antigravity", "deveco-code"].includes(data.sourceProvider)

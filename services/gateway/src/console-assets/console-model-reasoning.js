@@ -11,6 +11,7 @@ import { createModelsDevImportPanel } from "./console-model-capabilities-import.
 import { providerIconElement, resolveModelBrandKey } from "./console-provider-icon.js";
 import { bindMenuPopover } from "./console-overlay.js?v=overlay-20261130";
 
+
 function createActionSvg(documentRef, pathD) {
   const ns = "http://www.w3.org/2000/svg";
   const make = typeof documentRef.createElementNS === "function"
@@ -208,6 +209,7 @@ export function createModelReasoningController({
       e.moreMenu.hidden = true;
       e.moreButton?.setAttribute("aria-expanded", "false");
     }
+
     const searchLabel = e.search.closest?.("label");
     const filterLabel = e.protocolFilter.closest?.("label");
     if (searchLabel) searchLabel.hidden = editing || mode === "json";

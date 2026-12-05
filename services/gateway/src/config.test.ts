@@ -38,6 +38,7 @@ test("loadGatewayConfig 未安装 Codex 时回落到占位命令且不阻断启�
       HOME: "/nonexistent-rcoding-test-home",
       USERPROFILE: "/nonexistent-rcoding-test-home",
       GATEWAY_CODEX_RUNTIME_DIR: "/nonexistent-rcoding-test-codex-runtime",
+
     },
     { platform: "linux" },
   );
@@ -58,6 +59,7 @@ test("loadGatewayConfig 将旧默认 codex 命令按未配置处理", () => {
       HOME: "/nonexistent-rcoding-test-home",
       USERPROFILE: "/nonexistent-rcoding-test-home",
       GATEWAY_CODEX_RUNTIME_DIR: "/nonexistent-rcoding-test-codex-runtime",
+
     },
     { platform: "linux" },
   );

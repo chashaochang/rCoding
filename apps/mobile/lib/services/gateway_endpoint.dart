@@ -10,7 +10,7 @@ class GatewayEndpoint {
   static final RegExp _schemePattern = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.-]*://');
 
   static String get invalidBaseUrlMessage => AppText.current(
-    '网关地址格式不正确，请填写 Gateway 根地址或 Relay 地址，例如 http://192.168.1.10:8787 或 https://relay.rcodex.org/gw-1234567890abcdef',
+    '网关地址格式不正确，请填写 Gateway 根地址或 Relay 地址，例如 http://192.0.2.10:8787 或 https://relay.rcodex.org/gw-1234567890abcdef',
   );
 
   static Uri normalizeBaseUri(String rawBaseUrl) {

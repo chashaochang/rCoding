@@ -24,6 +24,7 @@ test("buildProviderQuotaSummary 聚合 Codex 官方额度、兼容余额与 Anti
         providerName: "Codex 官方",
         source: "codex-account" as const,
         email: "dev@example.com",
+
         planType: "Plus",
         windows: [{ id: "primary", period: "primary" as const, usedPercent: 35, windowDurationMins: 300 }],
         fetchedAt: "2026-11-26T00:00:00.000Z",
@@ -54,6 +55,7 @@ test("buildProviderQuotaSummary 聚合 Codex 官方额度、兼容余额与 Anti
     usageService,
     antigravityInstaller: agyInstaller,
     getAntigravityAccountInfo: () => ({ tierName: "Google AI Pro", accountLabel: "个人 Pro 号" }),
+
   }, true);
 
   assert.equal(summary.items.length, 2);
@@ -63,6 +65,7 @@ test("buildProviderQuotaSummary 聚合 Codex 官方额度、兼容余额与 Anti
   assert.equal(summary.items[1]!.antigravity?.version, "1.5.18");
   assert.equal(summary.items[1]!.antigravity?.tierName, "Google AI Pro");
   assert.equal(summary.items[1]!.antigravity?.accountLabel, "个人 Pro 号");
+
   assert.equal(summary.items[1]!.antigravity?.groups?.length, 1);
   assert.equal(summary.items[1]!.antigravity?.groups?.[0]?.buckets[0]?.remainingPercent, 99);
 });
@@ -113,6 +116,7 @@ test("isLowSignalMemoryText 拦截一次性口令与短确认，放行长期偏�
   for (const signal of [
     "以后所有提交信息都用中文",
     "测试服务器地址是 192.168.1.10，用户 deploy",
+
     "默认不要修改 Docker 发布脚本",
     "I prefer TypeScript strict mode for new modules",
   ]) {

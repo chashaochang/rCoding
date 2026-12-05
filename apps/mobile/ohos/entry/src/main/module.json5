@@ -1,0 +1,89 @@
+
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": [
+      "phone",
+      "tablet",
+      "2in1"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:EntryAbility_desc",
+        "icon": "$media:icon",
+        "label": "$string:EntryAbility_label",
+        "startWindowIcon": "$media:icon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "launchType": "singleton",
+        "backgroundModes": [
+          "dataTransfer"
+        ],
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "action.system.home"
+            ]
+          },
+          {
+            "entities": ["entity.system.default", "entity.system.browsable"],
+            "actions": ["ohos.want.action.viewData"],
+            "uris": [{ "scheme": "rcodex", "host": "harmony-install", "path": "authorization" }]
+          },
+          {
+            "entities": ["entity.system.default"],
+            "actions": ["ohos.want.action.viewData"],
+            "uris": [{
+              "scheme": "file",
+              "type": "openharmony.hap",
+              "linkFeature": "FileOpen",
+              "maxFileSupported": 1
+            }]
+          }
+        ]
+      }
+    ],
+    "extensionAbilities": [
+      {
+        "name": "RcodexWidgetFormAbility",
+        "srcEntry": "./ets/widget/RcodexWidgetFormAbility.ets",
+        "description": "$string:rcodex_widget_description",
+        "icon": "$media:icon",
+        "label": "$string:rcodex_widget_label",
+        "type": "form",
+        "exported": false,
+        "metadata": [
+          {
+            "name": "ohos.extension.form",
+            "resource": "$profile:form_config"
+          }
+        ]
+      }
+    ],
+    "requestPermissions": [
+      {"name": "ohos.permission.INTERNET"},
+      {"name": "ohos.permission.SYSTEM_FLOAT_WINDOW"},
+      {
+        "name": "ohos.permission.CAMERA",
+        "reason": "$string:camera_permission_reason",
+        "usedScene": {
+          "abilities": ["EntryAbility"],
+          "when": "inuse"
+        }
+      },
+      {"name": "ohos.permission.VIBRATE"},
+      {"name": "ohos.permission.KEEP_BACKGROUND_RUNNING"}
+    ]
+  }
+}

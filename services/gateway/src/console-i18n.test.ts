@@ -293,6 +293,7 @@ test("Console 顶部导航、状态栏和会话主操作都纳入国际化", () 
   const sessionToolbar = html.match(/<div id="sessionListToolbar"[\s\S]*?<div id="sessionList" class="session-list"/)?.[0] ?? "";
 
   for (const key of ["会话", "模型", "自动化", "记忆", "系统"]) {
+
     assert.match(topbar, new RegExp(`data-i18n="${key}"`));
   }
   assert.match(topbar, /data-view="providers"[^>]*title="模型与扩展"[^>]*data-i18n-title="模型与扩展"/);

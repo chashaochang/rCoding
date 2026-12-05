@@ -146,12 +146,14 @@ export class AntigravitySessionLifecycle {
     if (this.steeringSessions.has(session.id)) throw new AntigravityError("busy");
     this.steeringSessions.add(session.id);
 
+
     let oldTurnCancelled = false;
     let nextTurnId = "";
     try {
       const cwd = await prepareWorkspaceDirectory(session.workspacePath, this.allowedRoots);
       if (cwd !== session.workspacePath) throw new AntigravityError("resume");
       checkBinding();
+
       await this.runtime.steerTurn({
         sessionId: session.id,
         providerConfigId: session.providerConfigId,
@@ -213,6 +215,7 @@ export class AntigravitySessionLifecycle {
       throw error;
     } finally {
       this.steeringSessions.delete(session.id);
+
     }
   }
 

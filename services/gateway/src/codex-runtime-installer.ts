@@ -209,6 +209,7 @@ export class CodexRuntimeInstaller {
       await writeFile(
         path.join(stagingDir, "package.json"),
         JSON.stringify({ name: "rcoding-codex-runtime", private: true, type: "module" }, null, 2),
+
       );
       await this.runNpm(
         ["install", "--no-save", "--package-lock=false", "--no-audit", "--no-fund", `${CODEX_PACKAGE_NAME}@${version}`],

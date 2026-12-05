@@ -10,8 +10,9 @@ import 'session_conversation_turn_grouper.dart';
 /// 审批、输入框、弹窗等无关 `setState` 不应反复扫描整份消息和事件。
 class SessionConversationProjection {
   SessionConversationProjection({
-    this._grouper = const SessionConversationTurnGrouper(),
-  });
+    SessionConversationTurnGrouper grouper =
+        const SessionConversationTurnGrouper(),
+  }) : _grouper = grouper;
 
   final SessionConversationTurnGrouper _grouper;
 
